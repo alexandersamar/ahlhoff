@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
-import { revealDelay } from "@/lib/reveal";
+import TeamCards from "@/components/TeamCards";
 
 type Member = {
   name: string;
@@ -111,19 +111,8 @@ export default function Team() {
           }
         />
 
-        {/* desktop steps (lg+): 3 columns, an evenly scaled copy of the 1420 row (sizes × --s, see globals.css) */}
-        <ul className="mx-auto grid w-full max-w-[520px] gap-[10px] md:max-w-none md:grid-cols-2 lg:grid-cols-3 lg:gap-[calc(var(--s)*10px)]">
-          {MEMBERS.map((member, i) => (
-            <li
-              key={member.name}
-              className="md:last:col-span-2 md:last:mx-auto md:last:w-[calc(50%-5px)] lg:last:col-span-1 lg:last:w-full"
-              data-reveal
-              style={revealDelay(i * 100)}
-            >
-              <MemberCard member={member} />
-            </li>
-          ))}
-        </ul>
+        {/* 1420 / 1180: a row of 3; below xl a slider (2 cards per view on 960, 1 on 660 and phones) */}
+        <TeamCards cards={MEMBERS.map((member) => ({ key: member.name, node: <MemberCard member={member} /> }))} />
       </div>
     </section>
   );

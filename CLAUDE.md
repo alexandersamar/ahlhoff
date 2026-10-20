@@ -136,6 +136,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   buttons to `default`) — don't add `cursor-pointer` per component.
 - Favicon: `src/app/icon.svg` (from Figma `7459:314`) + generated `favicon.ico` / `apple-icon.png` (RGBA PNGs — Next rejects RGB inside ICO).
 
+- Team (`TeamCards`): row of 3 from xl, below a strip slider (2 per view on lg, 1 below), 10px gaps everywhere.
 - Sliders: Spezialgebiete, About timeline and (phones only) Leistungen cards (`ServicesCards`) share the slide motion of
   `SlideMotion.tsx` (`*_MOBILE` variants = `max-md:` only) and all react to a horizontal swipe (> 50px). `CarouselNav` =
   prev / dots / next in the Spezialgebiete look.
