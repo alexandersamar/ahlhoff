@@ -188,7 +188,7 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
       className={`${SLIDE_MOTION} relative flex flex-col gap-5 self-start bg-linear-to-b from-white to-white/60 p-5 shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-5 xl:gap-6 2xl:gap-[30px] ${SLIDE_POS[state]}`}
     >
       <Rise i={0} className="shrink-0">
-        <span className="grid size-[64px] place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border sm:size-[80px] lg:size-[max(64px,calc(var(--s)*80px))]">
+        <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
           <Image src={item.icon} alt="" width={34} height={34} />
         </span>
       </Rise>
