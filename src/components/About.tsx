@@ -192,7 +192,7 @@ export default function About() {
             </p>
             {/* reveal on the blurred boxes themselves: a fading ancestor would be a "backdrop root" and the blur would
                 only switch on after the animation */}
-            <ul className="flex flex-wrap gap-[10px] max-md:flex-col lg:gap-[calc(var(--s)*10px)]">
+            <ul className="flex flex-wrap gap-[10px] max-md:flex-col">
               {FACTS.map((fact, i) => (
                 <li
                   key={fact.title}
@@ -220,7 +220,7 @@ export default function About() {
         {/* Numbers */}
         <div className="mt-[calc(var(--vs)*60px)] flex flex-col gap-(--hg)" aria-labelledby="about-numbers-title" role="group">
           <SubTitle id="about-numbers-title" accent="Zahlen," rest="die für sich sprechen" />
-          <ul className="grid grid-cols-1 gap-[10px] min-[420px]:grid-cols-2 lg:grid-cols-4 lg:gap-[calc(var(--s)*10px)]">
+          <ul className="grid grid-cols-1 gap-[10px] min-[420px]:grid-cols-2 lg:grid-cols-4">
             {STATS.map((stat, i) => (
               <li
                 key={stat.label}
