@@ -94,7 +94,8 @@ flipped to light-from-below); in red buttons the ↗ arrow turns into → (rotat
 outline pills → `red-dark` text/icon, `border-red-dark/40`, `bg-red-dark/5`, → turns into ↘; links on dark → `blue-light-new`;
 ticker items / links on blue → `white/40`. Re-check by diffing standard vs hover columns via the Plugin API (`use_figma`).
 
-Effects: `get_design_context` sometimes reports gradient strokes as solid — read strokes/fills/effects via `use_figma`
+Borders/lines that are 1px at 1420 stay 1px on every step — never scale a stroke with `--s` or a scaled SVG; corner
+frames on photos use `CornerFrame` (CSS borders, arm length scales). Effects: `get_design_context` sometimes reports gradient strokes as solid — read strokes/fills/effects via `use_figma`
 when exactness matters. Figma strokes are INSIDE (box size unchanged): use 1px-less padding with a CSS border, or
 `stroke-gradient-blue` (the card stroke blue 60%→20%, a `::before` overlay; element needs `relative`).
 Blur: Figma background blur R → `backdrop-filter: blur(R/2)` (`backdrop-blur-glass` = 30); layer blur R → `blur(R/2)`.

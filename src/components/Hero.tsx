@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CornerFrame from "@/components/CornerFrame";
 import Button from "@/components/Button";
 import { revealDelay } from "@/lib/reveal";
 
@@ -48,13 +49,7 @@ function Background() {
 function Portrait() {
   return (
     <div className="relative aspect-[720/980] w-full lg:aspect-auto lg:h-full" data-reveal="fade" data-reveal-mobile-only style={revealDelay(200)}>
-      <Image
-        src="/images/hero/img-border.svg"
-        alt=""
-        width={720}
-        height={530}
-        className="absolute top-[8.163%] left-0 h-[54.082%] w-full lg:hidden"
-      />
+      <CornerFrame className="absolute top-[8.163%] left-0 h-[54.082%] w-full lg:hidden" />
       {/* office photo, cropped (desktop: DesktopPhoto) */}
       <div className="absolute top-[10.204%] left-[2.778%] h-[49.388%] w-[94.444%] overflow-hidden lg:hidden">
         {/* Figma (updated): 680×484 at 20/100 in the 720×980 box; crop unchanged (image 1131×1404 at −259/−274) */}
@@ -81,8 +76,7 @@ function Portrait() {
 
 /**
  * Desktop: the corner frame as tall as the text column (they share its grid row), so its corners line up with the
- * text on every step (Figma: 720×524 at the text's 210…734). Drawn as a border-image of the Figma SVG: the 40px corners
- * keep their shape, only the empty sides stretch. Photo + cut-out stay in Portrait.
+ * text on every step (Figma: 720×524 at the text's 210…734). CornerFrame: 40px (scaled) corners, always 1px lines.
  */
 function DesktopFrame() {
   return (
@@ -92,14 +86,7 @@ function DesktopFrame() {
       data-reveal="fade"
       style={revealDelay(200)}
     >
-      <div
-        className="absolute inset-0"
-        style={{
-          borderStyle: "solid",
-          borderWidth: "calc(var(--s) * 40px)",
-          borderImage: "url(/images/hero/img-border.svg) 40 / calc(var(--s) * 40px)",
-        }}
-      />
+      <CornerFrame className="absolute inset-0" />
     </div>
   );
 }
