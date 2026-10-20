@@ -196,7 +196,7 @@ export default function About() {
               {FACTS.map((fact, i) => (
                 <li
                   key={fact.title}
-                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left px-[19px] py-[15px] md:py-[19px] lg:min-w-[calc(var(--s)*200px)] lg:px-[29px] ${CARD} ${FACT_STROKE}`}
+                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left px-[19px] py-[15px] md:max-lg:py-[19px] lg:min-w-[calc(var(--s)*200px)] xl:px-[29px] xl:py-[19px] ${CARD} ${FACT_STROKE}`}
                   data-reveal
                   style={revealDelay(300 + i * 100)}
                 >
@@ -224,7 +224,7 @@ export default function About() {
             {STATS.map((stat, i) => (
               <li
                 key={stat.label}
-                className={`flex flex-col gap-1 px-[29px] py-[19px] text-center shadow-3 lg:px-[calc(var(--s)*30px-1px)] lg:py-[calc(var(--s)*20px-1px)] ${CARD} ${STAT_STROKE}`}
+                className={`flex flex-col gap-1 px-[19px] py-[15px] text-center shadow-3 xl:py-[19px] 2xl:px-[29px] ${CARD} ${STAT_STROKE}`}
                 data-reveal
                 style={revealDelay(100 + i * 100)}
               >
