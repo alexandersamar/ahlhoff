@@ -1,0 +1,178 @@
+import Image from "next/image";
+import Link from "next/link";
+import { revealDelay } from "@/lib/reveal";
+import { FIRM, ROUTES, SERVICES, SOCIAL, type PageLink } from "@/lib/routes";
+
+type FooterLink = PageLink;
+
+// TODO: DATEV-Login URL
+const FIRM_LINKS: FooterLink[] = [...FIRM, { label: "DATEV-Login", href: "#" }];
+
+const CONTACTS = [
+  {
+    icon: "/images/footer/icon-phone.svg",
+    iconHover: "/images/social/phone.svg",
+    label: "(030) 306985-0",
+    href: "tel:+49303069850",
+    h: 20,
+  },
+  {
+    icon: "/images/footer/icon-mail.svg",
+    iconHover: "/images/social/mail.svg",
+    label: "email@ahlhoff.de",
+    href: "mailto:email@ahlhoff.de",
+    h: 20,
+  },
+  {
+    icon: "/images/footer/icon-location.svg",
+    iconHover: "/images/social/location.svg",
+    label: (
+      <>
+        Kaiserdamm 31,
+        <br />
+        14057 Berlin
+      </>
+    ),
+    href: "https://maps.google.com/?q=Kaiserdamm+31,+14057+Berlin",
+    h: 20.3694,
+  },
+];
+
+const SOCIALS = [
+  { label: "Facebook", href: SOCIAL.facebook, icon: "/images/footer/facebook.svg", w: 20, h: 20 },
+  { label: "LinkedIn", href: SOCIAL.linkedin, icon: "/images/footer/linkedin.svg", w: 20, h: 20 },
+  { label: "XING", href: SOCIAL.xing, icon: "/images/footer/xing.svg", w: 16.8148, h: 19.7578 },
+];
+
+const LEGAL: FooterLink[] = [
+  { label: "Impressum", href: ROUTES.impressum },
+  { label: "Datenschutz", href: ROUTES.datenschutz },
+  { label: "AGB", href: ROUTES.agb },
+];
+
+// Figma information › hovers (dark bg, 9403:7947): links and contact items turn white/60
+const linkClass = "transition-colors hover:text-white/60 focus-visible:text-white/60";
+
+function Column({ title, links, delay, className = "" }: { title: string; links: FooterLink[]; delay: number; className?: string }) {
+  return (
+    <nav aria-label={title} className={`flex flex-col gap-5 ${className}`} data-reveal style={revealDelay(delay)}>
+      <h2 className="text-label font-bold text-blue-light-new uppercase">{title}</h2>
+      <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light">
+        {links.map((l) => (
+          <li key={l.label}>
+            <Link href={l.href} className={linkClass}>
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function Footer() {
+  return (
+    <footer className="relative bg-dark text-white" data-header-dark>
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-blue-light-new/20 to-blue-light-new/0 to-50%" />
+
+      {/* Desktop: grid tracks = Figma column x positions (0 / 430.25 / 808.5 / 1060.75, social at the right edge) × --s,
+          so at 1180 / 960 the footer is an evenly scaled copy of the 1420 layout (link text keeps its size) */}
+      <div className="relative container-site grid grid-cols-1 gap-10 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[calc(var(--s)*430.25px)_calc(var(--s)*378.25px)_calc(var(--s)*252.25px)_1fr_auto] lg:items-start lg:gap-0 lg:pt-[calc(var(--s)*120px)] lg:pb-[calc(var(--s)*60px)]">
+        {/* Brand */}
+        <div className="flex max-w-[263px] flex-col gap-5" data-reveal>
+          <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">
+            <span className="grid size-[60px] shrink-0 place-items-center overflow-clip border-2 border-white bg-blue">
+              <Image src="/images/footer/logo-mark.svg" alt="" width={56} height={56} />
+            </span>
+            <span className="flex flex-col gap-[3px] whitespace-nowrap">
+              <span className="text-[20px] leading-[20px] font-extrabold uppercase">Dr. Ahlhoff GmbH</span>
+              <span className="text-[9px] leading-[11px] tracking-[-0.035em] text-white/60">
+                Steuerberatungsgesellschaft Treuhandgesellschaft
+              </span>
+            </span>
+          </Link>
+          <p className="text-[14px] leading-[20px] font-light text-white/60">
+            Steuerberatungs- &amp; Treuhandgesellschaft. Strategische Steuergestaltung für Unternehmen -
+            deutschlandweit, <br className="hidden lg:inline" />
+            mit Sitz in Berlin.
+          </p>
+        </div>
+
+        {/* lg widths = Figma column widths */}
+        <Column title="Leistungen" links={SERVICES} delay={100} className="lg:w-[211px]" />
+        <Column title="Kanzlei" links={FIRM_LINKS} delay={200} className="lg:w-[85px]" />
+
+        {/* Contacts */}
+        <div className="flex flex-col gap-5 lg:w-[144px]" data-reveal style={revealDelay(300)}>
+          <h2 className="text-label font-bold text-blue-light-new uppercase">Kontakt</h2>
+          <address className="not-italic">
+            <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light">
+              {CONTACTS.map((c) => (
+                <li key={c.href}>
+                  <a
+                    href={c.href}
+                    className={`group flex items-start gap-[10px] ${linkClass}`}
+                    {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {/* hover: icon stroke blue-light-new → white/40 (Figma 9403:7974) — cross-fade to the white
+                        variant of the same icon (same geometry, rail asset) at 40% opacity */}
+                    <span className="relative shrink-0">
+                      <Image
+                        src={c.icon}
+                        alt=""
+                        width={20}
+                        height={c.h}
+                        className="transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0"
+                      />
+                      <Image
+                        src={c.iconHover}
+                        alt=""
+                        width={20}
+                        height={c.h}
+                        className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-40 group-focus-visible:opacity-40"
+                      />
+                    </span>
+                    <span>{c.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </address>
+        </div>
+
+        {/* Social */}
+        <ul className="flex gap-[10px] lg:flex-col" data-reveal style={revealDelay(400)}>
+          {SOCIALS.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Dr. Ahlhoff GmbH auf ${s.label} (öffnet in neuem Tab)`}
+                className="grid size-12 place-items-center rounded-pill bg-blue-light-new shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover focus-visible:bg-red-dark focus-visible:shadow-button-inset-hover"
+              >
+                <Image src={s.icon} alt="" width={s.w} height={s.h} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="relative border-t border-white/10">
+        <div className="container-site flex flex-col gap-4 py-[30px] text-[14px] leading-[20px] font-light text-white/60 md:flex-row md:items-center md:justify-between md:gap-8">
+          <p>2026 © Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft. Alle Rechte vorbehalten.</p>
+          <ul className="flex shrink-0 flex-wrap gap-x-[30px] gap-y-2">
+            {LEGAL.map((l) => (
+              <li key={l.label}>
+                <Link href={l.href} className="transition-colors hover:text-white">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
+}

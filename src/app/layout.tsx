@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Barlow_Condensed, Hanken_Grotesk } from "next/font/google";
+import RevealObserver from "@/components/RevealObserver";
+import "./globals.css";
+
+// Body / UI font — variable font, weights used in Figma: 300, 400, 700, 800
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-hanken-grotesk",
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Display font for headlines (H1 in Hero)
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  weight: ["600", "700"],
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Dr. Ahlhoff GmbH – Steuerberatungsgesellschaft in Berlin",
+  description:
+    "Proaktive Steuerberatung, die mitdenkt. Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung und strategischen Entscheidungen – deutschlandweit.",
+};
+
+// Marks JS as available before first paint, so [data-reveal] elements start hidden
+// only when the observer can actually reveal them.
+const jsFlagScript = `document.documentElement.setAttribute("data-js","")`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="de"
+      className={`${hankenGrotesk.variable} ${barlowCondensed.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
+      </head>
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body>
+          before React hydrates; this only silences mismatches of <body>'s own attributes, not its children. */}
+      <body suppressHydrationWarning>
+        {children}
+        <RevealObserver />
+      </body>
+    </html>
+  );
+}

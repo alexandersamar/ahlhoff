@@ -1,0 +1,168 @@
+import Image from "next/image";
+import Button from "@/components/Button";
+import SectionHeading from "@/components/SectionHeading";
+import { revealDelay } from "@/lib/reveal";
+
+type Service = {
+  kind: "service";
+  title: string;
+  /** two lines, broken like in Figma from md up */
+  text: [string, string];
+  icon: string;
+};
+
+type Photo = {
+  kind: "photo";
+  src: string;
+  alt: string;
+};
+
+type Tile = Service | Photo;
+
+const TILES: Tile[] = [
+  {
+    kind: "service",
+    title: "Jahresabschluss & Buchführung",
+    text: ["Präzise, fristgerecht,", "vollständig digital."],
+    icon: "/images/services/icon-jahresabschluss.svg",
+  },
+  {
+    kind: "service",
+    title: "Holdingmodelle & Strukturen",
+    text: ["Steueroptimale Unternehmensstrukturen", "aufbauen und langfristig absichern."],
+    icon: "/images/services/icon-holding.svg",
+  },
+  {
+    kind: "photo",
+    src: "/images/services/meeting.jpg",
+    alt: "Beratungsgespräch: Mandantin und Berater unterzeichnen Unterlagen",
+  },
+  {
+    kind: "photo",
+    src: "/images/services/park.jpg",
+    alt: "Zwei Unternehmer besprechen sich mit Laptop im Freien",
+  },
+  {
+    kind: "service",
+    title: "Steuergestaltung GmbH",
+    text: ["Laufende Optimierung und strategische", "Beratung für Kapitalgesellschaften."],
+    icon: "/images/services/icon-steuergestaltung.svg",
+  },
+  {
+    kind: "service",
+    title: "Unternehmensnachfolge",
+    text: ["Strukturiert übergeben,", "Steuerlast minimieren."],
+    icon: "/images/services/icon-nachfolge.svg",
+  },
+  {
+    kind: "service",
+    title: "Steuerberatung Privatpersonen\u00a0", // trailing space as in Figma (affects centring)
+    text: ["Für gut verdienende Gesellschafter,", "Unternehmer und Führungskräfte."],
+    icon: "/images/services/icon-privat.svg",
+  },
+  {
+    kind: "service",
+    title: "Digitale Prozessoptimierung\u00a0", // trailing space as in Figma (affects centring)
+    text: ["— DATEV, Digi-Bel, ortsunabhängige", "Zusammenarbeit."],
+    icon: "/images/services/icon-digital.svg",
+  },
+  {
+    kind: "photo",
+    src: "/images/services/documents.jpg",
+    alt: "Zwei Berater prüfen gemeinsam Dokumente",
+  },
+];
+
+/** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
+function ServiceCard({ service }: { service: Service }) {
+  return (
+    <article className="relative flex h-full flex-col items-center justify-center gap-[30px] bg-linear-to-b from-white to-white/60 px-5 py-12 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass sm:px-[30px] sm:py-[60px] lg:gap-[calc(var(--s)*30px)] lg:px-[calc(var(--s)*30px)] lg:py-[calc(var(--s)*60px)]">
+      <span className="grid size-20 shrink-0 place-items-center rounded-pill border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border lg:size-[max(64px,calc(var(--s)*80px))]">
+        <Image src={service.icon} alt="" width={34} height={34} />
+      </span>
+      <div className="flex flex-col gap-[10px] leading-[26px]">
+        <h3 className="text-h4 leading-[26px] font-extrabold text-dark lg:text-[max(18px,round(calc(var(--s)*24px),1px))] lg:leading-[max(22px,round(calc(var(--s)*26px),2px))]">{service.title}</h3>
+        <p className="tracking-[-0.03em] text-dark/60">
+          {service.text[0]}
+          {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual
+              break only from 1500 (full-size cards); narrower cards wrap naturally (a forced break left orphan lines). */}
+          <span className="hidden min-[1500px]:inline">{"\u00a0"}</span> <br className="hidden min-[1500px]:inline" />
+          {service.text[1]}
+        </p>
+      </div>
+      <Button href="#kontakt" size="sm">
+        Mehr erfahren<span className="sr-only">: {service.title}</span>
+      </Button>
+    </article>
+  );
+}
+
+/** Photo tile: blue offset plate behind a photo with two chamfered corners (Figma mask). */
+function PhotoTile({ photo }: { photo: Photo }) {
+  return (
+    // Desktop steps: as tall as the row (cards may grow at 1180/960), at least the scaled Figma 398px; chamfers + plate inset scale too
+    <div className="relative h-[398px] [--cut:120px] [--cut-tr:119.667px] lg:h-full lg:min-h-[calc(var(--s)*398px)] lg:[--cut-tr:calc(var(--s)*119.667px)] lg:[--cut:calc(var(--s)*120px)]">
+      <div aria-hidden className="absolute inset-5 bg-blue lg:inset-[calc(var(--s)*20px)]" />
+      <div
+        className="absolute inset-0 [clip-path:polygon(0_0,calc(100%-var(--cut-tr))_0,100%_var(--cut-tr),100%_100%,var(--cut)_100%,0_calc(100%-var(--cut)))]"
+        data-reveal="curtain"
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(min-width: 1024px) 467px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function Services() {
+  return (
+    <section id="leistungen" aria-labelledby="leistungen-title" className="relative">
+      {/* big logo-icon watermark (Figma 9403:6818): the full 1351×1556 vector at x −391…960 of the 1920 frame, i.e. its
+          right edge sits exactly on the centre line → `right-1/2`. Blue 5% fill + background blur 10 → a div masked by
+          the (opaque) logo shape so backdrop-filter can apply. Only this layer is clipped to the section, so the cards'
+          drop shadows aren't cut off. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 right-1/2 h-[1556px] w-[1351px] bg-blue/5 backdrop-blur-[5px] [mask:url(/images/services/logo-icon-full.svg)_0_0/1351px_1556px_no-repeat] lg:h-[calc(var(--s)*1556px)] lg:w-[calc(var(--s)*1351px)] lg:[mask-size:calc(var(--s)*1351px)_calc(var(--s)*1556px)]" />
+      </div>
+
+      <div className="relative container-site flex flex-col gap-10 pt-20 md:gap-[60px] lg:gap-[calc(var(--s)*60px)] lg:pt-[calc(var(--s)*120px)]">
+        <SectionHeading
+          id="leistungen-title"
+          number="01"
+          eyebrow="Leistungen"
+          title={
+            <>
+              Wo wir wirklich <span className="text-blue">gut</span> sind
+            </>
+          }
+          intro={
+            <>
+              Sechs Kernbereiche für Kapitalgesellschaften und Unternehmer -
+              <span className="hidden md:inline">{"\u00a0"}</span> <br className="hidden md:inline" />
+              von der Struktur bis zur digitalen Buchführung und betriebswirtschaftlichen Beratung.
+            </>
+          }
+        />
+
+        <ul className="grid grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
+          {TILES.map((tile, i) => (
+            <li
+              key={tile.kind === "service" ? tile.title : tile.src}
+              data-reveal={tile.kind === "photo" ? "fade" : "up"}
+              style={revealDelay((i % 3) * 100)}
+              // odd count: let the last tile fill the row in the 2-column layout
+              className={i === TILES.length - 1 ? "sm:col-span-2 lg:col-span-1" : undefined}
+            >
+              {tile.kind === "service" ? <ServiceCard service={tile} /> : <PhotoTile photo={tile} />}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

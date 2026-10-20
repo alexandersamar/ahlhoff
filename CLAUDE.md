@@ -1,0 +1,160 @@
+@AGENTS.md
+
+# Dr. Ahlhoff GmbH — website
+
+Marketing site for a Berlin tax consultancy (Steuerberatungsgesellschaft). Content language: **German**.
+Design source: Figma `kZOl8ugQ4g5ENzvBmTlCsA` ("backup - ahlhoff.de (Copy)"), page "Home page":
+- `9403:6347` homepage (1920px desktop canvas), `9403:7681` information (colors, fonts, logos, favicon `9403:7723`, hovers `9403:7734`)
+- Sections (homepage `9403:6347`): header `9403:6945`, hero `9403:6888`, ticker `9403:6863`, services `9403:6816`,
+  specializations `9403:6732` (+ slides `9403:6328`), about `9403:6649` (+ history `9403:6214`), team `9403:6620`,
+  process `9403:6539`, faq `9403:6519` (+ open state `9403:6206`), contact `9403:6413` (+ form `9403:6154`),
+  footer `9403:6350`, fixed social `9403:7000`; fixed header (scrolled) `9403:9225`, Leistungen submenu `9403:9413`,
+  open form dropdown `9409:10653`
+- Node IDs change when the designer re-copies the file — re-run `get_metadata` on `0:1` if an ID 404s.
+
+## Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript** (strict)
+- **Tailwind CSS v4** — CSS-first config, no `tailwind.config.*`. All tokens live in `@theme` in `src/app/globals.css`
+- **Static export**: `output: "export"` in `next.config.ts` → `npm run build` writes to `out/`
+  - No server features: no Route Handlers, Server Actions, `cookies()`/`headers()`, ISR, middleware
+  - `cacheComponents` / PPR are incompatible with export — do not re-enable
+  - `images.unoptimized: true` (default loader needs a server)
+- Next 16 differs from older versions — check `node_modules/next/dist/docs/` before using an unfamiliar API
+
+## Commands
+
+```bash
+npm run dev     # dev server
+npm run build   # static export → out/
+npm run lint    # eslint
+npx serve out   # preview the export
+```
+
+Don't run `npm run build` while `npm run dev` is running — they share `.next/` and the build can ship stale CSS.
+If CSS changes (e.g. `globals.css` tokens) don't show up, stop dev, `rm -rf .next`, restart.
+
+## Folder structure
+
+```
+src/
+  app/
+    layout.tsx        # fonts (next/font), <RevealObserver />, data-js flag script
+    page.tsx          # home: composes section components
+    globals.css       # @theme tokens, base styles, container-site utility, reveal styles
+  components/         # one component per file, PascalCase (Header.tsx, Hero.tsx, …)
+  lib/                # small helpers (reveal.ts)
+public/
+  images/<section>/   # assets exported from Figma, kebab-case names (images/hero/team.png)
+```
+
+New page sections go to `src/components/<SectionName>.tsx` and are composed in `src/app/page.tsx`.
+
+## Design tokens (`@theme` in globals.css)
+
+Always use tokens; no hard-coded hex colors or font stacks in components.
+
+| Token | Value | Use |
+|---|---|---|
+| `blue` | `#2D5FA8` | primary accent, links, active nav |
+| `blue-light-new` | `#5E8ED5` | secondary accents, link hover on dark |
+| `dark` | `#1B2C47` | default text color, dark surfaces |
+| `red` | `#AC2B54` | primary CTA |
+| `red-dark` | `#8E0D36` | hover: red & blue buttons, arrow pills, LinkedIn/social circles, outline buttons (text/border) |
+| `gray` / `light` | `#F5F7FA` / `#EEF2F9` | section backgrounds |
+| `yellow` | `#FFD000` | rating stars |
+| `white`, `black` | | |
+
+The default Tailwind palette is **disabled** (`--color-*: initial`) — only the colors above exist.
+Opacity via modifiers: `text-dark/60`, `bg-blue/80`, `border-white/20`.
+
+Fonts (Google Fonts via `next/font/google` in `layout.tsx`):
+- `font-sans` → **Hanken Grotesk** (variable; 300/400/700/800 used) — body/UI, default on `<body>`
+- `font-display` → **Barlow Condensed** 700 — headlines (uppercase)
+
+Type scale (size / line-height / tracking baked in):
+`text-display` (fluid → 100/90, −0.05em) · `text-h2` (fluid → 70/70, −0.05em) · `text-h4` 24/30 −0.05em · `text-logo` 22/22 · `text-lead` 18/26 ·
+`text-body` 16/20 · `text-label` 14/20 +0.05em · `text-caption` 10/12 −0.04em
+
+Other: `container-site` — stepped width like alexandersamar.com: 1420 (≥1500) → 1180 (≥1260) → 960 (≥1020) → 660 (≥720) →
+full width − 40px; `--site-w` holds the current width, `--s` = `--site-w`/1420. `h-header` (110px),
+`rounded-pill` (60px), `backdrop-blur-glass` (Figma "blur 30"), `shadow-button-inset`, `shadow-3`, `ease-out-soft`.
+
+When Figma introduces a new color/size, add it to `@theme` first, then use it.
+
+`blue-light`, `dark-blue`, `dark-blue-2` were removed from the Figma palette — don't use them.
+
+Hovers (Figma information › hovers `9403:7734`): red/blue pills → `bg-red-dark` + `shadow-button-inset-hover` (inner shadow
+flipped to light-from-below); in red buttons the ↗ arrow turns into → (rotate + cross-fade to the exact Figma export);
+outline pills → `red-dark` text/icon, `border-red-dark/40`, `bg-red-dark/5`, → turns into ↘; links on dark → `blue-light-new`;
+ticker items / links on blue → `white/40`. Re-check by diffing standard vs hover columns via the Plugin API (`use_figma`).
+
+Effects: `get_design_context` sometimes reports gradient strokes as solid — read strokes/fills/effects via `use_figma`
+when exactness matters. Figma strokes are INSIDE (box size unchanged): use 1px-less padding with a CSS border, or
+`stroke-gradient-blue` (the card stroke blue 60%→20%, a `::before` overlay; element needs `relative`).
+Blur: Figma background blur R → `backdrop-filter: blur(R/2)` (`backdrop-blur-glass` = 30); layer blur R → `blur(R/2)`.
+`backdrop-filter` only blurs up to the nearest "backdrop root" — an ancestor with `will-change: opacity/transform`,
+`filter`, `opacity < 1`, `mask`, `clip-path` or its own `backdrop-filter`. Revealed `[data-reveal]` wrappers drop
+`will-change` for this reason; don't put blurred elements inside such ancestors.
+Transitions: one smoothness for all hovers — `--default-transition-duration` (300ms) + `--default-transition-timing-function`
+(`ease-out-soft`) in `@theme`. Use `transition-*` without `duration-*`/`ease-*` for hovers; gradients can't be
+transitioned, so fade a `::before` layer instead.
+Header: only the full-width bar has a background/blur (the 1420 content box has none, by the designer's decision).
+
+## Shared components
+
+- `SectionHeading` — every section title (eyebrow `01 — LABEL`, H2, intro). Props: `id` (for `aria-labelledby`), `number`, `eyebrow`, `title`, `intro`, `align`, `tone="dark"` on dark backgrounds.
+  Accent words in the H2: `<span className="text-blue">`.
+- `Button` — pill link with arrow. `variant="primary"` | `"outline"`, `size="md"` (60px, hero CTAs; primary hovers to dark-blue)
+  | `"sm"` (50px "Mehr erfahren"; primary hovers to blue). For `<button>` elements use `buttonClassName(variant, size)` + `<ButtonArrow />`.
+- Page background: `body` has `bg-light` + the Figma brick pattern (`public/images/ui/pattern.png`, 60×80 tile). Sections are
+  transparent unless Figma gives them their own surface (hero, ticker, about, footer). `body` has `overflow-x: clip` so
+  `data-reveal="left|right"` offsets never cause horizontal scroll.
+- Shared icons live in `public/images/ui/`.
+- Language switch (Header `locale` prop): German at `/`, English copy under `/en/`; the inactive language is a link.
+- Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 6 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
+  ticker and the footer link to separate pages (`/ueber-uns/`, `/leistungen/<slug>/`, …) — not to `#section` anchors;
+  specializations → `/spezialgebiete/<slug>/` (`specialization()`); most pages don't exist yet. In-page anchors are only for CTAs (`#kontakt`) and "Unsere Leistungen" (`#leistungen`).
+- Logo click: goes home; on the home page it reloads (no scroll animation — `scrollRestoration = "manual"` + reload).
+- Nav active state (blue + underline, `aria-current="page"`, no hover) = the current PAGE, from `usePathname()`:
+  "Startseite" on the locale home; `#section` anchors are never active; future pages match by path prefix.
+- Header is always `position: fixed`; at `scrollY > 0` it switches to the compact "fixed header" state (110 → 80px,
+  `bg-light/80` + blur, 0.2s transition), like alexandersamar.com. Leistungen submenu: `HeaderSubmenu.tsx`.
+- Form dropdowns: `FormSelect.tsx` (custom accessible combobox/listbox, value via hidden input). Focused fields:
+  white/10 fill + white/40 border (Figma "form - step 2" e-mail field).
+- Cursor: a base rule in globals.css gives every interactive element `cursor: pointer` (Tailwind preflight resets
+  buttons to `default`) — don't add `cursor-pointer` per component.
+- Favicon: `src/app/icon.svg` (from Figma `7459:314`) + generated `favicon.ico` / `apple-icon.png` (RGBA PNGs — Next rejects RGB inside ICO).
+
+- `ContactMap` — interactive vector map: MapLibre GL + OpenFreeMap style "liberty" (free, no API key), our Figma pin as a
+  `Marker` element, "Route planen" → Google Maps directions. Lazy-loaded near the viewport; a light surface with our pin is the
+  loading placeholder; if the map fails, the static Figma map (`images/contact/map.jpg`) is shown under the pin. MapLibre's worker is served from `public/vendor/` (copied by `scripts/copy-maplibre-worker.mjs`
+  in `predev`/`prebuild`, git-ignored) because Turbopack can't bundle it. TODO: gate behind cookie consent (DSGVO).
+
+## Conventions
+
+- **Images**: always `next/image` (`<Image>`), files in `public/images/…`. Decorative → `alt=""`.
+  Above-the-fold images get `priority`. `fill` images need a positioned parent and a `sizes` prop.
+  Keep Figma SVG assets as files; do not inline or redraw them, and keep their intrinsic `width`/`height`.
+  Downscale photos before committing (≤2048px long edge; JPEG for opaque photos, PNG only when alpha is needed).
+- **Fonts**: only via `next/font` — never `<link>` to Google Fonts or `@import url(...)`.
+- **Reveal animations** (modelled on onyx-chauffeurservice): add `data-reveal` — `up` (default, 28px), `down`, `left`/`right`
+  (64px "drive", 1.2/1.6s), `fade`, `zoom`, `curtain` (photos: a blue panel slides off while the image settles from 118%;
+  put it on the positioned/clipped photo wrapper). Stagger with `style={revealDelay(100)}` from `@/lib/reveal`
+  (nested curtains inherit the parent's delay). One-shot `RevealObserver` (threshold .12, bottom margin −6%) sets
+  `data-revealed`. Easing everywhere: `ease-out-soft` = cubic-bezier(.22,1,.36,1). Styles only apply with `html[data-js]`,
+  disabled under `prefers-reduced-motion`. Specializations slider: direction-aware drive + staggered content + photo sweep.
+- FAQ accordion: native `<details name>` + `.accordion` (globals.css): height animates via `::details-content` +
+  `interpolate-size: allow-keywords`; answer fades/rises, arrow states cross-fade. Unsupported browsers open instantly.
+- Scrollbar: thin custom scrollbar in globals.css (5px, `light` track, `blue` thumb, `red-dark` on hover).
+- **Client components** only where interactivity is needed (`"use client"`: Header menu, RevealObserver).
+  Sections are server components by default.
+- **Layout**: translate Figma absolute positioning into flex/grid; desktop matches the 1920px canvas.
+  Responsive = stepped containers (see `container-site`): on the desktop steps (1180, 960) a section is an evenly scaled
+  copy of the design — multiply large sizes by `--s`, e.g. `lg:min-h-[calc(var(--s)*1110px)]`,
+  `lg:text-[calc(var(--s)*100px)]`; keep small text readable (`max(18px, calc(var(--s)*24px))`, body/buttons unscaled).
+  Below `lg` sections use their own stacked mobile layout. No horizontal scroll down to 360px. Nav → burger below `xl`.
+  All sections are adapted this way. Font sizes are rounded to whole px, line-heights to even px (`round(…, 2px)`).
+- Accessibility: semantic landmarks (`header`, `nav`, `main`, `section` with `aria-labelledby`), `aria-current`
+  on the active nav link, `aria-expanded` on toggles, visible text for all links/buttons (or `aria-label`).
+- Path alias: `@/*` → `src/*`.

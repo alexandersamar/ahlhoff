@@ -1,0 +1,50 @@
+/**
+ * Site routes — the single place for page URLs (trailingSlash: true → every path ends with "/").
+ * Most of these pages don't exist yet; links point to their future URLs.
+ */
+
+export type PageLink = { label: string; href: string };
+
+export const ROUTES = {
+  home: "/",
+  leistungen: "/leistungen/",
+  ueberUns: "/ueber-uns/",
+  team: "/team/",
+  blog: "/blog/",
+  kontakt: "/kontakt/",
+  impressum: "/impressum/",
+  datenschutz: "/datenschutz/",
+  agb: "/agb/",
+} as const;
+
+const service = (slug: string) => `${ROUTES.leistungen}${slug}/`;
+
+/**
+ * The 6 services, in the order of the Leistungen block (Services.tsx) — used by the header submenu,
+ * the ticker under the hero and the footer column.
+ */
+export const SERVICES: PageLink[] = [
+  { label: "Jahresabschluss & Buchführung", href: service("jahresabschluss-buchfuehrung") },
+  { label: "Holdingmodelle & Strukturen", href: service("holdingmodelle-strukturen") },
+  { label: "Steuergestaltung GmbH", href: service("steuergestaltung-gmbh") },
+  { label: "Unternehmensnachfolge", href: service("unternehmensnachfolge") },
+  { label: "Steuerberatung Privatpersonen", href: service("steuerberatung-privatpersonen") },
+  { label: "Digitale Prozessoptimierung", href: service("digitale-prozessoptimierung") },
+];
+
+/** Specialization pages (slider "Spezialgebiete & Gestaltungsberatung") — one page per slide. */
+export const specialization = (slug: string) => `/spezialgebiete/${slug}/`;
+
+/** Company social profiles (taken from the current site ahlhoff.de). */
+export const SOCIAL = {
+  facebook: "https://www.facebook.com/Dr-Ahlhoff-GmbH-Steuerberatungsgesellschaft-Treuhandgesellschaft-107469351121583",
+  linkedin: "https://www.linkedin.com/company/dr-ahlhoff-gmbh-steuerberatungsgesellschaft-treuhandgesellschaft/",
+  xing: "https://www.xing.com/companies/dr.ahlhoffgmbhsteuerberatungsgesellschafttreuhandgesellschaft",
+} as const;
+
+/** Firm pages — main nav and the footer "Kanzlei" column. */
+export const FIRM: PageLink[] = [
+  { label: "Über uns", href: ROUTES.ueberUns },
+  { label: "Team", href: ROUTES.team },
+  { label: "Kontakt", href: ROUTES.kontakt },
+];

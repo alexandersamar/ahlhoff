@@ -1,0 +1,362 @@
+"use client";
+
+import Image from "next/image";
+import Button from "@/components/Button";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { revealDelay } from "@/lib/reveal";
+import { specialization } from "@/lib/routes";
+import { Rise, SLIDE_FADE, SLIDE_MOTION, SLIDE_POS, slideState, type SlideState } from "@/components/SlideMotion";
+
+type Specialization = {
+  /** page URL slug → /spezialgebiete/<slug>/ */
+  slug: string;
+  /** slide photo — placeholders from Unsplash (Unsplash License), to be replaced with Magnific stock */
+  image: string;
+  imageAlt: string;
+  title: string;
+  text: string;
+  points: string[];
+  icon: string;
+};
+
+/**
+ * Figma "services 2" slider (9403:6732); all seven slides from the "all specializations" frame (9403:6328).
+ * "\n" marks a manual line break from Figma, applied only on the 1420 step (≥1500px) (see <Lines>).
+ */
+const ITEMS: Specialization[] = [
+  {
+    title: "Einbringung eines Einzelunternehmens in eine GmbH",
+    text: "Steueroptimierte Begleitung des Rechtsformwechsels vom Einzelunternehmen in eine GmbH — von der Strukturierung bis zur Umsetzung unter Nutzung der Buchwertfortführung.",
+    points: [
+      "Prüfung der Voraussetzungen für eine Einbringung zu Buchwerten (§ 20 UmwStG)",
+      "Erstellung von Einbringungsverträgen und Umwandlungsdokumentation",
+      "Steuerliche und handelsrechtliche Begleitung\nder Gründung",
+      "Beratung zu Sperrfristen und Nachbehaltensregelungen",
+    ],
+    icon: "/images/specializations/icon-1.svg",
+    slug: "einbringung-einzelunternehmen-gmbh",
+    image: "/images/specializations/slide-1.jpg",
+    imageAlt: "Zwei Geschäftsleute besiegeln eine Vereinbarung per Handschlag am Schreibtisch",
+  },
+  {
+    title: "1-stöckiges GmbH-Holding-Modell",
+    text: "Aufbau einer Holdingstruktur zur steueroptimierten Vereinnahmung von Ausschüttungen und Veräußerungsgewinnen sowie zur Absicherung des Unternehmensvermögens.",
+    points: [
+      "Konzeption und Errichtung der Holding-GmbH",
+      "Nutzung der Beteiligungsprivilegien (§ 8b KStG)",
+      "Gestaltung von Gewinnabführungs- und Beherrschungsverträgen",
+      "Vorbereitung auf spätere Unternehmensnachfolge oder Exit-Szenarien",
+    ],
+    icon: "/images/specializations/icon-2.svg",
+    slug: "gmbh-holding-modell",
+    image: "/images/specializations/slide-2.jpg",
+    imageAlt: "Geschäftsleute unterzeichnen einen Vertrag am Besprechungstisch",
+  },
+  {
+    title: "Umstrukturierung einer GmbH\nin ein 1-stöckiges Holding-Modell (Anteilstausch)",
+    text: "Nachträgliche Errichtung einer Holdingstruktur für eine bestehende GmbH im Wege des steuerneutralen, qualifizierten Anteilstauschs.",
+    points: [
+      "Steuerneutrale Einbringung der Anteile (§ 21 UmwStG)",
+      "Prüfung der Voraussetzungen des qualifizierten Anteilstauschs",
+      "Vertragsgestaltung und Abstimmung mit dem Finanzamt",
+      "Langfristige Nachfolge- und Vermögensplanung",
+    ],
+    icon: "/images/specializations/icon-3.svg",
+    slug: "umstrukturierung-holding-anteilstausch",
+    image: "/images/specializations/slide-3.jpg",
+    imageAlt: "Mann und Frau besprechen Unterlagen an einem weißen Tisch",
+  },
+  {
+    title: "Steueroptimierte Mitarbeiter-Benefits und Zusatzleistungen\n(insb. für GmbH-Geschäftsführer)",
+    text: "Steueroptimierte Gestaltung von Sachbezügen, Zusatzleistungen und Mitarbeiter-Benefits im Bereich der Lohnbuchhaltung.",
+    points: [
+      "Beratung zu Sachbezugsgrenzen und Pauschalversteuerung (§ 37b EStG)",
+      "Gestaltung von Mitarbeiter-Benefit-Programmen",
+      "Betriebsveranstaltungen, Geschenke und geldwerte Vorteile",
+      "Optimierung im Rahmen der laufenden Lohnabrechnung",
+    ],
+    icon: "/images/specializations/icon-4.svg",
+    slug: "mitarbeiter-benefits",
+    image: "/images/specializations/slide-4.jpg",
+    imageAlt: "Team arbeitet gemeinsam mit Laptops an einem Tisch",
+  },
+  {
+    title: "Prozessoptimierung in der Finanz- und Lohnbuchhaltung",
+    text: "Digitalisierung und Effizienzsteigerung buchhalterischer Abläufe — von der Belegerfassung bis zur revisionssicheren Ablage.",
+    points: [
+      "Einführung digitaler Belegerfassung und DATEV-Schnittstellen",
+      "Automatisierung wiederkehrender Buchungsvorgänge",
+      "Digitale Lohnabrechnungsprozesse und Mitarbeiter-Self-Service",
+      "Individuelle Prozessanalyse und Umsetzungsbegleitung",
+    ],
+    icon: "/images/specializations/icon-5.svg",
+    slug: "prozessoptimierung-buchhaltung",
+    image: "/images/specializations/slide-5.jpg",
+    imageAlt: "Person arbeitet am Laptop mit Finanz-Dashboard",
+  },
+  {
+    title: "Nachfolgeregelung im Zusammenhang mit Familien-KG",
+    text: "Steuerlich und familienrechtlich abgestimmte Gestaltung der Unternehmensnachfolge innerhalb von Familiengesellschaften.",
+    points: [
+      "Gestaltung von Gesellschaftsverträgen für Familien-KGs",
+      "Übertragung von Kommanditanteilen (unter Nießbrauchsvorbehalt)",
+      "Nutzung erbschaft- und schenkungsteuerlicher Begünstigungen",
+      "Abstimmung mit Pflichtteils- und Güterrechtsfragen",
+    ],
+    icon: "/images/specializations/icon-6.svg",
+    slug: "nachfolge-familien-kg",
+    image: "/images/specializations/slide-6.jpg",
+    imageAlt: "Mehrere Generationen einer Familie",
+  },
+  {
+    title: "Steuerliche Gestaltung von Erwerbs- und Sanierungsmaßnahmen von Immobilien",
+    text: "Beratung bei Erwerb, Sanierung und Bestandshaltung von Immobilien mit dem Ziel einer steueroptimierten Struktur.",
+    points: [
+      "Gestaltung von Anschaffungs- vs. Herstellungskosten bei Sanierungen und Erwerb",
+      "Nutzung erhöhter Abschreibungen\n(§ 7i, 7h, 7b EStG)",
+      "Beratung zur Vermeidung eines gewerblichen Grundstückshandels",
+      "Strukturierung des Immobilienerwerbs über Gesellschaften",
+      "Erweiterte Gewerbesteuerkürzung bei Vermietung von Immobilien in Kapitalgesellschaften",
+    ],
+    icon: "/images/specializations/icon-7.svg",
+    slug: "immobilien-erwerb-sanierung",
+    image: "/images/specializations/slide-7.jpg",
+    imageAlt: "Modellhaus und Münzstapel auf einem Tisch",
+  },
+];
+
+/**
+ * Photo with the bottom-left corner cut off (120px), revealing a blue plate behind it. From lg it is as tall as the
+ * active slide. All slide photos stack inside the clipped frame; no sideways "page turn" — the outgoing photo fades
+ * out, the incoming one rises in like the card's text lines (shared SlideMotion `Rise`) and settles from 110%.
+ */
+function Visual({ active, prev, dir }: { active: number; prev: number | null; dir: 1 | -1 }) {
+  return (
+    <div
+      className="relative h-[240px] w-full shrink-0 [--cut:120px] sm:h-[320px] lg:h-auto lg:w-[calc(var(--s)*460px)] lg:self-stretch lg:[--cut:calc(var(--s)*120px)]"
+      data-reveal="left"
+      style={revealDelay(200)}
+    >
+      <div aria-hidden className="absolute inset-[20px] bg-blue lg:inset-[calc(var(--s)*20px)]" />
+      <div
+        className="absolute inset-0 grid overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,var(--cut)_100%,0_calc(100%_-_var(--cut)))]"
+        data-reveal="curtain"
+        style={{ "--dir": dir } as CSSProperties}
+      >
+        {ITEMS.map((item, i) => {
+          const state = slideState(i, active, prev);
+          return (
+            <div key={item.slug} data-state={state} aria-hidden={state !== "active"} className={`${SLIDE_MOTION} relative ${SLIDE_FADE[state]}`}>
+              <Rise i={0} className="absolute inset-0 scale-110 transition-[opacity,translate,scale] duration-[600ms,900ms,1600ms] group-data-[state=active]/slide:scale-100">
+                <Image
+                  src={item.image}
+                  alt={state === "active" ? item.imageAlt : ""}
+                  fill
+                  sizes="(min-width: 1024px) 460px, 100vw"
+                  className="object-cover"
+                />
+              </Rise>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Renders Figma's manual line breaks ("\n") as <br> on the 1420 step (≥1500px, wide cards like Figma); below that the text wraps naturally. */
+function Lines({ text }: { text: string }) {
+  return text.split("\n").map((line, i) => (
+    <Fragment key={i}>
+      {i > 0 && <br className="hidden min-[1500px]:inline" />}
+      {i > 0 && " "}
+      {line}
+    </Fragment>
+  ));
+}
+
+function Slide({ item, index, state }: { item: Specialization; index: number; state: SlideState }) {
+  const active = state === "active";
+  return (
+    <div
+      role="group"
+      aria-roledescription="Folie"
+      aria-label={`${index + 1} von ${ITEMS.length}: ${item.title.replace("\n", " ")}`}
+      aria-hidden={!active}
+      inert={!active}
+      data-state={state}
+      className={`${SLIDE_MOTION} relative flex flex-col gap-5 self-start bg-linear-to-b from-white to-white/60 p-5 shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-[calc(var(--s)*30px)] lg:p-[calc(var(--s)*30px)] ${SLIDE_POS[state]}`}
+    >
+      <Rise i={0} className="shrink-0">
+        <span className="grid size-[64px] place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border sm:size-[80px] lg:size-[max(64px,calc(var(--s)*80px))]">
+          <Image src={item.icon} alt="" width={34} height={34} />
+        </span>
+      </Rise>
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-5">
+        <Rise i={1} className="flex flex-col gap-[10px]">
+          <h3 className="text-[20px] leading-[26px] font-extrabold tracking-[-0.05em] sm:text-question sm:leading-[30px] lg:text-[max(18px,round(calc(var(--s)*22px),1px))] lg:leading-[max(24px,round(calc(var(--s)*30px),2px))]">
+            <Lines text={item.title} />
+          </h3>
+          <p className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.text}</p>
+        </Rise>
+        <Rise i={2}>
+        <ul className="flex flex-col">
+          {item.points.map((point) => (
+            <li key={point} className="flex gap-[10px] text-[14px] leading-[22px] tracking-[-0.03em]">
+              <span aria-hidden className="mt-[10.25px] h-[1.5px] w-3 shrink-0 bg-red" />
+              <span>
+                <Lines text={point} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        </Rise>
+        <Rise i={3}>
+          <Button href={specialization(item.slug)} size="sm">
+            Mehr erfahren<span className="sr-only">: {item.title.replace("\n", " ")}</span>
+          </Button>
+        </Rise>
+      </div>
+    </div>
+  );
+}
+
+function NavButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={dir === "prev" ? "Vorheriges Spezialgebiet" : "Nächstes Spezialgebiet"}
+      aria-controls="spezialgebiete-slides"
+      className="flex h-[44px] w-[64px] items-center justify-center rounded-pill bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover"
+    >
+      <Image src={`/images/specializations/arrow-${dir}.svg`} alt="" width={15.8107} height={14.3536} />
+    </button>
+  );
+}
+
+export default function Specializations() {
+  const [active, setActive] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const touchX = useRef<number | null>(null);
+  const slidesRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number>();
+
+  // Track the active slide's height (also on resize / font load) so the navigation sits right below it.
+  useEffect(() => {
+    const slide = slidesRef.current?.children[active];
+    if (!(slide instanceof HTMLElement)) return;
+    const update = () => setHeight(slide.offsetHeight);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(slide);
+    return () => ro.disconnect();
+  }, [active]);
+  const count = ITEMS.length;
+  const go = (i: number, direction?: 1 | -1) => {
+    const next = (i + count) % count;
+    if (next === active) return;
+    setDir(direction ?? (i > active ? 1 : -1));
+    setPrev(active);
+    setActive(next);
+  };
+
+  return (
+    <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-20 lg:py-[calc(var(--s)*120px)]">
+      <div className="container-site">
+        <div className="relative pb-10 md:px-10 md:pb-20 lg:px-[calc(var(--s)*120px)] lg:pb-[calc(var(--s)*120px)]">
+          {/* Frame: blue 1px border starting at the title's midline, gap behind the title (Figma "border");
+              on the desktop steps the midline (half the h3-lg line-height) and the 780px title gap scale with --s */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[25px] bottom-0 hidden md:block lg:top-[calc(var(--text-h3-lg--line-height)/2)]">
+            <span className="absolute inset-y-0 left-0 w-px bg-blue" />
+            <span className="absolute inset-y-0 right-0 w-px bg-blue" />
+            <span className="absolute inset-x-0 bottom-0 h-px bg-blue" />
+            <span className="absolute top-0 left-0 h-px w-[calc(50%-390px)] bg-blue lg:w-[calc(50%-var(--s)*390px)]" />
+            <span className="absolute top-0 right-0 h-px w-[calc(50%-390px)] bg-blue lg:w-[calc(50%-var(--s)*390px)]" />
+          </div>
+
+          <div className="mx-auto flex max-w-[780px] flex-col items-center gap-[10px] text-center">
+            <h2
+              id="spezialgebiete-title"
+              className="font-display text-h3-lg font-bold uppercase"
+              data-reveal
+            >
+              <span className="text-blue">Spezialgebiete</span> &amp; Gestaltungsberatung
+            </h2>
+            <p className="text-lead tracking-[-0.03em] text-dark/80" data-reveal style={revealDelay(100)}>
+              Sieben vertiefte Themenfelder unserer Gestaltungsberatung - für komplexe Strukturen,{" "}
+              <br className="hidden lg:inline" />
+              Nachfolgefragen und individuelle Lösungen jenseits der laufenden Betreuung.
+            </p>
+          </div>
+
+          <div
+            className="mt-10 flex flex-col gap-10 lg:mt-[calc(var(--s)*60px)] lg:gap-[calc(var(--s)*40px)]"
+            role="region"
+            aria-roledescription="Karussell"
+            aria-label="Spezialgebiete"
+            onTouchStart={(e) => {
+              touchX.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (touchX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchX.current;
+              touchX.current = null;
+              if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+            }}
+          >
+            <div className="flex flex-col gap-[10px] lg:flex-row lg:items-stretch">
+              <Visual active={active} prev={prev} dir={dir} />
+              {/* All slides share one grid cell; the wrapper animates to the active card's height
+                  (Figma: card 1 = 378px, flush with the photo). Without JS it keeps the tallest card's height. */}
+              <div className="min-w-0 flex-1 transition-[height] duration-700 ease-out-soft" style={{ height }}>
+                <div
+                  id="spezialgebiete-slides"
+                  aria-live="polite"
+                  className="grid"
+                  style={{ ...revealDelay(300), "--dir": dir } as CSSProperties}
+                  ref={slidesRef}
+                  data-reveal="right"
+                >
+                  {ITEMS.map((item, i) => (
+                    <Slide
+                      key={item.title}
+                      item={item}
+                      index={i}
+                      state={slideState(i, active, prev)}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-6 sm:gap-10" data-reveal="fade" style={revealDelay(400)}>
+              <NavButton dir="prev" onClick={() => go(active - 1, -1)} />
+              <div className="flex items-center gap-[10px]">
+                {ITEMS.map((item, i) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => go(i)}
+                    aria-label={`Spezialgebiet ${i + 1}: ${item.title.replace("\n", " ")}`}
+                    aria-current={i === active ? "true" : undefined}
+                    aria-controls="spezialgebiete-slides"
+                    className="group py-3"
+                  >
+                    <span
+                      className={`block h-2 rounded-[8px] transition-all duration-300 ${
+                        i === active ? "w-6 bg-red" : "w-2 bg-dark/10 group-hover:bg-dark/30"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+              <NavButton dir="next" onClick={() => go(active + 1, 1)} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

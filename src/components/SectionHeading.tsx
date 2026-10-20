@@ -1,0 +1,79 @@
+import type { ReactNode } from "react";
+import { revealDelay } from "@/lib/reveal";
+
+type SectionHeadingProps = {
+  /** id for the <h2>, referenced by the section's aria-labelledby */
+  id: string;
+  /** eyebrow number, e.g. "01" */
+  number?: string;
+  /** eyebrow label, e.g. "Leistungen" (rendered uppercase) */
+  eyebrow: string;
+  /** H2 content; wrap accent words in <span className="text-blue"> */
+  title: ReactNode;
+  intro?: ReactNode;
+  align?: "center" | "left";
+  /** "dark" = white H2/intro and blue-light-new eyebrow, for dark (bg-dark / photo) backgrounds */
+  tone?: "light" | "dark";
+  /** Barlow weight of the H2: most titles are Bold, some Figma titles use SemiBold */
+  weight?: "bold" | "semibold";
+  /** vertical gap between eyebrow / H2 / intro: 10px (services, team, steps, faq, about) or 20px (contact) */
+  gap?: 10 | 20;
+  /** Hanken weight of the intro: Regular (services) or Light (steps, contact) */
+  introWeight?: "regular" | "light";
+  className?: string;
+};
+
+/**
+ * Section title block used across the homepage (Figma "title": eyebrow "01 — LEISTUNGEN",
+ * Barlow H2 70/70 −0.05em, Hanken 18/26 −0.03em intro at 80% opacity; Figma 9403:6820, 6622, 6541, 6521, 6426, 6709).
+ */
+export default function SectionHeading({
+  id,
+  number,
+  eyebrow,
+  title,
+  intro,
+  align = "center",
+  tone = "light",
+  weight = "bold",
+  gap = 10,
+  introWeight = "regular",
+  className = "",
+}: SectionHeadingProps) {
+  const centered = align === "center";
+  const dark = tone === "dark";
+
+  return (
+    <div className={`flex flex-col ${gap === 20 ? "gap-5" : "gap-[10px]"} ${centered ? "items-center text-center" : "items-start"} ${className}`}>
+      <p
+        className={`flex items-center gap-[10px] text-label font-bold uppercase ${dark ? "text-blue-light-new" : "text-blue"}`}
+        data-reveal
+      >
+        {number && (
+          <>
+            <span>{number}</span>
+            <span aria-hidden className="h-px w-5 bg-current" />
+          </>
+        )}
+        <span>{eyebrow}</span>
+      </p>
+      <h2
+        id={id}
+        className={`font-display text-h2 uppercase ${weight === "semibold" ? "font-semibold" : "font-bold"} ${dark ? "text-white" : "text-dark"}`}
+        data-reveal
+        style={revealDelay(100)}
+      >
+        {title}
+      </h2>
+      {intro && (
+        <p
+          className={`max-w-[760px] text-lead tracking-[-0.03em] ${introWeight === "light" ? "font-light" : ""} ${dark ? "text-white/80" : "text-dark/80"}`}
+          data-reveal
+          style={revealDelay(200)}
+        >
+          {intro}
+        </p>
+      )}
+    </div>
+  );
+}

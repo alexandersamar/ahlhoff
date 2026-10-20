@@ -1,0 +1,320 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { revealDelay } from "@/lib/reveal";
+import HeaderSubmenu from "@/components/HeaderSubmenu";
+import { ROUTES, SERVICES } from "@/lib/routes";
+
+type NavItem = { label: string; href: string; hasSubmenu?: boolean };
+
+// Nav items are separate pages (most not built yet) — not in-page anchors. URLs live in @/lib/routes.
+const NAV: NavItem[] = [
+  { label: "Startseite", href: ROUTES.home },
+  { label: "Leistungen", href: ROUTES.leistungen, hasSubmenu: true },
+  { label: "Über uns", href: ROUTES.ueberUns },
+  { label: "Team", href: ROUTES.team },
+  { label: "Blog", href: ROUTES.blog },
+  { label: "Kontakt", href: ROUTES.kontakt },
+];
+
+const PHONE = { label: "(030) 306985-0", href: "tel:+49303069850" };
+
+// Header size/background transition (reference: `transition: all .2s ease`); none under reduced motion.
+const ANIM = "transition-all duration-200 ease-[ease] motion-reduce:transition-none";
+
+// Top state = Figma header 9403:6945 (logo 70 / mark 66 / gap 15 / 22px wordmark / 10px tagline);
+// scrolled = Figma "fixed header" 9403:9225 (logo 60 / mark 56 / gap 12 / 18px wordmark / 8px tagline).
+// Logo → home page. On the home page itself it reloads the page (fresh load at the top, no #hash, no visible scroll),
+// instead of Next's no-op client navigation to the same route.
+function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHome: boolean }) {
+  return (
+    <Link
+      href={home}
+      onClick={(e) => {
+        if (!onHome) return;
+        e.preventDefault();
+        // Fresh load like opening the page: no visible scroll-up first — the browser just must not restore the
+        // old scroll offset after the reload, so the new page starts at the top.
+        window.history.scrollRestoration = "manual";
+        if (window.location.hash) window.location.assign(home);
+        else window.location.reload();
+      }}
+      className={`flex items-center ${ANIM} ${compact ? "gap-[12px]" : "gap-[15px]"}`}
+      aria-label="Dr. Ahlhoff GmbH – Startseite"
+    >
+      <span
+        className={`relative grid shrink-0 place-items-center overflow-clip border-2 border-white bg-blue ${ANIM} ${
+          compact ? "size-[48px] md:size-[60px]" : "size-[56px] md:size-[70px]"
+        }`}
+      >
+        <Image
+          src="/images/header/logo-mark.svg"
+          alt=""
+          width={66}
+          height={66}
+          priority
+          className={`${ANIM} ${compact ? "size-[44px] md:size-[56px]" : "size-[52px] md:size-[66px]"}`}
+        />
+      </span>
+      <span className="flex flex-col gap-[2px] whitespace-nowrap">
+        <span
+          className={`font-extrabold uppercase ${ANIM} ${compact ? "text-logo-sm" : "text-logo-sm md:text-logo"}`}
+        >
+          Dr. Ahlhoff GmbH
+        </span>
+        <span
+          className={`hidden text-dark/60 sm:block ${ANIM} ${compact ? "text-caption-sm" : "text-caption"}`}
+        >
+          Steuerberatungsgesellschaft Treuhandgesellschaft
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+type Locale = "de" | "en";
+
+// Each language is its own copy of the site: German at the root, English under /en/.
+const LOCALES: { code: Locale; label: string; href: string; flag: string }[] = [
+  { code: "de", label: "Deutsch", href: "/", flag: "/images/header/flag-de.svg" },
+  { code: "en", label: "English", href: "/en/", flag: "/images/header/flag-gb.svg" },
+];
+
+// Figma stroke is inside (96×40 total) → outline with negative offset instead of a border.
+// The active language is a plain marker; the other one is a link (hand cursor) to that language's copy.
+// Hover (Figma hovers 9403:9293 / 9403:9359): the inactive pill gets the same bottom→top fill, blue 30% → 1%.
+function LangSwitch({ current }: { current: Locale }) {
+  return (
+    <div
+      className="inline-flex items-center overflow-clip outline outline-dark/10 -outline-offset-1"
+      role="group"
+      aria-label={current === "de" ? "Sprache" : "Language"}
+    >
+      {LOCALES.map((l) => {
+        const flag = <Image src={l.flag} alt="" width={24} height={16} className="rounded-[2px]" />;
+        return l.code === current ? (
+          <span
+            key={l.code}
+            aria-current="true"
+            aria-label={l.label}
+            className="flex items-center justify-center bg-linear-to-t from-blue/20 to-blue/[0.01] p-3"
+          >
+            {flag}
+          </span>
+        ) : (
+          <a
+            key={l.code}
+            href={l.href}
+            hrefLang={l.code}
+            lang={l.code}
+            aria-label={l.label}
+            className="relative isolate flex items-center justify-center p-3 before:absolute before:inset-0 before:-z-10 before:bg-linear-to-t before:from-blue/30 before:to-blue/[0.01] before:opacity-0 before:transition-opacity hover:before:opacity-100 focus-visible:before:opacity-100"
+          >
+            {flag}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function Header({ locale = "de" }: { locale?: Locale }) {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(false);
+
+  // Over dark sections ([data-header-dark]: about, footer, ticker) the 80% light bar turns muddy → make it opaque.
+  // An IntersectionObserver watches only the band under the header (top 80px of the viewport).
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-header-dark]");
+    if (!targets.length) return;
+    let io: IntersectionObserver | undefined;
+    const visible = new Set<Element>();
+    const setup = () => {
+      io?.disconnect();
+      visible.clear();
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) visible.add(e.target);
+            else visible.delete(e.target);
+          }
+          setOverDark(visible.size > 0);
+        },
+        { rootMargin: `0px 0px -${Math.max(0, window.innerHeight - 80)}px 0px` },
+      );
+      targets.forEach((t) => io!.observe(t));
+    };
+    setup();
+    window.addEventListener("resize", setup);
+    return () => {
+      window.removeEventListener("resize", setup);
+      io?.disconnect();
+    };
+  }, []);
+  const pathname = usePathname();
+  const home = locale === "en" ? "/en/" : "/";
+  // Active page state (Figma: "Startseite" = blue + underline). Only real pages can be active — the "#section"
+  // anchors on the homepage never are. Startseite is active on the locale's home; other pages by path prefix.
+  const isActive = (href: string) => {
+    if (href.startsWith("#")) return false;
+    const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
+    return href === "/" ? path === home : path.startsWith(href.endsWith("/") ? href : `${href}/`);
+  };
+
+  // Like the reference site: any scroll offset switches to the compact fixed header.
+  // The logo's reload sets scrollRestoration to "manual" (start at the top) — restore the default afterwards,
+  // so back/forward navigation keeps its scroll positions.
+  useEffect(() => {
+    window.history.scrollRestoration = "auto";
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Bottom line (both states) + Figma "fixed bg" (9403:9160): light 80%, background blur 30, faded in on scroll.
+          Kept as a sibling of the content, so the submenu's own backdrop blur still sees the page. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 border-b border-blue/10">
+        <div
+          className={`absolute inset-0 backdrop-blur-glass ${ANIM} ${overDark ? "bg-light" : "bg-light/80"} ${scrolled ? "opacity-100" : "opacity-0"}`}
+        />
+      </div>
+
+      <div
+        className={`relative container-site flex items-center ${ANIM} ${
+          scrolled ? "h-[70px] md:h-header-fixed" : "h-[90px] md:h-header"
+        }`}
+      >
+        {/* Figma "content" (9403:6948 / 9403:9162): 1420×70 (fixed: ×60). Its own background blur is intentionally left out —
+            only the full-width bar has a background (designer's decision). */}
+        <div
+          className={`relative flex w-full items-center justify-between ${ANIM} ${scrolled ? "h-[60px]" : "h-[70px]"}`}
+        >
+          <div className="relative" data-reveal="down">
+            <Logo compact={scrolled} home={home} onHome={isActive("/")} />
+          </div>
+
+          {/* will-change from [data-reveal] would make the nav a backdrop root and kill the submenu blur */}
+          <nav
+            aria-label="Hauptnavigation"
+            className="relative hidden xl:block"
+            data-reveal="down"
+            style={{ ...revealDelay(100), willChange: "auto" }}
+          >
+            <ul className="flex items-center gap-[calc(var(--s)*40px)]">
+              {NAV.map((item) => {
+                if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} />;
+                const active = isActive(item.href);
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href === "/" ? home : item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-center gap-1 border-b pt-[10px] pb-[9px] text-body transition-colors ${
+                        active ? "border-blue text-blue" : "border-transparent hover:text-red-dark"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="relative flex items-center gap-6 xl:gap-[calc(var(--s)*40px)]" data-reveal="down" style={revealDelay(200)}>
+            {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue */}
+            <a
+              href={PHONE.href}
+              className="hidden items-center gap-[10px] text-lead leading-[20px] font-bold whitespace-nowrap transition-colors hover:text-blue focus-visible:text-blue lg:flex"
+            >
+              <Image src="/images/header/phone.svg" alt="" width={20} height={20} />
+              {PHONE.label}
+            </a>
+            <div className="hidden sm:block">
+              <LangSwitch current={locale} />
+            </div>
+
+            <button
+              type="button"
+              className="relative grid size-11 place-items-center xl:hidden"
+              aria-label={open ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span
+                className={`absolute h-0.5 w-6 bg-dark transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[7px]"}`}
+              />
+              <span
+                className={`absolute h-0.5 w-6 bg-dark transition-opacity duration-300 ${open ? "opacity-0" : ""}`}
+              />
+              <span
+                className={`absolute h-0.5 w-6 bg-dark transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[7px]"}`}
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile / tablet menu */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-x-0 bottom-0 bg-light/95 backdrop-blur-glass transition-[opacity,visibility,top] duration-300 motion-reduce:transition-none xl:hidden ${
+          scrolled ? "top-[70px] md:top-header-fixed" : "top-[90px] md:top-header"
+        } ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+      >
+        <nav aria-label="Mobile Navigation" className="container-site flex h-full flex-col gap-8 overflow-y-auto py-8">
+          <ul className="flex flex-col">
+            {NAV.map((item) => (
+              <li key={item.label} className="border-b border-blue/10">
+                <Link
+                  href={item.href === "/" ? home : item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`block py-4 text-h4 tracking-normal ${isActive(item.href) ? "text-blue" : ""}`}
+                >
+                  {item.label}
+                </Link>
+                {item.hasSubmenu && (
+                  <ul className="flex flex-col gap-3 pb-4 pl-4">
+                    {SERVICES.map((s) => (
+                      <li key={s.label}>
+                        <Link href={s.href} onClick={() => setOpen(false)} className="block text-lead text-dark/80">
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <a href={PHONE.href} className="flex items-center gap-[10px] text-lead font-bold transition-colors hover:text-blue focus-visible:text-blue">
+            <Image src="/images/header/phone.svg" alt="" width={20} height={20} />
+            {PHONE.label}
+          </a>
+          <div className="sm:hidden">
+            <LangSwitch current={locale} />
+          </div>
+        </nav>
+      </div>
+    </header>
+  );
+}
