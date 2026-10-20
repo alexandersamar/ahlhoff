@@ -192,11 +192,11 @@ export default function About() {
             </p>
             {/* reveal on the blurred boxes themselves: a fading ancestor would be a "backdrop root" and the blur would
                 only switch on after the animation */}
-            <ul className="flex flex-wrap gap-[10px] lg:gap-[calc(var(--s)*10px)]">
+            <ul className="flex flex-wrap gap-[10px] max-md:flex-col lg:gap-[calc(var(--s)*10px)]">
               {FACTS.map((fact, i) => (
                 <li
                   key={fact.title}
-                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left p-[19px] lg:min-w-[calc(var(--s)*200px)] lg:px-[29px] ${CARD} ${FACT_STROKE}`}
+                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left px-[19px] py-[15px] md:py-[19px] lg:min-w-[calc(var(--s)*200px)] lg:px-[29px] ${CARD} ${FACT_STROKE}`}
                   data-reveal
                   style={revealDelay(300 + i * 100)}
                 >
