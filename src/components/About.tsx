@@ -229,7 +229,7 @@ export default function About() {
                 style={revealDelay(100 + i * 100)}
               >
                 <span className="text-stat font-bold text-blue-light-new">{stat.value}</span>
-                <span className="leading-[26px] tracking-[-0.03em] text-white/60">{stat.label}</span>
+                <span className="leading-[22px] tracking-[-0.03em] text-white/60">{stat.label}</span>
               </li>
             ))}
           </ul>
