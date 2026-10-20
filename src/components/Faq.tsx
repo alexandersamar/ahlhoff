@@ -54,27 +54,25 @@ export default function Faq() {
           }
         />
 
-        <div className="flex flex-col gap-[10px] lg:gap-[calc(var(--s)*10px)]">
-          {/* items (closed 96 / open 148): Figma 1px INSIDE stroke blue 60% → 20% and fill white → white 60%,
-              both linear to bottom over the item height, background blur 30. No radius → border-image over a
-              border-box fill (bg-origin-border, so the fill gradient also spans the stroke area as in Figma). */}
+        <div className="flex flex-col gap-[10px]">
+          {/* Items: Figma 1px INSIDE stroke blue 60% → 20% and fill white → white 60%, both linear to bottom over the item
+              height, background blur 30 (border-image over a border-box fill, no radius). Same box on every step: 30
+              padding; a text block (question, answer 10 below it) and the 62×36 arrow pill 30 to its right (absolute) — the answer
+              keeps the question's width (right padding = pill + gap). Closed: 30 + 36 + 30 = 96 like Figma. */}
           {FAQ.map((item, i) => (
             <details
               key={item.question}
               name="faq"
               open={i === DEFAULT_OPEN}
-              className="accordion group relative isolate border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border shadow-3 backdrop-blur-glass"
+              className="accordion group relative isolate border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border p-[29px] shadow-3 backdrop-blur-glass"
               data-reveal
               style={revealDelay(i * 80)}
             >
-              <summary className="relative flex cursor-pointer list-none items-start gap-3 px-[19px] pt-[19px] pb-[29px] outline-none transition-[padding] duration-500 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset group-open:pb-[10px] md:gap-5 md:px-[29px] md:pt-[29px] md:pb-[39px] md:group-open:pb-[10px] lg:gap-[calc(var(--s)*20px)] lg:px-[calc(var(--s)*30px-1px)] lg:pt-[calc(var(--s)*30px-1px)] lg:pb-[calc(var(--s)*40px-1px)] lg:group-open:pb-[calc(var(--s)*10px)] [&::-webkit-details-marker]:hidden">
-                <span className="min-w-0 flex-1 text-lead font-extrabold tracking-[-0.05em] md:text-[max(18px,round(calc(var(--ts)*22px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))] transition-colors group-open:text-blue hover:text-blue">
+              <summary className="relative flex min-h-9 cursor-pointer list-none items-start pr-[92px] outline-none transition-[min-height] duration-500 ease-out-soft group-open:min-h-0 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 flex-1 text-[18px] leading-[22px] font-extrabold tracking-[-0.05em] transition-colors group-open:text-blue hover:text-blue 2xl:text-[22px] 2xl:leading-[26px]">
                   <span className="text-blue">{i + 1}.</span> {item.question}
                 </span>
-                {/* -mb-[10px]: the 36px arrow overhangs the 26px title line, so the answer can sit 10px below the title */}
-                <span
-                  className="relative -mb-[10px] block h-8 w-12 shrink-0 md:h-9 md:w-[62px] lg:-mb-[calc(var(--s)*10px)] lg:h-[max(28px,calc(var(--s)*36px))] lg:w-[max(48px,calc(var(--s)*62px))] rounded-full bg-light shadow-button-inset transition-[background-color,box-shadow] duration-500 group-open:bg-blue group-open:shadow-none motion-reduce:transition-none"
-                >
+                <span className="absolute top-0 right-0 block h-9 w-[62px] rounded-full bg-light shadow-button-inset transition-[background-color,box-shadow] duration-500 group-open:bg-blue group-open:shadow-none motion-reduce:transition-none">
                   {/* Figma arrow (9403:6532): pill light + inner shadow → blue when open; only the 12×6 chevron turns
                       (dark → white). The chevron is the Figma vector, used as a mask so its colour can transition. */}
                   <span
@@ -83,7 +81,9 @@ export default function Faq() {
                   />
                 </span>
               </summary>
-              <p className="relative translate-y-2 px-[19px] pb-[19px] text-body leading-[26px] tracking-[-0.03em] opacity-0 transition-[opacity,translate] duration-500 group-open:translate-y-0 group-open:opacity-100 group-open:delay-100 motion-reduce:transition-none md:pr-[111px] md:pb-[29px] md:pl-[29px] lg:pr-[calc(var(--s)*50px-1px+max(48px,calc(var(--s)*62px)))] lg:pb-[calc(var(--s)*30px-1px)] lg:pl-[calc(var(--s)*30px-1px)]">
+              {/* 10 below the question: the pill is absolute (top right), the summary keeps its 36px height only while
+                  closed (min-h), so open it is exactly the question's height */}
+              <p className="relative translate-y-2 pt-[10px] pr-[92px] text-body leading-[26px] tracking-[-0.03em] opacity-0 transition-[opacity,translate] duration-500 group-open:translate-y-0 group-open:opacity-100 group-open:delay-100 motion-reduce:transition-none">
                 {item.answer}
               </p>
             </details>
