@@ -134,10 +134,10 @@ export default function Hero() {
 
       <div className="container-site relative">
         {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
-        <div className="relative flex flex-col pt-[140px] pb-12 md:pt-[140px] md:pb-[60px] lg:grid lg:grid-rows-[auto_auto] lg:pt-[190px] lg:[--hp:calc(var(--s)*720px)] lg:max-xl:[--hp:calc(var(--s)*792px)] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
+        <div className="relative flex flex-col pt-[130px] pb-[60px] md:pt-[140px] lg:grid lg:grid-rows-[auto_auto] lg:pt-[190px] lg:[--hp:calc(var(--s)*720px)] lg:max-xl:[--hp:calc(var(--s)*792px)] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
           {/* Text */}
           {/* text column: Figma 600px, but never wider than half the container → 600 / 590 / 480 */}
-          <div className="relative z-10 flex flex-col gap-10 md:max-lg:gap-[30px] lg:col-start-1 lg:row-start-1 lg:max-w-[min(600px,calc(var(--site-w)/2))] lg:max-xl:max-w-[calc(var(--site-w)-var(--s)*720px-40px)] xl:max-2xl:max-w-[calc(var(--site-w)-var(--s)*720px-60px)] lg:gap-[calc(var(--s)*40px)]">
+          <div className="relative z-10 flex flex-col gap-[30px] lg:col-start-1 lg:row-start-1 lg:max-w-[min(600px,calc(var(--site-w)/2))] lg:max-xl:max-w-[calc(var(--site-w)-var(--s)*720px-40px)] xl:max-2xl:max-w-[calc(var(--site-w)-var(--s)*720px-60px)] lg:gap-[calc(var(--s)*40px)]">
             <div className="flex flex-col gap-5">
               <p
                 className="flex items-center gap-2 self-start border max-lg:self-center max-lg:justify-center max-lg:text-center [border-image:linear-gradient(to_right,var(--color-blue),transparent)_1] px-[15px] py-[7px] text-label text-blue uppercase lg:whitespace-nowrap md:max-xl:text-[13px] lg:max-xl:tracking-[0.03em]"
@@ -155,7 +155,7 @@ export default function Hero() {
                 Proaktive Steuerberatung, <br />
                 die <span className="text-blue">mitdenkt</span>
               </h1>
-              <p className="text-lead max-lg:text-center md:max-xl:text-[16px] md:max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
+              <p className="text-lead max-lg:text-center max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
                 Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung
                 und strategischen Entscheidungen - deutschlandweit.
               </p>
@@ -164,11 +164,11 @@ export default function Hero() {
             {/* The column is narrowed to keep 60px (1180 step) / 40px (960 step) to the photo; the buttons drop their min
                 widths and tighten (1180: 24px side padding; 960: 15px text, 50px high, 16px padding) to stay on one row;
                 on the 660 step: 960 text size, 20px side padding, centred at their own width */}
-            <div className="flex flex-col gap-[10px] sm:flex-row sm:flex-wrap md:max-lg:justify-center" data-reveal style={revealDelay(300)}>
-              <Button href="#kontakt" className="sm:min-w-[320px] sm:flex-1 md:max-lg:flex-none md:max-2xl:min-w-0 md:max-lg:px-[20px] lg:max-xl:px-[16px] md:max-xl:text-[15px] md:max-xl:leading-[20px] xl:max-2xl:px-[24px]">
+            <div className="flex flex-wrap justify-center gap-[10px] max-md:flex-col max-md:items-center lg:flex-nowrap lg:justify-start" data-reveal style={revealDelay(300)}>
+              <Button href="#kontakt" className="max-lg:px-[20px] max-xl:text-[15px] max-xl:leading-[20px] lg:flex-1 lg:max-xl:px-[16px] xl:max-2xl:px-[24px] 2xl:min-w-[320px]">
                 Erstgespräch vereinbaren
               </Button>
-              <Button href="#leistungen" variant="outline" className="sm:min-w-[250px] md:max-2xl:min-w-0 md:max-lg:px-[19px] lg:max-xl:px-[15px] md:max-xl:text-[15px] md:max-xl:leading-[20px] xl:max-2xl:px-[23px]">
+              <Button href="#leistungen" variant="outline" className="max-lg:px-[19px] max-xl:text-[15px] max-xl:leading-[20px] lg:max-xl:px-[15px] xl:max-2xl:px-[23px] 2xl:min-w-[250px]">
                 Unsere Leistungen
               </Button>
             </div>
@@ -179,13 +179,13 @@ export default function Hero() {
 
           {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
               centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
-          <div className="relative mx-auto mt-12 w-full max-w-[520px] md:max-w-none lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
+          <div className="relative mx-auto mt-12 w-full lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
             <Portrait />
           </div>
 
-          {/* Info bar (660 step: 100px below the frame — portrait 660×898, frame bottom at 62.2% → overlap 239px) — pinned 120px above the section bottom on desktop (Figma: top 894, 96px tall, section 1110) */}
+          {/* Info bar (below lg: 100px below the frame — portrait W×1.361W, frame bottom at 62.245% → overlap 51.389%·W − 100; % margins resolve against the width) — pinned 120px above the section bottom on desktop (Figma: top 894, 96px tall, section 1110) */}
           <ul
-            className="relative z-10 -mt-24 grid md:max-lg:-mt-[239px] grid-cols-1 overflow-clip border border-white/20 bg-blue/80 backdrop-blur-glass sm:grid-cols-2 lg:row-start-2 lg:mt-[100px] lg:flex 2xl:mt-[160px]"
+            className="relative z-10 -mt-[calc(51.389%-100px)] grid grid-cols-1 overflow-clip border border-white/20 bg-blue/80 backdrop-blur-glass sm:grid-cols-2 lg:row-start-2 lg:mt-[100px] lg:flex 2xl:mt-[160px]"
             data-reveal
             style={revealDelay(400)}
           >
@@ -201,7 +201,7 @@ export default function Hero() {
                 }`}
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="text-h4 font-light text-white md:text-[max(18px,round(calc(var(--ts)*24px),1px))] md:leading-[max(22px,round(calc(var(--ts)*30px),2px))]">{item.title}</p>
+                  <p className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] font-light text-white">{item.title}</p>
                   {item.rating ? (
                     // Figma sets "★★★★★" as text in a glyph Hanken Grotesk doesn't have, so browsers would fall back to
                     // a different font — the outlined Figma export is used instead, at its offset in the 87×20 text box.
