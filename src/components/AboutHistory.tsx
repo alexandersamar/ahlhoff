@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Rise, SLIDE_MOTION, SLIDE_POS, slideState } from "@/components/SlideMotion";
 import { revealDelay } from "@/lib/reveal";
 
@@ -58,6 +58,25 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const touchX = useRef<number | null>(null);
+  const slidesRef = useRef<HTMLDivElement>(null);
+  const [slidesHeight, setSlidesHeight] = useState<number>();
+
+  // Phones: the card fits the active milestone (all milestones share one grid cell, which would keep the tallest
+  // height); from md it keeps the tallest one so the row layout doesn't jump.
+  useEffect(() => {
+    const slide = slidesRef.current?.children[active];
+    if (!(slide instanceof HTMLElement)) return;
+    const mq = matchMedia("(width < 48rem)");
+    const update = () => setSlidesHeight(mq.matches ? slide.offsetHeight : undefined);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(slide);
+    mq.addEventListener("change", update);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", update);
+    };
+  }, [active]);
   const id = useId();
   const panelId = `${id}-panel`;
   const last = items.length - 1;
@@ -165,12 +184,16 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
           touchX.current = null;
           if (Math.abs(dx) > 50) select(active + (dx < 0 ? 1 : -1));
         }}
-        className="flex flex-col gap-[30px] overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-[30px] backdrop-blur-glass max-md:items-center max-md:text-center md:flex-row md:items-center xl:gap-10 xl:p-10"
+        className="flex flex-col gap-[30px] overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-[30px] backdrop-blur-glass max-md:items-center max-md:gap-5 max-md:text-center md:flex-row md:items-center xl:gap-10 xl:p-10"
       >
         {/* All milestones stack in one grid cell (card keeps the tallest height — no jumping). The outgoing milestone
             drives away, the new one (photo and text) drives in from the side of travel while its parts rise in one
             after another — same motion as the Specializations cards, without a curtain on the photo. */}
-        <div className="grid flex-1" style={{ "--dir": dir } as CSSProperties}>
+        <div
+          ref={slidesRef}
+          className="grid min-h-0 flex-1 transition-[height] duration-700 ease-out-soft max-md:w-full max-md:flex-none motion-reduce:transition-none"
+          style={{ "--dir": dir, height: slidesHeight } as CSSProperties}
+        >
           {items.map((item, i) => {
             const state = slideState(i, active, prev);
             return (
@@ -179,7 +202,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                 data-state={state}
                 aria-hidden={state !== "active"}
                 inert={state !== "active"}
-                className={`${SLIDE_MOTION} flex flex-col items-center gap-[30px] md:flex-row xl:gap-10 ${SLIDE_POS[state]}`}
+                className={`${SLIDE_MOTION} flex flex-col items-center gap-[30px] max-md:self-start md:flex-row xl:gap-10 ${SLIDE_POS[state]}`}
               >
                 <Rise i={0} className="shrink-0">
                   <div className="relative size-[100px] overflow-hidden rounded-full border border-blue-light-new xl:size-[120px] 2xl:size-[140px]">

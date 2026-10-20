@@ -68,14 +68,14 @@ export default function TeamCards({ cards }: { cards: { key: string; node: React
           })}
         </ul>
       </div>
-      {/* 20 below the cards on phones, 40 (the section's heading gap) from md */}
+      {/* 20 below the cards on phones, 30 on 660 / 960 (the column gap there is 40) */}
       <CarouselNav
         count={positions}
         active={active}
         onGo={go}
         label="Teammitglied"
         controlsId="team-cards"
-        className="-mt-5 md:mt-0 xl:hidden"
+        className="-mt-5 md:-mt-2.5 xl:hidden"
       />
     </>
   );

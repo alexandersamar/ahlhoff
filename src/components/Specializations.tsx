@@ -296,7 +296,7 @@ export default function Specializations() {
           </div>
 
           <div
-            className="mt-(--hg) flex flex-col gap-5 md:gap-10 lg:gap-[calc(var(--s)*40px)]"
+            className="mt-(--hg) flex flex-col gap-5 md:gap-[30px] xl:gap-10"
             role="region"
             aria-roledescription="Karussell"
             aria-label="Spezialgebiete"
