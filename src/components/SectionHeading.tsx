@@ -25,7 +25,7 @@ type SectionHeadingProps = {
 
 /**
  * Section title block used across the homepage (Figma "title": eyebrow "01 — LEISTUNGEN",
- * Barlow H2 70/70 −0.05em, Hanken 18/26 −0.03em intro at 80% opacity; Figma 9403:6820, 6622, 6541, 6521, 6426, 6709).
+ * Barlow H2 70/70 −0.05em, Hanken 18/26 −0.03em intro at 80% opacity, 16/24 from 960 down like the hero lead; Figma 9403:6820, 6622, 6541, 6521, 6426, 6709).
  */
 export default function SectionHeading({
   id,
@@ -67,7 +67,7 @@ export default function SectionHeading({
       </h2>
       {intro && (
         <p
-          className={`max-w-[760px] text-lead tracking-[-0.03em] ${introWeight === "light" ? "font-light" : ""} ${dark ? "text-white/80" : "text-dark/80"}`}
+          className={`max-w-[760px] text-lead tracking-[-0.03em] max-xl:text-[16px] max-xl:leading-[24px] ${introWeight === "light" ? "font-light" : ""} ${dark ? "text-white/80" : "text-dark/80"}`}
           data-reveal
           style={revealDelay(200)}
         >

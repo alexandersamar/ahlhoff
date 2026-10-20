@@ -284,7 +284,7 @@ export default function Specializations() {
             >
               <span className="text-blue">Spezialgebiete</span> &amp; Gestaltungsberatung
             </h2>
-            <p className="text-lead tracking-[-0.03em] text-dark/80" data-reveal style={revealDelay(100)}>
+            <p className="text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(100)}>
               Sieben vertiefte Themenfelder unserer Gestaltungsberatung - für komplexe Strukturen,{" "}
               <br className="hidden lg:inline" />
               Nachfolgefragen und individuelle Lösungen jenseits der laufenden Betreuung.
