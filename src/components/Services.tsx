@@ -76,7 +76,7 @@ const TILES: Tile[] = [
 /** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className="relative flex h-full flex-col items-center justify-center gap-[30px] bg-linear-to-b from-white to-white/60 px-5 py-12 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass sm:px-[30px] sm:py-[60px] lg:gap-[calc(var(--s)*30px)] lg:px-[calc(var(--s)*30px)] lg:py-[calc(var(--s)*60px)]">
+    <article className="relative flex h-full flex-col items-center justify-center gap-[30px] bg-linear-to-b from-white to-white/60 px-5 py-12 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass sm:px-[30px] sm:py-[60px] lg:gap-5 lg:px-[30px] lg:py-10 xl:gap-6 xl:py-[60px] 2xl:gap-[30px]">
       <span className="grid size-20 shrink-0 place-items-center rounded-pill border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border lg:size-[max(64px,calc(var(--s)*80px))]">
         <Image src={service.icon} alt="" width={34} height={34} />
       </span>

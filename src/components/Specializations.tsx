@@ -185,7 +185,7 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
       aria-hidden={!active}
       inert={!active}
       data-state={state}
-      className={`${SLIDE_MOTION} relative flex flex-col gap-5 self-start bg-linear-to-b from-white to-white/60 p-5 shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-[calc(var(--s)*30px)] lg:p-[calc(var(--s)*30px)] ${SLIDE_POS[state]}`}
+      className={`${SLIDE_MOTION} relative flex flex-col gap-5 self-start bg-linear-to-b from-white to-white/60 p-5 shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-5 xl:gap-6 2xl:gap-[30px] ${SLIDE_POS[state]}`}
     >
       <Rise i={0} className="shrink-0">
         <span className="grid size-[64px] place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border sm:size-[80px] lg:size-[max(64px,calc(var(--s)*80px))]">
@@ -265,7 +265,7 @@ export default function Specializations() {
   return (
     <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-[calc(var(--vs)*120px)]">
       <div className="container-site">
-        <div className="relative pb-10 md:px-10 md:pb-20 lg:px-[calc(var(--s)*120px)] lg:pb-[calc(var(--s)*120px)]">
+        <div className="relative pb-10 md:px-10 md:pb-20 lg:px-20 xl:px-[100px] xl:pb-[100px]">
           {/* Frame: blue 1px border starting at the title's midline, gap behind the title (Figma "border");
               on the desktop steps the midline (half the h3-lg line-height) and the 780px title gap scale with --s */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[25px] bottom-0 hidden md:block lg:top-[calc(var(--text-h3-lg--line-height)/2)]">
