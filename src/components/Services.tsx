@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Button from "@/components/Button";
+import CarouselNav from "@/components/CarouselNav";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
@@ -151,19 +152,26 @@ export default function Services() {
           }
         />
 
-        <ul className="grid grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
+        {/* Phones: a swipeable scroll-snap track (one card per view, edge to edge with the 20px gutter; vertical padding keeps
+            the card shadows unclipped) + CarouselNav. From md the 2 / 3 column grid. */}
+        <ul
+          id="leistungen-cards"
+          className="-mx-5 -my-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-5 [scrollbar-width:none] md:mx-0 md:my-0 md:grid md:snap-none md:grid-cols-2 md:gap-[10px] md:overflow-visible md:p-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        >
           {TILES.map((tile, i) => (
             <li
               key={tile.kind === "service" ? tile.title : tile.src}
               data-reveal={tile.kind === "photo" ? "fade" : "up"}
               style={revealDelay((i % 3) * 100)}
               // below lg the photo tiles are hidden — the six service cards fill 3 rows of 2 / 6 rows of 1
-              className={tile.kind === "photo" ? "max-lg:hidden" : undefined}
+              className={`w-full shrink-0 snap-start md:w-auto ${tile.kind === "photo" ? "max-lg:hidden" : ""}`}
             >
               {tile.kind === "service" ? <ServiceCard service={tile} /> : <PhotoTile photo={tile} />}
             </li>
           ))}
         </ul>
+        {/* 20 below the cards (the column gap is 40) */}
+        <CarouselNav trackId="leistungen-cards" label="Leistung" className="-mt-5 md:hidden" />
       </div>
     </section>
   );

@@ -136,6 +136,8 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   buttons to `default`) — don't add `cursor-pointer` per component.
 - Favicon: `src/app/icon.svg` (from Figma `7459:314`) + generated `favicon.ico` / `apple-icon.png` (RGBA PNGs — Next rejects RGB inside ICO).
 
+- `CarouselNav` — prev / dots / next for a CSS scroll-snap track (Leistungen cards on phones, `#leistungen-cards`), styled
+  like the Spezialgebiete slider controls.
 - `CookieNotice` (in layout, site-wide) — small card bottom-left (client's pick: variant 6 "crumbs"): rises in 1.2s after
   load, crumbs fall from `images/ui/cookie.svg`; "Alle akzeptieren" / "Nur notwendige" stored via `@/lib/consent`
   (localStorage `ahlhoff-consent`). Animations `animate-cookie-in|out|crumb` in `@theme`.

@@ -133,7 +133,7 @@ const ITEMS: Specialization[] = [
 function Visual({ active, prev, dir }: { active: number; prev: number | null; dir: 1 | -1 }) {
   return (
     <div
-      className="relative h-[240px] w-full shrink-0 [--cut:120px] sm:h-[320px] lg:h-auto lg:w-[calc(var(--s)*460px)] lg:self-stretch lg:[--cut:calc(var(--s)*120px)]"
+      className="relative h-[320px] w-full shrink-0 [--cut:120px] lg:h-auto lg:w-[calc(var(--s)*460px)] lg:self-stretch lg:[--cut:calc(var(--s)*120px)]"
       data-reveal="left"
       style={revealDelay(200)}
     >
@@ -185,7 +185,7 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
       aria-hidden={!active}
       inert={!active}
       data-state={state}
-      className={`${SLIDE_MOTION} relative flex flex-col gap-5 self-start bg-linear-to-b from-white to-white/60 p-5 shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-5 xl:gap-6 2xl:gap-[30px] ${SLIDE_POS[state]}`}
+      className={`${SLIDE_MOTION} relative flex flex-col gap-[30px] self-start bg-linear-to-b from-white to-white/60 p-[30px] shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row lg:gap-5 xl:gap-6 2xl:gap-[30px] ${SLIDE_POS[state]}`}
     >
       <Rise i={0} className="shrink-0">
         <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
@@ -194,7 +194,7 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
       </Rise>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-5">
         <Rise i={1} className="flex flex-col gap-[10px]">
-          <h3 className="text-[20px] leading-[26px] font-extrabold tracking-[-0.05em] sm:text-question sm:leading-[30px] md:text-[max(18px,round(calc(var(--ts)*22px),1px))] md:leading-[max(24px,round(calc(var(--ts)*30px),2px))]">
+          <h3 className="text-[max(18px,round(calc(var(--ts)*22px),1px))] leading-[max(24px,round(calc(var(--ts)*30px),2px))] font-extrabold tracking-[-0.05em]">
             <Lines text={item.title} />
           </h3>
           <p className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.text}</p>
@@ -265,7 +265,7 @@ export default function Specializations() {
   return (
     <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-[calc(var(--vs)*120px)]">
       <div className="container-site">
-        <div className="relative pb-10 md:px-10 lg:px-20 lg:pb-20 xl:px-[100px] xl:pb-[100px]">
+        <div className="relative md:px-10 md:pb-10 lg:px-20 lg:pb-20 xl:px-[100px] xl:pb-[100px]">
           {/* Frame (Figma "border"): blue 1px sides + bottom from the title's midline (half the h3-lg line-height). The top
               edge is drawn by the title itself (::before/::after) so it always reaches the text, 47px (scaled) short of it,
               and is clipped at the frame edges by the heading row below (it spans the frame width: negative margins). */}
@@ -295,7 +295,7 @@ export default function Specializations() {
           </div>
 
           <div
-            className="mt-(--hg) flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)]"
+            className="mt-(--hg) flex flex-col gap-5 md:gap-10 lg:gap-[calc(var(--s)*40px)]"
             role="region"
             aria-roledescription="Karussell"
             aria-label="Spezialgebiete"
@@ -312,8 +312,9 @@ export default function Specializations() {
             <div className="flex flex-col gap-[10px] lg:flex-row lg:items-stretch">
               <Visual active={active} prev={prev} dir={dir} />
               {/* All slides share one grid cell; the wrapper animates to the active card's height
-                  (Figma: card 1 = 378px, flush with the photo). Without JS it keeps the tallest card's height. */}
-              <div className="min-w-0 flex-1 transition-[height] duration-700 ease-out-soft" style={{ height }}>
+                  (Figma: card 1 = 378px, flush with the photo). Without JS it keeps the tallest card's height. Below lg (column
+                  flex) `flex-none` + `min-h-0` let that height win over the tallest hidden slide, so the controls stay 40 below. */}
+              <div className="min-h-0 min-w-0 flex-1 transition-[height] duration-700 ease-out-soft max-lg:flex-none" style={{ height }}>
                 <div
                   id="spezialgebiete-slides"
                   aria-live="polite"
