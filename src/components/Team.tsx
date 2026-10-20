@@ -98,8 +98,8 @@ function MemberCard({ member }: { member: Member }) {
 
 export default function Team() {
   return (
-    <section id="team" aria-labelledby="team-title" className="scroll-mt-header pt-20 pb-[60px] lg:pt-[calc(var(--s)*120px)] lg:pb-[calc(var(--s)*60px)]">
-      <div className="container-site flex flex-col gap-10 lg:gap-[calc(var(--s)*60px)]">
+    <section id="team" aria-labelledby="team-title" className="scroll-mt-header pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)]">
+      <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="team-title"
           number="03"

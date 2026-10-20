@@ -78,7 +78,7 @@ export default function Footer() {
 
       {/* Desktop: grid tracks = Figma column x positions (0 / 430.25 / 808.5 / 1060.75, social at the right edge) × --s,
           so at 1180 / 960 the footer is an evenly scaled copy of the 1420 layout (link text keeps its size) */}
-      <div className="relative container-site grid grid-cols-1 gap-10 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-[calc(var(--s)*430.25px)_calc(var(--s)*378.25px)_calc(var(--s)*252.25px)_1fr_auto] lg:items-start lg:gap-0 lg:pt-[calc(var(--s)*120px)] lg:pb-[calc(var(--s)*60px)]">
+      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] sm:grid-cols-2 lg:grid-cols-[calc(var(--s)*430.25px)_calc(var(--s)*378.25px)_calc(var(--s)*252.25px)_1fr_auto] lg:items-start lg:gap-0">
         {/* Brand */}
         <div className="flex max-w-[263px] flex-col gap-5" data-reveal>
           <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">

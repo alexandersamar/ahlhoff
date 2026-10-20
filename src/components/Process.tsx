@@ -146,8 +146,8 @@ function QuoteBox() {
 
 export default function Process() {
   return (
-    <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[60px] lg:py-[calc(var(--s)*60px)]">
-      <div className="container-site flex flex-col gap-10 lg:gap-[calc(var(--s)*60px)]">
+    <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
+      <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="zusammenarbeit-title"
           number="04"

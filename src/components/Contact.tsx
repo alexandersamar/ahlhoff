@@ -14,7 +14,7 @@ const INFO = [
 /** Contact section (Figma "contacts" 9403:6413): title, contact details, map + 2-step callback form. */
 export default function Contact() {
   return (
-    <section id="kontakt" aria-labelledby="kontakt-title" className="scroll-mt-header pt-[60px] pb-[60px] lg:pt-[calc(var(--s)*60px)] lg:pb-[calc(var(--s)*120px)]">
+    <section id="kontakt" aria-labelledby="kontakt-title" className="scroll-mt-header pt-[calc(var(--vs)*60px)] pb-[calc(var(--vs)*120px)]">
       {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
       <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-[calc(var(--s)*120px)]">
         {/* Text column */}

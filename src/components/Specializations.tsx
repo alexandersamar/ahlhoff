@@ -263,7 +263,7 @@ export default function Specializations() {
   };
 
   return (
-    <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-20 lg:py-[calc(var(--s)*120px)]">
+    <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-[calc(var(--vs)*120px)]">
       <div className="container-site">
         <div className="relative pb-10 md:px-10 md:pb-20 lg:px-[calc(var(--s)*120px)] lg:pb-[calc(var(--s)*120px)]">
           {/* Frame: blue 1px border starting at the title's midline, gap behind the title (Figma "border");
@@ -292,7 +292,7 @@ export default function Specializations() {
           </div>
 
           <div
-            className="mt-10 flex flex-col gap-10 lg:mt-[calc(var(--s)*60px)] lg:gap-[calc(var(--s)*40px)]"
+            className="mt-(--hg) flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)]"
             role="region"
             aria-roledescription="Karussell"
             aria-label="Spezialgebiete"

@@ -256,6 +256,10 @@
 :root {
   --site-w: 1420px;
   --s: 1;
+  /* section rhythm (client's call): vertical section paddings = Figma value × --vs (a Figma 120 → 120 / 100 / 100 / 80 / 60);
+     heading → content gap --hg: 60 on 1420/1180, 40 below */
+  --vs: 1;
+  --hg: 60px;
   /* type scale: = --s, except on the 660 step where texts use the 960 sizes (client's call) */
   --ts: var(--s);
 }
@@ -263,24 +267,28 @@
   :root {
     --site-w: 1180px;
     --s: calc(1180 / 1420);
+    --vs: calc(100 / 120);
   }
 }
 @media (width < 1280px) {
   :root {
     --site-w: 960px;
     --s: calc(960 / 1420);
+    --hg: 40px;
   }
 }
 @media (width < 1024px) {
   :root {
     --site-w: 660px;
     --s: calc(660 / 1420);
+    --vs: calc(80 / 120);
     --ts: calc(960 / 1420);
   }
 }
 @media (width < 768px) {
   :root {
     --site-w: 100vw;
+    --vs: 0.5;
     --ts: var(--s);
   }
 }

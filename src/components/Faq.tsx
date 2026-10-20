@@ -41,8 +41,8 @@ const DEFAULT_OPEN = 1;
  */
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-header py-[60px] lg:py-[calc(var(--s)*60px)]">
-      <div className="container-site flex flex-col gap-10 lg:gap-[calc(var(--s)*60px)]">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
+      <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="faq-title"
           number="05"

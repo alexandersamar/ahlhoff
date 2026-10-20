@@ -130,7 +130,7 @@ export default function Services() {
         <div className="absolute top-0 right-1/2 h-[1556px] w-[1351px] bg-blue/5 backdrop-blur-[5px] [mask:url(/images/services/logo-icon-full.svg)_0_0/1351px_1556px_no-repeat] lg:h-[calc(var(--s)*1556px)] lg:w-[calc(var(--s)*1351px)] lg:[mask-size:calc(var(--s)*1351px)_calc(var(--s)*1556px)]" />
       </div>
 
-      <div className="relative container-site flex flex-col gap-10 pt-20 md:gap-[60px] lg:gap-[calc(var(--s)*60px)] lg:pt-[calc(var(--s)*120px)]">
+      <div className="relative container-site flex flex-col gap-(--hg) pt-[calc(var(--vs)*120px)]">
         <SectionHeading
           id="leistungen-title"
           number="01"

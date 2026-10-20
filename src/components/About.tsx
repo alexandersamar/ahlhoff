@@ -133,7 +133,7 @@ export default function About() {
       <Background />
 
       {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
-      <div className="container-site relative flex flex-col gap-20 py-20 lg:gap-[calc(var(--s)*60px)] lg:pt-[calc(var(--s)*100px)] lg:pb-[calc(var(--s)*120px)]">
+      <div className="container-site relative flex flex-col gap-(--hg) pt-[calc(var(--vs)*100px)] pb-[calc(var(--vs)*120px)]">
         {/* Intro: photo + text */}
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720fr)_minmax(0,600fr)] lg:gap-[calc(var(--s)*100px)]">
           <div className="mx-auto w-full max-w-[720px]">
@@ -177,7 +177,7 @@ export default function About() {
         </div>
 
         {/* History timeline */}
-        <div className="flex flex-col gap-10 lg:gap-[calc(var(--s)*60px)]" aria-labelledby="about-history-title" role="group">
+        <div className="flex flex-col gap-(--hg)" aria-labelledby="about-history-title" role="group">
           <SubTitle semibold id="about-history-title" accent="Über 45 Jahre" rest="Erfahrung in der Steuerberatung" />
           {/* no reveal wrapper here — AboutHistory reveals its parts itself so the dots' / card's blur works at once */}
           <div>
@@ -186,7 +186,7 @@ export default function About() {
         </div>
 
         {/* Numbers */}
-        <div className="flex flex-col gap-10 lg:mt-[calc(var(--s)*60px)] lg:gap-[calc(var(--s)*60px)]" aria-labelledby="about-numbers-title" role="group">
+        <div className="mt-[calc(var(--vs)*60px)] flex flex-col gap-(--hg)" aria-labelledby="about-numbers-title" role="group">
           <SubTitle id="about-numbers-title" accent="Zahlen," rest="die für sich sprechen" />
           <ul className="grid grid-cols-1 gap-[10px] min-[420px]:grid-cols-2 lg:grid-cols-4 lg:gap-[calc(var(--s)*10px)]">
             {STATS.map((stat, i) => (
