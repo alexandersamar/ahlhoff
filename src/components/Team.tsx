@@ -53,7 +53,7 @@ function LinkedInButton({ member }: { member: Member }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${member.name} auf LinkedIn`}
-      className="grid size-[52px] shrink-0 place-items-center lg:size-[max(40px,calc(var(--s)*52px))] rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+      className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
     >
       <Image src="/images/team/icon-linkedin-glyph.svg" alt="" width={20} height={20} />
     </a>
