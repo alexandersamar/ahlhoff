@@ -200,7 +200,7 @@ export default function About() {
                   data-reveal
                   style={revealDelay(300 + i * 100)}
                 >
-                  <span className="text-[length:max(17px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em] text-blue-light-new">{fact.title}</span>
+                  <span className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] text-blue-light-new 2xl:text-[24px] 2xl:leading-[26px]">{fact.title}</span>
                   <span className="leading-[26px] tracking-[-0.03em] text-white/60">{fact.text}</span>
                 </li>
               ))}
