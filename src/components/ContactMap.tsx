@@ -2,9 +2,10 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { buttonClassName, ButtonArrow } from "@/components/Button";
+import { allowMap, CONSENT_EVENT, mapAllowed } from "@/lib/consent";
 
 // Kaiserdamm 31, 14057 Berlin (OpenStreetMap geocoding) — MapLibre order: [lng, lat]
 const POSITION: [number, number] = [13.2788755, 52.5100709];
@@ -42,7 +43,8 @@ function MapPin() {
  * Office map: interactive vector map (MapLibre + OpenFreeMap "Liberty", no API key) with our pin. MapLibre and the
  * tiles load once the section is near the viewport; until then — or if loading fails (e.g. no WebGL) — a light
  * placeholder with our pin is shown.
- * TODO: gate loading behind the cookie consent (DSGVO: tiles are requested from openfreemap.org).
+ * DSGVO: the tiles come from openfreemap.org, so nothing loads before consent — "Alle akzeptieren" in the cookie
+ * notice, or the switch on the map's consent card (client's pick: variant 7), see `@/lib/consent`.
  */
 export default function ContactMap({ className = "" }: { className?: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -51,8 +53,33 @@ export default function ContactMap({ className = "" }: { className?: string }) {
   // Detached element the pin is portalled into; MapLibre mounts it as the marker element.
   // Created together with status "loading", so it also triggers the map init below.
   const [pinHost, setPinHost] = useState<HTMLDivElement | null>(null);
+  // consent: null until read on the client (no consent card flash for visitors who already agreed)
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const gate = useRef({ near: false, allowed: false, started: false });
 
-  // Start loading when the map is about to scroll into view
+  // Load once the map is near the viewport AND allowed (called from both of those signals)
+  const start = useCallback(() => {
+    const g = gate.current;
+    if (!g.near || !g.allowed || g.started) return;
+    g.started = true;
+    const host = document.createElement("div");
+    host.title = "Dr. Ahlhoff GmbH, Kaiserdamm 31";
+    setPinHost(host);
+    setStatus("loading");
+  }, []);
+
+  useEffect(() => {
+    const sync = () => {
+      gate.current.allowed ||= mapAllowed();
+      setAllowed(gate.current.allowed);
+      start();
+    };
+    sync();
+    window.addEventListener(CONSENT_EVENT, sync);
+    return () => window.removeEventListener(CONSENT_EVENT, sync);
+  }, [start]);
+
+  // The map is about to scroll into view
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -60,16 +87,14 @@ export default function ContactMap({ className = "" }: { className?: string }) {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        const host = document.createElement("div");
-        host.title = "Dr. Ahlhoff GmbH, Kaiserdamm 31";
-        setPinHost(host);
-        setStatus("loading");
+        gate.current.near = true;
+        start();
       },
       { rootMargin: "400px 0px" },
     );
     observer.observe(root);
     return () => observer.disconnect();
-  }, []);
+  }, [start]);
 
   useEffect(() => {
     if (!pinHost || !mapRef.current) return;
@@ -152,6 +177,16 @@ export default function ContactMap({ className = "" }: { className?: string }) {
         <MapPin />
       </div>
 
+      {allowed !== null && (
+        <MapConsent
+          allowed={allowed}
+          onAllow={() => {
+            gate.current.allowed = true; // counts even if storage is blocked
+            allowMap(); // fires CONSENT_EVENT → sync() → start()
+          }}
+        />
+      )}
+
       {/* Directions in Google Maps — always available; top-right on phones so it clears the attribution */}
       <a
         href={ROUTE_URL}
@@ -163,6 +198,64 @@ export default function ContactMap({ className = "" }: { className?: string }) {
         <span className="sr-only"> (Google Maps, öffnet in neuem Tab)</span>
         <ButtonArrow />
       </a>
+    </div>
+  );
+}
+
+/**
+ * Consent card over the map (variant 7 "switch"): blurred static map, a card with the cookie and an
+ * "Externe Inhalte erlauben" switch. Flipping it slides the knob, then the card fades out and the live map loads.
+ */
+function MapConsent({ allowed, onAllow }: { allowed: boolean; onAllow: () => void }) {
+  const [flipped, setFlipped] = useState(false);
+  const on = flipped || allowed;
+  // keep the overlay mounted for its fade-out after consent
+  const [gone, setGone] = useState(allowed);
+
+  useEffect(() => {
+    if (!allowed) return;
+    const t = setTimeout(() => setGone(true), 600);
+    return () => clearTimeout(t);
+  }, [allowed]);
+
+  if (gone) return null;
+
+  const flip = () => {
+    if (on) return;
+    setFlipped(true);
+    setTimeout(onAllow, 450); // let the knob finish its slide first
+  };
+
+  return (
+    <div
+      className={`absolute inset-0 z-[1000] overflow-hidden transition-opacity duration-500 ${allowed ? "pointer-events-none opacity-0" : ""}`}
+    >
+      <Image src="/images/contact/map.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="scale-105 object-cover blur-[4px]" />
+      <div className="absolute inset-0 grid place-items-center bg-light/70 p-5">
+        <div className="flex w-full max-w-[340px] flex-col gap-4 bg-white p-5 shadow-3">
+          <div className="flex items-center gap-3">
+            <Image src="/images/ui/cookie.svg" alt="" width={30} height={30} className="shrink-0" />
+            <label htmlFor="map-consent" className="flex-1 text-[15px] leading-[20px] font-extrabold">
+              Externe Inhalte erlauben
+            </label>
+            <button
+              id="map-consent"
+              type="button"
+              role="switch"
+              aria-checked={on}
+              onClick={flip}
+              className={`relative h-7 w-12 shrink-0 rounded-pill transition-colors ${on ? "bg-blue" : "bg-dark/20"}`}
+            >
+              <span
+                className={`absolute top-1 left-1 size-5 rounded-full bg-white shadow-3 transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${on ? "translate-x-5" : ""}`}
+              />
+            </button>
+          </div>
+          <p className="text-[13px] leading-[18px] text-dark/60">
+            Beim Laden der Karte wird Ihre IP-Adresse an OpenFreeMap übertragen.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

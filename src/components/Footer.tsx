@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 import { revealDelay } from "@/lib/reveal";
 import { FIRM, ROUTES, SERVICES, SOCIAL, type PageLink } from "@/lib/routes";
 
@@ -170,6 +171,9 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className="transition-colors hover:text-white" />
+            </li>
           </ul>
         </div>
       </div>

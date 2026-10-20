@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Hanken_Grotesk } from "next/font/google";
+import CookieNotice from "@/components/CookieNotice";
 import RevealObserver from "@/components/RevealObserver";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body suppressHydrationWarning>
         {children}
         <RevealObserver />
+        <CookieNotice />
       </body>
     </html>
   );

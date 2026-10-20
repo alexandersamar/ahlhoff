@@ -149,6 +149,36 @@
       transform: translate3d(-50%, 0, 0);
     }
   }
+
+  /* cookie notice: card rises in, crumbs keep falling from the cookie, card sinks away on a choice */
+  --animate-cookie-in: cookie-in 0.8s var(--ease-out-soft) both;
+  --animate-cookie-out: cookie-out 0.45s var(--ease-out-soft) forwards;
+  --animate-cookie-crumb: cookie-crumb 1.4s var(--ease-out-soft) infinite both;
+  @keyframes cookie-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+  @keyframes cookie-out {
+    to {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+  }
+  @keyframes cookie-crumb {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), 34px) rotate(140deg);
+    }
+  }
 }
 
 @layer base {

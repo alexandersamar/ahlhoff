@@ -126,10 +126,16 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   buttons to `default`) — don't add `cursor-pointer` per component.
 - Favicon: `src/app/icon.svg` (from Figma `7459:314`) + generated `favicon.ico` / `apple-icon.png` (RGBA PNGs — Next rejects RGB inside ICO).
 
+- `CookieNotice` (in layout, site-wide) — small card bottom-left (client's pick: variant 6 "crumbs"): rises in 1.2s after
+  load, crumbs fall from `images/ui/cookie.svg`; "Alle akzeptieren" / "Nur notwendige" stored via `@/lib/consent`
+  (localStorage `ahlhoff-consent`). Animations `animate-cookie-in|out|crumb` in `@theme`.
+  Footer "Cookie-Einstellungen" (`CookieSettingsButton`) resets all choices (`resetConsent`) and reopens the notice.
 - `ContactMap` — interactive vector map: MapLibre GL + OpenFreeMap style "liberty" (free, no API key), our Figma pin as a
   `Marker` element, "Route planen" → Google Maps directions. Lazy-loaded near the viewport; a light surface with our pin is the
   loading placeholder; if the map fails, the static Figma map (`images/contact/map.jpg`) is shown under the pin. MapLibre's worker is served from `public/vendor/` (copied by `scripts/copy-maplibre-worker.mjs`
-  in `predev`/`prebuild`, git-ignored) because Turbopack can't bundle it. TODO: gate behind cookie consent (DSGVO).
+  in `predev`/`prebuild`, git-ignored) because Turbopack can't bundle it. Consent-gated (DSGVO): nothing loads from
+  openfreemap.org until "Alle akzeptieren" in `CookieNotice` or the map's own switch card ("Externe Inhalte erlauben",
+  client's pick: variant 7) over the blurred static map; both via `@/lib/consent` (`mapAllowed`, `allowMap`, `CONSENT_EVENT`).
 
 ## Conventions
 
