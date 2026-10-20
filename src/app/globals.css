@@ -240,8 +240,8 @@
     @apply bg-light font-sans text-body text-dark antialiased;
     /* reveal "left"/"right" start 48px off-axis — clip so they never cause a horizontal scroll (clip keeps sticky working) */
     overflow-x: clip;
-    /* Figma "pattern" (7543:3157): 60×40 brick grid on light, tiled from page top + 10px */
-    background-image: url("/images/ui/pattern.png");
+    /* Figma "pattern" (9403:6349): 60×40 brick grid (1px lines, blue 6.7% on light) as a vector tile, from page top + 10px */
+    background-image: url("/images/ui/pattern.svg");
     background-position: 0 50px;
   }
 }

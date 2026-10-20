@@ -112,7 +112,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   Accent words in the H2: `<span className="text-blue">`.
 - `Button` — pill link with arrow. `variant="primary"` | `"outline"`, `size="md"` (60px, hero CTAs; primary hovers to dark-blue)
   | `"sm"` (50px "Mehr erfahren"; primary hovers to blue). For `<button>` elements use `buttonClassName(variant, size)` + `<ButtonArrow />`.
-- Page background: `body` has `bg-light` + the Figma brick pattern (`public/images/ui/pattern.png`, 60×80 tile). Sections are
+- Page background: `body` has `bg-light` + the Figma brick pattern (`public/images/ui/pattern.svg`, 60×80 vector tile, 1px lines). Sections are
   transparent unless Figma gives them their own surface (hero, ticker, about, footer). `body` has `overflow-x: clip` so
   `data-reveal="left|right"` offsets never cause horizontal scroll.
 - Shared icons live in `public/images/ui/`.
