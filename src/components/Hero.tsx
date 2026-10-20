@@ -47,7 +47,7 @@ function Background() {
 /** Portrait composition: frame border + office photo + team cut-out. Box ratio 720×980 (Figma). */
 function Portrait() {
   return (
-    <div className="relative aspect-[720/980] w-full lg:aspect-auto lg:h-full" data-reveal="fade" style={revealDelay(200)}>
+    <div className="relative aspect-[720/980] w-full lg:aspect-auto lg:h-full" data-reveal="fade" data-reveal-mobile-only style={revealDelay(200)}>
       <Image
         src="/images/hero/img-border.svg"
         alt=""
@@ -113,12 +113,8 @@ function DesktopFrame() {
  */
 function DesktopPhoto() {
   return (
-    <div
-      aria-hidden
-      className="hidden w-[calc(var(--s)*720px)] justify-self-end lg:col-start-1 lg:row-start-1 lg:block"
-      style={{ clipPath: "inset(calc(var(--s) * 20px))" }}
-    >
-      <div className="absolute top-[calc(190px-var(--hp)/9)] right-[calc((var(--s)*720px-var(--hp))/2)] aspect-[720/980] w-(--hp) 2xl:top-[130px]" data-reveal="fade" style={revealDelay(200)}>
+    <div aria-hidden className="hidden h-full lg:block" style={{ clipPath: "inset(calc(var(--s) * 20px))" }}>
+      <div className="absolute top-[calc(190px-var(--hp)/9)] right-[calc((var(--s)*720px-var(--hp))/2)] aspect-[720/980] w-(--hp) 2xl:top-[130px]">
         <div className="absolute top-[-17.78%] left-[-33.25%] h-[143.29%] w-[157.15%]">
           <Image src="/images/hero/office.jpg" alt="" fill priority sizes="1150px" />
         </div>
@@ -179,13 +175,25 @@ export default function Hero() {
             </div>
           </div>
 
-          <DesktopPhoto />
           <DesktopFrame />
 
-          {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
-              centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
-          <div className="relative mx-auto mt-10 w-full md:mt-12 lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
-            <Portrait />
+          {/* Photo group: office photo + team cut-out fade in as ONE layer (separate fades would show the people inside the
+              frame through both half-transparent layers, darker than outside it). Desktop: grid item sharing the text's
+              row (its height = text height, for the photo clip); `fade-group` animates opacity only, so it is no
+              containing block and the absolute children still position against the hero grid. Below lg it's
+              `display: contents` and Portrait reveals itself. */}
+          <div
+            className="contents lg:col-start-1 lg:row-start-1 lg:block lg:w-[calc(var(--s)*720px)] lg:justify-self-end"
+            data-reveal="fade-group"
+            style={revealDelay(200)}
+          >
+            <DesktopPhoto />
+
+            {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
+                centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
+            <div className="relative mx-auto mt-10 w-full md:mt-12 lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
+              <Portrait />
+            </div>
           </div>
 
           {/* Info bar (below lg: 100px below the frame — portrait W×1.361W, frame bottom at 62.245% → overlap 51.389%·W − 100; % margins resolve against the width) — pinned 120px above the section bottom on desktop (Figma: top 894, 96px tall, section 1110) */}
@@ -206,7 +214,7 @@ export default function Hero() {
                 }`}
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] font-light text-white">{item.title}</p>
+                  <p className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] font-light tracking-[-0.05em] text-white">{item.title}</p>
                   {item.rating ? (
                     // Figma sets "★★★★★" as text in a glyph Hanken Grotesk doesn't have, so browsers would fall back to
                     // a different font — the outlined Figma export is used instead, at its offset in the 87×20 text box.

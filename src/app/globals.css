@@ -384,6 +384,11 @@
   html[data-js] [data-reveal="fade"] {
     transform: none;
   }
+  /* fade-group: opacity only, no will-change: transform — so the wrapper is no containing block for absolute children */
+  html[data-js] [data-reveal="fade-group"] {
+    transform: none;
+    will-change: opacity;
+  }
   html[data-js] [data-reveal="zoom"] {
     transform: scale(0.96);
   }
@@ -418,6 +423,16 @@
   }
   html[data-js] [data-reveal="curtain"][data-revealed] img {
     transform: none;
+  }
+
+  /* revealed by a desktop group wrapper instead (Hero portrait): no own reveal from lg */
+  @media (width >= 64rem) {
+    html[data-js] [data-reveal][data-reveal-mobile-only] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
   }
 
   html[data-js] [data-reveal][data-revealed] {
