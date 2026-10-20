@@ -62,8 +62,9 @@ function Portrait() {
           <Image src="/images/hero/office.jpg" alt="" fill priority sizes="(min-width: 1024px) 1150px, 160vw" />
         </div>
       </div>
-      {/* team cut-out */}
-      <div className="absolute top-0 left-[5.556%] h-full w-[88.889%] overflow-hidden">
+      {/* team cut-out — below lg the figures run on past the box (behind the info boxes) to the section bottom,
+          which clips them, instead of stopping at the box edge */}
+      <div className="absolute top-0 left-[5.556%] h-full w-[88.889%] lg:overflow-hidden">
         <div className="absolute top-[-17.78%] left-[-43.65%] h-[143.29%] w-[176.79%] lg:top-[calc(var(--hp)*-0.24201)] lg:h-[calc(var(--hp)*1.95033)]">
           <Image
             src="/images/hero/team.png"
