@@ -238,7 +238,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
             </ul>
           </nav>
 
-          <div className="relative flex items-center gap-6 min-[1020px]:gap-[30px] min-[1500px]:gap-10" data-reveal="down" style={revealDelay(200)}>
+          <div className="relative flex items-center gap-[30px] min-[1500px]:gap-10" data-reveal="down" style={revealDelay(200)}>
             {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue */}
             <a
               href={PHONE.href}
@@ -253,9 +253,9 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
 
             <button
               type="button"
-              // 44px hit area around 24px lines: from 1020 the -10px margins make the 30px gap visual (lang → lines)
+              // 44px hit area around 24px lines: the -10px margins make the 30px gap visual (lang → lines)
               // and put the lines' right edge on the container edge
-              className="group/burger relative grid size-11 place-items-center text-dark transition-colors hover:text-blue min-[1020px]:-mx-[10px] xl:hidden"
+              className="group/burger relative grid size-11 place-items-center text-dark transition-colors hover:text-blue -mx-[10px] xl:hidden"
               aria-label={open ? "Menü schließen" : "Menü öffnen"}
               aria-expanded={open}
               aria-controls="mobile-menu"

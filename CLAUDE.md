@@ -121,7 +121,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
 - Header is always `position: fixed`; at `scrollY > 0` it switches to the compact "fixed header" state (110 → 80px,
   `bg-light/80` + blur, 0.2s transition), like alexandersamar.com. Leistungen submenu: `HeaderSubmenu.tsx`.
   Header gaps (nav items, phone · languages · burger): 40 from 1500, 30 below (to the burger's LINES — the 44px
-  button has `-mx-[10px]` from 1020). Burger (client's pick, variant 9): two 24px lines, hover slides them apart, open → X.
+  button has `-mx-[10px]`, so its lines also sit on the container edge). Burger (client's pick, variant 9): two 24px lines, hover slides them apart, open → X.
 - Form dropdowns: `FormSelect.tsx` (custom accessible combobox/listbox, value via hidden input). Focused fields:
   white/10 fill + white/40 border (Figma "form - step 2" e-mail field).
 - Cursor: a base rule in globals.css gives every interactive element `cursor: pointer` (Tailwind preflight resets
