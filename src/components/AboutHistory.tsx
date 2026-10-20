@@ -195,12 +195,12 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                     </p>
                   </Rise>
                   <Rise i={2}>
-                    <h4 className="font-display text-milestone font-semibold text-white uppercase">
+                    <h4 className="font-display text-milestone font-semibold text-white uppercase xl:max-2xl:text-[32px] xl:max-2xl:leading-[32px]">
                       {item.year} — {item.label}
                     </h4>
                   </Rise>
                   <Rise i={3}>
-                    <p className="text-lead font-light tracking-[-0.03em] text-white/60">{item.text}</p>
+                    <p className="text-lead font-light tracking-[-0.03em] text-white/60 max-lg:text-[16px] max-lg:leading-[24px]">{item.text}</p>
                   </Rise>
                 </div>
               </div>
