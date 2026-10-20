@@ -35,8 +35,9 @@ function StepMarker({ index }: { index: number }) {
       <span className="relative -mb-[10px] flex size-20 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-step-number font-bold text-blue backdrop-blur-glass max-md:size-16 max-md:text-[28px] max-md:leading-8 lg:max-xl:size-16 lg:max-xl:text-[28px] lg:max-xl:leading-8" data-reveal="left" style={revealDelay(index * 80)}>
         {String(index + 1).padStart(2, "0")}
       </span>
-      <span className="flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
-        {/* connector line (Figma: 1.5px blue stroke, round caps) */}
+      <span className="relative flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
+        {/* connector line (Figma: 1.5px blue stroke, round caps); drawn ABOVE the bubble — it starts 10px inside it and shows
+            through its translucent fill, like Figma's layer order */}
         <span className="w-[1.5px] flex-1 rounded-full bg-blue" />
         {/* arrow svg points right in Figma and is rotated 90° */}
         <span className="relative h-[14px] w-[12px] shrink-0">
