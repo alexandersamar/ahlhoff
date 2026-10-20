@@ -179,7 +179,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       aria-labelledby={titleId}
-      className="flex flex-col gap-5 bg-blue px-5 py-10 backdrop-blur-glass sm:p-10 lg:p-[calc(var(--s)*60px)]"
+      className="flex flex-col gap-5 bg-blue px-[30px] py-10 backdrop-blur-glass md:p-[60px]"
     >
       <div className="flex flex-col gap-[10px]">
         <h3 id={titleId} className="font-display text-h3 font-semibold text-white">
