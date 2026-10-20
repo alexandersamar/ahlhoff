@@ -67,7 +67,7 @@ function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHom
           Dr. Ahlhoff GmbH
         </span>
         <span
-          className={`hidden text-dark/60 sm:block ${ANIM} ${compact ? "text-caption-sm" : "text-caption-sm w960:text-caption"}`}
+          className={`text-dark/60 ${ANIM} ${compact ? "text-caption-sm" : "text-caption-sm w960:text-caption"}`}
         >
           Steuerberatungsgesellschaft Treuhandgesellschaft
         </span>
