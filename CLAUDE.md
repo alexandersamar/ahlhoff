@@ -118,8 +118,8 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
 - Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 6 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
   ticker and the footer link to separate pages (`/ueber-uns/`, `/leistungen/<slug>/`, …) — not to `#section` anchors;
   specializations → `/spezialgebiete/<slug>/` (`specialization()`); most pages don't exist yet. In-page anchors are only for CTAs (`#kontakt`) and "Unsere Leistungen" (`#leistungen`).
-- In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll to the block's top at the
-  viewport top, URL untouched so repeated clicks scroll again (like alexandersamar.com).
+- In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll that stops with the block's top
+  right under the fixed header (its compact height), URL untouched so repeated clicks scroll again (like alexandersamar.com).
 - Logo click: goes home; on the home page it reloads (no scroll animation — `scrollRestoration = "manual"` + reload).
 - Nav active state (blue + underline, `aria-current="page"`, no hover) = the current PAGE, from `usePathname()`:
   "Startseite" on the locale home; `#section` anchors are never active; future pages match by path prefix.

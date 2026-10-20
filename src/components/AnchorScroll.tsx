@@ -8,8 +8,8 @@ const swing = (p: number) => 0.5 - Math.cos(p * Math.PI) / 2;
 
 /**
  * In-page anchor links (`#kontakt`, `#leistungen`, …) like alexandersamar.com: a 700ms scroll that stops with the block's
- * top exactly at the top of the viewport, without touching the URL — so clicking the same link again scrolls again
- * (a same-hash navigation would be a no-op). Wheel / touch / keys cancel it; reduced motion jumps.
+ * top exactly at the bottom edge of the fixed header (the header ends where the section starts), without touching the
+ * URL — so clicking the same link again scrolls again (a same-hash navigation would be a no-op). Wheel / touch / keys cancel it; reduced motion jumps.
  */
 export default function AnchorScroll() {
   useEffect(() => {
@@ -28,15 +28,21 @@ export default function AnchorScroll() {
       e.preventDefault(); // capture phase: also stops next/link's own navigation
       stop();
       const from = window.scrollY;
-      const to = Math.min(target.getBoundingClientRect().top + from, document.documentElement.scrollHeight - innerHeight);
+      // re-measured every frame: the header shrinks to its compact height (110 → 80) once the page is scrolled
+      const header = document.querySelector("header");
+      const destination = () =>
+        Math.min(
+          target.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height ?? 0),
+          document.documentElement.scrollHeight - innerHeight,
+        );
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        window.scrollTo({ top: to, behavior: "instant" });
+        window.scrollTo({ top: destination(), behavior: "instant" });
         return;
       }
       const start = performance.now();
       const step = (now: number) => {
         const p = Math.min((now - start) / DURATION, 1);
-        window.scrollTo({ top: from + (to - from) * swing(p), behavior: "instant" });
+        window.scrollTo({ top: from + (destination() - from) * swing(p), behavior: "instant" });
         if (p < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
