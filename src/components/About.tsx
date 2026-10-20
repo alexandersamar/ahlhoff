@@ -114,6 +114,39 @@ function Portrait() {
   );
 }
 
+/**
+ * Desktop photo composition (Figma 9403:6721): frame + office photo as tall as the text column (they share grid row 1;
+ * the frame starts at the text's top, 20 below the column top); the partners cut-out runs from 20 above the frame to
+ * 120 below it. Subgrid rows; fades in as one group (no double transparency).
+ */
+function DesktopPortrait() {
+  return (
+    <div
+      className="hidden lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:grid lg:grid-rows-subgrid lg:self-stretch"
+      data-reveal="fade-group"
+    >
+      <div className="relative col-start-1 row-start-1 mt-[calc(var(--s)*20px)] self-stretch">
+        <CornerFrame className="absolute inset-0" color="border-blue-light-new" />
+        {/* office photo 20 inside the frame; Figma crop (879×1091 image at −131/−189 of the 680×410 box), anchored top */}
+        <div className="absolute inset-[calc(var(--s)*20px)] overflow-hidden">
+          <div className="absolute top-[calc(var(--s)*-189.42px)] left-[calc(var(--s)*-130.83px)] h-[calc(var(--s)*1091.17px)] w-[calc(var(--s)*879.1px)]">
+            <Image src="/images/about/office.jpg" alt="" fill sizes="900px" />
+          </div>
+        </div>
+        {/* partners cut-out: Figma 640 wide, from 20 above the frame to 120 below it (bottom 20% fades out); the image
+            (879×1091 at −151/−149) is anchored to the top, so a taller frame only shows more of it */}
+        <div className="absolute top-[calc(var(--s)*-20px)] bottom-[calc(var(--s)*-120px)] left-[calc(var(--s)*40px)] w-[calc(var(--s)*640px)] overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
+          <div className="absolute top-[calc(var(--s)*-149.39px)] left-[calc(var(--s)*-150.85px)] h-[calc(var(--s)*1091.21px)] w-[calc(var(--s)*879.1px)]">
+            <Image src="/images/about/team.png" alt="Karsten Ahlhoff und Dr. Lars Hemling" fill sizes="900px" />
+          </div>
+        </div>
+      </div>
+      {/* row 2 keeps room for the cut-out's 120 (scaled) below the frame */}
+      <div className="col-start-1 row-start-2 h-[calc(var(--s)*120px)]" />
+    </div>
+  );
+}
+
 function SubTitle({ id, accent, rest, semibold }: { id: string; accent: string; rest: string; semibold?: boolean }) {
   return (
     <h3 id={id} className={`text-center font-display text-h3-lg text-white uppercase ${semibold ? "font-semibold" : "font-bold"}`} data-reveal>
@@ -130,11 +163,14 @@ export default function About() {
       {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
       <div className="container-site relative flex flex-col gap-(--hg) pt-[calc(var(--vs)*100px)] pb-[calc(var(--vs)*120px)]">
         {/* Intro: photo + text */}
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,720fr)_minmax(0,600fr)] lg:gap-[calc(var(--s)*100px)]">
-          <div className="mx-auto w-full max-w-[720px]">
+        {/* Desktop: photo column 720 (scaled), photo → text 40 / 60 / 100 (960 / 1180 / 1420) like the hero; row 1 = the
+            text (its height drives the frame), row 2 only takes what the partners cut-out needs beyond it */}
+        <div className="grid items-start gap-10 lg:grid-cols-[calc(var(--s)*720px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 xl:gap-x-[60px] 2xl:gap-x-[100px]">
+          <div className="mx-auto w-full max-w-[720px] lg:hidden">
             <Portrait />
           </div>
-          <div className="flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)] lg:pt-[calc(var(--s)*20px)]">
+          <DesktopPortrait />
+          <div className="flex flex-col gap-10 lg:col-start-2 lg:row-start-1 lg:gap-[calc(var(--s)*40px)] lg:pt-[calc(var(--s)*20px)]">
             <SectionHeading
               id="about-title"
               number="02"
