@@ -165,7 +165,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
           touchX.current = null;
           if (Math.abs(dx) > 50) select(active + (dx < 0 ? 1 : -1));
         }}
-        className="flex flex-col gap-6 overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-6 backdrop-blur-glass sm:flex-row sm:items-center sm:gap-10 md:p-10 lg:gap-[calc(var(--s)*40px)] lg:p-[calc(var(--s)*40px)]"
+        className="flex flex-col gap-[30px] overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-[30px] backdrop-blur-glass sm:flex-row sm:items-center xl:gap-10 xl:p-10"
       >
         {/* All milestones stack in one grid cell (card keeps the tallest height — no jumping). The outgoing milestone
             drives away, the new one (photo and text) drives in from the side of travel while its parts rise in one
@@ -179,10 +179,10 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                 data-state={state}
                 aria-hidden={state !== "active"}
                 inert={state !== "active"}
-                className={`${SLIDE_MOTION} flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10 lg:gap-[calc(var(--s)*40px)] ${SLIDE_POS[state]}`}
+                className={`${SLIDE_MOTION} flex flex-col gap-[30px] sm:flex-row sm:items-center xl:gap-10 ${SLIDE_POS[state]}`}
               >
                 <Rise i={0} className="shrink-0">
-                  <div className="relative size-[100px] overflow-hidden rounded-full border border-blue-light-new md:size-[140px] lg:size-[calc(var(--s)*140px)]">
+                  <div className="relative size-[100px] overflow-hidden rounded-full border border-blue-light-new xl:size-[120px] 2xl:size-[140px]">
                     <div className="absolute inset-0 scale-110 transition-[scale] duration-[1600ms] ease-out-soft group-data-[state=active]/slide:scale-100 motion-reduce:transition-none">
                       <Image src={item.image} alt="" fill sizes="140px" className="object-cover" />
                     </div>
