@@ -35,16 +35,17 @@ export default function SocialRail() {
   return (
     <nav
       aria-label="Schnellkontakt"
-      className="fixed top-[380px] right-0 z-40 w-[50px] border bg-blue [border-image:linear-gradient(to_right,color-mix(in_srgb,var(--color-white)_20%,transparent),transparent)_1] backdrop-blur-glass"
+      // vertically centred in the window; narrower below lg (40×40 cells instead of 50×60)
+      className="fixed top-1/2 right-0 z-40 -translate-y-1/2 w-10 border lg:w-[50px] bg-blue [border-image:linear-gradient(to_right,color-mix(in_srgb,var(--color-white)_20%,transparent),transparent)_1] backdrop-blur-glass"
     >
       <ul className="flex flex-col items-center py-[4px]">
         {LINKS.map((l, i) => (
           <li key={l.href} className="flex w-full flex-col items-center">
-            {i > 0 && <span aria-hidden className="h-px w-5 bg-white/20" />}
+            {i > 0 && <span aria-hidden className="h-px w-4 bg-white/20 lg:w-5" />}
             <a
               href={l.href}
               aria-label={l.label}
-              className="group relative grid h-[60px] w-full place-items-center"
+              className="group relative grid h-10 w-full place-items-center lg:h-[60px]"
               {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               <Image
