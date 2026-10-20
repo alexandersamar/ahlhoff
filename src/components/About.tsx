@@ -196,7 +196,7 @@ export default function About() {
               {FACTS.map((fact, i) => (
                 <li
                   key={fact.title}
-                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left px-[29px] py-[19px] lg:min-w-[calc(var(--s)*200px)] lg:px-[calc(var(--s)*30px-1px)] lg:py-[calc(var(--s)*20px-1px)] ${CARD} ${FACT_STROKE}`}
+                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left p-[19px] lg:min-w-[calc(var(--s)*200px)] lg:px-[29px] ${CARD} ${FACT_STROKE}`}
                   data-reveal
                   style={revealDelay(300 + i * 100)}
                 >
