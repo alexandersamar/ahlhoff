@@ -155,10 +155,8 @@ export default function Services() {
               key={tile.kind === "service" ? tile.title : tile.src}
               data-reveal={tile.kind === "photo" ? "fade" : "up"}
               style={revealDelay((i % 3) * 100)}
-              // below lg only the last photo stays (full row in the 2-column layout); the two side-by-side photos go
-              className={
-                i === TILES.length - 1 ? "sm:col-span-2 lg:col-span-1" : tile.kind === "photo" ? "max-lg:hidden" : undefined
-              }
+              // below lg the photo tiles are hidden — the six service cards fill 3 rows of 2 / 6 rows of 1
+              className={tile.kind === "photo" ? "max-lg:hidden" : undefined}
             >
               {tile.kind === "service" ? <ServiceCard service={tile} /> : <PhotoTile photo={tile} />}
             </li>
