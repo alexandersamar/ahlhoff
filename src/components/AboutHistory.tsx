@@ -165,7 +165,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
           touchX.current = null;
           if (Math.abs(dx) > 50) select(active + (dx < 0 ? 1 : -1));
         }}
-        className="flex flex-col gap-[30px] overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-[30px] backdrop-blur-glass sm:flex-row sm:items-center xl:gap-10 xl:p-10"
+        className="flex flex-col gap-[30px] overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-[30px] backdrop-blur-glass max-md:items-center max-md:text-center md:flex-row md:items-center xl:gap-10 xl:p-10"
       >
         {/* All milestones stack in one grid cell (card keeps the tallest height — no jumping). The outgoing milestone
             drives away, the new one (photo and text) drives in from the side of travel while its parts rise in one
@@ -179,7 +179,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                 data-state={state}
                 aria-hidden={state !== "active"}
                 inert={state !== "active"}
-                className={`${SLIDE_MOTION} flex flex-col gap-[30px] sm:flex-row sm:items-center xl:gap-10 ${SLIDE_POS[state]}`}
+                className={`${SLIDE_MOTION} flex flex-col items-center gap-[30px] md:flex-row xl:gap-10 ${SLIDE_POS[state]}`}
               >
                 <Rise i={0} className="shrink-0">
                   <div className="relative size-[100px] overflow-hidden rounded-full border border-blue-light-new xl:size-[120px] 2xl:size-[140px]">
@@ -188,7 +188,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                     </div>
                   </div>
                 </Rise>
-                <div className="flex min-w-0 flex-1 flex-col gap-[15px]">
+                <div className="flex w-full min-w-0 flex-1 flex-col gap-[15px] md:w-auto">
                   <Rise i={1}>
                     <p className="text-label font-bold text-blue-light-new">
                       {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
@@ -207,7 +207,8 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
             );
           })}
         </div>
-        <div className="flex shrink-0 gap-[10px] sm:flex-col">
+        {/* phones: photo, text and arrows stacked and centred; from md side by side */}
+        <div className="flex shrink-0 gap-[10px] max-md:justify-center md:flex-col">
           <NavButton direction="prev" disabled={active === 0} onClick={() => select(active - 1)} controls={panelId} />
           <NavButton direction="next" disabled={active === last} onClick={() => select(active + 1)} controls={panelId} />
         </div>
