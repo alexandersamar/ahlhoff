@@ -288,7 +288,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
           scrolled ? "top-[70px] md:top-header-fixed" : "top-[70px] md:top-header-fixed w960:top-header"
         } ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
-        <nav aria-label="Mobile Navigation" className="container-site flex h-full flex-col gap-8 overflow-y-auto py-8">
+        <nav aria-label="Mobile Navigation" className="container-site flex h-full flex-col gap-6 overflow-y-auto py-6">
           <ul className="flex flex-col">
             {NAV.map((item) => (
               <li key={item.label} className="border-b border-blue/10">
@@ -296,15 +296,15 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
                   href={item.href === "/" ? home : item.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`block py-4 text-h4 tracking-normal ${isActive(item.href) ? "text-blue" : ""}`}
+                  className={`block py-3 text-[20px] leading-[26px] transition-colors hover:text-blue ${isActive(item.href) ? "text-blue" : ""}`}
                 >
                   {item.label}
                 </Link>
                 {item.hasSubmenu && (
-                  <ul className="flex flex-col gap-3 pb-4 pl-4">
+                  <ul className="flex flex-col gap-[10px] pb-4 pl-4">
                     {SERVICES.map((s) => (
                       <li key={s.label}>
-                        <Link href={s.href} onClick={() => setOpen(false)} className="block text-lead text-dark/80">
+                        <Link href={s.href} onClick={() => setOpen(false)} className="block text-body text-dark/80 transition-colors hover:text-blue">
                           {s.label}
                         </Link>
                       </li>
@@ -314,7 +314,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
               </li>
             ))}
           </ul>
-          <a href={PHONE.href} className="flex items-center gap-[10px] text-lead font-bold transition-colors hover:text-blue focus-visible:text-blue">
+          <a href={PHONE.href} className="flex items-center gap-[10px] text-body font-bold transition-colors hover:text-blue focus-visible:text-blue">
             <Image src="/images/header/phone.svg" alt="" width={20} height={20} />
             {PHONE.label}
           </a>
