@@ -128,14 +128,14 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                 </span>
                 <span className="flex w-full flex-col gap-[10px]" data-reveal style={revealDelay(200 + i * 80)}>
                   <span
-                    className={`text-stat font-bold transition-colors ${
+                    className={`text-[30px] leading-[30px] font-bold tracking-[-0.05em] transition-colors lg:text-[36px] lg:leading-[36px] xl:text-[42px] xl:leading-[42px] 2xl:text-[50px] 2xl:leading-[50px] ${
                       selected ? "text-blue-light-new" : "text-white/40 group-hover:text-white/70"
                     }`}
                   >
                     {item.year}
                   </span>
                   <span
-                    className={`text-body hyphens-auto md:text-lead transition-colors ${
+                    className={`text-[14px] leading-[20px] hyphens-auto transition-colors lg:text-[16px] lg:leading-[24px] xl:text-[18px] xl:leading-[26px] ${
                       selected ? "text-white" : "text-white/40 group-hover:text-white/70"
                     }`}
                   >
