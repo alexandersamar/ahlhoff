@@ -184,7 +184,7 @@ export default function About() {
                 </>
               }
             />
-            <p className="text-center text-lead font-light tracking-[-0.03em] text-white/80 max-xl:text-[16px] max-xl:leading-[24px] lg:text-left" data-reveal style={revealDelay(200)}>
+            <p className="text-center text-lead font-light tracking-[-0.03em] text-white/80 max-lg:-mt-[30px] max-xl:text-[16px] max-xl:leading-[24px] lg:text-left" data-reveal style={revealDelay(200)}>
               Seit über 40 Jahren beraten wir Unternehmen im Herzen Berlins. Mit Karsten Ahlhoff und Dr. Lars
               Hemling startet die Dr. Ahlhoff GmbH in eine neue Phase: mehr Fokus auf strategische
               Steuergestaltung, digitale Prozesse und bundesweite Beratung - bei gleichbleibender Verlässlichkeit
