@@ -56,14 +56,14 @@ function StepMarker({ index }: { index: number }) {
 function Steps() {
   return (
     <div className="flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)]">
-      <ol className="flex flex-col gap-[10px] lg:gap-[calc(var(--s)*10px)]">
+      <ol className="flex flex-col gap-[10px]">
         {STEPS.map((step, i) => (
           <li key={step.title} className="flex gap-3 sm:gap-5 lg:gap-[calc(var(--s)*20px)]">
             {/* reveal sits on the bubble, the connector and the blurred card themselves: a fading ancestor would be a backdrop root and
                 the card's blur would only switch on after the animation */}
             <StepMarker index={i} />
             {/* Figma: 1px INSIDE stroke blue 60% → 20% (border-image, no radius) over a white → white 60% fill; both to bottom over the item height (fill spans the stroke area → bg-origin-border); background blur 30 */}
-            <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px] border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[19px] py-[19px] shadow-3 backdrop-blur-glass sm:px-[29px] lg:gap-[calc(var(--s)*10px)] lg:px-[calc(var(--s)*30px-1px)] lg:py-[calc(var(--s)*20px-1px)]"
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px] border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[19px] py-[19px] shadow-3 backdrop-blur-glass sm:px-[29px] lg:px-[calc(var(--s)*30px-1px)] lg:py-[calc(var(--s)*20px-1px)]"
               data-reveal="left"
               style={revealDelay(i * 80 + 60)}
             >
@@ -106,7 +106,7 @@ function Steps() {
 
 function QuoteBox() {
   return (
-    <div className="flex flex-col gap-[10px] lg:gap-[calc(var(--s)*10px)]">
+    <div className="flex flex-col gap-[10px]">
       {/* Photo with the cut bottom-left corner revealing a blue accent plate (Figma 680×405) */}
       <div className="relative aspect-[680/405] w-full lg:aspect-auto lg:min-h-[calc(var(--s)*340px)] lg:flex-1" data-reveal="right" style={revealDelay(150)}>
         <div className="absolute inset-y-[20px] left-[2.94%] w-[94.12%] bg-blue lg:inset-y-[calc(var(--s)*20px)]" />
