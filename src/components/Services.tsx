@@ -74,14 +74,15 @@ const TILES: Tile[] = [
 ];
 
 /** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
+/* Below lg (660 step and phones) the card is identical everywhere: 40×30 padding, 20 gaps, 64 icon ring, 18/22 title. */
 function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className="relative flex h-full flex-col items-center justify-center gap-[30px] bg-linear-to-b from-white to-white/60 px-5 py-12 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass sm:px-[30px] sm:py-[60px] lg:gap-5 lg:px-[30px] lg:py-10 xl:gap-6 xl:py-[60px] 2xl:gap-[30px]">
-      <span className="grid size-20 shrink-0 place-items-center rounded-pill border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border lg:size-[max(64px,calc(var(--s)*80px))]">
+    <article className="relative flex h-full flex-col items-center justify-center gap-5 bg-linear-to-b from-white to-white/60 px-[30px] py-10 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass xl:gap-6 xl:py-[60px] 2xl:gap-[30px]">
+      <span className="grid size-16 shrink-0 place-items-center rounded-pill border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border lg:size-[max(64px,calc(var(--s)*80px))]">
         <Image src={service.icon} alt="" width={34} height={34} />
       </span>
       <div className="flex flex-col gap-[10px] leading-[26px]">
-        <h3 className="text-h4 leading-[26px] font-extrabold text-dark md:text-[max(18px,round(calc(var(--ts)*24px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">{service.title}</h3>
+        <h3 className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em] text-dark">{service.title}</h3>
         <p className="tracking-[-0.03em] text-dark/60">
           {service.text[0]}
           {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual
