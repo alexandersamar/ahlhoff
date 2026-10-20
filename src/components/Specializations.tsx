@@ -331,8 +331,12 @@ export default function Specializations() {
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-6 sm:gap-10" data-reveal="fade" style={revealDelay(400)}>
-              <NavButton dir="prev" onClick={() => go(active - 1, -1)} />
+            {/* reveal on each control, not on this row: a fading ancestor would switch the dots' backdrop blur off
+                (the dots themselves "pop" — scale only, no opacity) */}
+            <div className="flex items-center justify-center gap-6 sm:gap-10">
+              <span className="flex" data-reveal="fade" style={revealDelay(400)}>
+                <NavButton dir="prev" onClick={() => go(active - 1, -1)} />
+              </span>
               <div className="flex items-center gap-[10px]">
                 {ITEMS.map((item, i) => (
                   <button
@@ -343,16 +347,20 @@ export default function Specializations() {
                     aria-current={i === active ? "true" : undefined}
                     aria-controls="spezialgebiete-slides"
                     className="group py-3"
+                    data-reveal="pop"
+                    style={revealDelay(400)}
                   >
                     <span
                       className={`block h-2 rounded-[8px] transition-all duration-300 ${
-                        i === active ? "w-6 bg-red" : "w-2 bg-dark/10 group-hover:bg-dark/30"
+                        i === active ? "w-6 bg-red" : "w-2 bg-dark/10 backdrop-blur-glass group-hover:bg-dark/30"
                       }`}
                     />
                   </button>
                 ))}
               </div>
-              <NavButton dir="next" onClick={() => go(active + 1, 1)} />
+              <span className="flex" data-reveal="fade" style={revealDelay(400)}>
+                <NavButton dir="next" onClick={() => go(active + 1, 1)} />
+              </span>
             </div>
           </div>
         </div>
