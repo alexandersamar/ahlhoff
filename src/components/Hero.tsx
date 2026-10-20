@@ -87,7 +87,7 @@ export default function Hero() {
         <div className="relative flex flex-col pt-[140px] pb-12 md:pt-[170px] lg:min-h-[calc(var(--s)*1110px)] lg:pt-[calc(var(--s)*210px)] lg:pb-[calc(var(--s)*120px)]">
           {/* Text */}
           {/* text column: Figma 600px, but never wider than half the container → 600 / 590 / 480 */}
-          <div className="relative z-10 flex flex-col gap-10 lg:mb-[calc(var(--s)*40px)] lg:max-w-[min(600px,calc(var(--site-w)/2))] lg:gap-[calc(var(--s)*40px)]">
+          <div className="relative z-10 flex flex-col gap-10 lg:mb-[calc(var(--s)*40px)] lg:max-w-[min(600px,calc(var(--site-w)/2))] xl:max-2xl:max-w-[calc(var(--site-w)-var(--s)*720px-60px)] lg:gap-[calc(var(--s)*40px)]">
             <div className="flex flex-col gap-5">
               <p
                 className="flex items-center gap-2 self-start border [border-image:linear-gradient(to_right,var(--color-blue),transparent)_1] px-[15px] py-[7px] text-label text-blue uppercase lg:whitespace-nowrap lg:max-xl:text-[13px] lg:max-xl:tracking-[0.03em]"
@@ -111,11 +111,13 @@ export default function Hero() {
               </p>
             </div>
 
+            {/* 1180 step: the column is narrowed to keep 60px to the photo, so the buttons drop their min widths and
+                take 24px side padding to stay on one row */}
             <div className="flex flex-col gap-[10px] sm:flex-row sm:flex-wrap" data-reveal style={revealDelay(300)}>
-              <Button href="#kontakt" className="sm:min-w-[320px] sm:flex-1">
+              <Button href="#kontakt" className="sm:min-w-[320px] sm:flex-1 xl:max-2xl:min-w-0 xl:max-2xl:px-[24px]">
                 Erstgespräch vereinbaren
               </Button>
-              <Button href="#leistungen" variant="outline" className="sm:min-w-[250px]">
+              <Button href="#leistungen" variant="outline" className="sm:min-w-[250px] xl:max-2xl:min-w-0 xl:max-2xl:px-[23px]">
                 Unsere Leistungen
               </Button>
             </div>
