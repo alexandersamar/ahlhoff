@@ -32,7 +32,7 @@ const STEPS: Step[] = [
 function StepMarker({ index }: { index: number }) {
   return (
     <div aria-hidden className="flex shrink-0 flex-col items-center self-stretch">
-      <span className="relative -mb-[10px] flex size-20 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-step-number font-bold text-blue backdrop-blur-glass lg:max-xl:size-16 lg:max-xl:text-[28px] lg:max-xl:leading-8" data-reveal="left" style={revealDelay(index * 80)}>
+      <span className="relative -mb-[10px] flex size-20 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-step-number font-bold text-blue backdrop-blur-glass max-md:size-16 max-md:text-[28px] max-md:leading-8 lg:max-xl:size-16 lg:max-xl:text-[28px] lg:max-xl:leading-8" data-reveal="left" style={revealDelay(index * 80)}>
         {String(index + 1).padStart(2, "0")}
       </span>
       <span className="flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
