@@ -68,11 +68,11 @@ export default function Faq() {
               data-reveal
               style={revealDelay(i * 80)}
             >
-              <summary className="relative flex min-h-9 cursor-pointer list-none items-start pr-[92px] outline-none transition-[min-height] duration-500 ease-out-soft group-open:min-h-0 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 [&::-webkit-details-marker]:hidden">
+              <summary className="relative flex min-h-9 cursor-pointer list-none items-center pr-[92px] outline-none transition-[min-height] duration-500 ease-out-soft group-open:min-h-0 group-open:items-start motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-4 [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 flex-1 text-[18px] leading-[22px] font-extrabold tracking-[-0.05em] transition-colors group-open:text-blue hover:text-blue 2xl:text-[22px] 2xl:leading-[26px]">
                   <span className="text-blue">{i + 1}.</span> {item.question}
                 </span>
-                <span className="absolute top-0 right-0 block h-9 w-[62px] rounded-full bg-light shadow-button-inset transition-[background-color,box-shadow] duration-500 group-open:bg-blue group-open:shadow-none motion-reduce:transition-none">
+                <span className="absolute top-1/2 right-0 block h-9 w-[62px] -translate-y-1/2 rounded-full bg-light shadow-button-inset transition-[background-color,box-shadow,top,translate] duration-500 group-open:top-0 group-open:translate-y-0 group-open:bg-blue group-open:shadow-none motion-reduce:transition-none">
                   {/* Figma arrow (9403:6532): pill light + inner shadow → blue when open; only the 12×6 chevron turns
                       (dark → white). The chevron is the Figma vector, used as a mask so its colour can transition. */}
                   <span
@@ -82,7 +82,7 @@ export default function Faq() {
                 </span>
               </summary>
               {/* 10 below the question: the pill is absolute (top right), the summary keeps its 36px height only while
-                  closed (min-h), so open it is exactly the question's height */}
+                  closed (min-h), so open it is exactly the question's height. Closed, question and pill are vertically centred. */}
               <p className="relative translate-y-2 pt-[10px] pr-[92px] text-body leading-[26px] tracking-[-0.03em] opacity-0 transition-[opacity,translate] duration-500 group-open:translate-y-0 group-open:opacity-100 group-open:delay-100 motion-reduce:transition-none">
                 {item.answer}
               </p>
