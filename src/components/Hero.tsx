@@ -62,16 +62,6 @@ function Portrait() {
           <Image src="/images/hero/office.jpg" alt="" fill priority sizes="(min-width: 1024px) 1150px, 160vw" />
         </div>
       </div>
-      {/* contact shadows under the shoes — only on the 660 step, the one layout where the shoes are visible (at the
-          section bottom); the shadow starts at the soles (~115% of the box height), under the left/right person */}
-      {[31, 69].map((x) => (
-        <span
-          key={x}
-          aria-hidden
-          className="pointer-events-none absolute top-[115%] hidden h-[6%] w-[40%] -translate-x-1/2 rounded-[50%] bg-dark/50 blur-[10px] md:max-lg:block"
-          style={{ left: `${x}%` }}
-        />
-      ))}
       {/* team cut-out — below lg the figures run on past the box (behind the info boxes) to the section bottom,
           which clips them, instead of stopping at the box edge */}
       <div className="absolute top-0 left-[5.556%] h-full w-[88.889%] lg:overflow-hidden">
