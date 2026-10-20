@@ -139,7 +139,7 @@ export default function Hero() {
           <div className="relative z-10 flex flex-col gap-10 lg:col-start-1 lg:row-start-1 lg:max-w-[min(600px,calc(var(--site-w)/2))] lg:max-xl:max-w-[calc(var(--site-w)-var(--s)*720px-40px)] xl:max-2xl:max-w-[calc(var(--site-w)-var(--s)*720px-60px)] lg:gap-[calc(var(--s)*40px)]">
             <div className="flex flex-col gap-5">
               <p
-                className="flex items-center gap-2 self-start border [border-image:linear-gradient(to_right,var(--color-blue),transparent)_1] px-[15px] py-[7px] text-label text-blue uppercase lg:whitespace-nowrap lg:max-xl:text-[13px] lg:max-xl:tracking-[0.03em]"
+                className="flex items-center gap-2 self-start border max-lg:self-center max-lg:justify-center max-lg:text-center [border-image:linear-gradient(to_right,var(--color-blue),transparent)_1] px-[15px] py-[7px] text-label text-blue uppercase lg:whitespace-nowrap lg:max-xl:text-[13px] lg:max-xl:tracking-[0.03em]"
                 data-reveal
               >
                 <Image src="/images/hero/circle.svg" alt="" width={6} height={6} className="shrink-0" />
@@ -147,14 +147,14 @@ export default function Hero() {
               </p>
               <h1
                 id="hero-title"
-                className="font-display text-display font-bold uppercase"
+                className="font-display text-display font-bold uppercase max-lg:text-center"
                 data-reveal
                 style={revealDelay(100)}
               >
                 Proaktive Steuerberatung, <br />
                 die <span className="text-blue">mitdenkt</span>
               </h1>
-              <p className="text-lead lg:max-xl:text-[16px] lg:max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
+              <p className="text-lead max-lg:text-center lg:max-xl:text-[16px] lg:max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
                 Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung
                 und strategischen Entscheidungen - deutschlandweit.
               </p>
