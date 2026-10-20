@@ -5,18 +5,21 @@ import CarouselNav from "@/components/CarouselNav";
 import { revealDelay } from "@/lib/reveal";
 
 const LG = "(min-width: 1024px)";
+const XL = "(min-width: 1280px)";
 const subscribe = (cb: () => void) => {
-  const mq = matchMedia(LG);
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
+  const mqs = [matchMedia(LG), matchMedia(XL)];
+  mqs.forEach((mq) => mq.addEventListener("change", cb));
+  return () => mqs.forEach((mq) => mq.removeEventListener("change", cb));
 };
+// cards per view: 3 (row, no slider) from xl, 2 on lg, 1 below
+const getPerView = () => (matchMedia(XL).matches ? 3 : matchMedia(LG).matches ? 2 : 1);
 
 /**
  * Team cards. From xl: a row of 3. Below xl a slider: a track of cards sliding as a strip (700ms, ease-out-soft) —
  * 2 cards per view on the 960 step (lg), 1 on 660 and phones. Controls below (CarouselNav) + swipe.
  */
 export default function TeamCards({ cards }: { cards: { key: string; node: ReactNode }[] }) {
-  const perView = useSyncExternalStore(subscribe, () => (matchMedia(LG).matches ? 2 : 1), () => 1);
+  const perView = useSyncExternalStore(subscribe, getPerView, () => 1);
   const positions = cards.length - perView + 1;
   const [index, setIndex] = useState(0);
   const active = Math.min(index, positions - 1);
@@ -26,9 +29,9 @@ export default function TeamCards({ cards }: { cards: { key: string; node: React
 
   return (
     <>
-      {/* vertical padding keeps the card shadows inside the clipped viewport */}
+      {/* no clipping (it would cut the card shadows): cards outside the view fade out instead; the page itself clips
+          the strip horizontally (html overflow-x: clip) */}
       <div
-        className="max-xl:-my-5 max-xl:overflow-hidden max-xl:py-5"
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -46,17 +49,23 @@ export default function TeamCards({ cards }: { cards: { key: string; node: React
           // one step = a card + the 10px gap = (track width + 10px) / cards per view
           style={{ "--x": `calc(${-active} * (100% + 10px) / ${perView})` } as CSSProperties}
         >
-          {cards.map((card, i) => (
-            <li
-              key={card.key}
-              className="w-full shrink-0 lg:w-[calc(50%-5px)] xl:w-full"
-              aria-hidden={i < active || i >= active + perView ? true : undefined}
-              data-reveal
-              style={revealDelay(i * 100)}
-            >
-              {card.node}
-            </li>
-          ))}
+          {cards.map((card, i) => {
+            const out = i < active || i >= active + perView;
+            return (
+              <li
+                key={card.key}
+                className={`w-full shrink-0 transition-[opacity,visibility] duration-500 ease-out-soft lg:w-[calc(50%-5px)] xl:w-full ${
+                  out ? "max-xl:invisible max-xl:opacity-0" : ""
+                }`}
+                aria-hidden={out ? true : undefined}
+              >
+                {/* reveal on an inner wrapper: the li's own opacity drives the slider fade */}
+                <div className="h-full" data-reveal style={revealDelay(i * 100)}>
+                  {card.node}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
       {/* 20 below the cards on phones, 40 (the section's heading gap) from md */}
