@@ -192,8 +192,10 @@ export default function Hero() {
               <li
                 key={item.title}
                 className={`flex flex-1 items-start gap-[10px] border-white/10 px-[30px] py-5 lg:px-[calc(var(--s)*30px)] ${
-                  i > 0 ? "border-t sm:border-t-0" : ""
-                } ${i % 2 === 0 ? "sm:border-r" : ""} ${i > 1 ? "sm:border-t" : ""} lg:border-t-0 lg:border-r ${
+                  // 1 column: line above every item but the first; 2×2: above the second row ("sm:border-t-0" and
+                  // "sm:border-t" on one element would conflict, so each item gets exactly one of them)
+                  i === 1 ? "border-t sm:border-t-0" : i > 1 ? "border-t" : ""
+                } ${i % 2 === 0 ? "sm:border-r" : ""} lg:border-t-0 lg:border-r ${
                   i === INFO.length - 1 ? "lg:border-r-0" : ""
                 }`}
               >
