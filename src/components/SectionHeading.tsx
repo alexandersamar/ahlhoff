@@ -11,7 +11,8 @@ type SectionHeadingProps = {
   /** H2 content; wrap accent words in <span className="text-blue"> */
   title: ReactNode;
   intro?: ReactNode;
-  align?: "center" | "left";
+  /** "lg-left": centred below lg, left-aligned from lg (Über uns) */
+  align?: "center" | "left" | "lg-left";
   /** "dark" = white H2/intro and blue-light-new eyebrow, for dark (bg-dark / photo) backgrounds */
   tone?: "light" | "dark";
   /** Barlow weight of the H2: most titles are Bold, some Figma titles use SemiBold */
@@ -44,7 +45,7 @@ export default function SectionHeading({
   const dark = tone === "dark";
 
   return (
-    <div className={`flex flex-col ${gap === 20 ? "gap-5" : "gap-[10px]"} ${centered ? "items-center text-center" : "items-start"} ${className}`}>
+    <div className={`flex flex-col ${gap === 20 ? "gap-5" : "gap-[10px]"} ${centered ? "items-center text-center" : align === "lg-left" ? "items-center text-center lg:items-start lg:text-left" : "items-start"} ${className}`}>
       <p
         className={`flex items-center gap-[10px] text-label font-bold uppercase ${dark ? "text-blue-light-new" : "text-blue"}`}
         data-reveal
