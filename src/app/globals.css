@@ -242,7 +242,9 @@
     overflow-x: clip;
     /* Figma "pattern" (9403:6349): 60×40 brick grid (1px lines, blue 6.7% on light) as a vector tile, from page top + 10px */
     background-image: url("/images/ui/pattern.svg");
-    background-position: 0 50px;
+    /* centred: a tile edge sits on the page's vertical centre line (with 50% the tile's middle would — +30px = half a tile),
+       which at 1920 is the same grid as Figma's left-aligned one (1920/2 = 16 tiles) */
+    background-position: calc(50% + 30px) 50px;
   }
 }
 
