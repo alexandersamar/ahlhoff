@@ -185,22 +185,23 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
       aria-hidden={!active}
       inert={!active}
       data-state={state}
-      className={`${SLIDE_MOTION} relative flex flex-col gap-[30px] self-start bg-linear-to-b from-white to-white/60 p-[30px] shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row lg:gap-5 xl:gap-6 2xl:gap-[30px] ${SLIDE_POS[state]}`}
+      className={`${SLIDE_MOTION} relative flex flex-col items-center gap-[30px] self-start bg-linear-to-b from-white to-white/60 p-[30px] shadow-3 stroke-gradient-blue backdrop-blur-glass sm:flex-row sm:items-start lg:gap-5 xl:gap-6 2xl:gap-[30px] ${SLIDE_POS[state]}`}
     >
       <Rise i={0} className="shrink-0">
         <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
           <Image src={item.icon} alt="" width={34} height={34} />
         </span>
       </Rise>
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-5">
+      <div className="flex min-w-0 flex-1 flex-col items-center gap-5 text-center sm:items-start sm:text-left">
         <Rise i={1} className="flex flex-col gap-[10px]">
           <h3 className="text-[max(18px,round(calc(var(--ts)*22px),1px))] leading-[max(24px,round(calc(var(--ts)*30px),2px))] font-extrabold tracking-[-0.05em]">
             <Lines text={item.title} />
           </h3>
           <p className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.text}</p>
         </Rise>
+        {/* phones: icon, title, text and button are centred; the dash list stays left-aligned (centred as a block) */}
         <Rise i={2}>
-        <ul className="flex flex-col">
+        <ul className="flex flex-col text-left">
           {item.points.map((point) => (
             <li key={point} className="flex gap-[10px] text-[14px] leading-[22px] tracking-[-0.03em]">
               <span aria-hidden className="mt-[10.25px] h-[1.5px] w-3 shrink-0 bg-red" />
