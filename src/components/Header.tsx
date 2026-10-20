@@ -217,7 +217,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
             data-reveal="down"
             style={{ ...revealDelay(100), willChange: "auto" }}
           >
-            <ul className="flex items-center gap-[calc(var(--s)*40px)]">
+            <ul className="flex items-center gap-[30px] min-[1500px]:gap-10">
               {NAV.map((item) => {
                 if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} />;
                 const active = isActive(item.href);
@@ -238,7 +238,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
             </ul>
           </nav>
 
-          <div className="relative flex items-center gap-6 xl:gap-[calc(var(--s)*40px)]" data-reveal="down" style={revealDelay(200)}>
+          <div className="relative flex items-center gap-6 min-[1020px]:gap-[30px] min-[1500px]:gap-10" data-reveal="down" style={revealDelay(200)}>
             {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue */}
             <a
               href={PHONE.href}
@@ -253,21 +253,28 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
 
             <button
               type="button"
-              className="relative grid size-11 place-items-center xl:hidden"
+              // 44px hit area around 24px lines: from 1020 the -10px margins make the 30px gap visual (lang → lines)
+              // and put the lines' right edge on the container edge
+              className="group/burger relative grid size-11 place-items-center text-dark transition-colors hover:text-blue min-[1020px]:-mx-[10px] xl:hidden"
               aria-label={open ? "Menü schließen" : "Menü öffnen"}
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}
             >
-              <span
-                className={`absolute h-0.5 w-6 bg-dark transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[7px]"}`}
-              />
-              <span
-                className={`absolute h-0.5 w-6 bg-dark transition-opacity duration-300 ${open ? "opacity-0" : ""}`}
-              />
-              <span
-                className={`absolute h-0.5 w-6 bg-dark transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-[7px]"}`}
-              />
+              {/* client's pick (burger variant 9): two 24px lines 8px apart; on hover they slide apart (top ←, bottom →),
+                  open → they meet in the middle and turn into an X */}
+              <span className="relative block h-5 w-6">
+                <span
+                  className={`absolute top-[calc(50%-1px)] left-0 h-0.5 w-6 rounded-full bg-current transition-[translate,rotate,margin] duration-500 ${
+                    open ? "rotate-45" : "-translate-y-1 group-hover/burger:-ml-1"
+                  }`}
+                />
+                <span
+                  className={`absolute top-[calc(50%-1px)] left-0 h-0.5 w-6 rounded-full bg-current transition-[translate,rotate,margin] duration-500 ${
+                    open ? "-rotate-45" : "translate-y-1 group-hover/burger:ml-1"
+                  }`}
+                />
+              </span>
             </button>
           </div>
         </div>
