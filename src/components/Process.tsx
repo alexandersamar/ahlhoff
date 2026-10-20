@@ -125,7 +125,7 @@ function QuoteBox() {
       </div>
 
       <figure className="flex flex-col gap-[30px] bg-blue p-[30px] backdrop-blur-glass sm:flex-row" data-reveal="right" style={revealDelay(250)}>
-        <Image src="/images/process/icon-quote.svg" alt="" width={54} height={40} className="h-10 w-[54px] shrink-0 self-start lg:h-[calc(var(--s)*40px)] lg:w-[calc(var(--s)*54px)]" />
+        <Image src="/images/process/icon-quote.svg" alt="" width={54} height={40} className="h-10 w-[54px] shrink-0 self-start" />
         <div className="flex min-w-0 flex-1 flex-col gap-5">
           <blockquote className="text-[18px] leading-[28px] font-light text-white italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
             <p>
