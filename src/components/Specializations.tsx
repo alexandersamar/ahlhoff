@@ -265,30 +265,33 @@ export default function Specializations() {
   return (
     <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-[calc(var(--vs)*120px)]">
       <div className="container-site">
-        <div className="relative pb-10 md:px-10 md:pb-20 lg:px-20 xl:px-[100px] xl:pb-[100px]">
-          {/* Frame: blue 1px border starting at the title's midline, gap behind the title (Figma "border");
-              on the desktop steps the midline (half the h3-lg line-height) and the 780px title gap scale with --s */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[25px] bottom-0 hidden md:block lg:top-[calc(var(--text-h3-lg--line-height)/2)]">
+        <div className="relative pb-10 md:px-10 lg:px-20 lg:pb-20 xl:px-[100px] xl:pb-[100px]">
+          {/* Frame (Figma "border"): blue 1px sides + bottom from the title's midline (half the h3-lg line-height). The top
+              edge is drawn by the title itself (::before/::after) so it always reaches the text, 47px (scaled) short of it,
+              and is clipped at the frame edges by the heading row below (it spans the frame width: negative margins). */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[calc(var(--text-h3-lg--line-height)/2)] bottom-0 hidden md:block">
             <span className="absolute inset-y-0 left-0 w-px bg-blue" />
             <span className="absolute inset-y-0 right-0 w-px bg-blue" />
             <span className="absolute inset-x-0 bottom-0 h-px bg-blue" />
-            <span className="absolute top-0 left-0 h-px w-[calc(50%-390px)] bg-blue lg:w-[calc(50%-var(--s)*390px)]" />
-            <span className="absolute top-0 right-0 h-px w-[calc(50%-390px)] bg-blue lg:w-[calc(50%-var(--s)*390px)]" />
           </div>
 
-          <div className="mx-auto flex max-w-[780px] flex-col items-center gap-[10px] text-center">
-            <h2
-              id="spezialgebiete-title"
-              className="font-display text-h3-lg font-bold uppercase"
-              data-reveal
-            >
-              <span className="text-blue">Spezialgebiete</span> &amp; Gestaltungsberatung
-            </h2>
-            <p className="text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(100)}>
-              Sieben vertiefte Themenfelder unserer Gestaltungsberatung - für komplexe Strukturen,{" "}
-              <br className="hidden lg:inline" />
-              Nachfolgefragen und individuelle Lösungen jenseits der laufenden Betreuung.
-            </p>
+          <div className="overflow-x-clip md:-mx-10 md:px-10 lg:-mx-20 lg:px-20 xl:-mx-[100px] xl:px-[100px]">
+            <div className="mx-auto flex max-w-[780px] flex-col items-center gap-[10px] text-center">
+              <h2
+                id="spezialgebiete-title"
+                className="relative font-display text-h3-lg font-bold uppercase md:before:absolute md:before:top-1/2 md:before:right-full md:before:mr-[calc(var(--ts)*47px)] md:before:h-px md:before:w-screen md:before:bg-blue md:after:absolute md:after:top-1/2 md:after:left-full md:after:ml-[calc(var(--ts)*47px)] md:after:h-px md:after:w-screen md:after:bg-blue"
+              >
+                {/* reveal on the text only, so the frame's top edge stays put */}
+                <span className="inline-block" data-reveal>
+                  <span className="text-blue">Spezialgebiete</span> &amp; Gestaltungsberatung
+                </span>
+              </h2>
+              <p className="text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(100)}>
+                Sieben vertiefte Themenfelder unserer Gestaltungsberatung - für komplexe Strukturen,{" "}
+                <br className="hidden lg:inline" />
+                Nachfolgefragen und individuelle Lösungen jenseits der laufenden Betreuung.
+              </p>
+            </div>
           </div>
 
           <div
