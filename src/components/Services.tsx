@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Button from "@/components/Button";
-import CarouselNav from "@/components/CarouselNav";
 import SectionHeading from "@/components/SectionHeading";
+import ServicesCards from "@/components/ServicesCards";
+import { RiseMobile } from "@/components/SlideMotion";
 import { revealDelay } from "@/lib/reveal";
 
 type Service = {
@@ -77,13 +78,15 @@ const TILES: Tile[] = [
 /** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
 /* Below lg (660 step and phones) the card is identical everywhere: 40×30 padding, 20 gaps, 64 icon ring, 18/22 title;
    icon ring 64 up to 960, 80 from 1180. */
-function ServiceCard({ service }: { service: Service }) {
+function ServiceCard({ service, delay }: { service: Service; delay: number }) {
   return (
-    <article className="relative flex h-full flex-col items-center justify-center gap-5 bg-linear-to-b from-white to-white/60 px-[30px] py-10 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass xl:gap-6 xl:py-[60px] 2xl:gap-[30px]">
+    <article className="relative flex h-full flex-col items-center justify-center gap-5 bg-linear-to-b from-white to-white/60 px-[30px] py-10 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass xl:gap-6 xl:py-[60px] 2xl:gap-[30px]" data-reveal style={revealDelay(delay)}>
+      <RiseMobile i={0} className="shrink-0">
       <span className="grid size-16 shrink-0 place-items-center rounded-pill border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
         <Image src={service.icon} alt="" width={34} height={34} />
       </span>
-      <div className="flex flex-col gap-[10px] leading-[26px]">
+      </RiseMobile>
+      <RiseMobile i={1} className="flex flex-col gap-[10px] leading-[26px]">
         <h3 className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em] text-dark">{service.title}</h3>
         <p className="tracking-[-0.03em] text-dark/60">
           {service.text[0]}
@@ -92,10 +95,12 @@ function ServiceCard({ service }: { service: Service }) {
           <span className="hidden 2xl:inline">{"\u00a0"}</span> <br className="hidden 2xl:inline" />
           {service.text[1]}
         </p>
-      </div>
-      <Button href="#kontakt" size="sm">
-        Mehr erfahren<span className="sr-only">: {service.title}</span>
-      </Button>
+      </RiseMobile>
+      <RiseMobile i={2}>
+        <Button href="#kontakt" size="sm">
+          Mehr erfahren<span className="sr-only">: {service.title}</span>
+        </Button>
+      </RiseMobile>
     </article>
   );
 }
@@ -152,26 +157,14 @@ export default function Services() {
           }
         />
 
-        {/* Phones: a swipeable scroll-snap track (one card per view, edge to edge with the 20px gutter; vertical padding keeps
-            the card shadows unclipped) + CarouselNav. From md the 2 / 3 column grid. */}
-        <ul
-          id="leistungen-cards"
-          className="-mx-5 -my-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 py-5 [scrollbar-width:none] md:mx-0 md:my-0 md:grid md:snap-none md:grid-cols-2 md:gap-[10px] md:overflow-visible md:p-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
-        >
-          {TILES.map((tile, i) => (
-            <li
-              key={tile.kind === "service" ? tile.title : tile.src}
-              data-reveal={tile.kind === "photo" ? "fade" : "up"}
-              style={revealDelay((i % 3) * 100)}
-              // below lg the photo tiles are hidden — the six service cards fill 3 rows of 2 / 6 rows of 1
-              className={`w-full shrink-0 snap-start md:w-auto ${tile.kind === "photo" ? "max-lg:hidden" : ""}`}
-            >
-              {tile.kind === "service" ? <ServiceCard service={tile} /> : <PhotoTile photo={tile} />}
-            </li>
-          ))}
-        </ul>
-        {/* 20 below the cards (the column gap is 40) */}
-        <CarouselNav trackId="leistungen-cards" label="Leistung" className="-mt-5 md:hidden" />
+        <ServicesCards
+          tiles={TILES.map((tile, i) => ({
+            key: tile.kind === "service" ? tile.title : tile.src,
+            photo: tile.kind === "photo",
+            delay: (i % 3) * 100,
+            node: tile.kind === "service" ? <ServiceCard service={tile} delay={(i % 3) * 100} /> : <PhotoTile photo={tile} />,
+          }))}
+        />
       </div>
     </section>
   );

@@ -39,3 +39,28 @@ export function Rise({ i, className = "", children }: { i: number; className?: s
     </div>
   );
 }
+
+/*
+ * Phone-only variant (Leistungen cards: a slider below md, a grid from md). Same states and timings, every class
+ * behind `max-md:` — spelled out literally so Tailwind generates them.
+ */
+export const SLIDE_POS_MOBILE: Record<SlideState, string> = {
+  active: "max-md:visible max-md:translate-x-0 max-md:opacity-100",
+  leaving: "max-md:invisible max-md:translate-x-[calc(var(--dir)*-64px)] max-md:opacity-0",
+  waiting: "max-md:invisible max-md:translate-x-[calc(var(--dir)*64px)] max-md:opacity-0",
+};
+
+export const SLIDE_MOTION_MOBILE =
+  "group/slide max-md:col-start-1 max-md:row-start-1 max-md:transition-[opacity,translate,visibility] max-md:duration-[700ms,1000ms,1000ms] max-md:ease-out-soft motion-reduce:transition-none";
+
+/** Rise, but only below md (inert inside the desktop grid, where cards carry no slide state). */
+export function RiseMobile({ i, className = "", children }: { i: number; className?: string; children: ReactNode }) {
+  return (
+    <div
+      className={`max-md:translate-y-7 max-md:opacity-0 max-md:transition-[opacity,translate] max-md:duration-[600ms,900ms] max-md:ease-out-soft max-md:group-data-[state=active]/slide:translate-y-0 max-md:group-data-[state=active]/slide:opacity-100 max-md:group-data-[state=active]/slide:[transition-delay:calc(150ms+var(--i)*110ms)] motion-reduce:transition-none ${className}`}
+      style={{ "--i": i } as CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}

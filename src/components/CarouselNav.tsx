@@ -1,59 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
 import { revealDelay } from "@/lib/reveal";
 
 /**
- * Prev / dots / next controls for a CSS scroll-snap track (Leistungen cards on phones) — the same look as the
- * Spezialgebiete slider. The track keeps native swiping; the controls scroll it and follow its position.
- * Hidden items (display: none) are skipped.
+ * Prev / dots / next controls in the Spezialgebiete slider look, for a stateful slider (Leistungen cards on phones).
+ * `onGo(index, direction)` — the arrows wrap around and pass their direction.
  */
-export default function CarouselNav({ trackId, label, className = "" }: { trackId: string; label: string; className?: string }) {
-  const [count, setCount] = useState(0);
-  const [active, setActive] = useState(0);
-
-  const items = useCallback(() => {
-    const track = document.getElementById(trackId);
-    return track ? ([...track.children] as HTMLElement[]).filter((el) => el.offsetWidth > 0) : [];
-  }, [trackId]);
-
-  useEffect(() => {
-    const track = document.getElementById(trackId);
-    if (!track) return;
-    const sync = () => {
-      const list = items();
-      setCount(list.length);
-      if (!list.length) return;
-      const step = list.length > 1 ? list[1].offsetLeft - list[0].offsetLeft : track.clientWidth;
-      setActive(Math.min(list.length - 1, Math.max(0, Math.round(track.scrollLeft / step))));
-    };
-    sync();
-    track.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    return () => {
-      track.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-    };
-  }, [trackId, items]);
-
-  const go = (i: number) => {
-    const track = document.getElementById(trackId);
-    const list = items();
-    if (!track || !list.length) return;
-    const next = (i + list.length) % list.length;
-    track.scrollTo({ left: list[next].offsetLeft - list[0].offsetLeft, behavior: "smooth" });
-  };
-
-  if (count < 2) return null;
-
+export default function CarouselNav({
+  count,
+  active,
+  onGo,
+  label,
+  controlsId,
+  className = "",
+}: {
+  count: number;
+  active: number;
+  onGo: (index: number, dir?: 1 | -1) => void;
+  label: string;
+  controlsId: string;
+  className?: string;
+}) {
   const arrow = (dir: "prev" | "next") => (
     <span className="flex" data-reveal="fade" style={revealDelay(200)}>
       <button
         type="button"
-        onClick={() => go(active + (dir === "prev" ? -1 : 1))}
+        onClick={() => (dir === "prev" ? onGo(active - 1, -1) : onGo(active + 1, 1))}
         aria-label={dir === "prev" ? `Vorherige ${label}` : `Nächste ${label}`}
-        aria-controls={trackId}
+        aria-controls={controlsId}
         className="flex h-[44px] w-[64px] items-center justify-center rounded-pill bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover"
       >
         <Image src={`/images/specializations/arrow-${dir}.svg`} alt="" width={15.8107} height={14.3536} />
@@ -69,10 +44,10 @@ export default function CarouselNav({ trackId, label, className = "" }: { trackI
           <button
             key={i}
             type="button"
-            onClick={() => go(i)}
+            onClick={() => onGo(i)}
             aria-label={`${label} ${i + 1}`}
             aria-current={i === active ? "true" : undefined}
-            aria-controls={trackId}
+            aria-controls={controlsId}
             className="group py-3"
             data-reveal="pop"
             style={revealDelay(200)}

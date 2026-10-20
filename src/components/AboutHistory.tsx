@@ -57,6 +57,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
   const [dir, setDir] = useState<1 | -1>(1);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
   const id = useId();
   const panelId = `${id}-panel`;
   const last = items.length - 1;
@@ -154,6 +155,16 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
         data-reveal
         style={revealDelay(300)}
         aria-labelledby={`${id}-tab-${active}`}
+        // swipe left / right on the card = next / previous milestone (like the other sliders)
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 50) select(active + (dx < 0 ? 1 : -1));
+        }}
         className="flex flex-col gap-6 overflow-clip border border-blue-light-new/40 bg-blue-light-new/10 p-6 backdrop-blur-glass sm:flex-row sm:items-center sm:gap-10 md:p-10 lg:gap-[calc(var(--s)*40px)] lg:p-[calc(var(--s)*40px)]"
       >
         {/* All milestones stack in one grid cell (card keeps the tallest height — no jumping). The outgoing milestone
