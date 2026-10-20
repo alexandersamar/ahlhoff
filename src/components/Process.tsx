@@ -32,7 +32,7 @@ const STEPS: Step[] = [
 function StepMarker({ index }: { index: number }) {
   return (
     <div aria-hidden className="flex shrink-0 flex-col items-center self-stretch">
-      <span className="relative -mb-[10px] flex size-14 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-[26px] leading-none font-bold tracking-[-0.05em] text-blue backdrop-blur-glass sm:size-20 sm:text-step-number lg:-mb-[calc(var(--s)*10px)] lg:size-[calc(var(--s)*80px)] md:text-[max(26px,round(calc(var(--ts)*34px),1px))] md:leading-[max(32px,round(calc(var(--ts)*40px),2px))]" data-reveal="left" style={revealDelay(index * 80)}>
+      <span className="relative -mb-[10px] flex size-20 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-step-number font-bold text-blue backdrop-blur-glass lg:max-xl:size-16 lg:max-xl:text-[28px] lg:max-xl:leading-8" data-reveal="left" style={revealDelay(index * 80)}>
         {String(index + 1).padStart(2, "0")}
       </span>
       <span className="flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
@@ -58,16 +58,16 @@ function Steps() {
     <div className="flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)]">
       <ol className="flex flex-col gap-[10px]">
         {STEPS.map((step, i) => (
-          <li key={step.title} className="flex gap-3 sm:gap-5 lg:gap-[calc(var(--s)*20px)]">
+          <li key={step.title} className="flex gap-5">
             {/* reveal sits on the bubble, the connector and the blurred card themselves: a fading ancestor would be a backdrop root and
                 the card's blur would only switch on after the animation */}
             <StepMarker index={i} />
             {/* Figma: 1px INSIDE stroke blue 60% → 20% (border-image, no radius) over a white → white 60% fill; both to bottom over the item height (fill spans the stroke area → bg-origin-border); background blur 30 */}
-            <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px] border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[19px] py-[19px] shadow-3 backdrop-blur-glass sm:px-[29px] lg:px-[calc(var(--s)*30px-1px)] lg:py-[calc(var(--s)*20px-1px)]"
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px] border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[29px] py-[19px] shadow-3 backdrop-blur-glass lg:max-2xl:px-[23px]"
               data-reveal="left"
               style={revealDelay(i * 80 + 60)}
             >
-              <h3 className="text-h5 font-extrabold md:text-[max(18px,round(calc(var(--ts)*20px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">{step.title}</h3>
+              <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{step.title}</h3>
               <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{step.text}</p>
             </div>
           </li>
