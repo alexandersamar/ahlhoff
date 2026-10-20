@@ -163,7 +163,7 @@ export default function Process() {
         />
 
         {/* desktop steps (lg+): two columns, an evenly scaled copy of the 1420 layout (sizes × --s, see globals.css) */}
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-[calc(var(--s)*60px)]">
+        <div className="grid gap-10 lg:grid-cols-2 xl:gap-[60px]">
           <Steps />
           <QuoteBox />
         </div>
