@@ -77,7 +77,8 @@ Type scale (size / line-height / tracking baked in):
 `text-body` 16/20 · `text-label` 14/20 +0.05em · `text-caption` 10/12 −0.04em
 
 Other: `container-site` — stepped width like alexandersamar.com: 1420 (≥1500) → 1180 (≥1260) → 960 (≥1020) → 660 (≥720) →
-full width − 40px; `--site-w` holds the current width, `--s` = `--site-w`/1420. `h-header` (110px),
+full width − 40px; `--site-w` holds the current width, `--s` = `--site-w`/1420. Breakpoints for the steps: `w660:` (720), `w960:` (1020),
+`w1180:` (1260), `w1420:` (1500) — prefer them over `min-[1020px]:`, which sorts before `md:`/`lg:` and loses to them. `h-header` (110px),
 `rounded-pill` (60px), `backdrop-blur-glass` (Figma "blur 30"), `shadow-button-inset`, `shadow-3`, `ease-out-soft`.
 
 When Figma introduces a new color/size, add it to `@theme` first, then use it.
