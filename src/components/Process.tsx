@@ -56,7 +56,7 @@ function StepMarker({ index }: { index: number }) {
 
 function Steps() {
   return (
-    <div className="flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)]">
+    <div className="flex flex-col gap-5 md:gap-[30px] xl:gap-10">
       <ol className="flex flex-col gap-[10px]">
         {STEPS.map((step, i) => (
           <li key={step.title} className="flex gap-5">
