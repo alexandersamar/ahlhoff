@@ -135,7 +135,7 @@ function QuoteBox() {
           </blockquote>
           <div aria-hidden className="h-px w-full bg-white/10" />
           <figcaption className="flex flex-col gap-1">
-            <span className="text-[18px] leading-[26px] font-bold tracking-[-0.05em] text-white 2xl:text-[20px]">Karsten Ahlhoff</span>
+            <span className="text-[18px] leading-[26px] font-bold text-white 2xl:text-[20px]">Karsten Ahlhoff</span>
             <span className="text-[13px] leading-[18px] text-white/60">Geschäftsführer &amp; Steuerberater</span>
           </figcaption>
         </div>
