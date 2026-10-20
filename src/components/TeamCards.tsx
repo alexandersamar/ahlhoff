@@ -3,7 +3,7 @@
 import { useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import CarouselNav from "@/components/CarouselNav";
 import { revealDelay } from "@/lib/reveal";
-import { SLIDE_MOTION_MOBILE, SLIDE_POS_MOBILE, slideState } from "@/components/SlideMotion";
+import { SLIDE_MOTION_BELOW_LG, SLIDE_POS_BELOW_LG, slideState } from "@/components/SlideMotion";
 
 const LG = "(min-width: 1024px)";
 const XL = "(min-width: 1280px)";
@@ -16,9 +16,9 @@ const subscribe = (cb: () => void) => {
 const getPerView = () => (matchMedia(XL).matches ? 3 : matchMedia(LG).matches ? 2 : 1);
 
 /**
- * Team cards. From xl: a row of 3. 660 / 960: a strip slider (700ms, ease-out-soft) — 2 cards per view on lg, 1 on md.
- * Phones: the Leistungen motion — cards stacked in one cell, the active one drives in from the side of travel and its
- * parts rise in (RiseMobile in MemberCard). Controls below (CarouselNav) + swipe.
+ * Team cards. From xl: a row of 3. 960: a strip slider (700ms, ease-out-soft), 2 cards per view.
+ * 660 and phones (1 per view): the Leistungen motion — cards stacked in one cell, the active one drives in from the side
+ * of travel and its parts rise in (RiseBelowLg in MemberCard). Controls below (CarouselNav) + swipe.
  */
 export default function TeamCards({ cards }: { cards: { key: string; node: ReactNode }[] }) {
   const perView = useSyncExternalStore(subscribe, getPerView, () => 1);
@@ -55,7 +55,7 @@ export default function TeamCards({ cards }: { cards: { key: string; node: React
         <ul
           id="team-cards"
           aria-roledescription="Karussell"
-          className="flex gap-[10px] transition-[translate] duration-700 ease-out-soft max-md:grid motion-reduce:transition-none md:max-xl:translate-x-(--x) xl:grid xl:grid-cols-3"
+          className="flex gap-[10px] transition-[translate] duration-700 ease-out-soft max-lg:grid motion-reduce:transition-none lg:max-xl:translate-x-(--x) xl:grid xl:grid-cols-3"
           // one step = a card + the 10px gap = (track width + 10px) / cards per view
           style={{ "--x": `calc(${-active} * (100% + 10px) / ${perView})`, "--dir": dir } as CSSProperties}
         >
@@ -67,8 +67,8 @@ export default function TeamCards({ cards }: { cards: { key: string; node: React
                 key={card.key}
                 data-state={state}
                 className={`w-full shrink-0 transition-[opacity,visibility] duration-500 ease-out-soft lg:w-[calc(50%-5px)] xl:w-full ${
-                  out ? "md:max-xl:invisible md:max-xl:opacity-0" : ""
-                } ${SLIDE_MOTION_MOBILE} ${SLIDE_POS_MOBILE[state]}`}
+                  out ? "lg:max-xl:invisible lg:max-xl:opacity-0" : ""
+                } ${SLIDE_MOTION_BELOW_LG} ${SLIDE_POS_BELOW_LG[state]}`}
                 aria-hidden={out ? true : undefined}
               >
                 {/* reveal on an inner wrapper: the li's own opacity drives the slider fade */}

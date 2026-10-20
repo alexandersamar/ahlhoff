@@ -64,3 +64,24 @@ export function RiseMobile({ i, className = "", children }: { i: number; classNa
     </div>
   );
 }
+
+/* Below-lg variant (Team: one card per view on 660 and phones, a strip from lg). */
+export const SLIDE_POS_BELOW_LG: Record<SlideState, string> = {
+  active: "max-lg:visible max-lg:translate-x-0 max-lg:opacity-100",
+  leaving: "max-lg:invisible max-lg:translate-x-[calc(var(--dir)*-64px)] max-lg:opacity-0",
+  waiting: "max-lg:invisible max-lg:translate-x-[calc(var(--dir)*64px)] max-lg:opacity-0",
+};
+
+export const SLIDE_MOTION_BELOW_LG =
+  "group/slide max-lg:col-start-1 max-lg:row-start-1 max-lg:transition-[opacity,translate,visibility] max-lg:duration-[700ms,1000ms,1000ms] max-lg:ease-out-soft motion-reduce:transition-none";
+
+export function RiseBelowLg({ i, className = "", children }: { i: number; className?: string; children: ReactNode }) {
+  return (
+    <div
+      className={`max-lg:translate-y-7 max-lg:opacity-0 max-lg:transition-[opacity,translate] max-lg:duration-[600ms,900ms] max-lg:ease-out-soft max-lg:group-data-[state=active]/slide:translate-y-0 max-lg:group-data-[state=active]/slide:opacity-100 max-lg:group-data-[state=active]/slide:[transition-delay:calc(150ms+var(--i)*110ms)] motion-reduce:transition-none ${className}`}
+      style={{ "--i": i } as CSSProperties}
+    >
+      {children}
+    </div>
+  );
+}
