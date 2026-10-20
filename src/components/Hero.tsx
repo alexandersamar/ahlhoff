@@ -154,7 +154,7 @@ export default function Hero() {
                 Proaktive Steuerberatung, <br />
                 die <span className="text-blue">mitdenkt</span>
               </h1>
-              <p className="text-lead" data-reveal style={revealDelay(200)}>
+              <p className="text-lead lg:max-xl:text-[16px] lg:max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
                 Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung
                 und strategischen Entscheidungen - deutschlandweit.
               </p>
