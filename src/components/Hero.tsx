@@ -64,7 +64,7 @@ function Portrait() {
       </div>
       {/* team cut-out */}
       <div className="absolute top-0 left-[5.556%] h-full w-[88.889%] overflow-hidden">
-        <div className="absolute top-[-17.78%] left-[-43.65%] h-[143.29%] w-[176.79%] lg:top-[calc(var(--s)*-174.25px)] lg:h-[calc(var(--s)*1404.24px)]">
+        <div className="absolute top-[-17.78%] left-[-43.65%] h-[143.29%] w-[176.79%] lg:top-[calc(var(--hp)*-0.24201)] lg:h-[calc(var(--hp)*1.95033)]">
           <Image
             src="/images/hero/team.png"
             alt="Das Team der Dr. Ahlhoff GmbH"
@@ -117,7 +117,7 @@ function DesktopPhoto() {
       className="hidden w-[calc(var(--s)*720px)] justify-self-end lg:col-start-1 lg:row-start-1 lg:block"
       style={{ clipPath: "inset(calc(var(--s) * 20px))" }}
     >
-      <div className="absolute top-[calc(190px-var(--s)*80px)] right-0 aspect-[720/980] w-[calc(var(--s)*720px)] 2xl:top-[130px]" data-reveal="fade" style={revealDelay(200)}>
+      <div className="absolute top-[calc(190px-var(--hp)/9)] right-[calc((var(--s)*720px-var(--hp))/2)] aspect-[720/980] w-(--hp) 2xl:top-[130px]" data-reveal="fade" style={revealDelay(200)}>
         <div className="absolute top-[-17.78%] left-[-33.25%] h-[143.29%] w-[157.15%]">
           <Image src="/images/hero/office.jpg" alt="" fill priority sizes="1150px" />
         </div>
@@ -133,7 +133,7 @@ export default function Hero() {
 
       <div className="container-site relative">
         {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
-        <div className="relative flex flex-col pt-[140px] pb-12 md:pt-[170px] lg:grid lg:grid-rows-[auto_auto] lg:pt-[190px] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
+        <div className="relative flex flex-col pt-[140px] pb-12 md:pt-[170px] lg:grid lg:grid-rows-[auto_auto] lg:pt-[190px] lg:[--hp:calc(var(--s)*720px)] lg:max-xl:[--hp:calc(var(--s)*792px)] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
           {/* Text */}
           {/* text column: Figma 600px, but never wider than half the container → 600 / 590 / 480 */}
           <div className="relative z-10 flex flex-col gap-10 lg:col-start-1 lg:row-start-1 lg:max-w-[min(600px,calc(var(--site-w)/2))] lg:max-xl:max-w-[calc(var(--site-w)-var(--s)*720px-40px)] xl:max-2xl:max-w-[calc(var(--site-w)-var(--s)*720px-60px)] lg:gap-[calc(var(--s)*40px)]">
@@ -175,8 +175,9 @@ export default function Hero() {
           <DesktopPhoto />
           <DesktopFrame />
 
-          {/* Portrait — absolute on desktop: starts 80px (scaled) above the text/frame top and runs to the section bottom */}
-          <div className="relative mx-auto mt-12 w-full max-w-[520px] lg:absolute lg:top-[calc(190px-var(--s)*80px)] lg:right-0 lg:bottom-0 lg:mt-0 lg:w-[calc(var(--s)*720px)] lg:max-w-none 2xl:top-[130px]">
+          {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
+              centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
+          <div className="relative mx-auto mt-12 w-full max-w-[520px] lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
             <Portrait />
           </div>
 
