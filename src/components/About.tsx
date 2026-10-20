@@ -168,7 +168,7 @@ export default function About() {
                   data-reveal
                   style={revealDelay(300 + i * 100)}
                 >
-                  <span className="text-h4 leading-[26px] font-extrabold text-blue-light-new lg:text-[length:max(17px,round(calc(var(--s)*24px),1px))] lg:leading-[max(22px,round(calc(var(--s)*26px),2px))]">{fact.title}</span>
+                  <span className="text-h4 leading-[26px] font-extrabold text-blue-light-new md:text-[length:max(17px,round(calc(var(--ts)*24px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">{fact.title}</span>
                   <span className="leading-[26px] tracking-[-0.03em] text-white/60">{fact.text}</span>
                 </li>
               ))}

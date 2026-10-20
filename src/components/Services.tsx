@@ -81,7 +81,7 @@ function ServiceCard({ service }: { service: Service }) {
         <Image src={service.icon} alt="" width={34} height={34} />
       </span>
       <div className="flex flex-col gap-[10px] leading-[26px]">
-        <h3 className="text-h4 leading-[26px] font-extrabold text-dark lg:text-[max(18px,round(calc(var(--s)*24px),1px))] lg:leading-[max(22px,round(calc(var(--s)*26px),2px))]">{service.title}</h3>
+        <h3 className="text-h4 leading-[26px] font-extrabold text-dark md:text-[max(18px,round(calc(var(--ts)*24px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">{service.title}</h3>
         <p className="tracking-[-0.03em] text-dark/60">
           {service.text[0]}
           {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual

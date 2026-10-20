@@ -194,7 +194,7 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
       </Rise>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-5">
         <Rise i={1} className="flex flex-col gap-[10px]">
-          <h3 className="text-[20px] leading-[26px] font-extrabold tracking-[-0.05em] sm:text-question sm:leading-[30px] lg:text-[max(18px,round(calc(var(--s)*22px),1px))] lg:leading-[max(24px,round(calc(var(--s)*30px),2px))]">
+          <h3 className="text-[20px] leading-[26px] font-extrabold tracking-[-0.05em] sm:text-question sm:leading-[30px] md:text-[max(18px,round(calc(var(--ts)*22px),1px))] md:leading-[max(24px,round(calc(var(--ts)*30px),2px))]">
             <Lines text={item.title} />
           </h3>
           <p className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.text}</p>

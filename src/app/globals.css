@@ -31,13 +31,13 @@
   /* ---------- Type scale (size / line-height / tracking) ---------- */
   /* hero H1, Barlow Condensed Bold, uppercase. Figma: 100px / 90px @1920; large headings scale with --s (stepped container) */
   /* scaled sizes: font rounded to 1px, line-height to an even px value (round(…, 2px)) */
-  --text-display: max(44px, round(calc(var(--s) * 100px), 1px)); /* 100 @1420 container, scales with the steps (--s) */
-  --text-display--line-height: max(40px, round(calc(var(--s) * 90px), 2px));
+  --text-display: max(44px, round(calc(var(--ts) * 100px), 1px)); /* 100 @1420 container, scales with the steps (--s) */
+  --text-display--line-height: max(40px, round(calc(var(--ts) * 90px), 2px));
   --text-display--letter-spacing: -0.05em; /* -5px @ 100px */
 
   /* section H2, Barlow Condensed Bold, uppercase. Figma: 70px / 70px @1920, fluid below */
-  --text-h2: max(40px, round(calc(var(--s) * 70px), 1px));
-  --text-h2--line-height: max(40px, round(calc(var(--s) * 70px), 2px));
+  --text-h2: max(40px, round(calc(var(--ts) * 70px), 1px));
+  --text-h2--line-height: max(40px, round(calc(var(--ts) * 70px), 2px));
   --text-h2--letter-spacing: -0.05em; /* -3.5px @ 70px */
 
   --text-h4: 24px; /* info-bar titles, Hanken Light */
@@ -80,18 +80,18 @@
   --text-question--letter-spacing: -0.05em; /* -1.1px @ 22px */
 
   /* sub-section titles in Barlow, e.g. "Zahlen, die für sich sprechen". Figma: 50/50 @1920, fluid below */
-  --text-h3-lg: max(32px, round(calc(var(--s) * 50px), 1px));
-  --text-h3-lg--line-height: max(32px, round(calc(var(--s) * 50px), 2px));
+  --text-h3-lg: max(32px, round(calc(var(--ts) * 50px), 1px));
+  --text-h3-lg--line-height: max(32px, round(calc(var(--ts) * 50px), 2px));
   --text-h3-lg--letter-spacing: -0.05em; /* -2.5px @ 50px */
 
   /* big figures (stats, timeline years), Hanken Bold. Figma: 50/50 @1920, fluid below */
-  --text-stat: max(36px, round(calc(var(--s) * 50px), 1px));
-  --text-stat--line-height: max(36px, round(calc(var(--s) * 50px), 2px));
+  --text-stat: max(36px, round(calc(var(--ts) * 50px), 1px));
+  --text-stat--line-height: max(36px, round(calc(var(--ts) * 50px), 2px));
   --text-stat--letter-spacing: -0.05em;
 
   /* timeline milestone title, Barlow, uppercase. Figma: 40/40 */
-  --text-milestone: max(28px, round(calc(var(--s) * 40px), 1px));
-  --text-milestone--line-height: max(28px, round(calc(var(--s) * 40px), 2px));
+  --text-milestone: max(28px, round(calc(var(--ts) * 40px), 1px));
+  --text-milestone--line-height: max(28px, round(calc(var(--ts) * 40px), 2px));
   --text-milestone--letter-spacing: -0.05em; /* -2px @ 40px */
 
   /* fixed (scrolled) header 9403:9225: compact logo wordmark + tagline */
@@ -256,6 +256,8 @@
 :root {
   --site-w: 1420px;
   --s: 1;
+  /* type scale: = --s, except on the 660 step where texts use the 960 sizes (client's call) */
+  --ts: var(--s);
 }
 @media (width < 1536px) {
   :root {
@@ -273,11 +275,13 @@
   :root {
     --site-w: 660px;
     --s: calc(660 / 1420);
+    --ts: calc(960 / 1420);
   }
 }
 @media (width < 768px) {
   :root {
     --site-w: 100vw;
+    --ts: var(--s);
   }
 }
 

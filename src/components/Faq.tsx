@@ -68,7 +68,7 @@ export default function Faq() {
               style={revealDelay(i * 80)}
             >
               <summary className="relative flex cursor-pointer list-none items-start gap-3 px-[19px] pt-[19px] pb-[29px] outline-none transition-[padding] duration-500 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-inset group-open:pb-[10px] md:gap-5 md:px-[29px] md:pt-[29px] md:pb-[39px] md:group-open:pb-[10px] lg:gap-[calc(var(--s)*20px)] lg:px-[calc(var(--s)*30px-1px)] lg:pt-[calc(var(--s)*30px-1px)] lg:pb-[calc(var(--s)*40px-1px)] lg:group-open:pb-[calc(var(--s)*10px)] [&::-webkit-details-marker]:hidden">
-                <span className="min-w-0 flex-1 text-lead font-extrabold tracking-[-0.05em] md:text-question lg:text-[max(18px,round(calc(var(--s)*22px),1px))] lg:leading-[max(22px,round(calc(var(--s)*26px),2px))] transition-colors group-open:text-blue hover:text-blue">
+                <span className="min-w-0 flex-1 text-lead font-extrabold tracking-[-0.05em] md:text-[max(18px,round(calc(var(--ts)*22px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))] transition-colors group-open:text-blue hover:text-blue">
                   <span className="text-blue">{i + 1}.</span> {item.question}
                 </span>
                 {/* -mb-[10px]: the 36px arrow overhangs the 26px title line, so the answer can sit 10px below the title */}

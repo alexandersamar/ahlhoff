@@ -49,7 +49,7 @@ export default function Contact() {
                 <a
                   href={item.href}
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="text-h5 font-bold transition-colors lg:text-[max(15px,round(calc(var(--s)*20px),1px))] lg:leading-[max(20px,round(calc(var(--s)*26px),2px))] hover:text-blue focus-visible:text-blue"
+                  className="text-h5 font-bold transition-colors md:text-[max(15px,round(calc(var(--ts)*20px),1px))] md:leading-[max(20px,round(calc(var(--ts)*26px),2px))] hover:text-blue focus-visible:text-blue"
                 >
                   {item.value}
                 </a>

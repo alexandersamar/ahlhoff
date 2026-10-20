@@ -134,7 +134,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
                     {item.year}
                   </span>
                   <span
-                    className={`text-body hyphens-auto lg:text-lead transition-colors ${
+                    className={`text-body hyphens-auto md:text-lead transition-colors ${
                       selected ? "text-white" : "text-white/40 group-hover:text-white/70"
                     }`}
                   >

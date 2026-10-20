@@ -32,7 +32,7 @@ const STEPS: Step[] = [
 function StepMarker({ index }: { index: number }) {
   return (
     <div aria-hidden className="flex shrink-0 flex-col items-center self-stretch">
-      <span className="relative -mb-[10px] flex size-14 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-[26px] leading-none font-bold tracking-[-0.05em] text-blue backdrop-blur-glass sm:size-20 sm:text-step-number lg:-mb-[calc(var(--s)*10px)] lg:size-[calc(var(--s)*80px)] lg:text-[max(26px,round(calc(var(--s)*34px),1px))] lg:leading-[max(32px,round(calc(var(--s)*40px),2px))]" data-reveal="left" style={revealDelay(index * 80)}>
+      <span className="relative -mb-[10px] flex size-14 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-[26px] leading-none font-bold tracking-[-0.05em] text-blue backdrop-blur-glass sm:size-20 sm:text-step-number lg:-mb-[calc(var(--s)*10px)] lg:size-[calc(var(--s)*80px)] md:text-[max(26px,round(calc(var(--ts)*34px),1px))] md:leading-[max(32px,round(calc(var(--ts)*40px),2px))]" data-reveal="left" style={revealDelay(index * 80)}>
         {String(index + 1).padStart(2, "0")}
       </span>
       <span className="flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
@@ -67,7 +67,7 @@ function Steps() {
               data-reveal="left"
               style={revealDelay(i * 80 + 60)}
             >
-              <h3 className="text-h5 font-extrabold lg:text-[max(18px,round(calc(var(--s)*20px),1px))] lg:leading-[max(22px,round(calc(var(--s)*26px),2px))]">{step.title}</h3>
+              <h3 className="text-h5 font-extrabold md:text-[max(18px,round(calc(var(--ts)*20px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">{step.title}</h3>
               <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{step.text}</p>
             </div>
           </li>
@@ -127,7 +127,7 @@ function QuoteBox() {
       <figure className="flex flex-col gap-5 bg-blue p-5 backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-[calc(var(--s)*30px)] lg:p-[calc(var(--s)*30px)]" data-reveal="right" style={revealDelay(250)}>
         <Image src="/images/process/icon-quote.svg" alt="" width={54} height={40} className="h-10 w-[54px] shrink-0 self-start lg:h-[calc(var(--s)*40px)] lg:w-[calc(var(--s)*54px)]" />
         <div className="flex min-w-0 flex-1 flex-col gap-5 lg:gap-[calc(var(--s)*20px)]">
-          <blockquote className="text-lg/[28px] font-light text-white italic sm:text-quote lg:text-[max(18px,round(calc(var(--s)*22px),1px))] lg:leading-[max(28px,round(calc(var(--s)*34px),2px))]">
+          <blockquote className="text-lg/[28px] font-light text-white italic sm:text-quote md:text-[max(18px,round(calc(var(--ts)*22px),1px))] md:leading-[max(28px,round(calc(var(--ts)*34px),2px))]">
             <p>
               Unsere Mission war von Anfang an klar: Mandanten nicht nur rechtlich zu beraten, sondern als
               strategischer Partner an ihrer Seite zu stehen — persönlich, digital und zukunftsorientiert.
@@ -135,7 +135,7 @@ function QuoteBox() {
           </blockquote>
           <div aria-hidden className="h-px w-full bg-white/10" />
           <figcaption className="flex flex-col gap-1">
-            <span className="text-h5 font-extrabold text-white lg:text-[max(18px,round(calc(var(--s)*20px),1px))] lg:leading-[max(22px,round(calc(var(--s)*26px),2px))]">Karsten Ahlhoff</span>
+            <span className="text-h5 font-extrabold text-white md:text-[max(18px,round(calc(var(--ts)*20px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">Karsten Ahlhoff</span>
             <span className="text-xs leading-[20px] text-white/60">Geschäftsführer &amp; Steuerberater</span>
           </figcaption>
         </div>

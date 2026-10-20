@@ -78,7 +78,8 @@ Type scale (size / line-height / tracking baked in):
 
 Other: `container-site` — stepped width like alexandersamar.com, on Tailwind's default breakpoints: 1420 (≥1536, `2xl`) →
 1180 (≥1280, `xl`) → 960 (≥1024, `lg`) → 660 (≥768, `md`) → full width − 40px; `--site-w` holds the current width,
-`--s` = `--site-w`/1420. Layout switches use the same breakpoints, so content width and layout always change together
+`--s` = `--site-w`/1420. Text sizes scale with `--ts` (= `--s`, but the 960 value on the 660 step, so tablet texts
+match the 960 step); scaled text classes start at `md:` and use `var(--ts)`. Layout switches use the same breakpoints, so content width and layout always change together
 (no `min-[1500px]:`-style px variants — they also sort before named breakpoints and lose to them). `h-header` (110px),
 `rounded-pill` (60px), `backdrop-blur-glass` (Figma "blur 30"), `shadow-button-inset`, `shadow-3`, `ease-out-soft`.
 
