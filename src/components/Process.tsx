@@ -74,7 +74,7 @@ function Steps() {
         ))}
       </ol>
 
-      <div className="flex flex-col gap-[10px] sm:flex-row lg:max-[1499px]:flex-col">
+      <div className="flex flex-col gap-[10px] sm:flex-row lg:max-[1500px]:flex-col">
         <div className="flex sm:flex-1" data-reveal style={revealDelay(400)}>
           <Button href="#kontakt" className="flex-1 text-center">
             Jetzt Beratungsgespräch vereinbaren
