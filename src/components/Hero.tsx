@@ -134,7 +134,7 @@ export default function Hero() {
 
       <div className="container-site relative">
         {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
-        <div className="relative flex flex-col pt-[130px] pb-5 md:pt-[140px] md:pb-[60px] lg:grid lg:grid-rows-[auto_auto] lg:pt-[190px] lg:[--hp:calc(var(--s)*720px)] lg:max-xl:[--hp:calc(var(--s)*792px)] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
+        <div className="relative flex flex-col pt-[110px] pb-5 md:pt-[140px] md:pb-[60px] lg:grid lg:grid-rows-[auto_auto] lg:pt-[190px] lg:[--hp:calc(var(--s)*720px)] lg:max-xl:[--hp:calc(var(--s)*792px)] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
           {/* Text */}
           {/* text column: Figma 600px, but never wider than half the container → 600 / 590 / 480 */}
           <div className="relative z-10 flex flex-col gap-[30px] lg:col-start-1 lg:row-start-1 lg:max-w-[min(600px,calc(var(--site-w)/2))] lg:max-xl:max-w-[calc(var(--site-w)-var(--s)*720px-40px)] xl:max-2xl:max-w-[calc(var(--site-w)-var(--s)*720px-60px)] lg:gap-[calc(var(--s)*40px)]">
@@ -143,8 +143,13 @@ export default function Hero() {
                 className="flex items-center gap-2 self-start border max-lg:self-center max-lg:justify-center max-lg:text-center [border-image:linear-gradient(to_right,var(--color-blue),transparent)_1] px-[15px] py-[7px] text-label text-blue uppercase lg:whitespace-nowrap md:max-xl:text-[13px] lg:max-xl:tracking-[0.03em]"
                 data-reveal
               >
-                <Image src="/images/hero/circle.svg" alt="" width={6} height={6} className="shrink-0" />
-                Steuerberatungsgesellschaft · Berlin-Charlottenburg
+                <Image src="/images/hero/circle.svg" alt="" width={6} height={6} className="shrink-0 max-sm:hidden" />
+                {/* phones: two lines (no separator) so the chip keeps its content width instead of wrapping full-width */}
+                <span>
+                  Steuerberatungsgesellschaft<span className="max-sm:hidden"> · </span>
+                  <br className="sm:hidden" />
+                  Berlin-Charlottenburg
+                </span>
               </p>
               <h1
                 id="hero-title"
@@ -179,7 +184,7 @@ export default function Hero() {
 
           {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
               centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
-          <div className="relative mx-auto mt-12 w-full lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
+          <div className="relative mx-auto mt-10 w-full md:mt-12 lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
             <Portrait />
           </div>
 
