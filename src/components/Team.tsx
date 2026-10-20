@@ -87,7 +87,7 @@ function MemberCard({ member }: { member: Member }) {
       <div className="flex flex-1 flex-col gap-5 border-x border-b [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[19px] pt-6 pb-[23px] sm:px-[29px] sm:pt-[30px] sm:pb-[29px] lg:gap-[calc(var(--s)*20px)] lg:px-[calc(var(--s)*30px-1px)] lg:pt-[calc(var(--s)*30px)] lg:pb-[calc(var(--s)*30px-1px)]">
         <RiseBelowLg i={1} className="flex items-start gap-5 lg:gap-[calc(var(--s)*20px)]">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h3 className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em]">{member.name}</h3>
+            <h3 className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] 2xl:text-[24px] 2xl:leading-[26px]">{member.name}</h3>
             <p className="text-label leading-[22px] tracking-[-0.03em] text-dark/60">{member.role}</p>
           </div>
           <LinkedInButton member={member} />
