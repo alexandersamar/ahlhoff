@@ -26,7 +26,7 @@ const MEMBERS: Member[] = [
     text: (
       <>
         {/* Figma has a hard line break here */}
-        Begleitet die Kanzlei weiterhin beratend und <br className="hidden min-[1500px]:inline" />
+        Begleitet die Kanzlei weiterhin beratend und <br className="hidden 2xl:inline" />
         sichert die Kontinuität von über vier Jahrzehnten Kanzleierfahrung.
       </>
     ),

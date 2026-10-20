@@ -168,7 +168,7 @@ function Visual({ active, prev, dir }: { active: number; prev: number | null; di
 function Lines({ text }: { text: string }) {
   return text.split("\n").map((line, i) => (
     <Fragment key={i}>
-      {i > 0 && <br className="hidden min-[1500px]:inline" />}
+      {i > 0 && <br className="hidden 2xl:inline" />}
       {i > 0 && " "}
       {line}
     </Fragment>

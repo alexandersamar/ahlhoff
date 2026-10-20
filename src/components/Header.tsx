@@ -27,7 +27,7 @@ const ANIM = "transition-all duration-200 ease-[ease] motion-reduce:transition-n
 
 // Top state = Figma header 9403:6945 (logo 70 / mark 66 / gap 15 / 22px wordmark / 10px tagline);
 // scrolled = Figma "fixed header" 9403:9225 (logo 60 / mark 56 / gap 12 / 18px wordmark / 8px tagline).
-// Below 1020 (660 step and phones) the top state already has the scrolled height and logo: only the background changes.
+// Below 1024 (660 step and phones) the top state already has the scrolled height and logo: only the background changes.
 // Logo → home page. On the home page itself it reloads the page (fresh load at the top, no #hash, no visible scroll),
 // instead of Next's no-op client navigation to the same route.
 function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHome: boolean }) {
@@ -43,12 +43,12 @@ function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHom
         if (window.location.hash) window.location.assign(home);
         else window.location.reload();
       }}
-      className={`flex items-center ${ANIM} ${compact ? "gap-[12px]" : "gap-[12px] w960:gap-[15px]"}`}
+      className={`flex items-center ${ANIM} ${compact ? "gap-[12px]" : "gap-[12px] lg:gap-[15px]"}`}
       aria-label="Dr. Ahlhoff GmbH – Startseite"
     >
       <span
         className={`relative grid shrink-0 place-items-center overflow-clip border-2 border-white bg-blue ${ANIM} ${
-          compact ? "size-[48px] md:size-[60px]" : "size-[48px] md:size-[60px] w960:size-[70px]"
+          compact ? "size-[48px] md:size-[60px]" : "size-[48px] md:size-[60px] lg:size-[70px]"
         }`}
       >
         <Image
@@ -57,17 +57,17 @@ function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHom
           width={66}
           height={66}
           priority
-          className={`${ANIM} ${compact ? "size-[44px] md:size-[56px]" : "size-[44px] md:size-[56px] w960:size-[66px]"}`}
+          className={`${ANIM} ${compact ? "size-[44px] md:size-[56px]" : "size-[44px] md:size-[56px] lg:size-[66px]"}`}
         />
       </span>
       <span className="flex flex-col gap-[2px] whitespace-nowrap">
         <span
-          className={`font-extrabold uppercase ${ANIM} ${compact ? "text-logo-sm" : "text-logo-sm w960:text-logo"}`}
+          className={`font-extrabold uppercase ${ANIM} ${compact ? "text-logo-sm" : "text-logo-sm lg:text-logo"}`}
         >
           Dr. Ahlhoff GmbH
         </span>
         <span
-          className={`text-dark/60 ${ANIM} ${compact ? "text-caption-sm" : "text-caption-sm w960:text-caption"}`}
+          className={`text-dark/60 ${ANIM} ${compact ? "text-caption-sm" : "text-caption-sm lg:text-caption"}`}
         >
           Steuerberatungsgesellschaft Treuhandgesellschaft
         </span>
@@ -199,13 +199,13 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
 
       <div
         className={`relative container-site flex items-center ${ANIM} ${
-          scrolled ? "h-[70px] md:h-header-fixed" : "h-[70px] md:h-header-fixed w960:h-header"
+          scrolled ? "h-[70px] md:h-header-fixed" : "h-[70px] md:h-header-fixed lg:h-header"
         }`}
       >
         {/* Figma "content" (9403:6948 / 9403:9162): 1420×70 (fixed: ×60). Its own background blur is intentionally left out —
             only the full-width bar has a background (designer's decision). */}
         <div
-          className={`relative flex w-full items-center justify-between ${ANIM} ${scrolled ? "h-[60px]" : "h-[60px] w960:h-[70px]"}`}
+          className={`relative flex w-full items-center justify-between ${ANIM} ${scrolled ? "h-[60px]" : "h-[60px] lg:h-[70px]"}`}
         >
           <div className="relative" data-reveal="down">
             <Logo compact={scrolled} home={home} onHome={isActive("/")} />
@@ -218,7 +218,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
             data-reveal="down"
             style={{ ...revealDelay(100), willChange: "auto" }}
           >
-            <ul className="flex items-center gap-[30px] min-[1500px]:gap-10">
+            <ul className="flex items-center gap-[30px] 2xl:gap-10">
               {NAV.map((item) => {
                 if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} />;
                 const active = isActive(item.href);
@@ -239,7 +239,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
             </ul>
           </nav>
 
-          <div className="relative flex items-center gap-[30px] min-[1500px]:gap-10" data-reveal="down" style={revealDelay(200)}>
+          <div className="relative flex items-center gap-[30px] 2xl:gap-10" data-reveal="down" style={revealDelay(200)}>
             {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue */}
             <a
               href={PHONE.href}
@@ -285,7 +285,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
       <div
         id="mobile-menu"
         className={`fixed inset-x-0 bottom-0 bg-light/95 backdrop-blur-glass transition-[opacity,visibility,top] duration-300 motion-reduce:transition-none xl:hidden ${
-          scrolled ? "top-[70px] md:top-header-fixed" : "top-[70px] md:top-header-fixed w960:top-header"
+          scrolled ? "top-[70px] md:top-header-fixed" : "top-[70px] md:top-header-fixed lg:top-header"
         } ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <nav aria-label="Mobile Navigation" className="container-site flex h-full flex-col gap-6 overflow-y-auto py-6">

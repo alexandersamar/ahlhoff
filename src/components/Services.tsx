@@ -85,8 +85,8 @@ function ServiceCard({ service }: { service: Service }) {
         <p className="tracking-[-0.03em] text-dark/60">
           {service.text[0]}
           {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual
-              break only from 1500 (full-size cards); narrower cards wrap naturally (a forced break left orphan lines). */}
-          <span className="hidden min-[1500px]:inline">{"\u00a0"}</span> <br className="hidden min-[1500px]:inline" />
+              break only from 1536 (full-size cards); narrower cards wrap naturally (a forced break left orphan lines). */}
+          <span className="hidden 2xl:inline">{"\u00a0"}</span> <br className="hidden 2xl:inline" />
           {service.text[1]}
         </p>
       </div>

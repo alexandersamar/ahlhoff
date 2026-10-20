@@ -76,9 +76,10 @@ Type scale (size / line-height / tracking baked in):
 `text-display` (fluid → 100/90, −0.05em) · `text-h2` (fluid → 70/70, −0.05em) · `text-h4` 24/30 −0.05em · `text-logo` 22/22 · `text-lead` 18/26 ·
 `text-body` 16/20 · `text-label` 14/20 +0.05em · `text-caption` 10/12 −0.04em
 
-Other: `container-site` — stepped width like alexandersamar.com: 1420 (≥1500) → 1180 (≥1260) → 960 (≥1020) → 660 (≥720) →
-full width − 40px; `--site-w` holds the current width, `--s` = `--site-w`/1420. Breakpoints for the steps: `w660:` (720), `w960:` (1020),
-`w1180:` (1260), `w1420:` (1500) — prefer them over `min-[1020px]:`, which sorts before `md:`/`lg:` and loses to them. `h-header` (110px),
+Other: `container-site` — stepped width like alexandersamar.com, on Tailwind's default breakpoints: 1420 (≥1536, `2xl`) →
+1180 (≥1280, `xl`) → 960 (≥1024, `lg`) → 660 (≥768, `md`) → full width − 40px; `--site-w` holds the current width,
+`--s` = `--site-w`/1420. Layout switches use the same breakpoints, so content width and layout always change together
+(no `min-[1500px]:`-style px variants — they also sort before named breakpoints and lose to them). `h-header` (110px),
 `rounded-pill` (60px), `backdrop-blur-glass` (Figma "blur 30"), `shadow-button-inset`, `shadow-3`, `ease-out-soft`.
 
 When Figma introduces a new color/size, add it to `@theme` first, then use it.
@@ -121,7 +122,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   "Startseite" on the locale home; `#section` anchors are never active; future pages match by path prefix.
 - Header is always `position: fixed`; at `scrollY > 0` it switches to the compact "fixed header" state (110 → 80px,
   `bg-light/80` + blur, 0.2s transition), like alexandersamar.com. Leistungen submenu: `HeaderSubmenu.tsx`.
-  Header gaps (nav items, phone · languages · burger): 40 from 1500, 30 below (to the burger's LINES — the 44px
+  Header gaps (nav items, phone · languages · burger): 40 from 1536 (2xl), 30 below (to the burger's LINES — the 44px
   button has `-mx-[10px]`, so its lines also sit on the container edge). Burger (client's pick, variant 9): two 24px lines, hover slides them apart, open → X.
 - Form dropdowns: `FormSelect.tsx` (custom accessible combobox/listbox, value via hidden input). Focused fields:
   white/10 fill + white/40 border (Figma "form - step 2" e-mail field).

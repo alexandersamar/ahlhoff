@@ -123,14 +123,6 @@
     -6px 2px 15px 0 rgb(18 41 76 / 0.02), -26px 7px 27px 0 rgb(18 41 76 / 0.02),
     -58px 15px 36px 0 rgb(18 41 76 / 0.01);
 
-  /* ---------- Container steps as breakpoints ----------
-     `w960:` = from the width where the 960 container starts (1020px), etc. In rem like the default breakpoints, so
-     Tailwind orders them correctly against sm/md/lg/xl (px arbitrary `min-[…]` variants sort before named ones). */
-  --breakpoint-w660: 45rem; /* 720px */
-  --breakpoint-w960: 63.75rem; /* 1020px */
-  --breakpoint-w1180: 78.75rem; /* 1260px */
-  --breakpoint-w1420: 93.75rem; /* 1500px */
-
   /* ---------- Motion ---------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --animate-hero-zoom: hero-zoom 2.2s var(--ease-out-soft) both; /* hero background settles on load */
@@ -256,7 +248,8 @@
 
 /*
  * Site container — stepped widths like alexandersamar.com (not fluid):
- *   ≥1500px → 1420 (Figma)  ·  1260–1499 → 1180  ·  1020–1259 → 960  ·  720–1019 → 660  ·  <720 → full width − 2×20px
+ *   ≥1536 (2xl) → 1420 (Figma)  ·  1280–1535 (xl) → 1180  ·  1024–1279 (lg) → 960  ·  768–1023 (md) → 660  ·
+ *   <768 → full width − 2×20px. The steps sit on Tailwind's default breakpoints, so layouts switch together with them.
  * `--s` = container / 1420: desktop layouts multiply large sizes by it (calc(var(--s) * 100px)), so a section at 1180
  * or 960 is an evenly scaled copy of the 1920 design. Small text keeps its size for readability.
  */
@@ -264,22 +257,27 @@
   --site-w: 1420px;
   --s: 1;
 }
-@media (width < 1500px) {
+@media (width < 1536px) {
   :root {
     --site-w: 1180px;
     --s: calc(1180 / 1420);
   }
 }
-@media (width < 1260px) {
+@media (width < 1280px) {
   :root {
     --site-w: 960px;
     --s: calc(960 / 1420);
   }
 }
-@media (width < 1020px) {
+@media (width < 1024px) {
   :root {
     --site-w: 660px;
     --s: calc(660 / 1420);
+  }
+}
+@media (width < 768px) {
+  :root {
+    --site-w: 100vw;
   }
 }
 

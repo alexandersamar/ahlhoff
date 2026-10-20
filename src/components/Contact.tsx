@@ -4,11 +4,11 @@ import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
 // width: Figma item width on the 1420 container, so justify-between lands on the exact Figma x positions
-// (below 1500 the items keep their natural width — the values scale with --s)
+// (below 1536 the items keep their natural width — the values scale with --s)
 const INFO = [
-  { label: "Telefon:", value: "(030) 306985-0", href: "tel:+49303069850", width: "min-[1500px]:w-[122px]" },
-  { label: "Email:", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", width: "min-[1500px]:w-[142px]" },
-  { label: "Adresse:", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, external: true, width: "min-[1500px]:w-[239px]" },
+  { label: "Telefon:", value: "(030) 306985-0", href: "tel:+49303069850", width: "2xl:w-[122px]" },
+  { label: "Email:", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", width: "2xl:w-[142px]" },
+  { label: "Adresse:", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, external: true, width: "2xl:w-[239px]" },
 ];
 
 /** Contact section (Figma "contacts" 9403:6413): title, contact details, map + 2-step callback form. */
