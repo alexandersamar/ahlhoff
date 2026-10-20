@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 
 const DURATION = 700;
+// the section starts this far under the header's bottom edge (its top padding is mostly empty)
+const OFFSET = 10;
 // jQuery "swing", as on alexandersamar.com
 const swing = (p: number) => 0.5 - Math.cos(p * Math.PI) / 2;
 
@@ -32,7 +34,7 @@ export default function AnchorScroll() {
       const header = document.querySelector("header");
       const destination = () =>
         Math.min(
-          target.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height ?? 0),
+          target.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height ?? 0) + OFFSET,
           document.documentElement.scrollHeight - innerHeight,
         );
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
