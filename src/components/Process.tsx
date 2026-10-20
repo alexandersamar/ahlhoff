@@ -127,7 +127,7 @@ function QuoteBox() {
       <figure className="flex flex-col gap-5 bg-blue p-5 backdrop-blur-glass sm:flex-row sm:gap-[30px] sm:p-[30px] lg:gap-[calc(var(--s)*30px)] lg:p-[calc(var(--s)*30px)]" data-reveal="right" style={revealDelay(250)}>
         <Image src="/images/process/icon-quote.svg" alt="" width={54} height={40} className="h-10 w-[54px] shrink-0 self-start lg:h-[calc(var(--s)*40px)] lg:w-[calc(var(--s)*54px)]" />
         <div className="flex min-w-0 flex-1 flex-col gap-5 lg:gap-[calc(var(--s)*20px)]">
-          <blockquote className="text-lg/[28px] font-light text-white italic sm:text-quote md:text-[max(18px,round(calc(var(--ts)*22px),1px))] md:leading-[max(28px,round(calc(var(--ts)*34px),2px))]">
+          <blockquote className="text-[18px] leading-[28px] font-light text-white italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
             <p>
               Unsere Mission war von Anfang an klar: Mandanten nicht nur rechtlich zu beraten, sondern als
               strategischer Partner an ihrer Seite zu stehen — persönlich, digital und zukunftsorientiert.
@@ -135,8 +135,8 @@ function QuoteBox() {
           </blockquote>
           <div aria-hidden className="h-px w-full bg-white/10" />
           <figcaption className="flex flex-col gap-1">
-            <span className="text-h5 font-extrabold text-white md:text-[max(18px,round(calc(var(--ts)*20px),1px))] md:leading-[max(22px,round(calc(var(--ts)*26px),2px))]">Karsten Ahlhoff</span>
-            <span className="text-xs leading-[20px] text-white/60">Geschäftsführer &amp; Steuerberater</span>
+            <span className="text-[18px] leading-[26px] font-bold tracking-[-0.05em] text-white 2xl:text-[20px]">Karsten Ahlhoff</span>
+            <span className="text-[13px] leading-[18px] text-white/60">Geschäftsführer &amp; Steuerberater</span>
           </figcaption>
         </div>
       </figure>
