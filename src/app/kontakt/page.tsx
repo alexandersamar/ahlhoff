@@ -21,8 +21,6 @@ export default function KontaktPage() {
     <PageShell>
       <PageHeader
         eyebrow="Kontakt"
-        // phones: intro → contact cards 30
-        className="max-md:pb-[30px]"
         title={
           <>
             Kostenloses <span className="text-blue">Erstgespräch</span> sichern
