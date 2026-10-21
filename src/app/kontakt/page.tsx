@@ -29,7 +29,13 @@ export default function KontaktPage() {
           </>
         }
         // the three ways right below (phone, e-mail, form) + the promise; the Erstgespräch itself is in the quote
-        intro="Rufen Sie uns an, schreiben Sie uns oder fordern Sie einen Rückruf an — wir melden uns innerhalb von 24 Stunden."
+        intro={
+          <>
+            Rufen Sie uns an, schreiben Sie uns oder fordern Sie einen Rückruf an.
+            <br />
+            <strong className="font-bold text-dark">Wir melden uns innerhalb von 24 Stunden.</strong>
+          </>
+        }
       >
         {/* rating 20 below the intro (gap 10 + 10) */}
         <RatingRow className="mt-[10px]" />
