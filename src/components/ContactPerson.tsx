@@ -55,8 +55,9 @@ export function ContactPersonQuote() {
         <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-5">
-        {/* dash inline with the text, so it stays in front of the first line when the label wraps (phones) */}
-        <p className="text-label font-bold text-blue uppercase">
+        {/* dash inline with the text, so it stays in front of the first line when the label wraps (phones);
+            label → quote 10 (the rest of the card keeps 20) */}
+        <p className="-mb-[10px] text-label font-bold text-blue uppercase">
           <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
           Ihr persönlicher Ansprechpartner
         </p>
