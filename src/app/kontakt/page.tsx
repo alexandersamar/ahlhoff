@@ -47,7 +47,8 @@ export default function KontaktPage() {
               tone="white"
               className="h-full"
             />
-            <div className="min-w-0" data-reveal style={revealDelay(200)}>
+            {/* stacked (660 and phones): form first, then the quote */}
+            <div className="min-w-0 max-lg:order-first" data-reveal style={revealDelay(200)}>
               <ContactForm />
             </div>
           </div>
