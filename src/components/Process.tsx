@@ -29,28 +29,30 @@ const STEPS: Step[] = [
   },
 ];
 
-/** Number bubble + connector arrow that stretches to the height of the step card. */
-function StepMarker({ index }: { index: number }) {
+/** Number bubble + connector arrow that stretches to the height of the step card (`arrow={false}`: bubble only). */
+function StepMarker({ index, arrow = true }: { index: number; arrow?: boolean }) {
   return (
     <div aria-hidden className="flex shrink-0 flex-col items-center self-stretch">
       <span className="relative -mb-[10px] flex size-20 items-center justify-center rounded-full border border-blue/40 bg-linear-to-b from-white/10 to-white/[0.03] bg-origin-border text-step-number font-bold text-blue backdrop-blur-glass max-md:size-16 max-md:text-[28px] max-md:leading-8 lg:max-xl:size-16 lg:max-xl:text-[28px] lg:max-xl:leading-8" data-reveal="left" style={revealDelay(index * 80)}>
         {String(index + 1).padStart(2, "0")}
       </span>
-      <span className="relative flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
-        {/* connector line (Figma: 1.5px blue stroke, round caps); drawn ABOVE the bubble — it starts 10px inside it and shows
-            through its translucent fill, like Figma's layer order */}
-        <span className="w-[1.5px] flex-1 rounded-full bg-blue" />
-        {/* arrow svg points right in Figma and is rotated 90° */}
-        <span className="relative h-[14px] w-[12px] shrink-0">
-          <Image
-            src="/images/process/arrow-step.svg"
-            alt=""
-            width={15.8107}
-            height={13.5}
-            className="absolute top-1/2 left-1/2 max-w-none -translate-1/2 rotate-90"
-          />
+      {arrow && (
+        <span className="relative flex min-h-[28px] flex-1 flex-col items-center" data-reveal="fade" style={revealDelay(index * 80 + 120)}>
+          {/* connector line (Figma: 1.5px blue stroke, round caps); drawn ABOVE the bubble — it starts 10px inside it and shows
+              through its translucent fill, like Figma's layer order */}
+          <span className="w-[1.5px] flex-1 rounded-full bg-blue" />
+          {/* arrow svg points right in Figma and is rotated 90° */}
+          <span className="relative h-[14px] w-[12px] shrink-0">
+            <Image
+              src="/images/process/arrow-step.svg"
+              alt=""
+              width={15.8107}
+              height={13.5}
+              className="absolute top-1/2 left-1/2 max-w-none -translate-1/2 rotate-90"
+            />
+          </span>
         </span>
-      </span>
+      )}
     </div>
   );
 }
@@ -58,12 +60,14 @@ function StepMarker({ index }: { index: number }) {
 function Steps({ actions }: { actions: boolean }) {
   return (
     <div className="flex flex-col gap-5 md:gap-[30px] xl:gap-10">
-      <ol className="flex flex-col gap-[10px]">
+      {/* without the buttons (Kontakt) the steps share the column height, so both columns end level */}
+      <ol className={`flex flex-col gap-[10px] ${actions ? "" : "flex-1"}`}>
         {STEPS.map((step, i) => (
-          <li key={step.title} className="flex gap-5">
+          <li key={step.title} className={`flex gap-5 ${actions ? "" : "flex-1"}`}>
             {/* reveal sits on the bubble, the connector and the blurred card themselves: a fading ancestor would be a backdrop root and
                 the card's blur would only switch on after the animation */}
-            <StepMarker index={i} />
+            {/* the last arrow points to the buttons — none without them */}
+            <StepMarker index={i} arrow={actions || i < STEPS.length - 1} />
             {/* Figma: 1px INSIDE stroke blue 60% → 20% (border-image, no radius) over a white → white 60% fill; both to bottom over the item height (fill spans the stroke area → bg-origin-border); background blur 30 */}
             <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px] border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[29px] py-[19px] shadow-3 backdrop-blur-glass lg:max-2xl:px-[23px]"
               data-reveal="left"
