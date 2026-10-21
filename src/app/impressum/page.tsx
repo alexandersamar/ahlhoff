@@ -69,8 +69,8 @@ export default function ImpressumPage() {
             {CONTACTS.map((c) => (
               <li key={c.label}>
                 <a href={c.href} className="group flex items-center gap-4">
-                  {/* background = the active step number of the contact form (blue + inner shadow); hover like the other blue circles */}
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] group-hover:bg-red-dark group-hover:shadow-button-inset-hover">
+                  {/* 52 like the Kontakt cards / Team LinkedIn button; background = the form's active step number (blue + inner shadow) */}
+                  <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] group-hover:bg-red-dark group-hover:shadow-button-inset-hover">
                     <Image src={c.icon} alt="" width={20} height={20} />
                   </span>
                   <span className="flex flex-col">
