@@ -42,17 +42,17 @@ export default function ContactPerson() {
 
 /**
  * Kontakt page: the contact person as the homepage quote card (Kooperationsschritte figure) in its white version — card
- * surface (CARD), 30 padding, 30 between the left column and the text, quote → line → name 20 — with the round 140px
+ * surface (CARD), 30 padding, 30 between the left column and the text, quote → line → name 20 — with the round 100px
  * Figma "photo-circle" in place of the quote icon. Quote / name / role sizes = the homepage quote card; eyebrow = section eyebrow.
  */
 export function ContactPersonQuote() {
   return (
     <figure className={`${CARD} flex flex-col gap-[30px] p-[30px] max-sm:items-center max-sm:text-center sm:flex-row`}>
-      {/* Figma "photo-circle" (9444:2243): 140×140 (100 on the 960 step), 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
+      {/* Figma "photo-circle" (9444:2243), 100×100 on every step (client's pick; Figma 140), 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
           to the face — Figma imageTransform scale 0.2681/0.3590, offset 0.3523/0.1101 of the 1400×1045 image */}
-      <span className="relative size-[140px] shrink-0 self-start overflow-hidden rounded-full max-sm:self-center lg:max-xl:size-[100px]">
+      <span className="relative size-[100px] shrink-0 self-start overflow-hidden rounded-full max-sm:self-center">
         <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
-          <Image src={PERSON.photo} alt={PERSON.name} fill sizes="530px" />
+          <Image src={PERSON.photo} alt={PERSON.name} fill sizes="380px" />
         </span>
         <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
       </span>
