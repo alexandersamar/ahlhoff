@@ -15,7 +15,6 @@ const NAV: NavItem[] = [
   { label: "Startseite", href: ROUTES.home },
   { label: "Leistungen", href: ROUTES.leistungen, hasSubmenu: true },
   { label: "Über uns", href: ROUTES.ueberUns },
-  { label: "Team", href: ROUTES.team },
   { label: "Blog", href: ROUTES.blog },
   { label: "Kontakt", href: ROUTES.kontakt },
 ];
