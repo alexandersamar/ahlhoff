@@ -34,10 +34,10 @@ export default function KontaktPage() {
       />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
-        {/* contacts → photo/quote + form → map: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns 60 from lg */}
+        {/* contacts → photo/quote + form → map: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns too */}
         <div className="container-site flex flex-col gap-(--hg)">
           <ContactStrip />
-          <div className="grid gap-(--hg) lg:grid-cols-2 lg:gap-x-[60px]">
+          <div className="grid gap-(--hg) lg:grid-cols-2">
             {/* the homepage "Kooperationsschritte" photo + quote card, with the contact person's photo and texts */}
             <QuoteBox
               photo="/images/team/karsten-ahlhoff.jpg"
