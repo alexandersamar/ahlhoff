@@ -46,9 +46,9 @@ export default function ContactPerson() {
 export function ContactPersonQuote() {
   return (
     <figure className={`${CARD} flex flex-col gap-[30px] p-[30px] max-sm:items-center max-sm:text-center sm:flex-row`}>
-      {/* Figma "photo-circle" (9444:2243): 140×140 (120 on the 960 step), 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
+      {/* Figma "photo-circle" (9444:2243): 140×140 (100 on the 960 step), 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
           to the face — Figma imageTransform scale 0.2681/0.3590, offset 0.3523/0.1101 of the 1400×1045 image */}
-      <span className="relative size-[140px] shrink-0 self-start overflow-hidden rounded-full max-sm:self-center lg:max-xl:size-[120px]">
+      <span className="relative size-[140px] shrink-0 self-start overflow-hidden rounded-full max-sm:self-center lg:max-xl:size-[100px]">
         <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
           <Image src={PERSON.photo} alt={PERSON.name} fill sizes="530px" />
         </span>
