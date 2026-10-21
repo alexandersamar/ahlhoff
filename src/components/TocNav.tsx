@@ -33,22 +33,28 @@ export default function TocNav({ items, title = "Inhaltsübersicht" }: { items: 
   return (
     <nav aria-label={title} className="flex flex-col gap-4">
       <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase">
-        <span aria-hidden className="h-px w-5 bg-current" />
+        {/* the 960 column is too narrow for dash + label */}
+        <span aria-hidden className="h-px w-5 shrink-0 bg-current lg:max-xl:hidden" />
         {title}
       </p>
       <ol className="flex flex-col border-l border-blue/20">
-        {items.map((item) => {
+        {items.map((item, i) => {
           const on = item.id === active;
           return (
             <li key={item.id}>
+              {/* client's pick (/test/toc-varianten/ 4b): number 01–05, active = blue line + light blue row + bold blue */}
               <a
                 href={`#${item.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`-ml-px block border-l py-2 pl-4 text-body tracking-[-0.03em] transition-colors ${
-                  on ? "border-blue font-bold text-blue" : "border-transparent text-dark/60 hover:text-blue"
+                className={`group -ml-px flex items-baseline gap-[14px] border-l py-2 pr-4 pl-4 text-body tracking-[-0.03em] transition-colors ${
+                  on ? "border-blue bg-blue/5 font-bold text-blue" : "border-transparent text-dark/60 hover:text-blue"
                 }`}
               >
-                {item.label}
+                <span className={`shrink-0 font-bold transition-colors ${on ? "text-blue" : "text-blue/40 group-hover:text-blue"}`}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {/* narrow column on the 960 step: long words break by syllable instead of running into the right padding */}
+                <span className="min-w-0 hyphens-auto">{item.label}</span>
               </a>
             </li>
           );

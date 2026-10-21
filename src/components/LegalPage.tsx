@@ -27,7 +27,8 @@ export default function LegalPage({
       <PageHeader eyebrow={eyebrow} title={title} intro={intro} />
       <div className="container-site grid gap-10 pb-[calc(var(--vs)*60px)] lg:grid-cols-[calc(var(--s)*300px)_minmax(0,1fr)] xl:gap-[60px] 2xl:gap-[100px]">
         <aside className="max-lg:hidden">
-          <div className="sticky top-[110px]">
+          {/* card surface like the text card (client's pick 4b), sticky under the fixed header */}
+          <div className={`${CARD} sticky top-[110px] p-[30px]`}>
             <TocNav items={toc} />
           </div>
         </aside>
