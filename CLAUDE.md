@@ -198,3 +198,4 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
 - Accessibility: semantic landmarks (`header`, `nav`, `main`, `section` with `aria-labelledby`), `aria-current`
   on the active nav link, `aria-expanded` on toggles, visible text for all links/buttons (or `aria-label`).
 - Path alias: `@/*` → `src/*`.
+- Quotation marks in German copy: German „…“ (client's pick) — not “…” or straight "…".
