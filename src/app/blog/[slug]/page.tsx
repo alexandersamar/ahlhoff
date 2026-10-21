@@ -191,7 +191,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
             </div>
           )}
           <div data-reveal style={revealDelay(250)}>
-            <ContactPerson variant="compact" />
+            <ContactPerson />
           </div>
         </aside>
       </div>

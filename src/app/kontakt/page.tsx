@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import ContactMap from "@/components/ContactMap";
-import ContactPerson from "@/components/ContactPerson";
 import ContactStrip from "@/components/ContactStrip";
 import Faq from "@/components/Faq";
 import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
+import QuoteBox from "@/components/QuoteBox";
 import { revealDelay } from "@/lib/reveal";
 
 export const metadata: Metadata = {
@@ -38,7 +38,14 @@ export default function KontaktPage() {
         <div className="container-site flex flex-col gap-5 md:gap-[30px] xl:gap-10">
           <ContactStrip />
           <div className="grid gap-5 md:gap-10 lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
-            <ContactPerson />
+            {/* the homepage "Kooperationsschritte" photo + quote card, with the contact person's photo and texts */}
+            <QuoteBox
+              photo="/images/team/karsten-ahlhoff.jpg"
+              alt="Karsten Ahlhoff"
+              label="Ihr persönlicher Ansprechpartner"
+              quote="Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos und unverbindlich."
+              className="h-full"
+            />
             <div className="min-w-0" data-reveal style={revealDelay(200)}>
               <ContactForm />
             </div>
