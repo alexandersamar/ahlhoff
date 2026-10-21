@@ -132,6 +132,11 @@ export default function ContactMap({ className = "" }: { className?: string }) {
         const timeout = setTimeout(() => !cancelled && setStatus((s) => (s === "loading" ? "error" : s)), 15000);
         map.once("load", () => {
           clearTimeout(timeout);
+          // the compact attribution starts expanded (a full-width strip at the bottom that would cover "Route planen");
+          // collapse it to its "i" button — the OSM credit stays one tap away
+          const attrib = container.querySelector(".maplibregl-ctrl-attrib");
+          attrib?.classList.remove("maplibregl-compact-show");
+          attrib?.removeAttribute("open");
           if (!cancelled) setStatus("ready");
         });
       } catch {
@@ -187,12 +192,12 @@ export default function ContactMap({ className = "" }: { className?: string }) {
         />
       )}
 
-      {/* Directions in Google Maps — always available; top-right on phones so it clears the attribution */}
+      {/* Directions in Google Maps — always available, bottom-left on every step (the collapsed attribution sits bottom-right) */}
       <a
         href={ROUTE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${buttonClassName("primary", "sm")} absolute top-[10px] right-[10px] z-[1001] sm:top-auto sm:right-auto sm:bottom-5 sm:left-5`}
+        className={`${buttonClassName("primary", "sm")} absolute bottom-5 left-5 z-[1001]`}
       >
         Route planen
         <span className="sr-only"> (Google Maps, öffnet in neuem Tab)</span>
