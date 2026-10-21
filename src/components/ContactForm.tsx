@@ -22,9 +22,10 @@ const SERVICES_DEFAULT = ["Gehälter"];
 const LABEL = "text-[14px] leading-5 text-white";
 // Figma padding 20/30 includes the 1px inside stroke → 29px + border. Chrome draws Hanken 16px text 1px higher
 // than Figma, so the top/bottom padding is 20/18 instead of 19/19 (same 60px height).
+// Phones: 50 high like the phone buttons (15/13, same 1px correction).
 // Focus = Figma "active" field (e-mail in 9403:6154): fill white/10, stroke white/40, typed text white.
 const FIELD =
-  "w-full border border-white/20 bg-white/20 px-5 pt-5 pb-[18px] text-body font-light text-white backdrop-blur-glass outline-none transition-[background-color,border-color] placeholder:text-white/80 hover:border-white/40 focus:border-white/40 focus:bg-white/10 md:px-[29px]";
+  "w-full border border-white/20 bg-white/20 px-5 pt-5 pb-[18px] text-body font-light text-white backdrop-blur-glass outline-none transition-[background-color,border-color] placeholder:text-white/80 hover:border-white/40 focus:border-white/40 focus:bg-white/10 max-md:pt-[15px] max-md:pb-[13px] md:px-[29px]";
 // phones: 16/20, 50 high like every other button on phones (hero, Kooperationsschritte, CTA banner)
 const SUBMIT = `${buttonClassName()} w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-md:text-[16px] max-md:leading-[20px]`;
 
@@ -114,8 +115,8 @@ function Checkbox({
         className="peer sr-only"
       />
       {/* checked: check.svg brings its own white/20 square, so the span's fill is dropped to avoid doubling it */}
-      <span className="relative size-6 shrink-0 bg-white/20 transition-colors group-hover/check:bg-white/30 peer-checked:bg-transparent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:[&>img]:block">
-        <Image src="/images/contact/check.svg" alt="" width={24} height={24} className="absolute inset-0 hidden" />
+      <span className="relative size-6 shrink-0 bg-white/20 max-md:mt-[2px] max-md:size-5 transition-colors group-hover/check:bg-white/30 peer-checked:bg-transparent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:[&>img]:block">
+        <Image src="/images/contact/check.svg" alt="" width={24} height={24} className="absolute inset-0 hidden size-full" />
       </span>
       {children}
     </label>
