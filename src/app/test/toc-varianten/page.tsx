@@ -147,7 +147,7 @@ export default function TocVariantenPage() {
       <Variant
         n="4b"
         title="Weiße Karte mit Nummern + Linie (4 mit der Linie aus 1)"
-        note="Nummern 01–05 wie Variante 4, der aktive Punkt aber mit der blauen Linie links wie Variante 1 (keine Fläche)."
+        note="Nummern 01–05 und die zarte blaue Fläche wie Variante 4, dazu die blaue Linie links wie Variante 1."
         toc={
           <nav className={`${CARD} flex flex-col gap-4 p-[30px]`}>
             <Eyebrow />
@@ -157,7 +157,7 @@ export default function TocVariantenPage() {
                   <a
                     href="#"
                     className={`-ml-px flex items-baseline gap-[14px] border-l py-2 pl-4 text-body tracking-[-0.03em] ${
-                      i === ACTIVE ? "border-blue font-bold text-blue" : "border-transparent text-dark/60"
+                      i === ACTIVE ? "border-blue bg-blue/5 font-bold text-blue" : "border-transparent text-dark/60"
                     }`}
                   >
                     <span className={`font-bold ${i === ACTIVE ? "text-blue" : "text-blue/40"}`}>{String(i + 1).padStart(2, "0")}</span>
