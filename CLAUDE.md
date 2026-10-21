@@ -92,7 +92,7 @@ When Figma introduces a new color/size, add it to `@theme` first, then use it.
 Hovers (Figma information › hovers `9403:7734`): red/blue pills → `bg-red-dark` + `shadow-button-inset-hover` (inner shadow
 flipped to light-from-below); in red buttons the ↗ arrow turns into → (rotate + cross-fade to the exact Figma export);
 outline pills → `red-dark` text/icon, `border-red-dark/40`, `bg-red-dark/5`, → turns into ↘; links on dark → `blue-light-new`;
-ticker items / links on blue → `white/40`. Re-check by diffing standard vs hover columns via the Plugin API (`use_figma`).
+ticker items / links on blue → `white/40`. Pill buttons with the phone icon: the icon "rings" on hover (`animate-ring`, client's pick); on blue (CTA banner) the stroke goes white/60. Re-check by diffing standard vs hover columns via the Plugin API (`use_figma`).
 
 Borders/lines that are 1px at 1420 stay 1px on every step — never scale a stroke with `--s` or a scaled SVG; corner
 frames on photos use `CornerFrame` (CSS borders, arm length scales). Effects: `get_design_context` sometimes reports gradient strokes as solid — read strokes/fills/effects via `use_figma`

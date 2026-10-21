@@ -93,8 +93,8 @@ function Steps({ actions }: { actions: boolean }) {
             data-reveal
             style={revealDelay(480)}
           >
-            {/* hover icon (red-dark) cross-fades in, like ButtonArrow (Figma › information › hovers) */}
-            <span className="relative size-5 shrink-0">
+            {/* hover icon (red-dark) cross-fades in, like ButtonArrow (Figma › information › hovers); the icon also rings */}
+            <span className="relative size-5 shrink-0 group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none">
               <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
               <Image
                 src="/images/process/icon-phone.svg"

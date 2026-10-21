@@ -48,13 +48,13 @@ export default function CtaBanner({
             <Button href={ROUTES.kontakt} className="max-md:px-[20px] max-md:text-[15px] max-md:leading-[20px]">
               Erstgespräch vereinbaren
             </Button>
-            {/* Figma information › hovers, phone button on blue (9446:2249 / 9446:2256): white 1 % fill + white 20 % stroke +
-                blur 30; hover → fill 5 %, stroke 10 %, text and icon white 40 % */}
+            {/* Figma information › hovers, phone button on blue (9446:2249): white 1 % fill + white 20 % stroke + blur 30;
+                hover = client's pick (variant 5 of /test/hover-varianten/): stroke white 60 %, the icon rings */}
             <a
               href="tel:+49303069850"
-              className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-white/20 bg-white/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-white backdrop-blur-glass transition-colors hover:border-white/10 hover:bg-white/5 hover:text-white/40 max-md:px-[19px] max-md:text-[15px] max-md:leading-[20px]"
+              className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-white/20 bg-white/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-white backdrop-blur-glass transition-colors hover:border-white/60 max-md:px-[19px] max-md:text-[15px] max-md:leading-[20px]"
             >
-              <Image src="/images/social/phone.svg" alt="" width={20} height={20} className="shrink-0 transition-opacity group-hover/phone:opacity-40" />
+              <Image src="/images/social/phone.svg" alt="" width={20} height={20} className="shrink-0 group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none" />
               (030) 306985-0
             </a>
           </div>
