@@ -56,8 +56,42 @@ function Block({ block }: { block: ArticleBlock }) {
           ))}
         </ul>
       );
+    case "ol":
+      return (
+        <ol>
+          {block.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      );
     case "quote":
       return <blockquote>{block.text}</blockquote>;
+    case "info":
+      return (
+        <div className="flex flex-col gap-[10px] border border-blue/20 bg-blue/5 p-[29px]">
+          <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase">
+            <span aria-hidden className="h-px w-5 shrink-0 bg-current" />
+            {block.title}
+          </p>
+          <p>{block.text}</p>
+        </div>
+      );
+    case "media":
+      return (
+        <div className="grid items-center gap-[30px] sm:grid-cols-2">
+          <div className="relative aspect-[4/3] overflow-hidden" data-reveal="curtain">
+            <Image src={block.image.src} alt={block.image.alt} fill sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+          </div>
+          <div className="flex flex-col gap-5">
+            <ul>
+              {block.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {block.text && <p>{block.text}</p>}
+          </div>
+        </div>
+      );
     default:
       return <p>{block.text}</p>;
   }
@@ -87,6 +121,25 @@ function InlineCta() {
   );
 }
 
+/** Second, compact CTA further down the text (before the 4th H2, BeKa layout): title + button, no photo. */
+function InlineCtaCompact() {
+  return (
+    <aside className="mt-10 mb-[30px] flex flex-col gap-5 bg-dark p-[30px] text-white max-sm:items-center max-sm:text-center md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-[10px]">
+        <p className="font-display text-h3 font-bold uppercase">
+          Fragen zu <span className="text-blue-light-new">Ihrem Fall?</span>
+        </p>
+        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">Wir melden uns innerhalb von 24&nbsp;Stunden.</p>
+      </div>
+      <div className="flex shrink-0">
+        <Button href={ROUTES.kontakt} size="sm">
+          Erstgespräch vereinbaren
+        </Button>
+      </div>
+    </aside>
+  );
+}
+
 /**
  * Single article (BeKa / Zypern structure in our design): breadcrumbs, title + meta, framed cover, key facts box,
  * text with an inline CTA and share bar; sticky sidebar with table of contents and contact person; related articles.
@@ -100,6 +153,8 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
   // the inline CTA goes before the second H2
   const h2s = a.body.flatMap((b, i) => (b.type === "h2" ? [i] : []));
   const ctaBefore = h2s[1] ?? -1;
+  // the compact CTA before the 4th H2 (long articles only)
+  const cta2Before = h2s[3] ?? -1;
 
   // same category first, then the newest others
   const related = ARTICLES.filter((x) => x.slug !== a.slug)
@@ -170,6 +225,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
             {a.body.map((block, i) => (
               <Fragment key={i}>
                 {i === ctaBefore && <InlineCta />}
+                {i === cta2Before && <InlineCtaCompact />}
                 <Block block={block} />
               </Fragment>
             ))}

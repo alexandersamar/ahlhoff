@@ -532,13 +532,14 @@
     font-weight: 700;
     color: var(--color-dark);
   }
-  .prose-site a {
+  /* text links only — buttons inside the text (inline CTAs) have their own classes */
+  .prose-site a:not([class]) {
     color: var(--color-blue);
     text-decoration: underline;
     text-underline-offset: 3px;
     transition: color var(--default-transition-duration) var(--default-transition-timing-function);
   }
-  .prose-site a:hover {
+  .prose-site a:not([class]):hover {
     color: var(--color-red-dark);
   }
   .prose-site ul {
@@ -558,6 +559,25 @@
     width: 12px;
     height: 1.5px;
     background: var(--color-red);
+  }
+  /* numbered list: "01." in bold blue (the table of contents' numbers) */
+  .prose-site ol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    counter-reset: prose-ol;
+  }
+  .prose-site ol > li {
+    position: relative;
+    padding-left: 36px;
+    counter-increment: prose-ol;
+  }
+  .prose-site ol > li::before {
+    content: counter(prose-ol, decimal-leading-zero) ".";
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--color-blue);
   }
   .prose-site blockquote {
     border-left: 3px solid var(--color-blue);
