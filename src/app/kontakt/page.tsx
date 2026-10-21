@@ -32,8 +32,9 @@ export default function KontaktPage() {
         intro={
           <>
             Rufen Sie uns an, schreiben Sie uns oder fordern Sie einen Rückruf an.
-            <br />
-            <strong className="font-bold text-dark">Wir melden uns innerhalb von 24 Stunden.</strong>
+            {/* own line from 660 up; phones: runs on */}
+            <br className="max-md:hidden" />{" "}
+            <strong className="font-bold text-dark">Wir melden uns innerhalb von 24&nbsp;Stunden.</strong>
           </>
         }
       >
