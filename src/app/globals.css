@@ -455,3 +455,108 @@
     }
   }
 }
+
+/*
+ * Long-form text (legal pages, blog articles): `<div class="prose-site">` around plain HTML.
+ * Site type scale: H2 Barlow uppercase, H3 Hanken ExtraBold, body 18/30 on 1420 → 16/26 from 960 down,
+ * lists with the red dash of the Spezialgebiete cards, blue underlined links.
+ */
+@layer components {
+  .prose-site {
+    color: color-mix(in srgb, var(--color-dark) 80%, transparent);
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: -0.03em;
+  }
+  @media (width >= 80rem) {
+    .prose-site {
+      font-size: 18px;
+      line-height: 30px;
+    }
+  }
+  .prose-site > * + * {
+    margin-top: 20px;
+  }
+  .prose-site h2 {
+    margin-top: 50px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--color-dark);
+  }
+  @media (width >= 80rem) {
+    .prose-site h2 {
+      font-size: 36px;
+      line-height: 38px;
+    }
+  }
+  .prose-site h3 {
+    margin-top: 34px;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--color-dark);
+  }
+  @media (width >= 80rem) {
+    .prose-site h3 {
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
+  .prose-site h2 + *,
+  .prose-site h3 + * {
+    margin-top: 10px;
+  }
+  .prose-site > :first-child {
+    margin-top: 0;
+  }
+  .prose-site strong {
+    font-weight: 700;
+    color: var(--color-dark);
+  }
+  .prose-site a {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--default-transition-duration) var(--default-transition-timing-function);
+  }
+  .prose-site a:hover {
+    color: var(--color-red-dark);
+  }
+  .prose-site ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .prose-site ul > li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .prose-site ul > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12.25px;
+    width: 12px;
+    height: 1.5px;
+    background: var(--color-red);
+  }
+  @media (width >= 80rem) {
+    .prose-site ul > li::before {
+      top: 14.25px;
+    }
+  }
+  .prose-site blockquote {
+    border-left: 3px solid var(--color-blue);
+    padding-left: 20px;
+    font-style: italic;
+    color: var(--color-dark);
+  }
+  .prose-site address {
+    font-style: normal;
+  }
+}

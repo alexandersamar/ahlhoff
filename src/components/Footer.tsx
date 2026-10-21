@@ -48,7 +48,6 @@ const SOCIALS = [
 const LEGAL: FooterLink[] = [
   { label: "Impressum", href: ROUTES.impressum },
   { label: "Datenschutz", href: ROUTES.datenschutz },
-  { label: "AGB", href: ROUTES.agb },
 ];
 
 // Figma information › hovers (dark bg, 9403:7947): links and contact items turn white/60

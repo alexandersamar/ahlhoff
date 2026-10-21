@@ -155,7 +155,8 @@ function SubTitle({ id, accent, rest, semibold }: { id: string; accent: string; 
   );
 }
 
-export default function About() {
+/** `number`: eyebrow number ("02" on the homepage); `null` hides it (sub-pages). */
+export default function About({ number = "02" }: { number?: string | null } = {}) {
   return (
     <section id="ueber-uns" className="relative overflow-hidden bg-dark" aria-labelledby="about-title" data-header-dark>
       <Background />
@@ -174,7 +175,7 @@ export default function About() {
           <div className="flex flex-col gap-10 lg:col-start-2 lg:row-start-1 lg:gap-[calc(var(--s)*40px)] lg:pt-[calc(var(--s)*20px)]">
             <SectionHeading
               id="about-title"
-              number="02"
+              number={number ?? undefined}
               eyebrow="Über uns"
               tone="dark"
               align="lg-left"

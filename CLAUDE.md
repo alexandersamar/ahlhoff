@@ -120,7 +120,15 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
 - Language switch (Header `locale` prop): German at `/`, English copy under `/en/`; the inactive language is a link.
 - Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 6 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
   ticker and the footer link to separate pages (`/ueber-uns/`, `/leistungen/<slug>/`, …) — not to `#section` anchors;
-  specializations → `/spezialgebiete/<slug>/` (`specialization()`); most pages don't exist yet. In-page anchors are only for CTAs (`#kontakt`) and "Unsere Leistungen" (`#leistungen`).
+  specializations → `/spezialgebiete/<slug>/` (`specialization()`, pages not built yet). In-page anchors are only for CTAs (`#kontakt`) and "Unsere Leistungen" (`#leistungen`).
+- Sub-pages (not in Figma — built from the homepage's language; the homepage itself stays untouched):
+  `/ueber-uns/`, `/leistungen/` + `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
+  `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogArchive` category filter) + `/blog/[slug]/` (content in
+  `lib/blog.ts` — placeholder articles). Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
+  Building blocks: `PageShell` (header/main/footer/rail), `PageHero` (breadcrumbs, eyebrow, H1 on the h2 scale, optional
+  framed photo), `CtaBanner`, `ArticleCard`, `.prose-site` (long-form text, globals.css), `CARD` (`lib/styles.ts`, the card surface).
+  Homepage sections are reused with `number={null}` (no `01 —` eyebrow numbers); `Services linkToPages` links cards to the service pages.
+  Dynamic routes: `generateStaticParams` + `dynamicParams = false` (static export).
 - In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll that stops with the block's top
   right under the fixed header (its compact height), URL untouched so repeated clicks scroll again (like alexandersamar.com).
 - Logo click: goes home; on the home page it reloads (no scroll animation — `scrollRestoration = "manual"` + reload).

@@ -101,13 +101,14 @@ function MemberCard({ member }: { member: Member }) {
   );
 }
 
-export default function Team() {
+/** `number`: eyebrow number ("03" on the homepage); `null` hides it (sub-pages). */
+export default function Team({ number = "03" }: { number?: string | null } = {}) {
   return (
     <section id="team" aria-labelledby="team-title" className="scroll-mt-header pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="team-title"
-          number="03"
+          number={number ?? undefined}
           eyebrow="Team"
           title={
             <>

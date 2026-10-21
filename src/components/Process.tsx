@@ -145,13 +145,14 @@ function QuoteBox() {
   );
 }
 
-export default function Process() {
+/** `number`: eyebrow number ("04" on the homepage); `null` hides it (sub-pages). */
+export default function Process({ number = "04" }: { number?: string | null } = {}) {
   return (
     <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="zusammenarbeit-title"
-          number="04"
+          number={number ?? undefined}
           weight="semibold"
           eyebrow="Kooperationsschritte"
           title={

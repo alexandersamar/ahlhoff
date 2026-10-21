@@ -29,12 +29,13 @@ function InfoIcon({ item }: { item: InfoItem }) {
   return <Image src={item.icon} alt="" width={30} height={30} className="shrink-0 lg:max-xl:size-6" />; // 24px on the 960 step
 }
 
-function Background() {
+/** Also the background of the sub-page heroes (PageHero). */
+export function Background({ priority = true }: { priority?: boolean } = {}) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* blurred office photo, 30% */}
       <div className="absolute inset-x-0 top-0 h-[113.6%] animate-hero-zoom opacity-30 motion-reduce:animate-none">
-        <Image src="/images/hero/bg.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/images/hero/bg.jpg" alt="" fill priority={priority} sizes="100vw" className="object-cover" />
       </div>
       {/* top fade under the header */}
       <div className="absolute inset-x-0 top-0 h-[300px] bg-linear-to-b from-light to-light/0" />

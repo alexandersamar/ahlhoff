@@ -1,0 +1,42 @@
+import Image from "next/image";
+import Link from "next/link";
+import { formatDate, type Article } from "@/lib/blog";
+import { article as articleHref } from "@/lib/routes";
+import { CARD } from "@/lib/styles";
+
+/** Blog teaser: photo, category · date, title, excerpt, "Weiterlesen". The whole card is the link. */
+export default function ArticleCard({ article, headingLevel = "h2" }: { article: Article; headingLevel?: "h2" | "h3" }) {
+  const Heading = headingLevel;
+  return (
+    <Link href={articleHref(article.slug)} className={`${CARD} group flex h-full flex-col`}>
+      <span className="relative block aspect-[16/10] overflow-hidden">
+        <Image
+          src={article.image.src}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </span>
+      <span className="flex flex-1 flex-col gap-[10px] p-[30px] max-md:p-5">
+        <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
+          {article.category}
+          <span aria-hidden className="h-px w-3 bg-current opacity-40" />
+          <time dateTime={article.date} className="font-normal text-dark/60 normal-case tracking-normal">
+            {formatDate(article.date)}
+          </time>
+        </span>
+        <Heading className="text-[20px] leading-[26px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[22px] 2xl:leading-[28px]">
+          {article.title}
+        </Heading>
+        <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
+        <span className="mt-auto flex items-center gap-[10px] pt-[10px] font-bold text-blue transition-colors group-hover:text-red-dark">
+          Weiterlesen
+          <span aria-hidden className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}

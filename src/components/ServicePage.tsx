@@ -1,0 +1,145 @@
+import Image from "next/image";
+import Link from "next/link";
+import Button from "@/components/Button";
+import Contact from "@/components/Contact";
+import PageHero from "@/components/PageHero";
+import PageShell from "@/components/PageShell";
+import Process from "@/components/Process";
+import SectionHeading from "@/components/SectionHeading";
+import { revealDelay } from "@/lib/reveal";
+import { ROUTES, SERVICES } from "@/lib/routes";
+import { SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
+import { CARD } from "@/lib/styles";
+
+
+/** Single service page (/leistungen/<slug>/): hero, overview + benefits, scope, other services, process, contact. */
+export default function ServicePage({ service }: { service: ServiceContent }) {
+  const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
+
+  return (
+    <PageShell>
+      <PageHero
+        crumbs={[
+          { label: "Startseite", href: ROUTES.home },
+          { label: "Leistungen", href: ROUTES.leistungen },
+          { label: service.title, href: SERVICES.find((s) => s.label === service.title)?.href ?? ROUTES.leistungen },
+        ]}
+        eyebrow="Leistung"
+        title={service.title}
+        intro={service.claim}
+        image={service.image}
+        actions={
+          <>
+            <Button href="#kontakt">Erstgespräch vereinbaren</Button>
+            <Button href={ROUTES.leistungen} variant="outline">
+              Alle Leistungen
+            </Button>
+          </>
+        }
+      />
+
+      {/* Overview: intro text + benefit cards */}
+      <section aria-labelledby="overview-title" className="py-[calc(var(--vs)*120px)]">
+        <div className="container-site grid gap-(--hg) lg:grid-cols-2 lg:gap-x-10 xl:gap-x-[60px] 2xl:gap-x-[100px]">
+          <div className="flex flex-col gap-[30px]">
+            <SectionHeading
+              id="overview-title"
+              eyebrow="Überblick"
+              align="lg-left"
+              title={
+                <>
+                  Kompetenz, die <span className="text-blue">weiter reicht</span>
+                </>
+              }
+            />
+            <div className="prose-site max-lg:text-center" data-reveal style={revealDelay(150)}>
+              {service.intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+          <ul className="flex flex-col gap-[10px]">
+            {service.benefits.map((b, i) => (
+              <li key={b.title} className={`${CARD} flex gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
+                <span className="font-display text-[34px] leading-[34px] font-bold text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex flex-col gap-[10px]">
+                  <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{b.title}</h3>
+                  <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{b.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Scope */}
+      <section aria-labelledby="scope-title" className="pb-[calc(var(--vs)*120px)]">
+        <div className="container-site flex flex-col gap-(--hg)">
+          <SectionHeading
+            id="scope-title"
+            eyebrow="Leistungsumfang"
+            title={
+              <>
+                Was wir für Sie <span className="text-blue">übernehmen</span>
+              </>
+            }
+          />
+          <div className={`grid gap-[10px] ${service.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
+            {service.scope.map((block, i) => (
+              <div key={block.title} className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
+                <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
+                  <Image src={service.icon} alt="" width={34} height={34} />
+                </span>
+                <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{block.title}</h3>
+                <ul className="flex flex-col gap-2">
+                  {block.items.map((item) => (
+                    <li key={item} className="flex gap-[10px] leading-[26px] tracking-[-0.03em] text-dark/80">
+                      <span aria-hidden className="mt-[12.25px] h-[1.5px] w-3 shrink-0 bg-red" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Other services */}
+      <section aria-labelledby="more-title" className="pb-[calc(var(--vs)*60px)]">
+        <div className="container-site flex flex-col gap-(--hg)">
+          <SectionHeading
+            id="more-title"
+            eyebrow="Weitere Leistungen"
+            title={
+              <>
+                Das könnte Sie <span className="text-blue">auch interessieren</span>
+              </>
+            }
+          />
+          <ul className="grid gap-[10px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {others.map((s, i) => (
+              <li key={s.slug} data-reveal style={revealDelay(i * 80)}>
+                <Link
+                  href={`${ROUTES.leistungen}${s.slug}/`}
+                  className={`${CARD} group flex h-full flex-col gap-5 p-[30px] transition-transform hover:-translate-y-1`}
+                >
+                  <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
+                    <Image src={s.icon} alt="" width={34} height={34} />
+                  </span>
+                  <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue">
+                    {s.title}
+                  </span>
+                  <span className="mt-auto text-[14px] leading-[22px] tracking-[-0.03em] text-dark/60">{s.claim}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Process number={null} />
+      <Contact number={null} />
+    </PageShell>
+  );
+}

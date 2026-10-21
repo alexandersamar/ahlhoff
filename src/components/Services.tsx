@@ -4,6 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import ServicesCards from "@/components/ServicesCards";
 import { RiseMobile } from "@/components/SlideMotion";
 import { revealDelay } from "@/lib/reveal";
+import { SERVICES } from "@/lib/routes";
 
 type Service = {
   kind: "service";
@@ -78,7 +79,7 @@ const TILES: Tile[] = [
 /** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
 /* Below lg (660 step and phones) the card is identical everywhere: 40×30 padding, 20 gaps, 64 icon ring, 18/22 title;
    icon ring 64 up to 960, 80 from 1180. */
-function ServiceCard({ service, delay }: { service: Service; delay: number }) {
+function ServiceCard({ service, delay, href }: { service: Service; delay: number; href: string }) {
   return (
     <article className="relative flex h-full flex-col items-center justify-center gap-5 bg-linear-to-b from-white to-white/60 px-[30px] py-10 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass xl:gap-6 xl:py-[60px] 2xl:gap-[30px]" data-reveal style={revealDelay(delay)}>
       <RiseMobile i={0} className="shrink-0">
@@ -97,7 +98,7 @@ function ServiceCard({ service, delay }: { service: Service; delay: number }) {
         </p>
       </RiseMobile>
       <RiseMobile i={2}>
-        <Button href="#kontakt" size="sm">
+        <Button href={href} size="sm">
           Mehr erfahren<span className="sr-only">: {service.title}</span>
         </Button>
       </RiseMobile>
@@ -127,7 +128,8 @@ function PhotoTile({ photo }: { photo: Photo }) {
   );
 }
 
-export default function Services() {
+/** `number`: eyebrow number ("01" on the homepage); `null` hides it (sub-pages). */
+export default function Services({ number = "01", linkToPages = false }: { number?: string | null; linkToPages?: boolean } = {}) {
   return (
     <section id="leistungen" aria-labelledby="leistungen-title" className="relative">
       {/* big logo-icon watermark (Figma 9403:6818): the full 1351×1556 vector at x −391…960 of the 1920 frame, i.e. its
@@ -141,7 +143,7 @@ export default function Services() {
       <div className="relative container-site flex flex-col gap-(--hg) pt-[calc(var(--vs)*120px)]">
         <SectionHeading
           id="leistungen-title"
-          number="01"
+          number={number ?? undefined}
           eyebrow="Leistungen"
           title={
             <>
@@ -162,7 +164,17 @@ export default function Services() {
             key: tile.kind === "service" ? tile.title : tile.src,
             photo: tile.kind === "photo",
             delay: (i % 3) * 100,
-            node: tile.kind === "service" ? <ServiceCard service={tile} delay={(i % 3) * 100} /> : <PhotoTile photo={tile} />,
+            node:
+              tile.kind === "service" ? (
+                <ServiceCard
+                  service={tile}
+                  delay={(i % 3) * 100}
+                  // homepage: "Mehr erfahren" scrolls to the contact form; the Leistungen page links each card to its page
+                  href={linkToPages ? SERVICES[TILES.filter((t) => t.kind === "service").indexOf(tile)].href : "#kontakt"}
+                />
+              ) : (
+                <PhotoTile photo={tile} />
+              ),
           }))}
         />
       </div>

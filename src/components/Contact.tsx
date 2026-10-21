@@ -24,7 +24,8 @@ const INFO = [
 ];
 
 /** Contact section (Figma "contacts" 9403:6413): title, contact details, map + 2-step callback form. */
-export default function Contact() {
+/** `number`: eyebrow number ("06" on the homepage); `null` hides it (sub-pages). */
+export default function Contact({ number = "06" }: { number?: string | null } = {}) {
   return (
     <section id="kontakt" aria-labelledby="kontakt-title" className="scroll-mt-header pt-[calc(var(--vs)*60px)] pb-[calc(var(--vs)*120px)] max-md:pb-5">
       {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
@@ -33,7 +34,7 @@ export default function Contact() {
         <div className="flex min-w-0 flex-col gap-5 md:gap-[30px] xl:gap-10">
           <SectionHeading
             id="kontakt-title"
-            number="06"
+            number={number ?? undefined}
             eyebrow="Kontakt"
             align="lg-left"
             // Figma "title" 9403:6426: 20px gaps, Light intro; below lg centred with 10px gaps like the other sections

@@ -39,13 +39,14 @@ const DEFAULT_OPEN = 1;
  * Native <details>/<summary>: keyboard + screen-reader support without JS; the shared
  * `name` makes it an exclusive accordion (one item open at a time) in supporting browsers.
  */
-export default function Faq() {
+/** `number`: eyebrow number ("05" on the homepage); `null` hides it (sub-pages). */
+export default function Faq({ number = "05" }: { number?: string | null } = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="faq-title"
-          number="05"
+          number={number ?? undefined}
           eyebrow="Fragen & Antworten"
           title={
             <>

@@ -1,0 +1,316 @@
+/**
+ * Content of the six service pages (/leistungen/<slug>/), in the order of the Leistungen block.
+ * Sources: the service texts of the current site ahlhoff.de (Steuerberatung für Unternehmen / Privatpersonen,
+ * Unternehmensberatung, DATEV Unternehmen online, DIGI-BEL, Digitale Beratung) and the Spezialgebiete of the homepage.
+ */
+export type ServiceContent = {
+  slug: string;
+  title: string;
+  /** short claim, as on the homepage card */
+  claim: string;
+  /** meta description */
+  description: string;
+  icon: string;
+  image: { src: string; alt: string };
+  intro: string[];
+  /** "Das sind Ihre Vorteile" — cards */
+  benefits: { title: string; text: string }[];
+  /** scope of services — titled lists */
+  scope: { title: string; items: string[] }[];
+};
+
+export const SERVICE_PAGES: ServiceContent[] = [
+  {
+    slug: "jahresabschluss-buchfuehrung",
+    title: "Jahresabschluss & Buchführung",
+    claim: "Präzise, fristgerecht, vollständig digital.",
+    description:
+      "Jahresabschluss, Finanzbuchführung und Lohnabrechnung aus einer Hand — fristgerecht, digital und mit aussagekräftigen Auswertungen für Ihre Entscheidungen.",
+    icon: "/images/services/icon-jahresabschluss.svg",
+    image: { src: "/images/services/documents.jpg", alt: "Zwei Berater prüfen gemeinsam Dokumente" },
+    intro: [
+      "Bei der Steuerberatung für Unternehmen steht nicht nur die Einhaltung der Deklarationspflichten im Fokus — diese beziehen sich in der Regel auf die Vergangenheit. Wir möchten zukunftsorientiert für Sie tätig werden.",
+      "Deshalb übernehmen wir die Aufgaben, für die Steuerberater qua Beruf prädestiniert sind, und halten Ihnen den Rücken frei: vom Jahresabschluss über die laufende Finanzbuchführung bis zur Lohn- und Gehaltsabrechnung.",
+    ],
+    benefits: [
+      {
+        title: "Abschlussbesprechung",
+        text: "Nach Fertigstellung erläutern wir jeden Posten Ihres Jahresabschlusses und die wesentlichen Veränderungen zum Vorjahr.",
+      },
+      {
+        title: "Aussagekräftige Zahlen",
+        text: "Wir buchen Privatanteile, Bestandsveränderungen und Abschreibungen schon unterjährig — Ihre Auswertungen zeigen ein echtes Spiegelbild.",
+      },
+      {
+        title: "Entlastung bei der Lohnabrechnung",
+        text: "Pünktliche Abrechnungen, Meldungen an Finanzamt und Krankenkassen sowie die Korrespondenz mit Behörden übernehmen wir für Sie.",
+      },
+    ],
+    scope: [
+      {
+        title: "Jahresabschluss",
+        items: [
+          "Erstellung auf Basis der vorgelegten oder von uns erstellten Buchführung",
+          "Abschlussbesprechung mit Plausibilitätsprüfung",
+          "Übermittlung der E-Bilanz an das Finanzamt",
+          "Offenlegung im Unternehmensregister",
+        ],
+      },
+      {
+        title: "Laufende Finanzbuchführung",
+        items: [
+          "Monatliche Buchführung — klassisch oder digital über DATEV",
+          "Betriebswirtschaftliche Auswertung, auch als farbige Grafiken",
+          "Summen- und Saldenliste",
+          "Controlling-Report und Branchenvergleich",
+        ],
+      },
+      {
+        title: "Lohn- und Gehaltsabrechnung",
+        items: [
+          "Monatliche Abrechnungen und Lohnjournal",
+          "Meldungen an Finanzämter und Krankenkassen",
+          "Versand der Abrechnungen an Ihre Mitarbeiter",
+          "Begleitung bei Lohnsteuer- und Sozialversicherungsprüfungen",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "holdingmodelle-strukturen",
+    title: "Holdingmodelle & Strukturen",
+    claim: "Steueroptimale Unternehmensstrukturen aufbauen und langfristig absichern.",
+    description:
+      "Holding-GmbH, Anteilstausch und Rechtsformwahl: Wir entwickeln Unternehmensstrukturen, die Gewinne steuerlich optimal vereinnahmen und Ihr Vermögen absichern.",
+    icon: "/images/services/icon-holding.svg",
+    image: { src: "/images/specializations/slide-2.jpg", alt: "Geschäftsleute unterzeichnen einen Vertrag am Besprechungstisch" },
+    intro: [
+      "Die richtige Struktur entscheidet darüber, wie viel vom Unternehmensgewinn am Ende bei Ihnen ankommt. Eine Holding-GmbH ermöglicht die steuerbegünstigte Vereinnahmung von Ausschüttungen und Veräußerungsgewinnen und schützt das operative Vermögen.",
+      "Auf Basis Ihrer Zahlen und Ziele vergleichen wir die Steuerbelastung der möglichen Rechtsformen und setzen die passende Struktur gemeinsam mit Ihnen um — von der Konzeption bis zur Abstimmung mit dem Finanzamt.",
+    ],
+    benefits: [
+      {
+        title: "Beteiligungsprivileg nutzen",
+        text: "Gewinne aus Tochtergesellschaften fließen der Holding nach § 8b KStG weitgehend steuerfrei zu und stehen für Reinvestitionen bereit.",
+      },
+      {
+        title: "Vermögen absichern",
+        text: "Die Trennung von operativem Geschäft und Vermögen schützt Rücklagen und schafft Spielraum für Nachfolge oder Verkauf.",
+      },
+      {
+        title: "Steuerneutral umstrukturieren",
+        text: "Bestehende GmbHs überführen wir im Wege des qualifizierten Anteilstauschs (§ 21 UmwStG) in eine Holdingstruktur.",
+      },
+    ],
+    scope: [
+      {
+        title: "Holding-Gestaltung",
+        items: [
+          "Konzeption und Errichtung der Holding-GmbH",
+          "Gestaltung von Gewinnabführungs- und Beherrschungsverträgen",
+          "Nachträgliche Holding per Anteilstausch",
+          "Vorbereitung auf Nachfolge- oder Exit-Szenarien",
+        ],
+      },
+      {
+        title: "Rechtsform & Umwandlung",
+        items: [
+          "Steuerbelastungsvergleich nach Rechtsformen",
+          "Einbringung eines Einzelunternehmens in eine GmbH (§ 20 UmwStG)",
+          "Umwandlungen, Verschmelzungen und Abspaltungen",
+          "Gestaltung von Gesellschaftsverträgen unter steuerlichen Gesichtspunkten",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "steuergestaltung-gmbh",
+    title: "Steuergestaltung GmbH",
+    claim: "Laufende Optimierung und strategische Beratung für Kapitalgesellschaften.",
+    description:
+      "Betriebliche Steuererklärungen, Steuersparmodelle und Betriebsprüfungen: laufende steuerliche Optimierung für GmbH und Gesellschafter-Geschäftsführer.",
+    icon: "/images/services/icon-steuergestaltung.svg",
+    image: { src: "/images/services/meeting.jpg", alt: "Beratungsgespräch: Mandantin und Berater unterzeichnen Unterlagen" },
+    intro: [
+      "Wir möchten zukunftsorientiert für Sie tätig werden: Auf Basis der Vergangenheitsdaten und vor dem Hintergrund der wirtschaftlichen Entwicklung entwickeln wir ein steuerliches Konzept, das auf Ihre GmbH zugeschnitten ist und Ihnen eine maximale Steuerentlastung bietet.",
+      "Dazu gehören die laufenden betrieblichen Steuererklärungen ebenso wie die Gestaltung von Geschäftsführervergütung, Mitarbeiter-Benefits und die Begleitung bei Betriebsprüfungen.",
+    ],
+    benefits: [
+      {
+        title: "Steuersparpotenzial erkennen",
+        text: "Umfangreiche Checklisten und mehrere Steuerrechtsdatenbanken stellen sicher, dass aktuelle Rechtsprechung und Gesetzgebung genutzt werden.",
+      },
+      {
+        title: "Gesellschafter im Blick",
+        text: "Vergütung, Ausschüttung und Benefits für Gesellschafter-Geschäftsführer gestalten wir so, dass GmbH und Privatebene zusammenpassen.",
+      },
+      {
+        title: "Sicher durch Prüfungen",
+        text: "Bei Betriebsprüfungen und vor den Finanzgerichten vertreten wir Ihre Interessen — kompetent und mit Erfahrung.",
+      },
+    ],
+    scope: [
+      {
+        title: "Laufende Beratung",
+        items: [
+          "Erstellung der betrieblichen Steuererklärungen",
+          "Konzeption von Steuersparmodellen",
+          "Steueroptimierte Mitarbeiter-Benefits (§ 37b EStG, Sachbezüge)",
+          "Internationales Steuerrecht",
+        ],
+      },
+      {
+        title: "Prüfung & Verfahren",
+        items: [
+          "Mitwirkung bei Betriebsprüfungen",
+          "Prüfung von Steuerbescheiden und Einsprüche",
+          "Prozessführung vor Finanzgerichten",
+          "Abstimmung mit dem Finanzamt",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "unternehmensnachfolge",
+    title: "Unternehmensnachfolge",
+    claim: "Strukturiert übergeben, Steuerlast minimieren.",
+    description:
+      "Unternehmensnachfolge mit Plan: Bewertung, Übertragung und erbschaft- und schenkungsteuerliche Gestaltung — damit Ihr Lebenswerk in guten Händen bleibt.",
+    icon: "/images/services/icon-nachfolge.svg",
+    image: { src: "/images/specializations/slide-6.jpg", alt: "Mehrere Generationen einer Familie" },
+    intro: [
+      "Eine Unternehmensnachfolge braucht Zeit und eine Struktur, die steuerlich wie familiär trägt. Wir begleiten Sie von der ersten Bestandsaufnahme bis zur Übertragung — innerhalb der Familie oder an externe Nachfolger.",
+      "Dabei verbinden wir die Unternehmensbewertung mit der erbschaft- und schenkungsteuerlichen Gestaltung und der passenden Gesellschaftsstruktur.",
+    ],
+    benefits: [
+      {
+        title: "Frühzeitig planen",
+        text: "Wer rechtzeitig beginnt, kann Freibeträge mehrfach nutzen und Begünstigungen für Betriebsvermögen sichern.",
+      },
+      {
+        title: "Fundierte Bewertung",
+        text: "Aus Jahresabschluss und Buchführung leiten wir einen belastbaren Unternehmenswert ab — als Basis für Gespräche und Verträge.",
+      },
+      {
+        title: "Familie & Steuern abgestimmt",
+        text: "Gesellschaftsverträge, Nießbrauch und Pflichtteilsfragen stimmen wir gemeinsam mit Ihren Rechtsberatern ab.",
+      },
+    ],
+    scope: [
+      {
+        title: "Nachfolge & Übertragung",
+        items: [
+          "Erbschaft- und Schenkungsteuer",
+          "Übertragung von Anteilen unter Nießbrauchsvorbehalt",
+          "Gestaltung von Gesellschaftsverträgen für Familiengesellschaften",
+          "Nutzung erbschaft- und schenkungsteuerlicher Begünstigungen",
+        ],
+      },
+      {
+        title: "Betriebswirtschaftliche Begleitung",
+        items: [
+          "Unternehmensbewertung",
+          "Finanzierungsberatung einschließlich Bankengespräche",
+          "Rentabilitäts- und Liquiditätsplanung",
+          "Umstrukturierung vor der Übergabe",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "steuerberatung-privatpersonen",
+    title: "Steuerberatung Privatpersonen",
+    claim: "Für gut verdienende Gesellschafter, Unternehmer und Führungskräfte.",
+    description:
+      "Einkommensteuererklärung, Bescheidprüfung und persönliche Beratung: Wir kümmern uns um Ihre Steuern — zeitnah, fristgerecht und mit Blick auf alle Vergünstigungen.",
+    icon: "/images/services/icon-privat.svg",
+    image: { src: "/images/services/park.jpg", alt: "Zwei Unternehmer besprechen sich mit Laptop im Freien" },
+    intro: [
+      "Einmal jährlich muss die Einkommensteuererklärung beim Finanzamt eingereicht werden — selbst wenn Sie nur Renteneinkünfte beziehen. Wir erstellen Ihre Erklärung, übernehmen die Kommunikation mit dem Finanzamt und beraten Sie in allen damit zusammenhängenden Steuerfragen.",
+      "Gerade für Gesellschafter, Unternehmer und Führungskräfte lohnt sich der Blick auf das Zusammenspiel von Gehalt, Ausschüttungen, Kapitalvermögen und Immobilien.",
+    ],
+    benefits: [
+      {
+        title: "Zeitnah und fristgerecht",
+        text: "Ihre Steuererklärung wird pünktlich erstellt — vor der Abgabe besprechen wir alle Punkte und die zu erwartende Steuerbelastung.",
+      },
+      {
+        title: "Alle Vergünstigungen",
+        text: "Wir weisen Sie auf steuerliche Vorteile hin, etwa erhöhte Abschreibungen bei Immobilien oder die Günstigerprüfung bei Kapitalerträgen.",
+      },
+      {
+        title: "Bescheid geprüft",
+        text: "Wir prüfen jeden Steuerbescheid, legen bei Abweichungen Einspruch ein und stellen Anpassungsanträge bei zu hohen Vorauszahlungen.",
+      },
+    ],
+    scope: [
+      {
+        title: "Steuererklärung",
+        items: [
+          "Einkommensteuererklärung inklusive aller Anlagen",
+          "Einkünfte aus Kapitalvermögen und Günstigerprüfung",
+          "Vermietung und Verpachtung, Instandhaltungsaufwendungen",
+          "Rückfragen des Finanzamts",
+        ],
+      },
+      {
+        title: "Nach der Abgabe",
+        items: [
+          "Prüfung des Steuerbescheids",
+          "Einspruch bei Abweichungen",
+          "Anpassung der Vorauszahlungen",
+          "Beratung zu Immobilien und Vermögensübertragung",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "digitale-prozessoptimierung",
+    title: "Digitale Prozessoptimierung",
+    claim: "DATEV, Digi-Bel, ortsunabhängige Zusammenarbeit.",
+    description:
+      "DATEV Unternehmen online, DIGI-BEL und digitale Beratung: Wir digitalisieren Ihre Belegerfassung und Buchhaltung — für schnellere Zahlen und weniger Papier.",
+    icon: "/images/services/icon-digital.svg",
+    image: { src: "/images/specializations/slide-5.jpg", alt: "Person arbeitet am Laptop mit Finanz-Dashboard" },
+    intro: [
+      "Digitalisierung ist unser Anspruch — und Ihre Chance. Mit DATEV Unternehmen online tauschen Sie Belege und Daten für Buchführung und Lohn über die DATEV-Cloud mit uns aus; wir erledigen die Buchhaltung und stellen Ihnen die Auswertungen bereit.",
+      "Mit DIGI-BEL fotografieren Sie Belege direkt mit dem Smartphone, und Beratungen führen wir auf Wunsch per Videokonferenz — ausschließlich über Plattformen mit Ende-zu-Ende-Verschlüsselung.",
+    ],
+    benefits: [
+      {
+        title: "Ein System für alles",
+        text: "Der komplette kaufmännische Prozess und die Lohnabrechnung laufen über DATEV — ohne Medienbrüche.",
+      },
+      {
+        title: "Belege bleiben bei Ihnen",
+        text: "Originale bleiben im Unternehmen, ein revisionssicheres digitales Belegarchiv steht jederzeit zur Verfügung.",
+      },
+      {
+        title: "Ortsunabhängig beraten",
+        text: "Videokonferenzen sparen Fahrtzeiten, beliebig viele Personen können teilnehmen, Bildschirme lassen sich teilen.",
+      },
+    ],
+    scope: [
+      {
+        title: "Digitale Buchhaltung",
+        items: [
+          "DATEV Unternehmen online",
+          "DIGI-BEL: Belege per Smartphone erfassen",
+          "Einführung digitaler Belegerfassung und Schnittstellen",
+          "Automatisierung wiederkehrender Buchungen",
+        ],
+      },
+      {
+        title: "Digitale Zusammenarbeit",
+        items: [
+          "Beratung per Videokonferenz mit Ende-zu-Ende-Verschlüsselung",
+          "Digitale Lohnprozesse und Mitarbeiter-Self-Service",
+          "Individuelle Prozessanalyse und Umsetzungsbegleitung",
+          "Schneller Zugriff auf betriebs- und personalwirtschaftliche Auswertungen",
+        ],
+      },
+    ],
+  },
+];
+
+export const serviceBySlug = (slug: string) => SERVICE_PAGES.find((s) => s.slug === slug);

@@ -9,12 +9,12 @@ export const ROUTES = {
   home: "/",
   leistungen: "/leistungen/",
   ueberUns: "/ueber-uns/",
-  team: "/team/",
+  // the team has no page of its own — it is a section of "Über uns"
+  team: "/ueber-uns/#team",
   blog: "/blog/",
   kontakt: "/kontakt/",
   impressum: "/impressum/",
   datenschutz: "/datenschutz/",
-  agb: "/agb/",
 } as const;
 
 const service = (slug: string) => `${ROUTES.leistungen}${slug}/`;
@@ -31,6 +31,9 @@ export const SERVICES: PageLink[] = [
   { label: "Steuerberatung Privatpersonen", href: service("steuerberatung-privatpersonen") },
   { label: "Digitale Prozessoptimierung", href: service("digitale-prozessoptimierung") },
 ];
+
+/** Blog article page. */
+export const article = (slug: string) => `${ROUTES.blog}${slug}/`;
 
 /** Specialization pages (slider "Spezialgebiete & Gestaltungsberatung") — one page per slide. */
 export const specialization = (slug: string) => `/spezialgebiete/${slug}/`;
