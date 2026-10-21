@@ -18,7 +18,7 @@ type SectionHeadingProps = {
   /** Barlow weight of the H2: most titles are Bold, some Figma titles use SemiBold */
   weight?: "bold" | "semibold";
   /** vertical gap between eyebrow / H2 / intro: 10px (services, team, steps, faq, about) or 20px (contact) */
-  gap?: 10 | 20;
+  gap?: 10 | 20 | "lg-20";
   /** Hanken weight of the intro: Regular (services) or Light (steps, contact) */
   introWeight?: "regular" | "light";
   className?: string;
@@ -45,7 +45,7 @@ export default function SectionHeading({
   const dark = tone === "dark";
 
   return (
-    <div className={`flex flex-col ${gap === 20 ? "gap-5" : "gap-[10px]"} ${centered ? "items-center text-center" : align === "lg-left" ? "items-center text-center lg:items-start lg:text-left" : "items-start"} ${className}`}>
+    <div className={`flex flex-col ${gap === 20 ? "gap-5" : gap === "lg-20" ? "gap-[10px] lg:gap-5" : "gap-[10px]"} ${centered ? "items-center text-center" : align === "lg-left" ? "items-center text-center lg:items-start lg:text-left" : "items-start"} ${className}`}>
       <p
         className={`flex items-center gap-[10px] text-label font-bold uppercase ${dark ? "text-blue-light-new" : "text-blue"}`}
         data-reveal

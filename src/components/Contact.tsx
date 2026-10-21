@@ -35,9 +35,9 @@ export default function Contact() {
             id="kontakt-title"
             number="06"
             eyebrow="Kontakt"
-            align="left"
-            // Figma "title" 9403:6426: 20px gaps, Light intro
-            gap={20}
+            align="lg-left"
+            // Figma "title" 9403:6426: 20px gaps, Light intro; below lg centred with 10px gaps like the other sections
+            gap="lg-20"
             introWeight="light"
             title={
               <>
