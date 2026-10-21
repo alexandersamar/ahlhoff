@@ -28,12 +28,8 @@ export default function KontaktPage() {
             Kostenloses <span className="text-blue">Erstgespräch</span> sichern
           </>
         }
-        intro={
-          <>
-            Im Erstgespräch ordnen wir Ihre Situation ein und zeigen, wo steuerliches Potenzial liegt — ehrlich, verständlich und
-            unverbindlich. <span className="font-semibold text-dark">Wir melden uns innerhalb von 24 Stunden.</span>
-          </>
-        }
+        // the Erstgespräch is described in the contact person's quote below — the intro keeps only the promise
+        intro="Wir melden uns innerhalb von 24 Stunden."
       >
         {/* rating 20 below the intro (gap 10 + 10) */}
         <RatingRow className="mt-[10px]" />
