@@ -3,9 +3,11 @@ import Button from "@/components/Button";
 import { ROUTES } from "@/lib/routes";
 
 /**
- * Closing call to action for pages without the full contact section (blog, legal pages):
- * a blue box like the contact form card, headline + two actions. Last block before the footer: 60 above (the block
- * before ends with 60 → 120 between, homepage rhythm), 120 below like the homepage's last section.
+ * Closing call to action for pages without the full contact section (blog, articles, legal pages) — client's pick
+ * "4b" from /test/cta-varianten/: a blue box with the contact person's photo circle (Figma "photo-circle" crop), the
+ * eyebrow "Ihr persönlicher Ansprechpartner", title + text, and the two actions (form + phone with the homepage phone
+ * icon, white on blue). Paddings = the homepage contact form box (60 on 1420 / 1180, 40 on 960 / 660, 40×30 on phones).
+ * Last block before the footer: 60 above (the block before ends with 60 → 120 between, homepage rhythm), 120 below.
  */
 export default function CtaBanner({
   title = "Lassen Sie uns über Ihre Situation sprechen",
@@ -18,29 +20,41 @@ export default function CtaBanner({
     <section aria-labelledby="cta-title" className="pt-[calc(var(--vs)*60px)] pb-[calc(var(--vs)*120px)]">
       <div className="container-site">
         <div
-          className="relative flex flex-col items-center gap-5 overflow-hidden bg-blue px-[30px] py-10 text-center text-white md:p-[60px] lg:flex-row lg:justify-between lg:text-left"
+          className="flex flex-col items-center gap-[30px] bg-blue px-[30px] py-10 text-center text-white md:p-10 lg:flex-row lg:text-left xl:p-[60px]"
           data-reveal
         >
-          <Image
-            src="/images/services/logo-icon-full.svg"
-            alt=""
-            width={1351}
-            height={1556}
-            aria-hidden
-            className="pointer-events-none absolute -top-1/4 right-[-10%] h-[160%] w-auto max-w-none opacity-[0.06] invert"
-          />
-          <div className="relative flex max-w-[640px] flex-col gap-[10px]">
+          {/* 140px photo circle, face crop as in Figma "photo-circle" (imageTransform of the 1400×1045 photo), 1px white/40 ring */}
+          <span className="relative size-[140px] shrink-0 overflow-hidden rounded-full">
+            <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+              <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="530px" />
+            </span>
+            <span aria-hidden className="absolute inset-0 rounded-full border border-white/40" />
+          </span>
+
+          <div className="flex flex-1 flex-col gap-[10px]">
+            {/* dash inline, so it stays in front of the first line when the label wraps */}
+            <p className="text-label font-bold text-white/60 uppercase">
+              <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
+              Ihr persönlicher Ansprechpartner
+            </p>
             <h2 id="cta-title" className="font-display text-h3-lg font-bold uppercase">
               {title}
             </h2>
             <p className="text-lead font-light tracking-[-0.03em] text-white/80 max-xl:text-[16px] max-xl:leading-[24px]">{text}</p>
           </div>
-          <div className="relative flex shrink-0 flex-wrap justify-center gap-[10px]">
-            <Button href={`${ROUTES.kontakt}`}>Erstgespräch vereinbaren</Button>
+
+          <div className="flex shrink-0 flex-col gap-[10px]">
+            {/* phones: like the homepage hero buttons (20 side padding, 15/20 text, 50 high), so the label stays on one line */}
+            <Button href={ROUTES.kontakt} className="max-md:px-[20px] max-md:text-[15px] max-md:leading-[20px]">
+              Erstgespräch vereinbaren
+            </Button>
+            {/* Figma information › hovers, phone button on blue (9446:2249 / 9446:2256): white 1 % fill + white 20 % stroke +
+                blur 30; hover → fill 5 %, stroke 10 %, text and icon white 40 % */}
             <a
               href="tel:+49303069850"
-              className="flex items-center justify-center gap-[10px] rounded-pill border border-white/40 px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-white transition-colors hover:border-white hover:bg-white/10"
+              className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-white/20 bg-white/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-white backdrop-blur-glass transition-colors hover:border-white/10 hover:bg-white/5 hover:text-white/40 max-md:px-[19px] max-md:text-[15px] max-md:leading-[20px]"
             >
+              <Image src="/images/social/phone.svg" alt="" width={20} height={20} className="shrink-0 transition-opacity group-hover/phone:opacity-40" />
               (030) 306985-0
             </a>
           </div>
