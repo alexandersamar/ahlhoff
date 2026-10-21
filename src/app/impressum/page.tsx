@@ -20,9 +20,9 @@ export const metadata: Metadata = {
  */
 
 const CONTACTS = [
-  { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
-  { label: "E-Mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg" },
-  { label: "Adresse", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, icon: "/images/social/location.svg" },
+  { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg", h: 20 },
+  { label: "E-Mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg", h: 20 },
+  { label: "Adresse", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, icon: "/images/social/location.svg", h: 20.3694 },
 ];
 
 /** One legal section as a card: heading + text in the prose style. */
@@ -58,7 +58,7 @@ export default function ImpressumPage() {
               <li key={c.label}>
                 <a href={c.href} className="group flex items-center gap-4" {...(c.href === MAPS_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 transition-colors group-hover:bg-white/20">
-                    <Image src={c.icon} alt="" width={20} height={20} className="size-5" />
+                    <Image src={c.icon} alt="" width={20} height={c.h} />
                   </span>
                   <span className="flex flex-col">
                     <span className="text-[14px] leading-5 text-white/60">{c.label}</span>
