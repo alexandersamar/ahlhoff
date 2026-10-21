@@ -71,7 +71,7 @@ export default function Contact() {
           </ul>
 
           {/* Map: static until the visitor opts in, then interactive Google map */}
-          <div className="flex flex-1 flex-col" data-reveal="fade" style={revealDelay(400)}>
+          <div className="flex flex-1 flex-col max-md:mt-5" data-reveal="fade" style={revealDelay(400)}>
             <ContactMap className="flex-1" />
           </div>
         </div>
