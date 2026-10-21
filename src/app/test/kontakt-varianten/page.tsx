@@ -121,6 +121,21 @@ export default function KontaktVariantenPage() {
           <RatingLine className="mt-[10px]" />
         </Intro>
         <ContactStrip items={[{ ...PHONE, note: <OpenStatus /> }, MAIL, ADDRESS]} />
+        <div className="flex flex-col gap-5">
+          <p className="text-[14px] leading-5 text-dark/60">Alle Zustände der Telefon-Karte (fest auf den jeweiligen Zeitpunkt gestellt):</p>
+          <ContactStrip
+            className="md:grid-cols-2 xl:grid-cols-4"
+            items={[
+              ["Mo 07:30", "2026-10-19T07:30:00+02:00"],
+              ["Mo 10:00", "2026-10-19T10:00:00+02:00"],
+              ["Mo 16:30", "2026-10-19T16:30:00+02:00"],
+              ["Fr 15:00", "2026-10-23T15:00:00+02:00"],
+              ["Fr 16:10", "2026-10-23T16:10:00+02:00"],
+              ["Sa 11:00", "2026-10-24T11:00:00+02:00"],
+              ["So 20:00", "2026-10-25T20:00:00+01:00"],
+            ].map(([when, iso]) => ({ ...PHONE, label: `Telefon — ${when}`, href: undefined, note: <OpenStatus at={iso} /> }))}
+          />
+        </div>
       </Variant>
 
       {/* 5 */}
