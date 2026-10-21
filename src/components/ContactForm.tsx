@@ -12,7 +12,9 @@ const CONTACT_EMAIL = "email@ahlhoff.de";
 const STATUS = ["Angestellter", "Selbstständig / Freiberufler", "Unternehmer (GmbH, UG, AG)", "Existenzgründer", "Privatperson"];
 const REQUEST_TYPE = ["einmaliges Anliegen", "langfristige Zusammenarbeit"];
 const REVENUE = ["unter 100.000€", "100.000€ – 500.000€", "500.000€ – 1 Mio. €", "über 1 Mio. €"];
-const SERVICES = ["Buchhaltung", "Gehälter", "Jahresabschluss", "Einkommensteuererklärung", "steuerliche Beratung"];
+// two per row from md; the long "Einkommensteuererklärung" (227px with its box) goes last, on its own full row, so the
+// others fit two-up even in the 1180 / 960 columns (215 / 180px per cell). Figma order differs (it is 3rd there).
+const SERVICES = ["Buchhaltung", "Gehälter", "Jahresabschluss", "steuerliche Beratung", "Einkommensteuererklärung"];
 /** Figma shows "Gehälter" pre-checked */
 const SERVICES_DEFAULT = ["Gehälter"];
 
@@ -179,7 +181,7 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       aria-labelledby={titleId}
-      className="flex flex-col gap-5 bg-blue px-[30px] py-10 backdrop-blur-glass xl:p-[60px]"
+      className="flex flex-col gap-5 bg-blue px-[30px] py-10 backdrop-blur-glass md:px-10 xl:p-[60px]"
     >
       <div className="flex flex-col gap-[10px]">
         <h3 id={titleId} className="font-display text-h3 font-semibold text-white">
@@ -226,9 +228,9 @@ export default function ContactForm() {
         ))}
         <fieldset className="flex flex-col gap-[10px]">
           <legend className="mb-[10px] text-[14px] leading-6 text-white">Welche Dienstleistungen werden angefragt?</legend>
-          <div className="flex flex-wrap gap-[10px]">
-            {SERVICES.map((s) => (
-              <div key={s} className="min-w-[240px] flex-1">
+          <div className="grid gap-[10px] md:grid-cols-2">
+            {SERVICES.map((s, i) => (
+              <div key={s} className={i === SERVICES.length - 1 ? "md:col-span-2" : undefined}>
                 <Checkbox name="leistungen" value={s} defaultChecked={SERVICES_DEFAULT.includes(s)}>
                   {/* Figma centres the 20px text on the 24px box (+2px), +1px for Chrome's higher Hanken 16px */}
                   <span className="mt-[3px] text-body font-light text-white/80">{s}</span>
