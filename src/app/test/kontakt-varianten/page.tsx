@@ -26,7 +26,7 @@ const Stars = ({ className = "" }: { className?: string }) => (
 /** rating line: stars + "4.9/5", label size (14/20) */
 function RatingLine({ className = "" }: { className?: string }) {
   return (
-    <p className={`flex items-center justify-center gap-[10px] text-[14px] leading-5 text-dark/60 ${className}`}>
+    <p className={`flex flex-wrap items-center justify-center gap-x-[10px] gap-y-1 text-[14px] leading-5 text-dark/60 ${className}`}>
       <Stars />
       <span>
         <strong className="font-bold text-dark">{RATING}</strong> Bewertung unserer Mandanten
@@ -81,7 +81,7 @@ export default function KontaktVariantenPage() {
           Test: <span className="text-blue">Bürozeiten &amp; Bewertung</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          10 Varianten für die Kontaktseite. Bewertung wie auf der Startseite (4.9/5, ohne Quelle). Die gestrichelten Kreise
+          11 Varianten für die Kontaktseite. Bewertung wie auf der Startseite (4.9/5, ohne Quelle). Die gestrichelten Kreise
           markieren ein Uhr-Icon, das im Figma noch fehlt.
         </p>
       </div>
@@ -270,6 +270,19 @@ export default function KontaktVariantenPage() {
             <span className="flex items-center gap-[10px]">
               <Stars /> <strong className="font-bold text-dark">{RATING}</strong>
             </span>
+          </p>
+        </div>
+      </Variant>
+
+      {/* 11 */}
+      <Variant n={11} title="Hybrid: Bewertung unter dem Intro, Bürozeiten als ruhige Zeile unter den Karten" note="Vertrauen auf dem ersten Blick (wie Variante 1), die Zeiten getrennt davon ruhig unter den Kontakten (wie Variante 10).">
+        <Intro>
+          <RatingLine className="mt-[10px]" />
+        </Intro>
+        <div className="flex flex-col gap-5">
+          <ContactStrip />
+          <p className="text-center text-[14px] leading-5 text-dark/60">
+            <strong className="font-bold text-dark">Bürozeiten</strong> {HOURS_SHORT}
           </p>
         </div>
       </Variant>
