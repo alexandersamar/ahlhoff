@@ -560,3 +560,15 @@
     font-style: normal;
   }
 }
+
+/*
+ * Sub-pages (PageShell renders <main class="subpage">): Figma "subpage" top shadow (9440:1722) — a 300px light →
+ * transparent gradient over the brick pattern, under all content. Added as the top layer of the body background, so it
+ * needs no extra element and no z-index; the homepage (no .subpage) keeps the plain pattern.
+ */
+body:has(main.subpage) {
+  background-image: linear-gradient(to bottom, var(--color-light), color-mix(in srgb, var(--color-light) 0%, transparent)), url("/images/ui/pattern.svg");
+  background-position: 0 0, calc(50% + 30px) 50px;
+  background-size: 100% 300px, auto;
+  background-repeat: no-repeat, repeat;
+}
