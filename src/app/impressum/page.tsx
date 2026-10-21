@@ -45,7 +45,7 @@ export default function ImpressumPage() {
       <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] md:grid-cols-2">
         {/* company + contacts: the highlighted card */}
         <section className="flex flex-col gap-5 bg-blue p-[30px] text-white md:p-10" data-reveal>
-          <h2 className="font-display text-[30px] leading-[32px] font-bold uppercase xl:text-[36px] xl:leading-[38px]">Angaben gemäß § 5 DDG</h2>
+          <h2 className="font-display text-h3 font-bold uppercase">Angaben gemäß § 5 DDG</h2>
           <p className="text-[18px] leading-[28px] tracking-[-0.03em] text-white/80">
             <strong className="text-white">Dr. Ahlhoff GmbH</strong>
             <br />

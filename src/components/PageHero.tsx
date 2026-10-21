@@ -48,7 +48,7 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
               </div>
             )}
             {actions && (
-              <div className="mt-[10px] flex flex-wrap gap-[10px] max-md:flex-col max-md:items-center max-lg:justify-center" data-reveal style={revealDelay(300)}>
+              <div className="mt-[10px] flex flex-wrap gap-[10px] max-md:flex-col max-md:items-center max-lg:justify-center lg:mt-[calc(var(--s)*40px-20px)]" data-reveal style={revealDelay(300)}>
                 {actions}
               </div>
             )}
@@ -62,7 +62,8 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
           </div>
         </div>
 
-        <InfoBar items={info} className="mt-10 lg:mt-[calc(var(--s)*100px)]" style={revealDelay(400)} />
+        {/* text/photo → info bar: 100 on the 1180 / 960 steps, 160 on 1420 (homepage hero) */}
+        <InfoBar items={info} className="mt-10 lg:mt-[100px] 2xl:mt-[160px]" style={revealDelay(400)} />
       </div>
     </section>
   );
@@ -80,12 +81,13 @@ type PageHeaderProps = {
 /**
  * Compact first screen of the utility pages (Kontakt, Blog, Impressum, Datenschutz): no photo background — the title
  * block sits right on the page's brick pattern, centred, and the content starts right below it.
- * The following section starts with its own top spacing 0 (`pt-0`) — this header ends with the section rhythm (--vs × 60).
+ * Top spacing = the homepage hero's (110 / 140 / 190 / 210 to the text); title → content = --hg like every section
+ * heading. The following block starts with no top padding.
  */
 export function PageHeader({ crumbs, eyebrow, title, intro, children }: PageHeaderProps) {
   return (
     <section aria-labelledby="page-title">
-      <div className="container-site flex flex-col items-center gap-5 pt-[130px] pb-[calc(var(--vs)*60px)] text-center md:pt-[160px] lg:pt-[170px] 2xl:pt-[190px]">
+      <div className="container-site flex flex-col items-center gap-5 pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]">
         {crumbs && <Breadcrumbs items={crumbs} center className="mb-[10px]" />}
         <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
           <span aria-hidden className="h-px w-5 bg-current" />

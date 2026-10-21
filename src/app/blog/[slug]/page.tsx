@@ -68,7 +68,7 @@ function InlineCta() {
   return (
     <aside className="relative mt-10 mb-[30px] grid overflow-hidden bg-dark text-white sm:grid-cols-[minmax(0,1fr)_200px]">
       <div className="flex flex-col gap-[10px] p-[30px] max-sm:items-center max-sm:text-center">
-        <p className="font-display text-[30px] leading-[32px] font-bold tracking-[-0.03em] uppercase">
+        <p className="font-display text-h3 font-bold uppercase">
           Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
         </p>
         <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">
@@ -108,7 +108,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
 
   return (
     <PageShell>
-      <div className="container-site grid gap-10 pt-[130px] pb-[calc(var(--vs)*60px)] md:pt-[160px] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] lg:pt-[170px] xl:gap-[60px] 2xl:gap-[100px] 2xl:pt-[190px]">
+      <div className="container-site grid gap-10 pt-[110px] pb-[calc(var(--vs)*60px)] md:pt-[140px] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] lg:pt-[190px] xl:gap-[60px] 2xl:gap-[100px] 2xl:pt-[210px]">
         <article aria-labelledby="page-title" className="flex min-w-0 flex-col gap-[30px]">
           <header className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
             <Breadcrumbs
@@ -153,7 +153,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
           </div>
 
           <div className="flex flex-col gap-4 bg-blue p-[30px] text-white md:p-10" data-reveal>
-            <p className="font-display text-[26px] leading-[28px] font-bold tracking-[-0.03em] uppercase md:text-[30px] md:leading-[32px]">
+            <p className="font-display text-h3 font-bold uppercase">
               Das Wichtigste in Kürze
             </p>
             <ul className="flex flex-col gap-[10px]">

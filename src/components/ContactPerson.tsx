@@ -24,8 +24,8 @@ export default function ContactPerson({ variant = "large" }: { variant?: "large"
             <span aria-hidden className="absolute right-1 bottom-1 size-3 rounded-full border-2 border-white bg-blue" />
           </span>
           <span className="flex flex-col">
-            <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em]">{PERSON.name}</span>
-            <span className="text-[14px] leading-5 text-dark/60">Ihr persönlicher Ansprechpartner</span>
+            <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>
+            <span className="text-[13px] leading-[18px] text-dark/60">Ihr persönlicher Ansprechpartner</span>
           </span>
         </div>
         <p className="font-display text-h3 font-bold uppercase">Fragen zu diesem Thema?</p>
@@ -57,9 +57,9 @@ export default function ContactPerson({ variant = "large" }: { variant?: "large"
           <span aria-hidden className="h-px w-5 bg-current" />
           Ihr persönlicher Ansprechpartner
         </p>
-        <p className="text-[22px] leading-[28px] font-extrabold tracking-[-0.05em] 2xl:text-[26px] 2xl:leading-[32px]">{PERSON.name}</p>
-        <p className="text-[14px] leading-5 text-dark/60">{PERSON.role}</p>
-        <blockquote className="mt-[10px] max-w-[560px] text-[18px] leading-[28px] font-light tracking-[-0.03em] text-dark/80 italic">
+        <p className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] 2xl:text-[24px] 2xl:leading-[26px]">{PERSON.name}</p>
+        <p className="text-label leading-[22px] tracking-[-0.03em] text-dark/60">{PERSON.role}</p>
+        <blockquote className="mt-[10px] max-w-[560px] text-[18px] leading-[28px] font-light text-dark/80 italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
           „Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
           und unverbindlich.“
         </blockquote>

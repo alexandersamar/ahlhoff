@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 const CIRCLE =
-  "grid size-[44px] place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover";
+  "grid size-12 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover";
 
 /** "Artikel teilen": LinkedIn, XING, Facebook, e-mail and copy link — plain share links, no third-party scripts. */
 export default function ShareBar({ title }: { title: string }) {
@@ -47,7 +47,7 @@ export default function ShareBar({ title }: { title: string }) {
         >
           <Image src="/images/social/mail.svg" alt="" width={20} height={20} className="size-5" />
         </button>
-        <button type="button" onClick={copy} className="h-[44px] rounded-pill border border-white/40 px-5 text-[15px] font-bold transition-colors hover:border-white hover:bg-white/10">
+        <button type="button" onClick={copy} className="h-12 rounded-pill border border-white/40 px-6 text-body font-bold transition-colors hover:border-white hover:bg-white/10">
           <span aria-live="polite">{copied ? "Link kopiert ✓" : "Link kopieren"}</span>
         </button>
       </div>

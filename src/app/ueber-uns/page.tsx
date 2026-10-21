@@ -92,12 +92,12 @@ export default function UeberUnsPage() {
               </p>
             </div>
             <blockquote className="flex max-w-[640px] flex-col gap-4 border-l-[3px] border-blue pl-5 text-left max-lg:text-center max-lg:border-l-0 max-lg:pl-0" data-reveal style={revealDelay(250)}>
-              <p className="text-[20px] leading-[30px] font-light tracking-[-0.03em] italic 2xl:text-[22px] 2xl:leading-[32px]">
+              <p className="text-[18px] leading-[28px] font-light italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
                 „Gute Steuerberatung erkennt man daran, dass sie Ihnen Entscheidungen erleichtert — nicht daran, wie viele Formulare sie
                 ausfüllt.“
               </p>
               <footer className="flex flex-col">
-                <span className="text-[18px] leading-[24px] font-bold">Karsten Ahlhoff</span>
+                <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">Karsten Ahlhoff</span>
                 <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer & Steuerberater</span>
               </footer>
             </blockquote>
@@ -107,7 +107,8 @@ export default function UeberUnsPage() {
 
       <About number={null} />
 
-      <section aria-labelledby="values-title" className="py-[calc(var(--vs)*120px)]">
+      {/* light → light: Team below brings its own 120 (homepage rhythm), so no bottom padding here */}
+      <section aria-labelledby="values-title" className="pt-[calc(var(--vs)*120px)]">
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="values-title"
@@ -122,7 +123,7 @@ export default function UeberUnsPage() {
           <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-4">
             {VALUES.map((v, i) => (
               <li key={v.title} className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className="font-display text-[34px] leading-[34px] font-bold text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-step-number font-bold text-blue">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{v.title}</h3>
                 <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{v.text}</p>
               </li>

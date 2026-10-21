@@ -29,9 +29,9 @@ export default function KontaktPage() {
       />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
-        <div className="container-site flex flex-col gap-[10px]">
+        <div className="container-site flex flex-col gap-(--hg)">
           <ContactStrip />
-          <div className="grid gap-10 pt-[calc(var(--vs)*50px)] pb-[calc(var(--vs)*50px)] lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
+          <div className="grid gap-5 md:gap-10 lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
             <ContactPerson />
             <div className="min-w-0" data-reveal style={revealDelay(200)}>
               <ContactForm />

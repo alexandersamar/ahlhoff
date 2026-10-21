@@ -236,7 +236,11 @@ function NavButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void
   );
 }
 
-export default function Specializations() {
+/**
+ * `nextLight`: the next section is light too (sub-pages) — bottom padding 60 instead of 120, so the gap stays 120 like
+ * between the homepage's light sections (on the homepage the dark About block follows: 120).
+ */
+export default function Specializations({ nextLight = false }: { nextLight?: boolean } = {}) {
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [dir, setDir] = useState<1 | -1>(1);
@@ -264,7 +268,7 @@ export default function Specializations() {
   };
 
   return (
-    <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className="overflow-x-clip py-[calc(var(--vs)*120px)]">
+    <section id="spezialgebiete" aria-labelledby="spezialgebiete-title" className={`overflow-x-clip pt-[calc(var(--vs)*120px)] ${nextLight ? "pb-[calc(var(--vs)*60px)]" : "pb-[calc(var(--vs)*120px)]"}`}>
       <div className="container-site">
         <div className="relative md:px-10 md:pb-10 lg:px-20 lg:pb-20 xl:px-[100px] xl:pb-[100px]">
           {/* Frame (Figma "border"): blue 1px sides + bottom from the title's midline (half the h3-lg line-height). The top

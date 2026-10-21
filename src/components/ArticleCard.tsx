@@ -26,7 +26,7 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
             {formatDate(article.date)}
           </time>
         </span>
-        <Heading className="text-[20px] leading-[26px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[22px] 2xl:leading-[28px]">
+        <Heading className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
           {article.title}
         </Heading>
         <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>

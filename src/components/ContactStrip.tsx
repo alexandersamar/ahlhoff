@@ -20,8 +20,8 @@ export default function ContactStrip() {
               <Image src={item.icon} alt="" width={20} height={20} className="size-5" />
             </span>
             <span className="flex min-w-0 flex-col">
-              <span className="text-[14px] leading-5 text-dark/60">{item.label}</span>
-              <span className="text-[17px] leading-[24px] font-bold tracking-[-0.04em] transition-colors group-hover:text-blue 2xl:text-[18px]">
+              <span className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.label}</span>
+              <span className="text-[18px] leading-[24px] font-bold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
                 {item.value}
               </span>
             </span>

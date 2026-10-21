@@ -128,7 +128,12 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   Two first-screen types (client's choice, modelled on the Zypern / BeKa / immobilien-nagel Figma files):
   `PageHero` — large, for landing pages (Über uns, Leistungen, service pages): homepage hero background, text + framed
   photo, `InfoBar` (the hero's blue facts bar, shared with the homepage); `PageHeader` — compact, centred title on the
-  brick pattern (Kontakt, Blog, Impressum, Datenschutz); the next block starts with `pt-0`. Breadcrumbs only on deep
+  brick pattern (Kontakt, Blog, Impressum, Datenschutz): top = the homepage hero's (110/140/190/210), title → content
+  `--hg`, the next block starts with no top padding. Sub-pages also get the Figma "subpage" top shadow (`body:has(main.subpage)`).
+  Spacing rule on every page = the homepage's: light → light sections 120 × `--vs` in total (60 + 60, or 120 + 0), after a
+  coloured block 120, last block → footer 120 (`CtaBanner` has pb 120); `Specializations nextLight` when a light section follows.
+  Sizes only from the homepage scale (card titles 18/24 → 20/26, card text 16/26, quotes 18/28 → 20 → 22/32, names, 13/18 roles);
+  `.prose-site` = 16/26 text, H2 on `text-h3`. Measure with a script, not by eye. Breadcrumbs only on deep
   pages (service page, article). Eyebrows on sub-pages: `— LABEL` (SectionHeading always draws the dash; the number only on the homepage).
   Building blocks: `PageShell`, `CtaBanner`, `ArticleCard` / `ArticleFeature`, `ContactPerson` (large / compact),
   `ContactStrip`, `TocNav` (sticky "Inhaltsübersicht", Datenschutz + articles), `ShareBar`, `.prose-site` (long-form text,
@@ -178,7 +183,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   (nested curtains inherit the parent's delay). One-shot `RevealObserver` (threshold .12, bottom margin −6%) sets
   `data-revealed`. Easing everywhere: `ease-out-soft` = cubic-bezier(.22,1,.36,1). Styles only apply with `html[data-js]`,
   disabled under `prefers-reduced-motion`. Specializations slider: direction-aware drive + staggered content + photo sweep.
-- FAQ accordion: native `<details name>` + `.accordion` (globals.css): height animates via `::details-content` +
+- FAQ accordion: native `<details name>` + `.accordion` (globals.css); the whole card toggles (`FaqCardToggle`, not only the summary): height animates via `::details-content` +
   `interpolate-size: allow-keywords`; answer fades/rises, arrow states cross-fade. Unsupported browsers open instantly.
 - Scrollbar: thin custom scrollbar in globals.css (5px, `light` track, `blue` thumb, `red-dark` on hover).
 - **Client components** only where interactivity is needed (`"use client"`: Header menu, RevealObserver).

@@ -458,8 +458,9 @@
 
 /*
  * Long-form text (legal pages, blog articles): `<div class="prose-site">` around plain HTML.
- * Site type scale: H2 Barlow uppercase, H3 Hanken ExtraBold, body 18/30 on 1420 → 16/26 from 960 down,
- * lists with the red dash of the Spezialgebiete cards, blue underlined links.
+ * Homepage type scale only: body 16/26 (card text), H2 Barlow uppercase on the `text-h3` token (30/30, card titles in
+ * Barlow), H3 Hanken ExtraBold 18/24 → 20/26 from 1536 (card titles), lists with the red dash of the Spezialgebiete cards,
+ * blue underlined links.
  */
 @layer components {
   .prose-site {
@@ -468,40 +469,28 @@
     line-height: 26px;
     letter-spacing: -0.03em;
   }
-  @media (width >= 80rem) {
-    .prose-site {
-      font-size: 18px;
-      line-height: 30px;
-    }
-  }
   .prose-site > * + * {
     margin-top: 20px;
   }
   .prose-site h2 {
     margin-top: 50px;
     font-family: var(--font-display);
-    font-size: 30px;
-    line-height: 32px;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
     text-transform: uppercase;
     color: var(--color-dark);
   }
-  @media (width >= 80rem) {
-    .prose-site h2 {
-      font-size: 36px;
-      line-height: 38px;
-    }
-  }
   .prose-site h3 {
-    margin-top: 34px;
+    margin-top: 30px;
     font-size: 18px;
     line-height: 24px;
     font-weight: 800;
     letter-spacing: -0.05em;
     color: var(--color-dark);
   }
-  @media (width >= 80rem) {
+  @media (width >= 96rem) {
     .prose-site h3 {
       font-size: 20px;
       line-height: 26px;
@@ -544,11 +533,6 @@
     width: 12px;
     height: 1.5px;
     background: var(--color-red);
-  }
-  @media (width >= 80rem) {
-    .prose-site ul > li::before {
-      top: 14.25px;
-    }
   }
   .prose-site blockquote {
     border-left: 3px solid var(--color-blue);

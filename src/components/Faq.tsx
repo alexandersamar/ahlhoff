@@ -1,3 +1,4 @@
+import FaqCardToggle from "@/components/FaqCardToggle";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
@@ -58,6 +59,7 @@ export default function Faq({ number = "05", items = FAQ }: { number?: string | 
           }
         />
 
+        <FaqCardToggle />
         <div className="flex flex-col gap-[10px]">
           {/* Items: Figma 1px INSIDE stroke blue 60% → 20% and fill white → white 60%, both linear to bottom over the item
               height, background blur 30 (border-image over a border-box fill, no radius). Same box on every step: 30
@@ -68,7 +70,7 @@ export default function Faq({ number = "05", items = FAQ }: { number?: string | 
               key={item.question}
               name="faq"
               open={i === DEFAULT_OPEN}
-              className="accordion group relative isolate border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border p-[29px] shadow-3 backdrop-blur-glass"
+              className="accordion group relative isolate cursor-pointer border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border p-[29px] shadow-3 backdrop-blur-glass"
               data-reveal
               style={revealDelay(i * 80)}
             >

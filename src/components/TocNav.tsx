@@ -44,7 +44,7 @@ export default function TocNav({ items, title = "Inhaltsübersicht" }: { items: 
               <a
                 href={`#${item.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`-ml-px block border-l py-2 pl-4 text-[15px] leading-[20px] tracking-[-0.03em] transition-colors ${
+                className={`-ml-px block border-l py-2 pl-4 text-body tracking-[-0.03em] transition-colors ${
                   on ? "border-blue font-bold text-blue" : "border-transparent text-dark/60 hover:text-blue"
                 }`}
               >

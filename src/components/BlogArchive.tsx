@@ -25,7 +25,7 @@ export default function BlogArchive({ items }: { items: Item[] }) {
               type="button"
               aria-pressed={on}
               onClick={() => setActive(c)}
-              className={`rounded-pill border px-5 py-[10px] text-body font-bold transition-colors ${
+              className={`rounded-pill border px-[24px] py-[14px] text-body font-bold transition-colors ${
                 on
                   ? "border-blue bg-blue text-white"
                   : "border-blue/40 bg-white/40 text-blue backdrop-blur-glass hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
