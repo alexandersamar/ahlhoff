@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { MAPS_URL } from "@/components/ContactMap";
 import { revealDelay } from "@/lib/reveal";
+import { CARD } from "@/lib/styles";
 
 const ITEMS = [
   { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
@@ -27,7 +28,10 @@ export default function ContactStrip() {
             </span>
           </>
         );
-        const cls = "group flex h-full items-center gap-4 border border-blue/20 bg-white/60 px-5 py-[19px] backdrop-blur-glass";
+        // homepage values: card surface = CARD (Leistungen / steps cards); padding = hero info-bar item (20 × 30, scaled
+        // on the desktop steps); icon ↔ text = Team card name ↔ LinkedIn (20, scaled); circle = LinkedIn button (52, glyph 20);
+        // label / value = homepage Kontakt details (16/26 · 18/24 → 20/26)
+        const cls = `${CARD} group flex h-full items-center gap-5 px-[30px] py-5 lg:gap-[calc(var(--s)*20px)] lg:px-[calc(var(--s)*30px)]`;
         return (
           <li key={item.label} data-reveal style={revealDelay(i * 80)}>
             {item.href ? (

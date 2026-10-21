@@ -29,7 +29,8 @@ export default function KontaktPage() {
       />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
-        <div className="container-site flex flex-col gap-(--hg)">
+        {/* gaps between the blocks = homepage Kontakt column (20 / 30 from md / 40 from xl); columns = homepage Kontakt grid */}
+        <div className="container-site flex flex-col gap-5 md:gap-[30px] xl:gap-10">
           <ContactStrip />
           <div className="grid gap-5 md:gap-10 lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
             <ContactPerson />
@@ -38,7 +39,8 @@ export default function KontaktPage() {
             </div>
           </div>
           <div data-reveal="fade">
-            <ContactMap className="h-[400px] lg:h-[calc(var(--s)*520px)]" />
+            {/* homepage map: min 320 / 400 from sm; desktop height = Figma map 458 (scaled) */}
+            <ContactMap className="lg:h-[calc(var(--s)*458px)]" />
           </div>
         </div>
       </section>

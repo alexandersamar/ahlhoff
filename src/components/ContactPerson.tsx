@@ -45,21 +45,26 @@ export default function ContactPerson({ variant = "large" }: { variant?: "large"
   }
 
   return (
-    <div className="flex h-full flex-col gap-[30px] max-lg:items-center max-lg:text-center">
-      <div className="relative aspect-[4/3] w-full max-w-[640px] lg:aspect-auto lg:min-h-[calc(var(--s)*420px)] lg:flex-1" data-reveal="fade">
+    // gaps = homepage Kontakt text column (20 / 30 from md / 40 from xl); photo = hero corner frame (720×524, photo 20
+    // inside, scaled); label = section eyebrow; name / role = Team card (20/22 → 24/26, 4 apart); quote = Kooperationsschritte
+    // quote; text block gaps = Team card (20, scaled)
+    <div className="flex h-full flex-col gap-5 max-lg:items-center max-lg:text-center md:gap-[30px] xl:gap-10">
+      <div className="relative aspect-[720/524] w-full max-w-[640px] lg:aspect-auto lg:max-w-none lg:flex-1" data-reveal="fade">
         <CornerFrame className="absolute inset-0" />
         <div className="absolute inset-5 overflow-hidden lg:inset-[calc(var(--s)*20px)]" data-reveal="curtain">
           <Image src={PERSON.photo} alt={PERSON.name} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover object-[50%_20%]" />
         </div>
       </div>
-      <div className="flex flex-col gap-[10px]" data-reveal>
+      <div className="flex flex-col gap-5 lg:gap-[calc(var(--s)*20px)]" data-reveal>
         <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase max-lg:justify-center">
           <span aria-hidden className="h-px w-5 bg-current" />
           Ihr persönlicher Ansprechpartner
         </p>
-        <p className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] 2xl:text-[24px] 2xl:leading-[26px]">{PERSON.name}</p>
-        <p className="text-label leading-[22px] tracking-[-0.03em] text-dark/60">{PERSON.role}</p>
-        <blockquote className="mt-[10px] max-w-[560px] text-[18px] leading-[28px] font-light text-dark/80 italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
+        <div className="flex flex-col gap-1">
+          <p className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] 2xl:text-[24px] 2xl:leading-[26px]">{PERSON.name}</p>
+          <p className="text-label leading-[22px] tracking-[-0.03em] text-dark/60">{PERSON.role}</p>
+        </div>
+        <blockquote className="max-w-[560px] text-[18px] leading-[28px] font-light text-dark/80 italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
           „Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
           und unverbindlich.“
         </blockquote>
