@@ -115,7 +115,7 @@ function Checkbox({
         className="peer sr-only"
       />
       {/* checked: check.svg brings its own white/20 square, so the span's fill is dropped to avoid doubling it */}
-      <span className="relative size-6 shrink-0 bg-white/20 max-md:mt-[2px] max-md:size-5 transition-colors group-hover/check:bg-white/30 peer-checked:bg-transparent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:[&>img]:block">
+      <span className="relative size-6 shrink-0 bg-white/20 max-md:size-5 transition-colors group-hover/check:bg-white/30 peer-checked:bg-transparent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white peer-checked:[&>img]:block">
         <Image src="/images/contact/check.svg" alt="" width={24} height={24} className="absolute inset-0 hidden size-full" />
       </span>
       {children}
@@ -236,7 +236,7 @@ export default function ContactForm() {
                 <Checkbox name="leistungen" value={s} defaultChecked={SERVICES_DEFAULT.includes(s)}>
                   {/* 1420: Figma centres the 20px text on the 24px box (+2px), +1px for Chrome's higher Hanken 16px;
                       1180 and below 14/24 — the line is as tall as the box (+1px for Chrome) */}
-                  <span className="mt-px text-[14px] leading-6 font-light text-white/80 2xl:mt-[3px] 2xl:text-body 2xl:leading-5">{s}</span>
+                  <span className="mt-px text-[14px] leading-6 font-light text-white/80 max-md:mt-0 max-md:leading-5 2xl:mt-[3px] 2xl:text-body 2xl:leading-5">{s}</span>
                 </Checkbox>
               </div>
             ))}
@@ -285,7 +285,7 @@ export default function ContactForm() {
           )}
         </Field>
         <Checkbox name="datenschutz" required>
-          <span className="text-[14px] leading-6 text-white">
+          <span className="text-[14px] leading-6 text-white max-md:leading-5">
             Ich habe die{" "}
             <Link href="/datenschutz" className="underline transition-colors hover:text-white/40">
               Datenschutzerklärung
