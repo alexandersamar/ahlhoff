@@ -28,12 +28,13 @@ export const metadata: Metadata = {
 };
 
 // Marks JS as available before first paint, so [data-reveal] elements start hidden
-// only when the observer can actually reveal them.
-const jsFlagScript = `document.documentElement.setAttribute("data-js","")`;
+// only when the observer can actually reveal them. Smooth scrolling (data-smooth) switches on only after load, once the
+// browser has restored the scroll position of a reload — instantly instead of animating down from the top.
+const jsFlagScript = `(function(d){d.setAttribute("data-js","");addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // data-scroll-behavior="smooth": globals.css makes html scroll smoothly; Next 16 only switches that off during page
+    // data-scroll-behavior="smooth": globals.css makes html scroll smoothly (html[data-smooth]); Next 16 only switches that off during page
     // navigation when this attribute is set — without it, a new page scrolls up to the top visibly
     <html
       lang="de"

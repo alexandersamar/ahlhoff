@@ -228,8 +228,12 @@
     background: var(--color-red-dark);
   }
 
-  html {
+  /* smooth only once the page has loaded (data-smooth, layout.tsx): otherwise a reload (Cmd+R) visibly scrolls from the
+     top down to the restored position */
+  html[data-smooth] {
     scroll-behavior: smooth;
+  }
+  html {
     /* No horizontal page scroll ever: reveal "left"/"right" and slider drives start off-axis. On <html> because
        Chrome doesn't stop viewport scrolling from body's overflow-x: clip alone. clip (not hidden) keeps sticky working. */
     overflow-x: clip;
