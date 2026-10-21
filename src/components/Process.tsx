@@ -90,25 +90,27 @@ function Steps({ actions }: { actions: boolean }) {
               Erstgespräch vereinbaren
             </Button>
           </div>
-          <a
-            href="tel:+49303069850"
-            className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark max-md:px-[29px] max-md:text-[16px] max-md:leading-[20px]"
-            data-reveal
-            style={revealDelay(480)}
-          >
-            {/* hover icon (red-dark) cross-fades in, like ButtonArrow (Figma › information › hovers); the icon also rings */}
-            <span className="relative size-5 shrink-0 group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none">
-              <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
-              <Image
-                src="/images/process/icon-phone.svg"
-                alt=""
-                width={20}
-                height={20}
-                className="absolute inset-0 transition-opacity group-hover/phone:opacity-0"
-              />
-            </span>
-            (030) 306985-0
-          </a>
+          {/* reveal on a wrapper, like the button above: on the link itself the reveal's opacity/transform transition lost to
+              transition-colors (no entrance) and its 480ms delay leaked into the first hover (icon first, colours later) */}
+          <div className="flex" data-reveal style={revealDelay(480)}>
+            <a
+              href="tel:+49303069850"
+              className="group/phone flex flex-1 items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark max-md:px-[29px] max-md:text-[16px] max-md:leading-[20px]"
+            >
+              {/* hover icon (red-dark) cross-fades in, like ButtonArrow (Figma › information › hovers); the icon also rings */}
+              <span className="relative size-5 shrink-0 group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none">
+                <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
+                <Image
+                  src="/images/process/icon-phone.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="absolute inset-0 transition-opacity group-hover/phone:opacity-0"
+                />
+              </span>
+              (030) 306985-0
+            </a>
+          </div>
         </div>
       )}
     </div>
