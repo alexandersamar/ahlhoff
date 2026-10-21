@@ -234,7 +234,7 @@ export default function ContactForm() {
                 <Checkbox name="leistungen" value={s} defaultChecked={SERVICES_DEFAULT.includes(s)}>
                   {/* 1420: Figma centres the 20px text on the 24px box (+2px), +1px for Chrome's higher Hanken 16px;
                       1180 and below 14/24 — the line is as tall as the box (+1px for Chrome) */}
-                  <span className="mt-px text-[14px] leading-6 font-light text-white/80 2xl:mt-[3px] 2xl:text-body">{s}</span>
+                  <span className="mt-px text-[14px] leading-6 font-light text-white/80 2xl:mt-[3px] 2xl:text-body 2xl:leading-5">{s}</span>
                 </Checkbox>
               </div>
             ))}
