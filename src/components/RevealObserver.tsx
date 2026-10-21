@@ -10,19 +10,37 @@ import { useEffect } from "react";
  * Once the entrance has played (its delay + the longest reveal transition, 2.2s) the reveal attributes are removed, so
  * the element is back to its own styles: otherwise the reveal's `transition` / `transition-delay` would stay on it and
  * e.g. a hover colour change would wait for the element's reveal delay.
+ * Elements that come into view because the window is being RESIZED (the page reflows, nothing was scrolled) are shown
+ * at once — the attributes are dropped without the entrance, so blocks don't seem to lag behind the resize.
  */
 const LONGEST_REVEAL_MS = 2300;
+/** a resize counts as "in progress" until this long after its last event */
+const RESIZE_SETTLE_MS = 500;
 export default function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
+    let resizing = false;
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => {
+      resizing = true;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => (resizing = false), RESIZE_SETTLE_MS);
+    };
+    addEventListener("resize", onResize);
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target;
-          el.setAttribute("data-revealed", "");
           io.unobserve(el);
+          if (resizing) {
+            // shown by the reflow of a resize: no entrance animation
+            el.removeAttribute("data-reveal");
+            continue;
+          }
+          el.setAttribute("data-revealed", "");
           const delay = parseFloat(getComputedStyle(el).getPropertyValue("--reveal-delay")) || 0;
           setTimeout(() => {
             el.removeAttribute("data-reveal");
@@ -44,6 +62,8 @@ export default function RevealObserver() {
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      removeEventListener("resize", onResize);
+      clearTimeout(resizeTimer);
       mo.disconnect();
       io.disconnect();
     };

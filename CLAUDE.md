@@ -181,7 +181,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   (64px "drive", 1.2/1.6s), `fade`, `zoom`, `curtain` (photos: a blue panel slides off while the image settles from 118%;
   put it on the positioned/clipped photo wrapper). Stagger with `style={revealDelay(100)}` from `@/lib/reveal`
   (nested curtains inherit the parent's delay). One-shot `RevealObserver` (threshold .12, bottom margin −6%) sets
-  `data-revealed`. Easing everywhere: `ease-out-soft` = cubic-bezier(.22,1,.36,1). Styles only apply with `html[data-js]`,
+  `data-revealed`; elements that come into view through a window resize (reflow, no scroll) skip the entrance. Easing everywhere: `ease-out-soft` = cubic-bezier(.22,1,.36,1). Styles only apply with `html[data-js]`,
   disabled under `prefers-reduced-motion`. Specializations slider: direction-aware drive + staggered content + photo sweep.
 - FAQ accordion: native `<details name>` + `.accordion` (globals.css); the whole card toggles (`FaqCardToggle`, not only the summary): height animates via `::details-content` +
   `interpolate-size: allow-keywords`; answer fades/rises, arrow states cross-fade. Unsupported browsers open instantly.
