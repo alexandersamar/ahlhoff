@@ -31,7 +31,7 @@ export default function Contact({ number = "06" }: { number?: string | null } = 
       {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
       <div className="container-site grid gap-5 md:gap-10 lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
         {/* Text column */}
-        <div className="flex min-w-0 flex-col gap-5 md:gap-[30px] xl:gap-10">
+        <div className="flex min-w-0 flex-col gap-5 md:max-lg:gap-10 lg:gap-[30px] xl:gap-10">
           <SectionHeading
             id="kontakt-title"
             number={number ?? undefined}
@@ -72,7 +72,7 @@ export default function Contact({ number = "06" }: { number?: string | null } = 
           </ul>
 
           {/* Map: static until the visitor opts in, then interactive Google map */}
-          <div className="flex flex-1 flex-col max-md:mt-2.5" data-reveal="fade" style={revealDelay(400)}>
+          <div className="flex flex-1 flex-col max-md:mt-5" data-reveal="fade" style={revealDelay(400)}>
             <ContactMap className="flex-1" />
           </div>
         </div>
