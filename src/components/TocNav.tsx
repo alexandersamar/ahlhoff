@@ -41,7 +41,7 @@ export default function TocNav({ items, title = "Inhaltsübersicht" }: { items: 
           const on = item.id === active;
           return (
             <li key={item.id}>
-              {/* client's pick (/test/toc-varianten/ 4b): number 01–05, active = blue line + light blue row + bold blue */}
+              {/* client's pick (variant 4b of the former TOC test page): number 01–05, active = blue line + light blue row + bold blue */}
               <a
                 href={`#${item.id}`}
                 aria-current={on ? "location" : undefined}

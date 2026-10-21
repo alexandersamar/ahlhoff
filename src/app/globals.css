@@ -180,7 +180,7 @@
     }
   }
 
-  /* phone icon "rings" on hover (client's pick, /test/hover-varianten/ variant 5) — every pill button with the phone icon */
+  /* phone icon "rings" on hover (client's pick, variant 5 of the former hover test page) — every pill button with the phone icon */
   --animate-ring: ring 0.6s ease-in-out;
   @keyframes ring {
     0%,

@@ -5,7 +5,7 @@ import { ROUTES } from "@/lib/routes";
 
 /**
  * Closing call to action for pages without the full contact section (blog, articles, legal pages) — client's pick
- * "4b" from /test/cta-varianten/: a blue box with the contact person's photo circle (Figma "photo-circle" crop), the
+ * "4b" from the former CTA test page: a blue box with the contact person's photo circle (Figma "photo-circle" crop), the
  * eyebrow "Ihr persönlicher Ansprechpartner", title + text, and the two actions (form + phone with the homepage phone
  * icon, white on blue). Paddings = the homepage contact form box (60 on 1420 / 1180, 40 on 960 / 660, 40×30 on phones).
  * Last block before the footer: 60 above (the block before ends with 60 → 120 between, homepage rhythm), 120 below.
@@ -50,7 +50,7 @@ export default function CtaBanner({
               Erstgespräch vereinbaren
             </Button>
             {/* Figma information › hovers, phone button on blue (9446:2249): white 1 % fill + white 20 % stroke + blur 30;
-                hover = client's pick (variant 5 of /test/hover-varianten/): stroke white 60 %, the icon rings */}
+                hover = client's pick (variant 5 of the former hover test page): stroke white 60 %, the icon rings */}
             <a
               href="tel:+49303069850"
               className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-white/20 bg-white/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-white backdrop-blur-glass transition-colors hover:border-white/60 max-md:px-[29px] max-md:text-[16px] max-md:leading-[20px] max-[374px]:px-[19px]!"
