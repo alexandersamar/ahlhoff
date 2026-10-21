@@ -96,7 +96,7 @@ export default function UeberUnsPage() {
                 „Gute Steuerberatung erkennt man daran, dass sie Ihnen Entscheidungen erleichtert — nicht daran, wie viele Formulare sie
                 ausfüllt.“
               </p>
-              <footer className="flex flex-col">
+              <footer className="flex flex-col gap-1">
                 <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">Karsten Ahlhoff</span>
                 <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer & Steuerberater</span>
               </footer>

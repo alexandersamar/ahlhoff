@@ -17,9 +17,10 @@ export default function ContactPerson() {
           <Image src={PERSON.photo} alt="" fill sizes="64px" className="object-cover object-top" />
           <span aria-hidden className="absolute right-1 bottom-1 size-3 rounded-full border-2 border-white bg-blue" />
         </span>
-        <span className="flex flex-col">
+        {/* name / role as in the homepage quote card */}
+        <span className="flex flex-col gap-1">
           <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>
-          <span className="text-[13px] leading-[18px] text-dark/60">Ihr persönlicher Ansprechpartner</span>
+          <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
         </span>
       </div>
       <p className="font-display text-h3 font-bold uppercase">Fragen zu diesem Thema?</p>
