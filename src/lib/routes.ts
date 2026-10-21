@@ -48,6 +48,6 @@ export const SOCIAL = {
 /** Firm pages — main nav and the footer "Kanzlei" column. */
 export const FIRM: PageLink[] = [
   { label: "Über uns", href: ROUTES.ueberUns },
-  { label: "Team", href: ROUTES.team },
+  { label: "Blog", href: ROUTES.blog },
   { label: "Kontakt", href: ROUTES.kontakt },
 ];
