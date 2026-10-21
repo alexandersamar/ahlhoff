@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import ArticleCard from "@/components/ArticleCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import Button from "@/components/Button";
+import ContactPerson from "@/components/ContactPerson";
+import CornerFrame from "@/components/CornerFrame";
 import CtaBanner from "@/components/CtaBanner";
-import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
+import ShareBar from "@/components/ShareBar";
+import TocNav from "@/components/TocNav";
 import { ARTICLES, articleBySlug, formatDate, type ArticleBlock } from "@/lib/blog";
 import { revealDelay } from "@/lib/reveal";
 import { article as articleHref, ROUTES } from "@/lib/routes";
@@ -26,10 +31,21 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   return { title: `${a.title} – Dr. Ahlhoff GmbH`, description: a.excerpt };
 }
 
+/** "Wann sich eine Holding lohnt" → "wann-sich-eine-holding-lohnt" (H2 anchors for the table of contents) */
+const anchor = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "h2":
-      return <h2>{block.text}</h2>;
+      return <h2 id={anchor(block.text)}>{block.text}</h2>;
     case "h3":
       return <h3>{block.text}</h3>;
     case "ul":
@@ -47,11 +63,43 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
-/** Single article: hero with meta + cover, prose body with a sticky contact card, related articles, CTA. */
+/** CTA card inside the article text (before the 2nd H2): offer + advisor photo. */
+function InlineCta() {
+  return (
+    <aside className="relative mt-10 mb-[30px] grid overflow-hidden bg-dark text-white sm:grid-cols-[minmax(0,1fr)_200px]">
+      <div className="flex flex-col gap-[10px] p-[30px] max-sm:items-center max-sm:text-center">
+        <p className="font-display text-[30px] leading-[32px] font-bold tracking-[-0.03em] uppercase">
+          Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
+        </p>
+        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">
+          Wir prüfen Ihre Situation im kostenlosen Erstgespräch — persönlich oder per Video.
+        </p>
+        <div className="mt-[10px] flex max-sm:justify-center">
+          <Button href={ROUTES.kontakt} size="sm">
+            Erstgespräch vereinbaren
+          </Button>
+        </div>
+      </div>
+      <div className="relative max-sm:hidden">
+        <Image src="/images/team/karsten-ahlhoff.jpg" alt="" fill sizes="200px" className="object-cover object-top" />
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * Single article (BeKa / Zypern structure in our design): breadcrumbs, title + meta, framed cover, key facts box,
+ * text with an inline CTA and share bar; sticky sidebar with table of contents and contact person; related articles.
+ */
 export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
   const { slug } = await props.params;
   const a = articleBySlug(slug);
   if (!a) notFound();
+
+  const toc = a.body.filter((b) => b.type === "h2").map((b) => ({ id: anchor(b.text), label: b.text }));
+  // the inline CTA goes before the second H2
+  const h2s = a.body.flatMap((b, i) => (b.type === "h2" ? [i] : []));
+  const ctaBefore = h2s[1] ?? -1;
 
   // same category first, then the newest others
   const related = ARTICLES.filter((x) => x.slug !== a.slug)
@@ -60,60 +108,95 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
 
   return (
     <PageShell>
-      <PageHero
-        crumbs={[
-          { label: "Startseite", href: ROUTES.home },
-          { label: "Blog", href: ROUTES.blog },
-          { label: a.title, href: articleHref(a.slug) },
-        ]}
-        eyebrow={a.category}
-        title={a.title}
-        intro={a.excerpt}
-        image={a.image}
-      >
-        <p className="flex flex-wrap items-center gap-x-[10px] gap-y-1 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
-          <time dateTime={a.date}>{formatDate(a.date)}</time>
-          <span aria-hidden className="h-px w-3 bg-current" />
-          <span>{a.readingTime} Min. Lesezeit</span>
-        </p>
-      </PageHero>
-
-      <section aria-label="Artikel" className="py-[calc(var(--vs)*120px)]">
-        <div className="container-site grid gap-(--hg) lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*420px)] lg:gap-x-10 xl:gap-x-[60px] 2xl:gap-x-[100px]">
-          <article className="prose-site max-w-[860px]" data-reveal>
-            {a.body.map((block, i) => (
-              <Block key={i} block={block} />
-            ))}
-            <p className="mt-[50px]">
-              <Link href={ROUTES.blog}>← Zurück zur Übersicht</Link>
+      <div className="container-site grid gap-10 pt-[130px] pb-[calc(var(--vs)*60px)] md:pt-[160px] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] lg:pt-[170px] xl:gap-[60px] 2xl:gap-[100px] 2xl:pt-[190px]">
+        <article aria-labelledby="page-title" className="flex min-w-0 flex-col gap-[30px]">
+          <header className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
+            <Breadcrumbs
+              items={[
+                { label: "Startseite", href: ROUTES.home },
+                { label: "Blog", href: ROUTES.blog },
+                { label: a.title, href: articleHref(a.slug) },
+              ]}
+              className="mb-[10px]"
+            />
+            <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
+              <span aria-hidden className="h-px w-5 bg-current" />
+              {a.category}
             </p>
-          </article>
-
-          <aside aria-label="Kontakt" className="lg:sticky lg:top-[110px] lg:self-start" data-reveal style={revealDelay(150)}>
-            <div className={`${CARD} flex flex-col gap-5 p-[30px] max-lg:items-center max-lg:text-center`}>
-              <span className="relative size-20 overflow-hidden rounded-full">
-                <Image src="/images/team/karsten-ahlhoff.jpg" alt="" fill sizes="80px" className="object-cover object-top" />
+            <h1 id="page-title" className="font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
+              {a.title}
+            </h1>
+            <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
+              {a.excerpt}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-3 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
+              <span className="flex items-center gap-[10px]">
+                <span className="grid size-10 place-items-center rounded-full border border-blue/20 bg-white">
+                  <Image src="/images/header/logo-mark.svg" alt="" width={20} height={24} className="h-6 w-auto" />
+                </span>
+                <span>
+                  Veröffentlicht von <strong className="font-bold text-dark">Dr. Ahlhoff GmbH</strong>
+                </span>
               </span>
-              <div className="flex flex-col gap-[10px]">
-                <h2 className="font-display text-h3 font-bold uppercase">Fragen zu diesem Thema?</h2>
-                <p className="leading-[26px] tracking-[-0.03em] text-dark/60">
-                  Wir prüfen, was die Änderungen für Sie bedeuten — persönlich, verständlich und mit konkreten Empfehlungen.
-                </p>
-              </div>
-              <div className="flex flex-col gap-[10px] max-lg:items-center">
-                <Button href={ROUTES.kontakt} size="sm">
-                  Erstgespräch vereinbaren
-                </Button>
-                <a href="tel:+49303069850" className="font-bold text-blue transition-colors hover:text-red-dark">
-                  (030) 306985-0
-                </a>
-              </div>
+              <span aria-hidden className="h-px w-3 bg-current max-sm:hidden" />
+              <time dateTime={a.date}>{formatDate(a.date)}</time>
+              <span aria-hidden className="h-px w-3 bg-current" />
+              <span>{a.readingTime} Min. Lesezeit</span>
             </div>
-          </aside>
-        </div>
-      </section>
+          </header>
 
-      <section aria-labelledby="related-title" className="pb-[calc(var(--vs)*60px)]">
+          <div className="relative aspect-[16/9] w-full" data-reveal="fade" style={revealDelay(300)}>
+            <CornerFrame className="absolute inset-0" />
+            <div className="absolute inset-[calc(var(--s)*20px)] overflow-hidden max-lg:inset-[14px]" data-reveal="curtain">
+              <Image src={a.image.src} alt={a.image.alt} fill priority sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4 bg-blue p-[30px] text-white md:p-10" data-reveal>
+            <p className="font-display text-[26px] leading-[28px] font-bold tracking-[-0.03em] uppercase md:text-[30px] md:leading-[32px]">
+              Das Wichtigste in Kürze
+            </p>
+            <ul className="flex flex-col gap-[10px]">
+              {a.summary.map((s) => (
+                <li key={s} className="flex gap-[14px] leading-[26px] tracking-[-0.03em] text-white/90 xl:text-[18px] xl:leading-[28px]">
+                  <span aria-hidden className="mt-[12.25px] h-[1.5px] w-3 shrink-0 bg-white xl:mt-[13.25px]" />
+                  <span>{s}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="prose-site mt-[10px]" data-reveal>
+            {a.body.map((block, i) => (
+              <Fragment key={i}>
+                {i === ctaBefore && <InlineCta />}
+                <Block block={block} />
+              </Fragment>
+            ))}
+          </div>
+
+          <ShareBar title={a.title} />
+
+          <p className="max-lg:text-center">
+            <Link href={ROUTES.blog} className="font-bold text-blue transition-colors hover:text-red-dark">
+              ← Zurück zur Übersicht
+            </Link>
+          </p>
+        </article>
+
+        <aside aria-label="Inhalt und Kontakt" className="flex flex-col gap-[10px] lg:sticky lg:top-[110px] lg:self-start">
+          {toc.length > 1 && (
+            <div className={`${CARD} p-[30px] max-lg:hidden`} data-reveal style={revealDelay(150)}>
+              <TocNav items={toc} />
+            </div>
+          )}
+          <div data-reveal style={revealDelay(250)}>
+            <ContactPerson variant="compact" />
+          </div>
+        </aside>
+      </div>
+
+      <section aria-labelledby="related-title" className="py-[calc(var(--vs)*60px)]">
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="related-title"

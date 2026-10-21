@@ -1,31 +1,40 @@
 import type { ReactNode } from "react";
 import CtaBanner from "@/components/CtaBanner";
-import PageHero from "@/components/PageHero";
+import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
-import { ROUTES, type PageLink } from "@/lib/routes";
+import TocNav, { type TocItem } from "@/components/TocNav";
+import { CARD } from "@/lib/styles";
 
-/** Text page (Impressum, Datenschutz): compact hero + long-form text in the site's prose style. */
+/**
+ * Long text page (Datenschutz): compact title, then a sticky table of contents (from lg) next to the text in the
+ * site's prose style on a card surface; closing CTA.
+ */
 export default function LegalPage({
-  crumb,
   eyebrow,
   title,
   intro,
+  toc,
   children,
 }: {
-  crumb: PageLink;
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
+  toc: TocItem[];
   children: ReactNode;
 }) {
   return (
     <PageShell>
-      <PageHero crumbs={[{ label: "Startseite", href: ROUTES.home }, crumb]} eyebrow={eyebrow} title={title} intro={intro} />
-      <section className="py-[calc(var(--vs)*120px)]">
-        <div className="container-site">
-          <div className="prose-site max-w-[900px]">{children}</div>
+      <PageHeader eyebrow={eyebrow} title={title} intro={intro} />
+      <div className="container-site grid gap-10 pb-[calc(var(--vs)*60px)] lg:grid-cols-[calc(var(--s)*300px)_minmax(0,1fr)] xl:gap-[60px] 2xl:gap-[100px]">
+        <aside className="max-lg:hidden">
+          <div className="sticky top-[110px]">
+            <TocNav items={toc} />
+          </div>
+        </aside>
+        <div className={`${CARD} p-[30px] md:p-10 2xl:p-[60px]`} data-reveal>
+          <div className="prose-site max-w-[860px]">{children}</div>
         </div>
-      </section>
+      </div>
       <CtaBanner title="Fragen? Wir sind für Sie da" text="Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 Stunden." />
     </PageShell>
   );

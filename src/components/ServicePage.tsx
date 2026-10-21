@@ -2,17 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/Button";
 import Contact from "@/components/Contact";
+import Faq from "@/components/Faq";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 import { ROUTES, SERVICES } from "@/lib/routes";
-import { SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
+import { SERVICE_FAQ, SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
 import { CARD } from "@/lib/styles";
 
 
-/** Single service page (/leistungen/<slug>/): hero, overview + benefits, scope, other services, process, contact. */
+/** Single service page (/leistungen/<slug>/): hero + info bar, overview + benefits, scope, other services, process, FAQ, contact. */
 export default function ServicePage({ service }: { service: ServiceContent }) {
   const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
 
@@ -26,7 +27,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         ]}
         eyebrow="Leistung"
         title={service.title}
-        intro={service.claim}
+        intro={service.description}
         image={service.image}
         actions={
           <>
@@ -139,6 +140,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
       </section>
 
       <Process number={null} />
+      {SERVICE_FAQ[service.slug] && <Faq number={null} items={SERVICE_FAQ[service.slug]} />}
       <Contact number={null} />
     </PageShell>
   );

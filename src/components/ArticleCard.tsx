@@ -40,3 +40,37 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
     </Link>
   );
 }
+
+/** Featured (newest) article of the archive: photo and text side by side from lg. */
+export function ArticleFeature({ article }: { article: Article }) {
+  return (
+    <Link href={articleHref(article.slug)} className={`${CARD} group grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]`}>
+      <span className="relative block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
+        <Image
+          src={article.image.src}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 760px, 100vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </span>
+      <span className="flex flex-col justify-center gap-5 p-[30px] md:p-10 2xl:p-[60px]">
+        <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
+          {article.category}
+          <span aria-hidden className="h-px w-3 bg-current opacity-40" />
+          <time dateTime={article.date} className="font-normal tracking-normal text-dark/60 normal-case">
+            {formatDate(article.date)} · {article.readingTime} Min. Lesezeit
+          </time>
+        </span>
+        <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
+        <span className="text-lead tracking-[-0.03em] text-dark/70 max-xl:text-[16px] max-xl:leading-[26px]">{article.excerpt}</span>
+        <span className="flex items-center gap-[10px] font-bold text-blue transition-colors group-hover:text-red-dark">
+          Artikel lesen
+          <span aria-hidden className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}

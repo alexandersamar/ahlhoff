@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import Contact from "@/components/Contact";
+import ContactForm from "@/components/ContactForm";
+import ContactMap from "@/components/ContactMap";
+import ContactPerson from "@/components/ContactPerson";
+import ContactStrip from "@/components/ContactStrip";
 import Faq from "@/components/Faq";
-import PageHero from "@/components/PageHero";
+import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
-import { ROUTES } from "@/lib/routes";
+import { revealDelay } from "@/lib/reveal";
 
 export const metadata: Metadata = {
   title: "Kontakt – Dr. Ahlhoff GmbH Steuerberatung Berlin",
@@ -11,24 +14,37 @@ export const metadata: Metadata = {
     "Dr. Ahlhoff GmbH, Kaiserdamm 31, 14057 Berlin · Telefon (030) 306985-0 · email@ahlhoff.de — fordern Sie Ihren Rückruf an, wir melden uns innerhalb von 24 Stunden.",
 };
 
+/** Kontakt: compact title, contact details row, contact person + callback form, full-width map, FAQ. */
 export default function KontaktPage() {
   return (
     <PageShell>
-      <PageHero
-        crumbs={[
-          { label: "Startseite", href: ROUTES.home },
-          { label: "Kontakt", href: ROUTES.kontakt },
-        ]}
+      <PageHeader
         eyebrow="Kontakt"
         title={
           <>
-            Wir freuen uns auf <span className="text-blue">Ihre Nachricht</span>
+            Kostenloses <span className="text-blue">Erstgespräch</span> sichern
           </>
         }
-        intro="Rufen Sie uns an, schreiben Sie uns oder fordern Sie direkt über das Formular einen Rückruf an. Sie finden uns am Kaiserdamm 31 in Berlin-Charlottenburg."
+        intro="Im Erstgespräch ordnen wir Ihre Situation ein und zeigen, wo steuerliches Potenzial liegt — ehrlich, verständlich und unverbindlich."
       />
-      <Contact number={null} />
+
+      <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
+        <div className="container-site flex flex-col gap-[10px]">
+          <ContactStrip />
+          <div className="grid gap-10 pt-[calc(var(--vs)*50px)] pb-[calc(var(--vs)*50px)] lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
+            <ContactPerson />
+            <div className="min-w-0" data-reveal style={revealDelay(200)}>
+              <ContactForm />
+            </div>
+          </div>
+          <div data-reveal="fade">
+            <ContactMap className="h-[400px] lg:h-[calc(var(--s)*520px)]" />
+          </div>
+        </div>
+      </section>
+
       <Faq number={null} />
+      <div className="pb-[calc(var(--vs)*60px)]" />
     </PageShell>
   );
 }

@@ -125,8 +125,14 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   `/ueber-uns/`, `/leistungen/` + `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
   `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogArchive` category filter) + `/blog/[slug]/` (content in
   `lib/blog.ts` — placeholder articles). Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
-  Building blocks: `PageShell` (header/main/footer/rail), `PageHero` (breadcrumbs, eyebrow, H1 on the h2 scale, optional
-  framed photo), `CtaBanner`, `ArticleCard`, `.prose-site` (long-form text, globals.css), `CARD` (`lib/styles.ts`, the card surface).
+  Two first-screen types (client's choice, modelled on the Zypern / BeKa / immobilien-nagel Figma files):
+  `PageHero` — large, for landing pages (Über uns, Leistungen, service pages): homepage hero background, text + framed
+  photo, `InfoBar` (the hero's blue facts bar, shared with the homepage); `PageHeader` — compact, centred title on the
+  brick pattern (Kontakt, Blog, Impressum, Datenschutz); the next block starts with `pt-0`. Breadcrumbs only on deep
+  pages (service page, article). Eyebrows on sub-pages: `— LABEL` (SectionHeading always draws the dash; the number only on the homepage).
+  Building blocks: `PageShell`, `CtaBanner`, `ArticleCard` / `ArticleFeature`, `ContactPerson` (large / compact),
+  `ContactStrip`, `TocNav` (sticky "Inhaltsübersicht", Datenschutz + articles), `ShareBar`, `.prose-site` (long-form text,
+  globals.css), `CARD` (`lib/styles.ts`, the card surface). Impressum = grid of cards; service FAQs in `SERVICE_FAQ`.
   Homepage sections are reused with `number={null}` (no `01 —` eyebrow numbers); `Services linkToPages` links cards to the service pages.
   Dynamic routes: `generateStaticParams` + `dynamicParams = false` (static export).
 - In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll that stops with the block's top

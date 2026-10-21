@@ -1,0 +1,45 @@
+import Image from "next/image";
+import { MAPS_URL } from "@/components/ContactMap";
+import { revealDelay } from "@/lib/reveal";
+
+const ITEMS = [
+  { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
+  { label: "E-Mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg" },
+  { label: "Adresse", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, external: true, icon: "/images/social/location.svg" },
+  { label: "Rückmeldung", value: "Innerhalb von 24 Stunden", icon: "/images/hero/icon-user.svg" },
+];
+
+/** Row of contact details with blue icon circles (Kontakt page, under the title). 4 → 2×2 → 1 column. */
+export default function ContactStrip() {
+  return (
+    <ul className="grid gap-[10px] sm:grid-cols-2 xl:grid-cols-4">
+      {ITEMS.map((item, i) => {
+        const body = (
+          <>
+            <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] group-hover:bg-red-dark group-hover:shadow-button-inset-hover">
+              <Image src={item.icon} alt="" width={20} height={20} className="size-5" />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="text-[14px] leading-5 text-dark/60">{item.label}</span>
+              <span className="text-[17px] leading-[24px] font-bold tracking-[-0.04em] transition-colors group-hover:text-blue 2xl:text-[18px]">
+                {item.value}
+              </span>
+            </span>
+          </>
+        );
+        const cls = "group flex h-full items-center gap-4 border border-blue/20 bg-white/60 px-5 py-[19px] backdrop-blur-glass";
+        return (
+          <li key={item.label} data-reveal style={revealDelay(i * 80)}>
+            {item.href ? (
+              <a href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cls}>
+                {body}
+              </a>
+            ) : (
+              <div className={cls}>{body}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

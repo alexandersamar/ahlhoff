@@ -19,6 +19,8 @@ export type Article = {
   date: string;
   /** minutes */
   readingTime: number;
+  /** "Das Wichtigste in Kürze" — 3 key facts shown above the text */
+  summary: string[];
   excerpt: string;
   image: { src: string; alt: string };
   body: ArticleBlock[];
@@ -34,6 +36,11 @@ export const ARTICLES: Article[] = [
     category: "Digitalisierung",
     date: "2026-09-18",
     readingTime: 5,
+    summary: [
+      "Empfang von E-Rechnungen ist seit 2025 Pflicht — für alle Unternehmen.",
+      "Versandpflicht ab 2027 bei mehr als 800.000 € Vorjahresumsatz, ab 2028 für alle.",
+      "Eine PDF-Datei ist keine E-Rechnung: gefragt sind XRechnung oder ZUGFeRD.",
+    ],
     excerpt:
       "Seit 2025 müssen Unternehmen E-Rechnungen empfangen können, ab 2027 beginnt schrittweise die Pflicht zum Versand. Wir zeigen, wie Sie sich rechtzeitig vorbereiten.",
     image: { src: "/images/services/documents.jpg", alt: "Unterlagen auf einem Schreibtisch" },
@@ -77,6 +84,11 @@ export const ARTICLES: Article[] = [
     category: "Gestaltung",
     date: "2026-08-27",
     readingTime: 6,
+    summary: [
+      "Ausschüttungen an die Holding sind zu 95 % steuerfrei (§ 8b KStG).",
+      "Lohnend bei nachhaltigen Gewinnen, die nicht privat benötigt werden.",
+      "Die Einbringung bestehender Anteile muss sorgfältig geplant werden.",
+    ],
     excerpt:
       "Gewinne fast steuerfrei ansparen, Risiken trennen, die Nachfolge vorbereiten: Eine Holding bietet viel — aber nicht für jedes Unternehmen. Ein Überblick.",
     image: { src: "/images/specializations/slide-2.jpg", alt: "Besprechung zu Unternehmensstrukturen" },
@@ -117,6 +129,11 @@ export const ARTICLES: Article[] = [
     category: "Privatpersonen",
     date: "2026-07-15",
     readingTime: 4,
+    summary: [
+      "Vollständige Unterlagen beschleunigen die Erklärung und sichern Abzüge.",
+      "Handwerkerleistungen zählen nur bei Überweisung, nicht bei Barzahlung.",
+      "Belege laufend digital hochladen statt im Frühjahr zu suchen.",
+    ],
     excerpt:
       "Je vollständiger die Unterlagen, desto schneller die Erklärung — und desto höher oft die Erstattung. Unsere Checkliste für Ihre Einkommensteuererklärung.",
     image: { src: "/images/services/meeting.jpg", alt: "Beratungsgespräch in der Kanzlei" },
@@ -161,6 +178,11 @@ export const ARTICLES: Article[] = [
     category: "Unternehmen",
     date: "2026-06-04",
     readingTime: 5,
+    summary: [
+      "Freibeträge (z. B. 400.000 € je Kind) gelten alle zehn Jahre neu.",
+      "Verschonungsregeln für Betriebsvermögen setzen Fristen voraus.",
+      "Gesellschaftsvertrag und Testament müssen zusammenpassen.",
+    ],
     excerpt:
       "Freibeträge, Verschonungsregeln und Fristen: Wer die Übergabe seines Unternehmens rechtzeitig vorbereitet, spart Steuern und sichert den Fortbestand.",
     image: { src: "/images/specializations/slide-4.jpg", alt: "Generationenwechsel im Familienunternehmen" },
@@ -201,6 +223,11 @@ export const ARTICLES: Article[] = [
     category: "Digitalisierung",
     date: "2026-04-22",
     readingTime: 4,
+    summary: [
+      "Belege per App, Scanner oder direkt aus dem Bankkonto.",
+      "Revisionssichere Archivierung ersetzt den Pendelordner.",
+      "Die Umstellung dauert in der Regel nur wenige Wochen.",
+    ],
     excerpt:
       "Kein Pendelordner mehr, tagesaktuelle Zahlen und weniger Rückfragen: So funktioniert die digitale Zusammenarbeit mit unserer Kanzlei.",
     image: { src: "/images/specializations/slide-5.jpg", alt: "Digitale Buchhaltung am Laptop" },
@@ -232,6 +259,11 @@ export const ARTICLES: Article[] = [
     category: "Unternehmen",
     date: "2026-03-10",
     readingTime: 4,
+    summary: [
+      "Sachbezüge bis 50 € im Monat bleiben steuer- und abgabenfrei.",
+      "Die 50-€-Grenze ist eine Freigrenze — schon 1 Cent darüber kostet alles.",
+      "Viele Benefits müssen zusätzlich zum Arbeitslohn gewährt werden.",
+    ],
     excerpt:
       "50 € im Monat, Jobticket, Gesundheitsförderung: Mit den richtigen Benefits kommt mehr Netto beim Team an — ohne höhere Lohnkosten.",
     image: { src: "/images/services/park.jpg", alt: "Mitarbeitende in einer Pause im Park" },

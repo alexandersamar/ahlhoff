@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import ArticleCard from "@/components/ArticleCard";
+import ArticleCard, { ArticleFeature } from "@/components/ArticleCard";
 import BlogArchive from "@/components/BlogArchive";
 import CtaBanner from "@/components/CtaBanner";
-import PageHero from "@/components/PageHero";
+import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import { ARTICLES } from "@/lib/blog";
-import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Blog – Dr. Ahlhoff GmbH Steuerberatung Berlin",
@@ -17,11 +16,7 @@ export default function BlogPage() {
 
   return (
     <PageShell>
-      <PageHero
-        crumbs={[
-          { label: "Startseite", href: ROUTES.home },
-          { label: "Blog", href: ROUTES.blog },
-        ]}
+      <PageHeader
         eyebrow="Blog & News"
         title={
           <>
@@ -30,10 +25,10 @@ export default function BlogPage() {
         }
         intro="Gesetzesänderungen, Fristen und Gestaltungsideen — verständlich aufbereitet für Unternehmer, Freiberufler und Privatpersonen."
       />
-      <section aria-label="Alle Artikel" className="py-[calc(var(--vs)*120px)]">
+      <section aria-label="Alle Artikel" className="pb-[calc(var(--vs)*60px)]">
         <div className="container-site">
           <BlogArchive
-            items={articles.map((a) => ({ slug: a.slug, category: a.category, card: <ArticleCard article={a} /> }))}
+            items={articles.map((a) => ({ slug: a.slug, category: a.category, card: <ArticleCard article={a} />, feature: <ArticleFeature article={a} /> }))}
           />
         </div>
       </section>

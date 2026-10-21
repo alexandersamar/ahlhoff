@@ -314,3 +314,105 @@ export const SERVICE_PAGES: ServiceContent[] = [
 ];
 
 export const serviceBySlug = (slug: string) => SERVICE_PAGES.find((s) => s.slug === slug);
+
+/** Questions per service page (FAQ block). Written for the new site — to be reviewed by the firm. */
+export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]> = {
+  "jahresabschluss-buchfuehrung": [
+    {
+      question: "Wie kommen meine Belege zu Ihnen?",
+      answer:
+        "Am einfachsten digital über DATEV Unternehmen online — per App, Scanner oder automatisch aus dem Bankkonto. Wer lieber mit Papier arbeitet, kann uns die Unterlagen weiterhin bringen oder schicken.",
+    },
+    {
+      question: "Bis wann muss der Jahresabschluss fertig sein?",
+      answer:
+        "Das hängt von Rechtsform und Größe ab. Wir planen die Fristen für Sie, erinnern rechtzeitig an fehlende Unterlagen und besprechen den fertigen Abschluss persönlich mit Ihnen.",
+    },
+    {
+      question: "Übernehmen Sie auch die Lohnabrechnung?",
+      answer:
+        "Ja — von der monatlichen Abrechnung über Meldungen an Sozialversicherung und Finanzamt bis zur Beratung zu steuerfreien Zusatzleistungen für Ihr Team.",
+    },
+  ],
+  "holdingmodelle-strukturen": [
+    {
+      question: "Ab wann lohnt sich eine Holding?",
+      answer:
+        "Typischerweise, wenn Ihre GmbH nachhaltig Gewinne erzielt, die Sie nicht privat benötigen, oder wenn Beteiligungen, Investitionen oder ein späterer Verkauf geplant sind. Wir rechnen das für Ihren Fall konkret durch.",
+    },
+    {
+      question: "Kann ich eine bestehende GmbH nachträglich in eine Holding einbringen?",
+      answer:
+        "Ja, meist steuerneutral über eine Einbringung oder einen Anteilstausch. Sperrfristen und Bewertungsfragen müssen dabei sorgfältig beachtet werden.",
+    },
+    {
+      question: "Welche laufenden Kosten entstehen?",
+      answer:
+        "Eine zusätzliche Gesellschaft bedeutet eigene Buchführung, Jahresabschluss und Steuererklärungen. Diese Kosten stellen wir dem Steuervorteil gegenüber, bevor Sie entscheiden.",
+    },
+  ],
+  "steuergestaltung-gmbh": [
+    {
+      question: "Wie hoch sollte mein Geschäftsführergehalt sein?",
+      answer:
+        "Es muss angemessen sein, sonst droht eine verdeckte Gewinnausschüttung. Wir finden die Balance zwischen Gehalt, Tantieme, Pensionszusagen und Ausschüttung, die insgesamt am wenigsten Steuern kostet.",
+    },
+    {
+      question: "Begleiten Sie uns bei einer Betriebsprüfung?",
+      answer: "Ja. Wir bereiten die Prüfung mit Ihnen vor, sind bei Gesprächen mit dem Prüfer dabei und vertreten Sie in Einspruchsverfahren.",
+    },
+    {
+      question: "Wie oft sprechen wir über Gestaltungsmöglichkeiten?",
+      answer:
+        "Mindestens einmal im Jahr im Rahmen der Abschlussbesprechung — und immer dann, wenn sich bei Ihnen oder im Steuerrecht etwas Wesentliches ändert.",
+    },
+  ],
+  unternehmensnachfolge: [
+    {
+      question: "Wann sollte ich mit der Nachfolgeplanung beginnen?",
+      answer:
+        "Idealerweise fünf bis zehn Jahre vor der geplanten Übergabe. Freibeträge stehen alle zehn Jahre neu zur Verfügung, und viele Verschonungsregeln setzen Fristen voraus.",
+    },
+    {
+      question: "Wie wird der Wert meines Unternehmens ermittelt?",
+      answer:
+        "Wir erstellen eine fundierte Unternehmensbewertung nach anerkannten Verfahren — als Grundlage für Verhandlungen, für die Erbschaft- und Schenkungsteuer und für eine faire Lösung in der Familie.",
+    },
+    {
+      question: "Arbeiten Sie mit Notaren und Rechtsanwälten zusammen?",
+      answer:
+        "Ja. Gesellschaftsvertrag, Testament und steuerliche Gestaltung stimmen wir eng mit Ihren Rechtsberatern ab — oder empfehlen Ihnen erfahrene Partner.",
+    },
+  ],
+  "steuerberatung-privatpersonen": [
+    {
+      question: "Lohnt sich ein Steuerberater auch für meine Einkommensteuererklärung?",
+      answer:
+        "Gerade bei mehreren Einkunftsarten — etwa Gehalt, Beteiligungen und Vermietung — finden wir regelmäßig Abzüge und Gestaltungen, die die Kosten der Beratung deutlich übersteigen.",
+    },
+    {
+      question: "Prüfen Sie auch meinen Steuerbescheid?",
+      answer: "Ja. Jeder Bescheid wird mit der Erklärung abgeglichen; bei Abweichungen legen wir für Sie Einspruch ein.",
+    },
+    {
+      question: "Welche Unterlagen brauchen Sie von mir?",
+      answer:
+        "Je nach Situation Lohnsteuerbescheinigungen, Belege zu Werbungskosten und Sonderausgaben, Mietunterlagen und Kapitalerträge. Sie erhalten von uns eine persönliche Checkliste.",
+    },
+  ],
+  "digitale-prozessoptimierung": [
+    {
+      question: "Brauche ich spezielle Software?",
+      answer:
+        "Nein. DATEV Unternehmen online läuft im Browser und per App. Wir richten den Zugang ein und binden Ihre Bankkonten und — wenn gewünscht — Ihr Rechnungsprogramm an.",
+    },
+    {
+      question: "Wie sicher sind meine Daten?",
+      answer: "Die Daten liegen in deutschen Rechenzentren der DATEV eG, verschlüsselt und revisionssicher archiviert.",
+    },
+    {
+      question: "Wie lange dauert die Umstellung?",
+      answer: "In der Regel wenige Wochen. Wir schulen Ihr Team und passen die Abläufe Schritt für Schritt an Ihren Betrieb an.",
+    },
+  ],
+};

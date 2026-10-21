@@ -50,12 +50,9 @@ export default function SectionHeading({
         className={`flex items-center gap-[10px] text-label font-bold uppercase ${dark ? "text-blue-light-new" : "text-blue"}`}
         data-reveal
       >
-        {number && (
-          <>
-            <span>{number}</span>
-            <span aria-hidden className="h-px w-5 bg-current" />
-          </>
-        )}
+        {/* "01 — LABEL" on the homepage; sub-pages show "— LABEL" (no number, same dash) */}
+        {number && <span>{number}</span>}
+        <span aria-hidden className="h-px w-5 bg-current" />
         <span>{eyebrow}</span>
       </p>
       <h2

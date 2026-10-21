@@ -1,7 +1,7 @@
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
-type FaqItem = { question: string; answer: string };
+export type FaqItem = { question: string; answer: string };
 
 const FAQ: FaqItem[] = [
   {
@@ -39,8 +39,11 @@ const DEFAULT_OPEN = 1;
  * Native <details>/<summary>: keyboard + screen-reader support without JS; the shared
  * `name` makes it an exclusive accordion (one item open at a time) in supporting browsers.
  */
-/** `number`: eyebrow number ("05" on the homepage); `null` hides it (sub-pages). */
-export default function Faq({ number = "05" }: { number?: string | null } = {}) {
+/**
+ * `number`: eyebrow number ("05" on the homepage); `null` hides it (sub-pages).
+ * `items`: questions (default: the homepage FAQ; service pages pass their own).
+ */
+export default function Faq({ number = "05", items = FAQ }: { number?: string | null; items?: FaqItem[] } = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
@@ -60,7 +63,7 @@ export default function Faq({ number = "05" }: { number?: string | null } = {}) 
               height, background blur 30 (border-image over a border-box fill, no radius). Same box on every step: 30
               padding; a text block (question, answer 10 below it) and the 62×36 arrow pill 30 to its right (absolute) — the answer
               keeps the question's width (right padding = pill + gap). Closed: 30 + 36 + 30 = 96 like Figma. */}
-          {FAQ.map((item, i) => (
+          {items.map((item, i) => (
             <details
               key={item.question}
               name="faq"

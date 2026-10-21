@@ -6,7 +6,6 @@ import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
 import Services from "@/components/Services";
 import Specializations from "@/components/Specializations";
-import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Leistungen – Dr. Ahlhoff GmbH Steuerberatung Berlin",
@@ -18,10 +17,6 @@ export default function LeistungenPage() {
   return (
     <PageShell>
       <PageHero
-        crumbs={[
-          { label: "Startseite", href: ROUTES.home },
-          { label: "Leistungen", href: ROUTES.leistungen },
-        ]}
         eyebrow="Leistungen"
         title={
           <>
@@ -29,7 +24,15 @@ export default function LeistungenPage() {
           </>
         }
         intro="Sechs Kernbereiche für Kapitalgesellschaften, Unternehmer und Privatpersonen — von der Struktur über die laufende Buchführung bis zur Nachfolge."
-        actions={<Button href="#kontakt">Erstgespräch vereinbaren</Button>}
+        image={{ src: "/images/services/meeting.jpg", alt: "Beratungsgespräch in der Kanzlei" }}
+        actions={
+          <>
+            <Button href="#kontakt">Erstgespräch vereinbaren</Button>
+            <Button href="#leistungen" variant="outline">
+              Alle Leistungen
+            </Button>
+          </>
+        }
       />
       <Services number={null} linkToPages />
       <Specializations />

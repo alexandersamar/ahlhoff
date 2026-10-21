@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   description: "Informationen zur Verarbeitung personenbezogener Daten auf der Website der Dr. Ahlhoff GmbH.",
 };
 
+const TOC = [
+  { id: "ueberblick", label: "Datenschutz auf einen Blick" },
+  { id: "hosting", label: "Hosting" },
+  { id: "allgemeine-hinweise", label: "Allgemeine Hinweise" },
+  { id: "datenerfassung", label: "Datenerfassung" },
+  { id: "plugins", label: "Plugins und Tools" },
+];
+
 /*
  * Based on the current site's privacy policy (ahlhoff.de/datenschutzerklaerung), rewritten for what THIS site does:
  * static hosting, no analytics, no tracking cookies; the consent choice is kept in the browser (localStorage);
@@ -17,12 +25,12 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
   return (
     <LegalPage
-      crumb={{ label: "Datenschutz", href: ROUTES.datenschutz }}
       eyebrow="Rechtliches"
+      toc={TOC}
       title="Datenschutzerklärung"
       intro="Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen. Hier erfahren Sie, welche Daten beim Besuch dieser Website verarbeitet werden."
     >
-      <h2>1. Datenschutz auf einen Blick</h2>
+      <h2 id="ueberblick">1. Datenschutz auf einen Blick</h2>
       <h3>Allgemeine Hinweise</h3>
       <p>
         Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website
@@ -52,7 +60,7 @@ export default function DatenschutzPage() {
         Umständen die Einschränkung der Verarbeitung zu verlangen, sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde.
       </p>
 
-      <h2>2. Hosting</h2>
+      <h2 id="hosting">2. Hosting</h2>
       <h3>Externes Hosting</h3>
       <p>
         Diese Website wird bei einem externen Dienstleister gehostet (Hoster). Beim Aufruf der Website werden die Server-Logdaten (z. B.
@@ -65,7 +73,7 @@ export default function DatenschutzPage() {
         geschlossen.
       </p>
 
-      <h2>3. Allgemeine Hinweise und Pflichtinformationen</h2>
+      <h2 id="allgemeine-hinweise">3. Allgemeine Hinweise und Pflichtinformationen</h2>
       <h3>Datenschutz</h3>
       <p>
         Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser
@@ -131,7 +139,7 @@ export default function DatenschutzPage() {
         Adresszeile des Browsers mit „https://“ beginnt und ein Schloss-Symbol angezeigt wird.
       </p>
 
-      <h2>4. Datenerfassung auf dieser Website</h2>
+      <h2 id="datenerfassung">4. Datenerfassung auf dieser Website</h2>
       <h3>Keine Tracking-Cookies, lokale Einstellungen</h3>
       <p>
         Diese Website setzt keine Analyse-, Marketing- oder Tracking-Cookies. Ihre Auswahl im Cookie-Hinweis („Alle akzeptieren“ / „Nur
@@ -152,7 +160,7 @@ export default function DatenschutzPage() {
         Zwecke der Bearbeitung Ihres Anliegens bei uns gespeichert und verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
       </p>
 
-      <h2>5. Plugins und Tools</h2>
+      <h2 id="plugins">5. Plugins und Tools</h2>
       <h3>Schriftarten</h3>
       <p>
         Die auf dieser Website verwendeten Schriftarten (Hanken Grotesk, Barlow Condensed) sind lokal auf unserem Server eingebunden. Beim
