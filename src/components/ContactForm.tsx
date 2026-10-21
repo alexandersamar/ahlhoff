@@ -232,8 +232,9 @@ export default function ContactForm() {
             {SERVICES.map((s, i) => (
               <div key={s} className={i === SERVICES.length - 1 ? "md:col-span-2" : undefined}>
                 <Checkbox name="leistungen" value={s} defaultChecked={SERVICES_DEFAULT.includes(s)}>
-                  {/* Figma centres the 20px text on the 24px box (+2px), +1px for Chrome's higher Hanken 16px */}
-                  <span className="mt-[3px] text-body font-light text-white/80">{s}</span>
+                  {/* 1420: Figma centres the 20px text on the 24px box (+2px), +1px for Chrome's higher Hanken 16px;
+                      1180 and below 14/24 — the line is as tall as the box (+1px for Chrome) */}
+                  <span className="mt-px text-[14px] leading-6 font-light text-white/80 2xl:mt-[3px] 2xl:text-body">{s}</span>
                 </Checkbox>
               </div>
             ))}
