@@ -64,7 +64,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           <ul className="flex flex-col gap-[10px]">
             {service.benefits.map((b, i) => (
               <li key={b.title} className={`${CARD} flex gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className="text-step-number font-bold text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-step-number font-bold text-blue max-md:text-[28px] max-md:leading-8 lg:max-xl:text-[28px] lg:max-xl:leading-8">{String(i + 1).padStart(2, "0")}</span>
                 <div className="flex flex-col gap-[10px]">
                   <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{b.title}</h3>
                   <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{b.text}</p>
@@ -130,7 +130,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                   <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
                     <Image src={s.icon} alt="" width={34} height={34} />
                   </span>
-                  <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue">
+                  <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
                     {s.title}
                   </span>
                   <span className="mt-auto text-[14px] leading-[22px] tracking-[-0.03em] text-dark/60">{s.claim}</span>

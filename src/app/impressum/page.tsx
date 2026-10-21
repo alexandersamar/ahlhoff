@@ -47,19 +47,19 @@ export default function ImpressumPage() {
         {/* "Angaben gemäß § 5 TMG" + "Kontakt": the highlighted card */}
         <section className="flex flex-col gap-5 bg-blue p-[30px] text-white md:p-10" data-reveal>
           <h2 className="font-display text-h3 font-bold uppercase">Angaben gemäß § 5 TMG</h2>
-          <p className="text-[18px] leading-[28px] tracking-[-0.03em] text-white/80">
+          <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
             <strong className="text-white">Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft</strong>
             <br />
             Kaiserdamm 31
             <br />
             14057 Berlin
           </p>
-          <p className="text-[18px] leading-[28px] tracking-[-0.03em] text-white/80">
+          <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
             Handelsregister: HRB10855
             <br />
             Registergericht: Amtsgericht Charlottenburg
           </p>
-          <p className="text-[18px] leading-[28px] tracking-[-0.03em] text-white/80">
+          <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
             <strong className="text-white">Vertreten durch:</strong>
             <br />
             Dr. Jürgen Ahlhoff

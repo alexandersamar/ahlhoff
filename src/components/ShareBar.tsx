@@ -33,7 +33,7 @@ export default function ShareBar({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4 bg-dark px-[30px] py-5 text-white sm:justify-between">
-      <p className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em]">Artikel teilen</p>
+      <p className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">Artikel teilen</p>
       <div className="flex flex-wrap items-center gap-[10px]">
         {NETWORKS.map((n) => (
           <button key={n.label} type="button" onClick={open(n.url)} aria-label={`Auf ${n.label} teilen`} className={CIRCLE}>

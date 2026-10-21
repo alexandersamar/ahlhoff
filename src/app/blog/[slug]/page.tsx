@@ -102,10 +102,10 @@ function InlineCta() {
   return (
     <aside className="relative my-[50px] grid overflow-hidden bg-dark text-white sm:grid-cols-[minmax(0,1fr)_200px]">
       <div className="flex flex-col gap-[10px] p-[30px] max-sm:items-center max-sm:text-center">
-        <p className="font-display text-h3 font-bold uppercase">
+        <p className="font-display text-h3 font-bold tracking-normal uppercase">
           Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
         </p>
-        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">
+        <p className="text-lead font-light tracking-[-0.03em] text-white/70 max-xl:text-[16px] max-xl:leading-[24px]">
           Wir prüfen Ihre Situation im kostenlosen Erstgespräch — persönlich oder per Video.
         </p>
         <div className="mt-[10px] flex max-sm:justify-center">
@@ -126,10 +126,10 @@ function InlineCtaCompact() {
   return (
     <aside className="my-[50px] flex flex-col gap-5 bg-dark p-[30px] text-white max-sm:items-center max-sm:text-center md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col gap-[10px]">
-        <p className="font-display text-h3 font-bold uppercase">
+        <p className="font-display text-h3 font-bold tracking-normal uppercase">
           Fragen zu <span className="text-blue-light-new">Ihrem Fall?</span>
         </p>
-        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">Wir melden uns innerhalb von 24&nbsp;Stunden.</p>
+        <p className="text-lead font-light tracking-[-0.03em] text-white/70 max-xl:text-[16px] max-xl:leading-[24px]">Wir melden uns innerhalb von 24&nbsp;Stunden.</p>
       </div>
       <div className="flex shrink-0">
         <Button href={ROUTES.kontakt} size="sm">
@@ -213,8 +213,8 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
             </p>
             <ul className="flex flex-col gap-[10px]">
               {a.summary.map((s) => (
-                <li key={s} className="flex gap-[14px] leading-[26px] tracking-[-0.03em] text-white/90 xl:text-[18px] xl:leading-[28px]">
-                  <span aria-hidden className="mt-[12.25px] h-[1.5px] w-3 shrink-0 bg-white xl:mt-[13.25px]" />
+                <li key={s} className="flex gap-[14px] leading-[26px] tracking-[-0.03em] text-white/90 xl:text-[18px]">
+                  <span aria-hidden className="mt-[12.25px] h-[1.5px] w-3 shrink-0 bg-white" />
                   <span>{s}</span>
                 </li>
               ))}
