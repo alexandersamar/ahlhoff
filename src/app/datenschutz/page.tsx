@@ -20,7 +20,9 @@ const TOC = [
  * Based on the current site's privacy policy (ahlhoff.de/datenschutzerklaerung), rewritten for what THIS site does:
  * static hosting, no analytics, no tracking cookies; the consent choice is kept in the browser (localStorage);
  * fonts are self-hosted; the map (OpenFreeMap) loads only after consent; the form opens the visitor's e-mail program.
- * TODO (client / legal review): name the hosting provider, confirm the data protection officer.
+ * Hosting (incl. AV contract), Art. 21 and the data protection officer: verbatim from the old site; Speicherdauer, Rechtsgrundlagen,
+ * Empfänger and Server-Log-Dateien: eRecht24 template wording; map provider data from openfreemap.org/privacy (checked 2026-10-21).
+ * TODO: name the hosting provider once chosen (add a USA transfer section if it is a US provider); legal review by the client.
  */
 export default function DatenschutzPage() {
   return (
@@ -61,15 +63,26 @@ export default function DatenschutzPage() {
       </p>
 
       <h2 id="hosting">2. Hosting</h2>
+      {/* verbatim from the old site's policy */}
       <h3>Externes Hosting</h3>
       <p>
-        Diese Website wird bei einem externen Dienstleister gehostet (Hoster). Beim Aufruf der Website werden die Server-Logdaten (z. B.
-        IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem) auf den Servern des Hosters verarbeitet. Der Einsatz des
-        Hosters erfolgt im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots (Art. 6 Abs. 1 lit. f
-        DSGVO).
+        Diese Website wird bei einem externen Dienstleister gehostet (Hoster). Die personenbezogenen Daten, die auf dieser Website erfasst
+        werden, werden auf den Servern des Hosters gespeichert. Hierbei kann es sich v. a. um IP-Adressen, Kontaktanfragen, Meta- und
+        Kommunikationsdaten, Vertragsdaten, Kontaktdaten, Namen, Websitezugriffe und sonstige Daten, die über eine Website generiert werden,
+        handeln.
       </p>
       <p>
-        Um die datenschutzkonforme Verarbeitung zu gewährleisten, haben wir mit unserem Hoster einen Vertrag über Auftragsverarbeitung
+        Der Einsatz des Hosters erfolgt zum Zwecke der Vertragserfüllung gegenüber unseren potenziellen und bestehenden Kunden (Art. 6 Abs. 1
+        lit. b DSGVO) und im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots durch einen
+        professionellen Anbieter (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
+      <p>
+        Unser Hoster wird Ihre Daten nur insoweit verarbeiten, wie dies zur Erfüllung seiner Leistungspflichten erforderlich ist und unsere
+        Weisungen in Bezug auf diese Daten befolgen.
+      </p>
+      <h3>Abschluss eines Vertrages über Auftragsverarbeitung</h3>
+      <p>
+        Um die datenschutzkonforme Verarbeitung zu gewährleisten, haben wir einen Vertrag über Auftragsverarbeitung mit unserem Hoster
         geschlossen.
       </p>
 
@@ -96,26 +109,79 @@ export default function DatenschutzPage() {
       </address>
       <p>
         Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der
-        Verarbeitung von personenbezogenen Daten entscheidet.
+        Verarbeitung von personenbezogenen Daten (z. B. Namen, E-Mail-Adressen o. Ä.) entscheidet.
       </p>
-      <h3>Datenschutzbeauftragter</h3>
+      {/* standard section (eRecht24 template wording) */}
+      <h3>Speicherdauer</h3>
       <p>
-        Wir haben für unser Unternehmen einen Datenschutzbeauftragten bestellt. Sie erreichen ihn unter der oben genannten Anschrift mit dem
-        Zusatz „Datenschutzbeauftragter“ oder per E-Mail an <a href="mailto:email@ahlhoff.de">email@ahlhoff.de</a>.
+        Soweit innerhalb dieser Datenschutzerklärung keine speziellere Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei
+        uns, bis der Zweck für die Datenverarbeitung entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung
+        zur Datenverarbeitung widerrufen, werden Ihre Daten gelöscht, sofern wir keine anderen rechtlich zulässigen Gründe für die
+        Speicherung Ihrer personenbezogenen Daten haben (z. B. steuer- oder handelsrechtliche Aufbewahrungsfristen); im letztgenannten Fall
+        erfolgt die Löschung nach Fortfall dieser Gründe.
       </p>
+      {/* standard section (eRecht24 template wording) */}
+      <h3>Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf dieser Website</h3>
+      <p>
+        Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir Ihre personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1
+        lit. a DSGVO. Sofern Sie in die Speicherung von Cookies oder in den Zugriff auf Informationen in Ihr Endgerät (z. B. via
+        Device-Fingerprinting) eingewilligt haben, erfolgt die Datenverarbeitung zusätzlich auf Grundlage von § 25 Abs. 1 TDDDG. Die
+        Einwilligung ist jederzeit widerrufbar. Sind Ihre Daten zur Vertragserfüllung oder zur Durchführung vorvertraglicher Maßnahmen
+        erforderlich, verarbeiten wir Ihre Daten auf Grundlage des Art. 6 Abs. 1 lit. b DSGVO. Des Weiteren verarbeiten wir Ihre Daten,
+        sofern diese zur Erfüllung einer rechtlichen Verpflichtung erforderlich sind, auf Grundlage von Art. 6 Abs. 1 lit. c DSGVO. Die
+        Datenverarbeitung kann ferner auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO erfolgen. Über die
+        jeweils im Einzelfall einschlägigen Rechtsgrundlagen wird in den folgenden Absätzen dieser Datenschutzerklärung informiert.
+      </p>
+      {/* standard section (eRecht24 template wording) */}
+      <h3>Empfänger von personenbezogenen Daten</h3>
+      <p>
+        Im Rahmen unserer Geschäftstätigkeit arbeiten wir mit verschiedenen externen Stellen zusammen. Dabei ist teilweise auch eine
+        Übermittlung von personenbezogenen Daten an diese externen Stellen erforderlich. Wir geben personenbezogene Daten nur dann an externe
+        Stellen weiter, wenn dies im Rahmen einer Vertragserfüllung erforderlich ist, wenn wir gesetzlich hierzu verpflichtet sind (z. B.
+        Weitergabe von Daten an Steuerbehörden), wenn wir ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO an der Weitergabe haben
+        oder wenn eine sonstige Rechtsgrundlage die Datenweitergabe erlaubt. Beim Einsatz von Auftragsverarbeitern geben wir
+        personenbezogene Daten unserer Kunden nur auf Grundlage eines gültigen Vertrags über Auftragsverarbeitung weiter.
+      </p>
+      {/* verbatim from the old site's policy */}
+      <h3>Gesetzlich vorgeschriebener Datenschutzbeauftragter</h3>
+      <p>Wir haben für unser Unternehmen einen Datenschutzbeauftragten bestellt.</p>
+      <address>
+        Dr. Ahlhoff GmbH
+        <br />
+        Steuerberatungsgesellschaft Treuhandgesellschaft
+        <br />
+        Herr Dahma
+        <br />
+        Kaiserdamm 31
+        <br />
+        14057 Berlin
+        <br />
+        Telefon: <a href="tel:+49303069850">030 / 30 69 85 0</a>
+        <br />
+        E-Mail: <a href="mailto:email@ahlhoff.de">email@ahlhoff.de</a>
+      </address>
       <h3>Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3>
       <p>
         Einige Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich. Sie können eine bereits erteilte Einwilligung
         jederzeit widerrufen — für die Einstellungen dieser Website über den Link „Cookie-Einstellungen“ im Fußbereich. Die Rechtmäßigkeit der
         bis zum Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unberührt.
       </p>
-      <h3>Widerspruchsrecht gegen die Datenerhebung in besonderen Fällen (Art. 21 DSGVO)</h3>
+      {/* verbatim from the old site's policy (capitals as there) */}
+      <h3>Widerspruchsrecht gegen die Datenerhebung in besonderen Fällen sowie gegen Direktwerbung (Art. 21 DSGVO)</h3>
       <p>
-        Wenn die Datenverarbeitung auf Grundlage von Art. 6 Abs. 1 lit. e oder f DSGVO erfolgt, haben Sie jederzeit das Recht, aus Gründen, die
-        sich aus Ihrer besonderen Situation ergeben, gegen die Verarbeitung Ihrer personenbezogenen Daten Widerspruch einzulegen. Wir
-        verarbeiten Ihre Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die
-        Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von
-        Rechtsansprüchen.
+        WENN DIE DATENVERARBEITUNG AUF GRUNDLAGE VON ART. 6 ABS. 1 LIT. E ODER F DSGVO ERFOLGT, HABEN SIE JEDERZEIT DAS RECHT, AUS GRÜNDEN, DIE
+        SICH AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIE VERARBEITUNG IHRER PERSONENBEZOGENEN DATEN WIDERSPRUCH EINZULEGEN; DIES GILT
+        AUCH FÜR EIN AUF DIESE BESTIMMUNGEN GESTÜTZTES PROFILING. DIE JEWEILIGE RECHTSGRUNDLAGE, AUF DENEN EINE VERARBEITUNG BERUHT, ENTNEHMEN
+        SIE DIESER DATENSCHUTZERKLÄRUNG. WENN SIE WIDERSPRUCH EINLEGEN, WERDEN WIR IHRE BETROFFENEN PERSONENBEZOGENEN DATEN NICHT MEHR
+        VERARBEITEN, ES SEI DENN, WIR KÖNNEN ZWINGENDE SCHUTZWÜRDIGE GRÜNDE FÜR DIE VERARBEITUNG NACHWEISEN, DIE IHRE INTERESSEN, RECHTE UND
+        FREIHEITEN ÜBERWIEGEN ODER DIE VERARBEITUNG DIENT DER GELTENDMACHUNG, AUSÜBUNG ODER VERTEIDIGUNG VON RECHTSANSPRÜCHEN (WIDERSPRUCH
+        NACH ART. 21 ABS. 1 DSGVO).
+      </p>
+      <p>
+        WERDEN IHRE PERSONENBEZOGENEN DATEN VERARBEITET, UM DIREKTWERBUNG ZU BETREIBEN, SO HABEN SIE DAS RECHT, JEDERZEIT WIDERSPRUCH GEGEN DIE
+        VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE DERARTIGER WERBUNG EINZULEGEN; DIES GILT AUCH FÜR DAS PROFILING, SOWEIT
+        ES MIT SOLCHER DIREKTWERBUNG IN VERBINDUNG STEHT. WENN SIE WIDERSPRECHEN, WERDEN IHRE PERSONENBEZOGENEN DATEN ANSCHLIESSEND NICHT MEHR
+        ZUM ZWECKE DER DIREKTWERBUNG VERWENDET (WIDERSPRUCH NACH ART. 21 ABS. 2 DSGVO).
       </p>
       <h3>Beschwerderecht bei der zuständigen Aufsichtsbehörde</h3>
       <p>
@@ -140,6 +206,17 @@ export default function DatenschutzPage() {
       </p>
 
       <h2 id="datenerfassung">4. Datenerfassung auf dieser Website</h2>
+      {/* standard section (eRecht24 template wording) */}
+      <h3>Server-Log-Dateien</h3>
+      <p>
+        Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch
+        an uns übermittelt. Dies sind: Browsertyp und Browserversion, verwendetes Betriebssystem, Referrer URL, Hostname des zugreifenden
+        Rechners, Uhrzeit der Serveranfrage und IP-Adresse. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.
+      </p>
+      <p>
+        Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Der Websitebetreiber hat ein berechtigtes Interesse an
+        der technisch fehlerfreien Darstellung und der Optimierung seiner Website — hierzu müssen die Server-Log-Files erfasst werden.
+      </p>
       <h3>Keine Tracking-Cookies, lokale Einstellungen</h3>
       <p>
         Diese Website setzt keine Analyse-, Marketing- oder Tracking-Cookies. Ihre Auswahl im Cookie-Hinweis („Alle akzeptieren“ / „Nur
@@ -168,10 +245,21 @@ export default function DatenschutzPage() {
       </p>
       <h3>Karte (OpenFreeMap / OpenStreetMap)</h3>
       <p>
-        Auf der Kontaktseite können Sie eine interaktive Karte anzeigen. Die Kartendaten werden vom Dienst OpenFreeMap auf Basis von
-        OpenStreetMap-Daten geladen. Die Karte wird erst geladen, nachdem Sie dies im Cookie-Hinweis („Alle akzeptieren“) oder direkt auf der
-        Karte erlaubt haben. Dabei wird Ihre IP-Adresse an die Server von OpenFreeMap übertragen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6
-        Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit widerrufen können.
+        Auf der Startseite und der Kontaktseite können Sie eine interaktive Karte anzeigen. Die Kartendaten werden vom Dienst OpenFreeMap
+        (tiles.openfreemap.org) auf Basis von OpenStreetMap-Daten geladen. Anbieter ist die Hyperknot Software Kft., Ungarn. Die Karte wird
+        erst geladen, nachdem Sie dies im Cookie-Hinweis („Alle akzeptieren“) oder direkt auf der Karte erlaubt haben. Dabei wird Ihre
+        IP-Adresse an die Server von OpenFreeMap übertragen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1
+        TDDDG), die Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich widerrufen können.
+      </p>
+      <p>
+        Nach Angaben des Anbieters werden keine Cookies gesetzt; Server-Logs enthalten standardmäßig keine IP-Adressen und werden nach 7 Tagen
+        gelöscht. Für die Auslieferung kann der Content-Delivery-Dienst Cloudflare (Cloudflare, Inc., USA) eingesetzt werden; eine Übermittlung
+        in die USA ist dabei nicht ausgeschlossen. Cloudflare stützt sich nach eigenen Angaben auf seine Zertifizierung nach dem EU-US Data
+        Privacy Framework. Details finden Sie in der Datenschutzerklärung von OpenFreeMap:{" "}
+        <a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener noreferrer">
+          https://openfreemap.org/privacy/
+        </a>
+        .
       </p>
       <h3>Routenplanung und soziale Netzwerke</h3>
       <p>
