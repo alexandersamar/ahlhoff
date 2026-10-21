@@ -45,16 +45,6 @@ export const SOCIAL = {
   xing: "https://www.xing.com/companies/dr.ahlhoffgmbhsteuerberatungsgesellschafttreuhandgesellschaft",
 } as const;
 
-/**
- * Google Business profile (reviews). Rating as shown there on 2026-10-21 — update when it changes:
- * 5,0 ★ from 10 reviews.
- */
-export const GOOGLE_PROFILE = {
-  url: "https://maps.google.com/?cid=3712378914049282104",
-  rating: "5,0",
-  reviews: 10,
-} as const;
-
 /** Firm pages — main nav and the footer "Kanzlei" column. */
 export const FIRM: PageLink[] = [
   { label: "Über uns", href: ROUTES.ueberUns },

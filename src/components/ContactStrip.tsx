@@ -4,14 +4,7 @@ import { revealDelay } from "@/lib/reveal";
 import { CARD } from "@/lib/styles";
 
 const ITEMS = [
-  {
-    label: "Telefon",
-    value: "(030) 306985-0",
-    // office hours from the firm's Google Business profile (Mo–Do 08:00–16:30, Fr 08:00–16:00, Sa/So geschlossen)
-    note: "Mo–Do 08:00–16:30 · Fr 08:00–16:00",
-    href: "tel:+49303069850",
-    icon: "/images/social/phone.svg",
-  },
+  { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
   { label: "E-Mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg" },
   {
     label: "Adresse",
@@ -43,7 +36,6 @@ export default function ContactStrip() {
               <span className="text-[18px] leading-[24px] font-bold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
                 {item.value}
               </span>
-              {"note" in item && <span className="mt-1 text-[13px] leading-[18px] text-dark/60">{item.note}</span>}
             </span>
           </>
         );
