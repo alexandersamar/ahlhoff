@@ -40,8 +40,8 @@ export default function DatenschutzPage() {
       </p>
       <h3>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</h3>
       <p>
-        Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten finden Sie im Abschnitt „Hinweis zur
-        verantwortlichen Stelle“ sowie im <Link href={ROUTES.impressum}>Impressum</Link>.
+        Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten finden Sie im Abschnitt “Hinweis zur
+        verantwortlichen Stelle” sowie im <Link href={ROUTES.impressum}>Impressum</Link>.
       </p>
       <h3>Wie erfassen wir Ihre Daten?</h3>
       <p>
@@ -163,7 +163,7 @@ export default function DatenschutzPage() {
       <h3>Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3>
       <p>
         Einige Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich. Sie können eine bereits erteilte Einwilligung
-        jederzeit widerrufen — für die Einstellungen dieser Website über den Link „Cookie-Einstellungen“ im Fußbereich. Die Rechtmäßigkeit der
+        jederzeit widerrufen — für die Einstellungen dieser Website über den Link “Cookie-Einstellungen” im Fußbereich. Die Rechtmäßigkeit der
         bis zum Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unberührt.
       </p>
       {/* verbatim from the old site's policy (capitals as there) */}
@@ -202,7 +202,7 @@ export default function DatenschutzPage() {
       <h3>SSL- bzw. TLS-Verschlüsselung</h3>
       <p>
         Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die
-        Adresszeile des Browsers mit „https://“ beginnt und ein Schloss-Symbol angezeigt wird.
+        Adresszeile des Browsers mit “https://” beginnt und ein Schloss-Symbol angezeigt wird.
       </p>
 
       <h2 id="datenerfassung">4. Datenerfassung auf dieser Website</h2>
@@ -219,10 +219,10 @@ export default function DatenschutzPage() {
       </p>
       <h3>Keine Tracking-Cookies, lokale Einstellungen</h3>
       <p>
-        Diese Website setzt keine Analyse-, Marketing- oder Tracking-Cookies. Ihre Auswahl im Cookie-Hinweis („Alle akzeptieren“ / „Nur
-        notwendige“) sowie eine Freigabe der Karte werden ausschließlich lokal in Ihrem Browser gespeichert (Local Storage), damit wir Sie nicht
+        Diese Website setzt keine Analyse-, Marketing- oder Tracking-Cookies. Ihre Auswahl im Cookie-Hinweis (“Alle akzeptieren” / “Nur
+        notwendige”) sowie eine Freigabe der Karte werden ausschließlich lokal in Ihrem Browser gespeichert (Local Storage), damit wir Sie nicht
         bei jedem Besuch erneut fragen. Diese Angaben werden nicht an uns oder Dritte übertragen. Sie können sie jederzeit über
-        „Cookie-Einstellungen“ im Fußbereich zurücksetzen oder in Ihrem Browser löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.
+        “Cookie-Einstellungen” im Fußbereich zurücksetzen oder in Ihrem Browser löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.
       </p>
       <h3>Anfrageformular</h3>
       <p>
@@ -260,9 +260,9 @@ export default function DatenschutzPage() {
       <p>
         Auf der Startseite und der Kontaktseite können Sie eine interaktive Karte anzeigen. Die Kartendaten werden vom Dienst OpenFreeMap
         (tiles.openfreemap.org) auf Basis von OpenStreetMap-Daten geladen. Anbieter ist die Hyperknot Software Kft., Ungarn. Die Karte wird
-        erst geladen, nachdem Sie dies im Cookie-Hinweis („Alle akzeptieren“) oder direkt auf der Karte erlaubt haben. Dabei wird Ihre
+        erst geladen, nachdem Sie dies im Cookie-Hinweis (“Alle akzeptieren”) oder direkt auf der Karte erlaubt haben. Dabei wird Ihre
         IP-Adresse an die Server von OpenFreeMap übertragen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1
-        TDDDG), die Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich widerrufen können.
+        TDDDG), die Sie jederzeit über “Cookie-Einstellungen” im Fußbereich widerrufen können.
       </p>
       <p>
         Nach Angaben des Anbieters werden keine Cookies gesetzt; Server-Logs enthalten standardmäßig keine IP-Adressen und werden nach 7 Tagen
@@ -276,7 +276,7 @@ export default function DatenschutzPage() {
       </p>
       <h3>Routenplanung und soziale Netzwerke</h3>
       <p>
-        Der Button „Route planen“ sowie die Symbole von Facebook, LinkedIn und XING sind einfache Links. Es werden keine Inhalte dieser Anbieter
+        Der Button “Route planen” sowie die Symbole von Facebook, LinkedIn und XING sind einfache Links. Es werden keine Inhalte dieser Anbieter
         eingebunden; Daten werden erst übertragen, wenn Sie einen Link anklicken und die Seite des jeweiligen Anbieters öffnen. Dort gelten die
         Datenschutzbestimmungen des jeweiligen Anbieters.
       </p>
