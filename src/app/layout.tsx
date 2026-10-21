@@ -33,8 +33,11 @@ const jsFlagScript = `document.documentElement.setAttribute("data-js","")`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // data-scroll-behavior="smooth": globals.css makes html scroll smoothly; Next 16 only switches that off during page
+    // navigation when this attribute is set — without it, a new page scrolls up to the top visibly
     <html
       lang="de"
+      data-scroll-behavior="smooth"
       className={`${hankenGrotesk.variable} ${barlowCondensed.variable}`}
       suppressHydrationWarning
     >
