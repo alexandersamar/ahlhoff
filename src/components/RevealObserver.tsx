@@ -16,6 +16,13 @@ import { useEffect } from "react";
 const LONGEST_REVEAL_MS = 2300;
 /** a resize counts as "in progress" until this long after its last event */
 const RESIZE_SETTLE_MS = 500;
+/**
+ * An element is revealed when 12 % of it is visible — or, for elements taller than the viewport (the long legal text card),
+ * when it covers 12 % of the viewport height; otherwise a 6000px card would stay hidden until scrolled into far enough.
+ * The 1 % threshold steps let the observer report a tall element's growing visible part.
+ */
+const SHOW_RATIO = 0.12;
+const THRESHOLDS = Array.from({ length: 13 }, (_, i) => i / 100);
 export default function RevealObserver() {
   const pathname = usePathname();
 
@@ -33,6 +40,7 @@ export default function RevealObserver() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          if (entry.intersectionRatio < SHOW_RATIO && entry.intersectionRect.height < innerHeight * SHOW_RATIO) continue;
           const el = entry.target;
           io.unobserve(el);
           if (resizing) {
@@ -48,7 +56,7 @@ export default function RevealObserver() {
           }, delay + LONGEST_REVEAL_MS);
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -6% 0px", threshold: THRESHOLDS },
     );
 
     const scan = () => {
