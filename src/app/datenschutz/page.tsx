@@ -238,10 +238,23 @@ export default function DatenschutzPage() {
       </p>
 
       <h2 id="plugins">5. Plugins und Tools</h2>
-      <h3>Schriftarten</h3>
+      {/* eRecht24 template "Google Fonts (lokales Hosting)" + the font names; next/font serves the files from our own server */}
+      <h3>Google Fonts (lokales Hosting)</h3>
       <p>
-        Die auf dieser Website verwendeten Schriftarten (Hanken Grotesk, Barlow Condensed) sind lokal auf unserem Server eingebunden. Beim
-        Aufruf der Seite findet keine Verbindung zu Servern von Google oder anderen Anbietern statt.
+        Diese Seite nutzt zur einheitlichen Darstellung von Schriftarten so genannte Google Fonts (Hanken Grotesk und Barlow Condensed), die
+        von Google bereitgestellt werden. Die Google Fonts sind lokal installiert. Eine Verbindung zu Servern von Google findet dabei nicht
+        statt.
+      </p>
+      <p>
+        Weitere Informationen zu Google Fonts finden Sie unter{" "}
+        <a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener noreferrer">
+          https://developers.google.com/fonts/faq
+        </a>{" "}
+        und in der Datenschutzerklärung von Google:{" "}
+        <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">
+          https://policies.google.com/privacy?hl=de
+        </a>
+        .
       </p>
       <h3>Karte (OpenFreeMap / OpenStreetMap)</h3>
       <p>
