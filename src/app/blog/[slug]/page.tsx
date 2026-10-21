@@ -97,10 +97,10 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
-/** CTA card inside the article text (before the 2nd H2): offer + advisor photo. */
+/** CTA card inside the article text (before the 2nd H2): offer + advisor photo. 50 above and below = the prose H2 gap. */
 function InlineCta() {
   return (
-    <aside className="relative mt-10 mb-[30px] grid overflow-hidden bg-dark text-white sm:grid-cols-[minmax(0,1fr)_200px]">
+    <aside className="relative my-[50px] grid overflow-hidden bg-dark text-white sm:grid-cols-[minmax(0,1fr)_200px]">
       <div className="flex flex-col gap-[10px] p-[30px] max-sm:items-center max-sm:text-center">
         <p className="font-display text-h3 font-bold uppercase">
           Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
@@ -124,7 +124,7 @@ function InlineCta() {
 /** Second, compact CTA further down the text (before the 4th H2, BeKa layout): title + button, no photo. */
 function InlineCtaCompact() {
   return (
-    <aside className="mt-10 mb-[30px] flex flex-col gap-5 bg-dark p-[30px] text-white max-sm:items-center max-sm:text-center md:flex-row md:items-center md:justify-between">
+    <aside className="my-[50px] flex flex-col gap-5 bg-dark p-[30px] text-white max-sm:items-center max-sm:text-center md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col gap-[10px]">
         <p className="font-display text-h3 font-bold uppercase">
           Fragen zu <span className="text-blue-light-new">Ihrem Fall?</span>
