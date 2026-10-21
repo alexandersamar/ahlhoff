@@ -33,7 +33,7 @@ export default function TocNav({ items, title = "Inhaltsübersicht" }: { items: 
   return (
     <nav aria-label={title} className="flex flex-col gap-4">
       <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase">
-        {/* the 960 column is too narrow for dash + label */}
+        {/* the 960 column (Datenschutz) is too narrow for dash + label */}
         <span aria-hidden className="h-px w-5 shrink-0 bg-current lg:max-xl:hidden" />
         {title}
       </p>

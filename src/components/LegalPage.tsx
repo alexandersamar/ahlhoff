@@ -25,7 +25,7 @@ export default function LegalPage({
   return (
     <PageShell>
       <PageHeader eyebrow={eyebrow} title={title} intro={intro} />
-      <div className="container-site grid gap-10 pb-[calc(var(--vs)*60px)] lg:grid-cols-[calc(var(--s)*300px)_minmax(0,1fr)] xl:gap-[60px] 2xl:gap-[100px]">
+      <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] lg:grid-cols-[calc(var(--s)*320px)_minmax(0,1fr)]">
         <aside className="max-lg:hidden">
           {/* card surface like the text card (client's pick 4b), sticky under the fixed header */}
           <div className={`${CARD} sticky top-[110px] p-[30px]`}>
