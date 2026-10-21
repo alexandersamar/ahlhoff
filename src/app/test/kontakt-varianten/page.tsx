@@ -277,15 +277,15 @@ export default function KontaktVariantenPage() {
       {/* 11 */}
       <Variant n={11} title="Hybrid: Bewertung unter dem Intro, Bürozeiten als ruhige Zeile unter den Karten" note="Vertrauen auf dem ersten Blick (wie Variante 1), die Zeiten getrennt davon ruhig unter den Kontakten (wie Variante 10).">
         <Intro>
-          {/* the homepage hero rating item: "4.9/5" on the info-bar title scale (24/30 Light, scaled like there), stars below (4 apart) */}
-          <div className="mt-[10px] flex flex-col items-center gap-1">
-            <p className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] font-light tracking-[-0.05em] text-dark">
+          {/* one row like variant 1 (stars · 4.9/5 · text), sizes from the homepage hero rating item: "4.9/5" = info-bar title
+              (24/30 Light, 18/22 below 1180), text = its second line (16/20 Light) */}
+          <p className="mt-[10px] flex flex-wrap items-center justify-center gap-x-[10px] gap-y-1">
+            <Stars />
+            <span className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] font-light tracking-[-0.05em] text-dark">
               {RATING}
-            </p>
-            <p className="h-5" role="img" aria-label="5 von 5 Sternen">
-              <Stars className="relative top-[1.33px] left-[0.92px]" />
-            </p>
-          </div>
+            </span>
+            <span className="text-body font-light text-dark/60">Bewertung unserer Mandanten</span>
+          </p>
         </Intro>
         <div className="flex flex-col gap-5">
           <ContactStrip />
