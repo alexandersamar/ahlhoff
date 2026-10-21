@@ -83,17 +83,16 @@ function Steps({ actions }: { actions: boolean }) {
 
       {actions && (
         <div className="flex flex-col gap-[10px] md:flex-row lg:max-2xl:flex-col">
-          {/* phones (< 768): stacked, sized like the hero buttons (20 side padding — full width, the long label needs the room — 16/20, 50 high); the long label goes to 15 below 390 so it
-              stays on one line at 360;
+          {/* phones (< 768): stacked, sized like the other phone buttons (30 side padding, 16/20, 50 high);
               side by side from the 660 step (stacked again on the narrow 960 / 1180 columns) */}
           <div className="flex md:flex-1" data-reveal style={revealDelay(400)}>
-            <Button href="#kontakt" className="flex-1 text-center max-md:px-[20px] max-md:text-[16px] max-md:leading-[20px] max-[389px]:text-[15px]!">
-              Jetzt Beratungsgespräch vereinbaren
+            <Button href="#kontakt" className="flex-1 text-center max-md:px-[30px] max-md:text-[16px] max-md:leading-[20px]">
+              Erstgespräch vereinbaren
             </Button>
           </div>
           <a
             href="tel:+49303069850"
-            className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark max-md:px-[19px] max-md:text-[16px] max-md:leading-[20px]"
+            className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark max-md:px-[29px] max-md:text-[16px] max-md:leading-[20px]"
             data-reveal
             style={revealDelay(480)}
           >
