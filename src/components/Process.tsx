@@ -83,7 +83,7 @@ function Steps({ actions }: { actions: boolean }) {
 
       {actions && (
         <div className="flex flex-col gap-[10px] md:flex-row lg:max-2xl:flex-col">
-          {/* phones (< 768): stacked, sized like the hero buttons (20 side padding, 16/20, 50 high); the long label goes to 15 below 390 so it
+          {/* phones (< 768): stacked, sized like the hero buttons (20 side padding — full width, the long label needs the room — 16/20, 50 high); the long label goes to 15 below 390 so it
               stays on one line at 360;
               side by side from the 660 step (stacked again on the narrow 960 / 1180 columns) */}
           <div className="flex md:flex-1" data-reveal style={revealDelay(400)}>
