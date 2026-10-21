@@ -58,7 +58,7 @@ function Column({ title, links, delay, className = "" }: { title: string; links:
   return (
     <nav aria-label={title} className={`flex flex-col gap-5 ${className}`} data-reveal style={revealDelay(delay)}>
       <h2 className="text-label font-bold text-blue-light-new uppercase">{title}</h2>
-      <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light">
+      <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light lg:max-xl:text-[14px]">
         {links.map((l) => (
           <li key={l.label}>
             <Link href={l.href} className={linkClass}>
@@ -107,7 +107,7 @@ export default function Footer() {
         <div className="flex flex-col gap-5 lg:w-[144px]" data-reveal style={revealDelay(300)}>
           <h2 className="text-label font-bold text-blue-light-new uppercase">Kontakt</h2>
           <address className="not-italic">
-            <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light">
+            <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light lg:max-xl:text-[14px]">
               {CONTACTS.map((c) => (
                 <li key={c.href}>
                   <a
