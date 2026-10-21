@@ -34,16 +34,17 @@ export default function KontaktPage() {
       />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
-        {/* gaps between the blocks = homepage Kontakt column (20 / 30 from md / 40 from xl); columns = homepage Kontakt grid */}
-        <div className="container-site flex flex-col gap-5 md:gap-[30px] xl:gap-10">
+        {/* contacts → photo/quote + form → map: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns 60 from lg */}
+        <div className="container-site flex flex-col gap-(--hg)">
           <ContactStrip />
-          <div className="grid gap-5 md:gap-10 lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
+          <div className="grid gap-(--hg) lg:grid-cols-2 lg:gap-x-[60px]">
             {/* the homepage "Kooperationsschritte" photo + quote card, with the contact person's photo and texts */}
             <QuoteBox
               photo="/images/team/karsten-ahlhoff.jpg"
               alt="Karsten Ahlhoff"
               label="Ihr persönlicher Ansprechpartner"
               quote="Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos und unverbindlich."
+              tone="white"
               className="h-full"
             />
             <div className="min-w-0" data-reveal style={revealDelay(200)}>
