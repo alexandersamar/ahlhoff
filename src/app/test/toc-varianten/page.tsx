@@ -56,7 +56,7 @@ function TextCard() {
   );
 }
 
-function Variant({ n, title, note, toc }: { n: number; title: string; note: string; toc: ReactNode }) {
+function Variant({ n, title, note, toc }: { n: number | string; title: string; note: string; toc: ReactNode }) {
   return (
     <section aria-labelledby={`t${n}`} className="border-t border-dark/10 py-(--hg)">
       <div className="container-site flex flex-col gap-5">
@@ -134,6 +134,32 @@ export default function TocVariantenPage() {
               {ITEMS.map((t, i) => (
                 <li key={t}>
                   <a href="#" className={`flex items-baseline gap-[14px] px-[14px] py-[10px] text-body tracking-[-0.03em] ${i === ACTIVE ? "bg-blue/5 font-bold text-blue" : "text-dark/60"}`}>
+                    <span className={`font-bold ${i === ACTIVE ? "text-blue" : "text-blue/40"}`}>{String(i + 1).padStart(2, "0")}</span>
+                    {t}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        }
+      />
+
+      <Variant
+        n="4b"
+        title="Weiße Karte mit Nummern + Linie (4 mit der Linie aus 1)"
+        note="Nummern 01–05 wie Variante 4, der aktive Punkt aber mit der blauen Linie links wie Variante 1 (keine Fläche)."
+        toc={
+          <nav className={`${CARD} flex flex-col gap-4 p-[30px]`}>
+            <Eyebrow />
+            <ol className="flex flex-col border-l border-blue/20">
+              {ITEMS.map((t, i) => (
+                <li key={t}>
+                  <a
+                    href="#"
+                    className={`-ml-px flex items-baseline gap-[14px] border-l py-2 pl-4 text-body tracking-[-0.03em] ${
+                      i === ACTIVE ? "border-blue font-bold text-blue" : "border-transparent text-dark/60"
+                    }`}
+                  >
                     <span className={`font-bold ${i === ACTIVE ? "text-blue" : "text-blue/40"}`}>{String(i + 1).padStart(2, "0")}</span>
                     {t}
                   </a>
