@@ -55,7 +55,7 @@ export default function Contact() {
             }
           />
 
-          <ul className="flex flex-wrap justify-between gap-x-10 gap-y-5 max-md:flex-col max-md:items-center max-md:gap-y-[10px] max-md:text-center" data-reveal style={revealDelay(300)}>
+          <ul className="flex flex-wrap justify-between gap-x-10 gap-y-5 max-md:mt-2.5 max-md:flex-col max-md:items-center max-md:gap-y-[10px] max-md:text-center" data-reveal style={revealDelay(300)}>
             {INFO.map((item) => (
               <li key={item.label} className={`flex flex-col whitespace-nowrap ${item.width}`}>
                 <span className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.label}</span>
