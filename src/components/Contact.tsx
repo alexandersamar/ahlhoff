@@ -41,7 +41,8 @@ export default function Contact() {
             introWeight="light"
             title={
               <>
-                Bereit für ein <br />
+                {/* forced break only from lg (two-column layout); below the title wraps naturally */}
+                Bereit für ein <br className="hidden lg:inline" />
                 erstes <span className="text-blue">Gespräch?</span>
               </>
             }
