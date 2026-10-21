@@ -9,13 +9,13 @@ import OpenStatus from "./OpenStatus";
 
 /*
  * TEST PAGE (not linked, noindex): 10 ways to show the office hours + the rating on the Kontakt page, for the client to
- * pick from. Delete this folder before launch. Rating as on the homepage hero ("4.9/5", star export, no source named);
+ * pick from. Delete this folder before launch. Rating as on the homepage hero ("5.0/5", star export, no source named);
  * hours from the firm's profile: Mo–Do 08:00–16:30, Fr 08:00–16:00. No clock icon exists in Figma yet — a dashed
  * circle marks where it would go.
  */
 export const metadata: Metadata = { title: "Test – Kontakt: Bürozeiten & Bewertung", robots: { index: false, follow: false } };
 
-const RATING = "4.9/5";
+const RATING = "5.0/5";
 const HOURS_SHORT = "Mo–Do 08:00–16:30 · Fr 08:00–16:00";
 const [PHONE, MAIL, ADDRESS] = CONTACT_ITEMS;
 
@@ -23,7 +23,7 @@ const Stars = ({ className = "" }: { className?: string }) => (
   <Image src="/images/hero/stars.svg" alt="" width={85} height={15} className={className} />
 );
 
-/** rating line: stars + "4.9/5", label size (14/20) */
+/** rating line: stars + "5.0/5", label size (14/20) */
 function RatingLine({ className = "" }: { className?: string }) {
   return (
     <p className={`flex flex-wrap items-center justify-center gap-x-[10px] gap-y-1 text-[14px] leading-5 text-dark/60 ${className}`}>
@@ -81,7 +81,7 @@ export default function KontaktVariantenPage() {
           Test: <span className="text-blue">Bürozeiten &amp; Bewertung</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          11 Varianten für die Kontaktseite. Bewertung wie auf der Startseite (4.9/5, ohne Quelle). Die gestrichelten Kreise
+          11 Varianten für die Kontaktseite. Bewertung wie auf der Startseite (5.0/5, ohne Quelle). Die gestrichelten Kreise
           markieren ein Uhr-Icon, das im Figma noch fehlt.
         </p>
       </div>
@@ -139,7 +139,7 @@ export default function KontaktVariantenPage() {
       </Variant>
 
       {/* 5 */}
-      <Variant n={5} title="Blaue Info-Leiste wie im Hero der Startseite" note="Statt der Karten die Hero-Leiste: Telefon, E-Mail, Bürozeiten, 4.9/5 mit Sternen.">
+      <Variant n={5} title="Blaue Info-Leiste wie im Hero der Startseite" note="Statt der Karten die Hero-Leiste: Telefon, E-Mail, Bürozeiten, 5.0/5 mit Sternen.">
         <Intro />
         <InfoBar
           items={[
@@ -277,7 +277,7 @@ export default function KontaktVariantenPage() {
       {/* 11 */}
       <Variant n={11} title="Hybrid: Bewertung unter dem Intro, Bürozeiten als ruhige Zeile unter den Karten" note="Vertrauen auf dem ersten Blick (wie Variante 1), die Zeiten getrennt davon ruhig unter den Kontakten (wie Variante 10).">
         <Intro>
-          {/* one row like variant 1 (stars · 4.9/5 · text), sizes from the homepage hero rating item: "4.9/5" = info-bar title
+          {/* one row like variant 1 (stars · 5.0/5 · text), sizes from the homepage hero rating item: "5.0/5" = info-bar title
               (24/30, 18/22 below 1180), text 14/20; weight 400, all on one baseline (stars sit on it) */}
           <p className="mt-[10px] flex flex-wrap items-baseline justify-center gap-x-[10px] gap-y-1">
             <Stars />

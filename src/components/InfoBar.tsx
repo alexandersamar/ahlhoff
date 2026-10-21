@@ -13,7 +13,7 @@ export const HERO_INFO: InfoItem[] = [
   { title: "Standort Berlin", text: "Bundesweit für Sie da", icon: "/images/hero/icon-location.svg" },
   { title: "Holding & Optimierung", text: "Strukturen gezielt gestalten", icon: "/images/hero/icon-layers.svg" },
   { title: "Persönliche Beratung", text: "Direkt auf Augenhöhe", icon: "/images/hero/icon-user.svg" },
-  { title: "4.9/5", text: "5 von 5 Sternen", icon: "/images/hero/icon-star.svg", rating: true },
+  { title: "5.0/5", text: "5 von 5 Sternen", icon: "/images/hero/icon-star.svg", rating: true },
 ];
 
 function InfoIcon({ item }: { item: InfoItem }) {
