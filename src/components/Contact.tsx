@@ -4,7 +4,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
 // width: Figma item width on the 1420 container, so justify-between lands on the exact Figma x positions
-// (below 1536 the items keep their natural width — the values scale with --s)
+// (below 1536 the items keep their natural width; phones: stacked)
 const INFO = [
   { label: "Telefon:", value: "(030) 306985-0", href: "tel:+49303069850", width: "2xl:w-[122px]" },
   { label: "Email:", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", width: "2xl:w-[142px]" },
@@ -18,7 +18,7 @@ export default function Contact() {
       {/* Desktop sizes scale with the stepped container (--s = container / 1420, see globals.css): 1420 → 1180 → 960 */}
       <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-[60px] 2xl:gap-[120px]">
         {/* Text column */}
-        <div className="flex min-w-0 flex-col gap-10 lg:gap-[calc(var(--s)*40px)]">
+        <div className="flex min-w-0 flex-col gap-5 md:gap-[30px] xl:gap-10">
           <SectionHeading
             id="kontakt-title"
             number="06"
@@ -42,14 +42,14 @@ export default function Contact() {
             }
           />
 
-          <ul className="flex flex-wrap justify-between gap-x-10 gap-y-5 lg:gap-x-[calc(var(--s)*40px)]" data-reveal style={revealDelay(300)}>
+          <ul className="flex flex-wrap justify-between gap-x-10 gap-y-5 max-md:flex-col max-md:gap-y-[10px]" data-reveal style={revealDelay(300)}>
             {INFO.map((item) => (
               <li key={item.label} className={`flex flex-col whitespace-nowrap ${item.width}`}>
                 <span className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.label}</span>
                 <a
                   href={item.href}
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="text-h5 font-bold transition-colors md:text-[max(15px,round(calc(var(--ts)*20px),1px))] md:leading-[max(20px,round(calc(var(--ts)*26px),2px))] hover:text-blue focus-visible:text-blue"
+                  className="text-[18px] leading-[24px] font-bold tracking-[-0.05em] transition-colors hover:text-blue focus-visible:text-blue 2xl:text-[20px] 2xl:leading-[26px]"
                 >
                   {item.value}
                 </a>
