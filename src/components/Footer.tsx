@@ -80,7 +80,7 @@ export default function Footer() {
           (≈167 between columns), on 1180 / 960 the gaps stay equal instead of following scaled x positions */}
       <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] max-md:justify-items-center max-md:text-center md:grid-cols-2 lg:flex lg:items-start lg:justify-between">
         {/* Brand */}
-        <div className="flex max-w-[263px] flex-col gap-5 max-md:w-full max-md:max-w-none max-md:items-center" data-reveal>
+        <div className="flex max-w-[263px] flex-col gap-5 max-md:w-full max-md:max-w-[460px] max-md:items-center" data-reveal>
           <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">
             <span className="grid size-[60px] shrink-0 place-items-center overflow-clip border-2 border-white bg-blue">
               <Image src="/images/footer/logo-mark.svg" alt="" width={56} height={56} />
