@@ -31,6 +31,59 @@ export type Category = (typeof CATEGORIES)[number];
 
 export const ARTICLES: Article[] = [
   {
+    slug: "handwerker-haushaltshilfe-steuern-sparen",
+    title: "Handwerker und Haushaltshilfe: So sparen Sie Steuern",
+    category: "Privatpersonen",
+    date: "2026-10-08",
+    readingTime: 4,
+    summary: [
+      "20 % der Arbeitskosten werden direkt von der Steuer abgezogen — nicht nur vom Einkommen.",
+      "Bis zu 1.200 € für Handwerker und bis zu 4.000 € für haushaltsnahe Dienstleistungen pro Jahr.",
+      "Voraussetzung: Rechnung und Überweisung aufs Konto — Barzahlungen zählen nicht.",
+    ],
+    excerpt:
+      "Malerarbeiten, Gartenpflege, Reinigungskraft: Viele Kosten rund um Haus und Wohnung senken direkt Ihre Steuer. Wir zeigen, was zählt und worauf Sie achten müssen.",
+    image: { src: "/images/specializations/slide-6.jpg", alt: "Familie vor ihrem Haus" },
+    body: [
+      {
+        type: "p",
+        text: "Wer Handwerker oder Dienstleister in seinen Haushalt holt, kann einen Teil der Kosten steuerlich geltend machen — und zwar besonders wirksam: Die Steuerermäßigung nach § 35a EStG wird nicht vom Einkommen, sondern direkt von der festgesetzten Einkommensteuer abgezogen.",
+      },
+      { type: "h2", text: "Was Sie absetzen können" },
+      {
+        type: "ul",
+        items: [
+          "Handwerkerleistungen: 20 % der Arbeitskosten, höchstens 1.200 € im Jahr — etwa für Maler, Elektriker, Heizungswartung oder den Schornsteinfeger.",
+          "Haushaltsnahe Dienstleistungen: 20 % der Kosten, höchstens 4.000 € im Jahr — etwa für Reinigung, Gartenpflege, Winterdienst oder die Betreuung von Haustieren.",
+          "Minijob im Privathaushalt: 20 % der Kosten, höchstens 510 € im Jahr.",
+        ],
+      },
+      { type: "h2", text: "Worauf es ankommt" },
+      {
+        type: "p",
+        text: "Begünstigt sind nur Arbeits-, Fahrt- und Maschinenkosten — Material und Ersatzteile nicht. Lassen Sie diese Anteile deshalb auf der Rechnung getrennt ausweisen. Und: Das Finanzamt erkennt nur Zahlungen an, die per Überweisung auf das Konto des Leistenden gehen.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Rechnung mit gesondert ausgewiesenen Arbeitskosten aufbewahren",
+          "Immer überweisen, nie bar zahlen",
+          "Leistung im eigenen Haushalt erbringen lassen (auch Garten und Zufahrt zählen dazu)",
+          "Keine Doppelförderung: Was bereits öffentlich gefördert wird, ist hier ausgeschlossen",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Viele Mieter vergessen es: Auch Hausmeister, Treppenhausreinigung und Gartenpflege aus der Nebenkostenabrechnung zählen.",
+      },
+      { type: "h2", text: "Auch für Mieter und Wohnungseigentümer" },
+      {
+        type: "p",
+        text: "Die Steuerermäßigung gilt nicht nur für Eigenheimbesitzer. Mieter und Wohnungseigentümer können ihren Anteil an begünstigten Kosten aus der Neben- oder Hausgeldabrechnung ansetzen. Reichen Sie uns die Abrechnung einfach mit Ihren Unterlagen ein — wir prüfen, was sich steuerlich nutzen lässt.",
+      },
+    ],
+  },
+  {
     slug: "e-rechnung-pflicht-was-unternehmen-jetzt-tun-sollten",
     title: "E-Rechnung: Was Unternehmen jetzt tun sollten",
     category: "Digitalisierung",
