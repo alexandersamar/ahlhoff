@@ -8,7 +8,19 @@ import { revealDelay } from "@/lib/reveal";
 const INFO = [
   { label: "Telefon:", value: "(030) 306985-0", href: "tel:+49303069850", width: "2xl:w-[122px]" },
   { label: "Email:", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", width: "2xl:w-[142px]" },
-  { label: "Adresse:", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, external: true, width: "2xl:w-[239px]" },
+  {
+    label: "Adresse:",
+    // 960 step: the 450px column fits all three in a row only with the address on two lines
+    value: (
+      <>
+        Kaiserdamm 31,
+        <br className="hidden lg:max-xl:inline" /> 14057 Berlin
+      </>
+    ),
+    href: MAPS_URL,
+    external: true,
+    width: "2xl:w-[239px]",
+  },
 ];
 
 /** Contact section (Figma "contacts" 9403:6413): title, contact details, map + 2-step callback form. */
