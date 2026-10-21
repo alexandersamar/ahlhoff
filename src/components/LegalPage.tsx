@@ -3,6 +3,7 @@ import CtaBanner from "@/components/CtaBanner";
 import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import TocNav, { type TocItem } from "@/components/TocNav";
+import { revealDelay } from "@/lib/reveal";
 import { CARD } from "@/lib/styles";
 
 /**
@@ -26,13 +27,14 @@ export default function LegalPage({
     <PageShell>
       <PageHeader eyebrow={eyebrow} title={title} intro={intro} />
       <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] lg:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]">
-        <aside className="max-lg:hidden">
-          {/* card surface like the text card (client's pick 4b), sticky under the fixed header */}
-          <div className={`${CARD} sticky top-[110px] p-[30px]`}>
+        {/* sticky under the fixed header (on the aside, like the article sidebar, so the reveal transform stays on the card) */}
+        <aside className="sticky top-[110px] self-start max-lg:hidden">
+          {/* card surface like the text card (client's pick 4b); reveals first, the text card follows (left → right) */}
+          <div className={`${CARD} p-[30px]`} data-reveal>
             <TocNav items={toc} />
           </div>
         </aside>
-        <div className={`${CARD} p-[30px] md:p-10 2xl:p-[60px]`} data-reveal>
+        <div className={`${CARD} p-[30px] md:p-10 2xl:p-[60px]`} data-reveal style={revealDelay(150)}>
           <div className="prose-site max-w-[860px]">{children}</div>
         </div>
       </div>
