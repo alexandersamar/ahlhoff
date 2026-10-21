@@ -33,7 +33,8 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
       <Background />
       <div className="relative container-site pt-[110px] pb-5 md:pt-[140px] md:pb-[60px] lg:pt-[190px] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*640px)] xl:gap-[60px] 2xl:gap-[100px]">
-          <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
+          {/* eyebrow → H1 → intro: 10 / 10 like the homepage section titles (Leistungen) */}
+          <div className="flex flex-col gap-[10px] max-lg:items-center max-lg:text-center">
             {crumbs && <Breadcrumbs items={crumbs} className="mb-[10px]" />}
             <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
               <span aria-hidden className="h-px w-5 bg-current" />
@@ -48,7 +49,7 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
               </div>
             )}
             {actions && (
-              <div className="mt-[10px] flex flex-wrap gap-[10px] max-md:flex-col max-md:items-center max-lg:justify-center lg:mt-[calc(var(--s)*40px-20px)]" data-reveal style={revealDelay(300)}>
+              <div className="mt-5 flex flex-wrap gap-[10px] max-md:flex-col max-md:items-center max-lg:justify-center lg:mt-[calc(var(--s)*40px-10px)]" data-reveal style={revealDelay(300)}>
                 {actions}
               </div>
             )}
@@ -76,6 +77,8 @@ type PageHeaderProps = {
   intro?: ReactNode;
   /** extra content under the intro (e.g. article meta) */
   children?: ReactNode;
+  /** extra classes on the inner container (page-specific spacing overrides) */
+  className?: string;
 };
 
 /**
@@ -84,10 +87,10 @@ type PageHeaderProps = {
  * Top spacing = the homepage hero's (110 / 140 / 190 / 210 to the text); title → content = --hg like every section
  * heading. The following block starts with no top padding.
  */
-export function PageHeader({ crumbs, eyebrow, title, intro, children }: PageHeaderProps) {
+export function PageHeader({ crumbs, eyebrow, title, intro, children, className = "" }: PageHeaderProps) {
   return (
     <section aria-labelledby="page-title">
-      <div className="container-site flex flex-col items-center gap-5 pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]">
+      <div className={`container-site flex flex-col items-center gap-[10px] pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px] ${className}`}>
         {crumbs && <Breadcrumbs items={crumbs} center className="mb-[10px]" />}
         <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
           <span aria-hidden className="h-px w-5 bg-current" />

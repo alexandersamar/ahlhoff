@@ -20,6 +20,8 @@ export default function KontaktPage() {
     <PageShell>
       <PageHeader
         eyebrow="Kontakt"
+        // phones: intro → contact cards 30
+        className="max-md:pb-[30px]"
         title={
           <>
             Kostenloses <span className="text-blue">Erstgespräch</span> sichern
@@ -34,10 +36,10 @@ export default function KontaktPage() {
       />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
-        {/* contacts → photo/quote + form → map: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns too */}
-        <div className="container-site flex flex-col gap-(--hg)">
+        {/* contacts → photo/quote + form → map: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns too; phones 20 */}
+        <div className="container-site flex flex-col gap-(--hg) max-md:gap-5">
           <ContactStrip />
-          <div className="grid gap-(--hg) lg:grid-cols-2">
+          <div className="grid gap-(--hg) max-md:gap-5 lg:grid-cols-2">
             {/* the homepage "Kooperationsschritte" photo + quote card, with the contact person's photo and texts */}
             <QuoteBox
               photo="/images/team/karsten-ahlhoff.jpg"

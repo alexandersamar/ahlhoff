@@ -110,7 +110,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
     <PageShell>
       <div className="container-site grid gap-10 pt-[110px] pb-[calc(var(--vs)*60px)] md:pt-[140px] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] lg:pt-[190px] xl:gap-[60px] 2xl:gap-[100px] 2xl:pt-[210px]">
         <article aria-labelledby="page-title" className="flex min-w-0 flex-col gap-[30px]">
-          <header className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
+          <header className="flex flex-col gap-[10px] max-lg:items-center max-lg:text-center">
             <Breadcrumbs
               items={[
                 { label: "Startseite", href: ROUTES.home },
@@ -129,7 +129,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
             <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
               {a.excerpt}
             </p>
-            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-3 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
+            <div className="mt-[10px] flex flex-wrap items-center gap-x-[14px] gap-y-3 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
               <span className="flex items-center gap-[10px]">
                 <span className="grid size-10 place-items-center rounded-full border border-blue/20 bg-white">
                   <Image src="/images/header/logo-mark.svg" alt="" width={20} height={24} className="h-6 w-auto" />
