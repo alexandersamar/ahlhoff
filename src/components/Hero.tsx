@@ -129,10 +129,10 @@ export default function Hero() {
                 widths and tighten (1180: 24px side padding; 960: 15px text, 50px high, 16px padding) to stay on one row;
                 on the 660 step: 960 text size, 20px side padding, centred at their own width */}
             <div className="flex flex-wrap justify-center gap-[10px] max-md:flex-col max-md:items-center lg:flex-nowrap lg:justify-start" data-reveal style={revealDelay(300)}>
-              <Button href="#kontakt" className="max-lg:px-[20px] max-xl:text-[15px] max-xl:leading-[20px] lg:flex-1 lg:max-xl:px-[16px] xl:max-2xl:px-[24px] 2xl:min-w-[320px]">
+              <Button href="#kontakt" className="max-lg:px-[20px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] lg:flex-1 lg:max-xl:px-[16px] xl:max-2xl:px-[24px] 2xl:min-w-[320px]">
                 Erstgespräch vereinbaren
               </Button>
-              <Button href="#leistungen" variant="outline" className="max-lg:px-[19px] max-xl:text-[15px] max-xl:leading-[20px] lg:max-xl:px-[15px] xl:max-2xl:px-[23px] 2xl:min-w-[250px]">
+              <Button href="#leistungen" variant="outline" className="max-lg:px-[19px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] lg:max-xl:px-[15px] xl:max-2xl:px-[23px] 2xl:min-w-[250px]">
                 Unsere Leistungen
               </Button>
             </div>
