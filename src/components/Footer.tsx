@@ -35,7 +35,7 @@ const CONTACTS = [
       </>
     ),
     href: "https://maps.google.com/?q=Kaiserdamm+31,+14057+Berlin",
-    h: 20.3694,
+    h: 20,
   },
 ];
 

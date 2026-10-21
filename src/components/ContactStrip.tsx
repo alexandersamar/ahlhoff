@@ -13,8 +13,6 @@ export type ContactItem = {
   external?: boolean;
   /** icon in the blue circle; omitted → dashed placeholder (icon still to come from Figma) */
   icon?: string;
-  /** the icon's own height (Figma export; width is always 20) — location is 20×20.3694 */
-  iconH?: number;
 };
 
 export const CONTACT_ITEMS: ContactItem[] = [
@@ -32,7 +30,6 @@ export const CONTACT_ITEMS: ContactItem[] = [
     href: MAPS_URL,
     external: true,
     icon: "/images/social/location.svg",
-    iconH: 20.3694,
   },
 ];
 
@@ -48,7 +45,7 @@ export default function ContactStrip({ items = CONTACT_ITEMS, className = "lg:gr
           <>
             {item.icon ? (
               <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] group-hover:bg-red-dark group-hover:shadow-button-inset-hover">
-                <Image src={item.icon} alt="" width={20} height={item.iconH ?? 20} />
+                <Image src={item.icon} alt="" width={20} height={20} />
               </span>
             ) : (
               <span aria-hidden className="size-[52px] shrink-0 rounded-full border border-dashed border-blue/40" />

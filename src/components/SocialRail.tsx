@@ -20,7 +20,7 @@ const LINKS = [
     text: "Kaiserdamm 31, 14057 Berlin",
     href: "https://maps.google.com/?q=Kaiserdamm+31,+14057+Berlin",
     icon: "/images/social/location.svg",
-    h: 20.3694,
+    h: 20,
   },
 ];
 

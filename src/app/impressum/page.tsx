@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const CONTACTS = [
   { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg", h: 20 },
   { label: "E-Mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg", h: 20 },
-  { label: "Adresse", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, icon: "/images/social/location.svg", h: 20.3694 },
+  { label: "Adresse", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, icon: "/images/social/location.svg", h: 20 },
 ];
 
 /** One legal section as a card: heading + text in the prose style. */
