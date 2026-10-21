@@ -115,8 +115,13 @@ function Steps({ actions }: { actions: boolean }) {
 /**
  * `number`: eyebrow number ("04" on the homepage); `null` hides it (sub-pages).
  * `actions`: the two buttons under the steps (off on the Kontakt page, where the form is right above).
+ * `photoClassName`: passed to the quote box photo (crop / object-position).
  */
-export default function Process({ number = "04", actions = true }: { number?: string | null; actions?: boolean } = {}) {
+export default function Process({
+  number = "04",
+  actions = true,
+  photoClassName,
+}: { number?: string | null; actions?: boolean; photoClassName?: string } = {}) {
   return (
     <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
@@ -137,7 +142,7 @@ export default function Process({ number = "04", actions = true }: { number?: st
         {/* desktop steps (lg+): two columns, an evenly scaled copy of the 1420 layout (sizes × --s, see globals.css) */}
         <div className="grid gap-[60px] md:gap-20 lg:grid-cols-2 lg:gap-10 xl:gap-[60px]">
           <Steps actions={actions} />
-          <QuoteBox />
+          <QuoteBox photoClassName={photoClassName} />
         </div>
       </div>
     </section>

@@ -59,7 +59,9 @@ export default function KontaktPage() {
       </section>
 
       {/* what happens after the request — the homepage cooperation steps (with Karsten Ahlhoff's photo + quote); no buttons: the form is right above */}
-      <Process number={null} actions={false} />
+      {/* the photo box is lower here (no buttons under the steps), so the centred crop would cut the head: crop from
+          higher up to keep ≈ 40px above the hair (phones: from the top — the most the photo has, ≈ 39px at 390) */}
+      <Process number={null} actions={false} photoClassName="object-[50%_0%] md:object-[50%_38%] lg:object-[50%_24%]" />
       <Faq number={null} />
       <div className="pb-[calc(var(--vs)*60px)]" />
     </PageShell>

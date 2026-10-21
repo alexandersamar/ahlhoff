@@ -18,6 +18,7 @@ export default function QuoteBox({
   ),
   name = "Karsten Ahlhoff",
   role = "Geschäftsführer & Steuerberater",
+  photoClassName = "",
   className = "",
 }: {
   photo?: string;
@@ -25,6 +26,8 @@ export default function QuoteBox({
   quote?: ReactNode;
   name?: string;
   role?: string;
+  /** extra classes on the photo, e.g. an object-position for a different crop */
+  photoClassName?: string;
   className?: string;
 } = {}) {
 
@@ -42,7 +45,7 @@ export default function QuoteBox({
             alt={alt}
             fill
             sizes="(min-width: 1024px) 680px, 100vw"
-            className="object-cover"
+            className={`object-cover ${photoClassName}`}
           />
         </div>
       </div>
