@@ -55,7 +55,7 @@ function StepMarker({ index }: { index: number }) {
   );
 }
 
-function Steps() {
+function Steps({ actions }: { actions: boolean }) {
   return (
     <div className="flex flex-col gap-5 md:gap-[30px] xl:gap-10">
       <ol className="flex flex-col gap-[10px]">
@@ -76,38 +76,43 @@ function Steps() {
         ))}
       </ol>
 
-      <div className="flex flex-col gap-[10px] sm:flex-row lg:max-2xl:flex-col">
-        <div className="flex sm:flex-1" data-reveal style={revealDelay(400)}>
-          <Button href="#kontakt" className="flex-1 text-center">
-            Jetzt Beratungsgespräch vereinbaren
-          </Button>
+      {actions && (
+        <div className="flex flex-col gap-[10px] sm:flex-row lg:max-2xl:flex-col">
+          <div className="flex sm:flex-1" data-reveal style={revealDelay(400)}>
+            <Button href="#kontakt" className="flex-1 text-center">
+              Jetzt Beratungsgespräch vereinbaren
+            </Button>
+          </div>
+          <a
+            href="tel:+49303069850"
+            className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
+            data-reveal
+            style={revealDelay(480)}
+          >
+            {/* hover icon (red-dark) cross-fades in, like ButtonArrow (Figma › information › hovers) */}
+            <span className="relative size-5 shrink-0">
+              <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
+              <Image
+                src="/images/process/icon-phone.svg"
+                alt=""
+                width={20}
+                height={20}
+                className="absolute inset-0 transition-opacity group-hover/phone:opacity-0"
+              />
+            </span>
+            (030) 306985-0
+          </a>
         </div>
-        <a
-          href="tel:+49303069850"
-          className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
-          data-reveal
-          style={revealDelay(480)}
-        >
-          {/* hover icon (red-dark) cross-fades in, like ButtonArrow (Figma › information › hovers) */}
-          <span className="relative size-5 shrink-0">
-            <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
-            <Image
-              src="/images/process/icon-phone.svg"
-              alt=""
-              width={20}
-              height={20}
-              className="absolute inset-0 transition-opacity group-hover/phone:opacity-0"
-            />
-          </span>
-          (030) 306985-0
-        </a>
-      </div>
+      )}
     </div>
   );
 }
 
-/** `number`: eyebrow number ("04" on the homepage); `null` hides it (sub-pages). */
-export default function Process({ number = "04" }: { number?: string | null } = {}) {
+/**
+ * `number`: eyebrow number ("04" on the homepage); `null` hides it (sub-pages).
+ * `actions`: the two buttons under the steps (off on the Kontakt page, where the form is right above).
+ */
+export default function Process({ number = "04", actions = true }: { number?: string | null; actions?: boolean } = {}) {
   return (
     <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
@@ -127,7 +132,7 @@ export default function Process({ number = "04" }: { number?: string | null } = 
 
         {/* desktop steps (lg+): two columns, an evenly scaled copy of the 1420 layout (sizes × --s, see globals.css) */}
         <div className="grid gap-[60px] md:gap-20 lg:grid-cols-2 lg:gap-10 xl:gap-[60px]">
-          <Steps />
+          <Steps actions={actions} />
           <QuoteBox />
         </div>
       </div>
