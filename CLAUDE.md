@@ -120,9 +120,10 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
 - Language switch (Header `locale` prop): German at `/`, English copy under `/en/`; the inactive language is a link.
 - Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 6 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
   ticker and the footer link to separate pages (`/ueber-uns/`, `/leistungen/<slug>/`, …) — not to `#section` anchors;
-  specializations → `/spezialgebiete/<slug>/` (`specialization()`, pages not built yet). In-page anchors are only for CTAs (`#kontakt`) and "Unsere Leistungen" (`#leistungen`).
+  specializations → `/spezialgebiete/<slug>/` (`specialization()`, pages not built yet). In-page anchors are only for CTAs (`#kontakt`) and Leistungen (`#leistungen`): there is no overview page (it duplicated the homepage) —
+  `ROUTES.leistungen` = `/#leistungen` (nav, breadcrumbs, "Alle Leistungen"); the nav item is active on the service pages via `match: SERVICE_BASE`.
 - Sub-pages (not in Figma — built from the homepage's language; the homepage itself stays untouched):
-  `/ueber-uns/`, `/leistungen/` + `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
+  `/ueber-uns/`, `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
   `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogArchive` category filter) + `/blog/[slug]/` (content in
   `lib/blog.ts` — placeholder articles). Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
   Two first-screen types (client's choice, modelled on the Zypern / BeKa / immobilien-nagel Figma files):

@@ -6,14 +6,15 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { revealDelay } from "@/lib/reveal";
 import HeaderSubmenu from "@/components/HeaderSubmenu";
-import { ROUTES, SERVICES } from "@/lib/routes";
+import { ROUTES, SERVICE_BASE, SERVICES } from "@/lib/routes";
 
-type NavItem = { label: string; href: string; hasSubmenu?: boolean };
+/** `match`: path prefix that makes the item active when its href isn't a page (Leistungen → the service pages) */
+type NavItem = { label: string; href: string; hasSubmenu?: boolean; match?: string };
 
 // Nav items are separate pages (most not built yet) — not in-page anchors. URLs live in @/lib/routes.
 const NAV: NavItem[] = [
   { label: "Startseite", href: ROUTES.home },
-  { label: "Leistungen", href: ROUTES.leistungen, hasSubmenu: true },
+  { label: "Leistungen", href: ROUTES.leistungen, hasSubmenu: true, match: SERVICE_BASE },
   { label: "Über uns", href: ROUTES.ueberUns },
   { label: "Blog", href: ROUTES.blog },
   { label: "Kontakt", href: ROUTES.kontakt },
@@ -220,7 +221,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
             <ul className="flex items-center gap-[30px] 2xl:gap-10">
               {NAV.map((item) => {
                 if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} />;
-                const active = isActive(item.href);
+                const active = isActive(item.match ?? item.href);
                 return (
                   <li key={item.label}>
                     <Link
@@ -294,8 +295,8 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
                 <Link
                   href={item.href === "/" ? home : item.href}
                   onClick={() => setOpen(false)}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`block py-3 text-[20px] leading-[26px] transition-colors hover:text-blue ${isActive(item.href) ? "text-blue" : ""}`}
+                  aria-current={isActive(item.match ?? item.href) ? "page" : undefined}
+                  className={`block py-3 text-[20px] leading-[26px] transition-colors hover:text-blue ${isActive(item.match ?? item.href) ? "text-blue" : ""}`}
                 >
                   {item.label}
                 </Link>

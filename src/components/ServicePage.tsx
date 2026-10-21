@@ -8,7 +8,7 @@ import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
-import { ROUTES, SERVICES } from "@/lib/routes";
+import { ROUTES, SERVICES, SERVICE_BASE } from "@/lib/routes";
 import { SERVICE_FAQ, SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
 import { CARD } from "@/lib/styles";
 
@@ -122,7 +122,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
             {others.map((s, i) => (
               <li key={s.slug} data-reveal style={revealDelay(i * 80)}>
                 <Link
-                  href={`${ROUTES.leistungen}${s.slug}/`}
+                  href={`${SERVICE_BASE}${s.slug}/`}
                   className={`${CARD} group flex h-full flex-col gap-5 p-[30px] transition-transform hover:-translate-y-1`}
                 >
                   <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">

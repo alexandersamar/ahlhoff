@@ -7,7 +7,8 @@ export type PageLink = { label: string; href: string };
 
 export const ROUTES = {
   home: "/",
-  leistungen: "/leistungen/",
+  // no overview page (it duplicated the homepage): "Leistungen" = the homepage's Leistungen block
+  leistungen: "/#leistungen",
   ueberUns: "/ueber-uns/",
   // the team has no page of its own — it is a section of "Über uns"
   team: "/ueber-uns/#team",
@@ -17,7 +18,9 @@ export const ROUTES = {
   datenschutz: "/datenschutz/",
 } as const;
 
-const service = (slug: string) => `${ROUTES.leistungen}${slug}/`;
+/** the service pages live under /leistungen/<slug>/ */
+export const SERVICE_BASE = "/leistungen/";
+const service = (slug: string) => `${SERVICE_BASE}${slug}/`;
 
 /**
  * The 6 services, in the order of the Leistungen block (Services.tsx) — used by the header submenu,

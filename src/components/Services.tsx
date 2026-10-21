@@ -131,7 +131,9 @@ function PhotoTile({ photo }: { photo: Photo }) {
 /** `number`: eyebrow number ("01" on the homepage); `null` hides it (sub-pages). */
 export default function Services({ number = "01" }: { number?: string | null } = {}) {
   return (
-    <section id="leistungen" aria-labelledby="leistungen-title" className="relative">
+    // scroll-mt: arriving from another page (/#leistungen — nav, breadcrumbs, "Alle Leistungen") stops where AnchorScroll
+    // stops on the homepage: 10px into the compact header (70px on phones, 80px from md)
+    <section id="leistungen" aria-labelledby="leistungen-title" className="relative scroll-mt-[60px] md:scroll-mt-[70px]">
       {/* big logo-icon watermark (Figma 9403:6818): the full 1351×1556 vector at x −391…960 of the 1920 frame, i.e. its
           right edge sits exactly on the centre line → `right-1/2`. Blue 5% fill + background blur 10 → a div masked by
           the (opaque) logo shape so backdrop-filter can apply. Only this layer is clipped to the section, so the cards'
