@@ -95,8 +95,8 @@ export default function UeberUnsPage() {
             </div>
             <blockquote className="flex max-w-[640px] flex-col gap-4 border-l-[3px] border-blue pl-5 text-left max-lg:text-center max-lg:border-l-0 max-lg:pl-0" data-reveal style={revealDelay(250)}>
               <p className="text-[18px] leading-[28px] font-light italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
-                “Gute Steuerberatung erkennt man daran, dass sie Ihnen Entscheidungen erleichtert — nicht daran, wie viele Formulare sie
-                ausfüllt.”
+                „Gute Steuerberatung erkennt man daran, dass sie Ihnen Entscheidungen erleichtert — nicht daran, wie viele Formulare sie
+                ausfüllt.“
               </p>
               <footer className="flex flex-col gap-1">
                 <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">Karsten Ahlhoff</span>
