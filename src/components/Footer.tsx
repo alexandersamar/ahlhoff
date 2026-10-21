@@ -56,7 +56,7 @@ const linkClass = "transition-colors hover:text-white/60 focus-visible:text-whit
 
 function Column({ title, links, delay, className = "" }: { title: string; links: FooterLink[]; delay: number; className?: string }) {
   return (
-    <nav aria-label={title} className={`flex flex-col gap-5 ${className}`} data-reveal style={revealDelay(delay)}>
+    <nav aria-label={title} className={`flex flex-col gap-5 max-md:items-center ${className}`} data-reveal style={revealDelay(delay)}>
       <h2 className="text-label font-bold text-blue-light-new uppercase">{title}</h2>
       <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light lg:max-xl:text-[14px]">
         {links.map((l) => (
@@ -76,11 +76,11 @@ export default function Footer() {
     <footer className="relative bg-dark text-white" data-header-dark>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-blue-light-new/20 to-blue-light-new/0 to-50%" />
 
-      {/* Desktop: the five columns spread with equal gaps (justify-between) — on 1420 that is Figma's layout
+      {/* Phones: one centred column. Desktop: the five columns spread with equal gaps (justify-between) — on 1420 that is Figma's layout
           (≈167 between columns), on 1180 / 960 the gaps stay equal instead of following scaled x positions */}
-      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] sm:grid-cols-2 lg:flex lg:items-start lg:justify-between">
+      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] max-md:justify-items-center max-md:text-center md:grid-cols-2 lg:flex lg:items-start lg:justify-between">
         {/* Brand */}
-        <div className="flex max-w-[263px] flex-col gap-5" data-reveal>
+        <div className="flex max-w-[263px] flex-col gap-5 max-md:w-full max-md:max-w-none max-md:items-center" data-reveal>
           <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">
             <span className="grid size-[60px] shrink-0 place-items-center overflow-clip border-2 border-white bg-blue">
               <Image src="/images/footer/logo-mark.svg" alt="" width={56} height={56} />
@@ -104,10 +104,10 @@ export default function Footer() {
         <Column title="Kanzlei" links={FIRM_LINKS} delay={200} className="lg:w-[85px]" />
 
         {/* Contacts */}
-        <div className="flex flex-col gap-5 lg:w-[144px]" data-reveal style={revealDelay(300)}>
+        <div className="flex flex-col gap-5 max-md:items-center lg:w-[144px]" data-reveal style={revealDelay(300)}>
           <h2 className="text-label font-bold text-blue-light-new uppercase">Kontakt</h2>
           <address className="not-italic">
-            <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light lg:max-xl:text-[14px]">
+            <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light max-md:items-center lg:max-xl:text-[14px]">
               {CONTACTS.map((c) => (
                 <li key={c.href}>
                   <a
@@ -161,9 +161,9 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="relative border-t border-white/10">
-        <div className="container-site flex flex-col gap-4 py-[30px] text-[14px] leading-[20px] font-light text-white/60 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div className="container-site flex flex-col gap-4 py-[30px] text-[14px] leading-[20px] font-light text-white/60 max-md:items-center max-md:text-center md:flex-row md:items-center md:justify-between md:gap-8">
           <p>2026 © Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft. Alle Rechte vorbehalten.</p>
-          <ul className="flex shrink-0 flex-wrap gap-x-[30px] gap-y-2">
+          <ul className="flex shrink-0 flex-wrap gap-x-[30px] gap-y-2 max-md:justify-center">
             {LEGAL.map((l) => (
               <li key={l.label}>
                 <Link href={l.href} className="transition-colors hover:text-white">
