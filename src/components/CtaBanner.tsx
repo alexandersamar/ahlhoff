@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Button from "@/components/Button";
 import { ROUTES } from "@/lib/routes";
 
@@ -14,7 +15,7 @@ export default function CtaBanner({
   text = "Ein kostenloses Erstgespräch zeigt, wo Ihr Unternehmen steuerlich steht und welche Gestaltungen sich lohnen.",
 }: {
   title?: string;
-  text?: string;
+  text?: ReactNode;
 }) {
   return (
     <section aria-labelledby="cta-title" className="pt-[calc(var(--vs)*60px)] pb-[calc(var(--vs)*120px)]">

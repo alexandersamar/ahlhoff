@@ -163,7 +163,16 @@ export default function ImpressumPage() {
         </LegalCard>
       </div>
 
-      <CtaBanner title="Fragen? Wir sind für Sie da" text="Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 Stunden." />
+      <CtaBanner
+        title="Fragen? Wir sind für Sie da"
+        text={
+          <>
+            Rufen Sie uns an oder schreiben Sie uns.
+            <br />
+            Wir melden uns innerhalb von 24&nbsp;Stunden.
+          </>
+        }
+      />
     </PageShell>
   );
 }
