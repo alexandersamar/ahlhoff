@@ -76,9 +76,9 @@ export default function Footer() {
     <footer className="relative bg-dark text-white" data-header-dark>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-blue-light-new/20 to-blue-light-new/0 to-50%" />
 
-      {/* Desktop: grid tracks = Figma column x positions (0 / 430.25 / 808.5 / 1060.75, social at the right edge) × --s,
-          so at 1180 / 960 the footer is an evenly scaled copy of the 1420 layout (link text keeps its size) */}
-      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] sm:grid-cols-2 lg:grid-cols-[calc(var(--s)*430.25px)_calc(var(--s)*378.25px)_calc(var(--s)*252.25px)_1fr_auto] lg:items-start lg:gap-0">
+      {/* Desktop: the five columns spread with equal gaps (justify-between) — on 1420 that is Figma's layout
+          (≈167 between columns), on 1180 / 960 the gaps stay equal instead of following scaled x positions */}
+      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] sm:grid-cols-2 lg:flex lg:items-start lg:justify-between">
         {/* Brand */}
         <div className="flex max-w-[263px] flex-col gap-5" data-reveal>
           <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">
