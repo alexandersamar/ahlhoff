@@ -57,9 +57,17 @@ export default function KontaktPage() {
       </section>
 
       {/* what happens after the request — the homepage cooperation steps (with Karsten Ahlhoff's photo + quote); no buttons: the form is right above */}
-      {/* the photo box is lower here (no buttons under the steps), so the centred crop would cut the head: crop from
-          higher up to keep ≈ 40px above the hair (phones: from the top — the most the photo has, ≈ 39px at 390) */}
-      <Process number={null} actions={false} withQuote={false} photoClassName="object-[50%_0%] md:object-[50%_38%] lg:object-[50%_24%]" />
+      {/* photo only (Karsten's quote is already in the contact person card): the homepage Über uns photo of both partners,
+          cropped to keep ≈ 40px above the heads (heads start at 14% of the image; on the 960 step the photo is scaled to
+          the box height, so the crop doesn't move vertically) */}
+      <Process
+        number={null}
+        actions={false}
+        withQuote={false}
+        photo="/images/about/office.jpg"
+        photoAlt="Karsten Ahlhoff und Dr. Lars Hemling in der Kanzlei"
+        photoClassName="object-[50%_9%] md:object-[50%_18%] xl:object-[50%_73%] 2xl:object-[50%_32%]"
+      />
       <Faq number={null} />
       <div className="pb-[calc(var(--vs)*60px)]" />
     </PageShell>
