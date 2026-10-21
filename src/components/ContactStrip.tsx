@@ -6,14 +6,25 @@ import { CARD } from "@/lib/styles";
 const ITEMS = [
   { label: "Telefon", value: "(030) 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
   { label: "E-Mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg" },
-  { label: "Adresse", value: "Kaiserdamm 31, 14057 Berlin", href: MAPS_URL, external: true, icon: "/images/social/location.svg" },
-  { label: "Rückmeldung", value: "Innerhalb von 24 Stunden", icon: "/images/hero/icon-user.svg" },
+  {
+    label: "Adresse",
+    // 960 step: two lines, broken after the street like the homepage Kontakt details
+    value: (
+      <>
+        Kaiserdamm 31,
+        <br className="hidden lg:max-xl:inline" /> 14057 Berlin
+      </>
+    ),
+    href: MAPS_URL,
+    external: true,
+    icon: "/images/social/location.svg",
+  },
 ];
 
-/** Row of contact details with blue icon circles (Kontakt page, under the title). 4 → 2×2 → 1 column. */
+/** Row of contact details with blue icon circles (Kontakt page, under the title): stacked below lg, 3 in a row from lg. */
 export default function ContactStrip() {
   return (
-    <ul className="grid gap-[10px] sm:grid-cols-2 xl:grid-cols-4">
+    <ul className="grid gap-[10px] lg:grid-cols-3">
       {ITEMS.map((item, i) => {
         const body = (
           <>
@@ -34,13 +45,9 @@ export default function ContactStrip() {
         const cls = `${CARD} group flex h-full items-center gap-5 px-[30px] py-5 lg:gap-[calc(var(--s)*20px)] lg:px-[calc(var(--s)*30px)]`;
         return (
           <li key={item.label} data-reveal style={revealDelay(i * 80)}>
-            {item.href ? (
-              <a href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cls}>
-                {body}
-              </a>
-            ) : (
-              <div className={cls}>{body}</div>
-            )}
+            <a href={item.href} {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cls}>
+              {body}
+            </a>
           </li>
         );
       })}

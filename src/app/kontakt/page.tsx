@@ -25,7 +25,12 @@ export default function KontaktPage() {
             Kostenloses <span className="text-blue">Erstgespräch</span> sichern
           </>
         }
-        intro="Im Erstgespräch ordnen wir Ihre Situation ein und zeigen, wo steuerliches Potenzial liegt — ehrlich, verständlich und unverbindlich."
+        intro={
+          <>
+            Im Erstgespräch ordnen wir Ihre Situation ein und zeigen, wo steuerliches Potenzial liegt — ehrlich, verständlich und
+            unverbindlich. <span className="font-semibold text-dark">Wir melden uns innerhalb von 24 Stunden.</span>
+          </>
+        }
       />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
