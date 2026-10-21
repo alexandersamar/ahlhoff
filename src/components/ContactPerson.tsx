@@ -28,7 +28,8 @@ export default function ContactPerson() {
         Wir prüfen, was das für Sie bedeutet — persönlich, verständlich und mit konkreten Empfehlungen.
       </p>
       <div className="flex flex-col gap-[10px] max-lg:items-center">
-        <Button href={ROUTES.kontakt} size="sm">
+        {/* narrow sidebar (1180 step): the homepage hero's 960-step button size (15/20 text, 16 padding) keeps it on one line */}
+        <Button href={ROUTES.kontakt} size="sm" className="lg:max-2xl:px-[16px] lg:max-2xl:text-[15px]">
           Erstgespräch vereinbaren
         </Button>
         <a href="tel:+49303069850" className="self-center font-bold text-blue transition-colors hover:text-red-dark lg:self-start">

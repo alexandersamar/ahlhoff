@@ -9,7 +9,7 @@ import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import Team from "@/components/Team";
 import { revealDelay } from "@/lib/reveal";
-import { CARD } from "@/lib/styles";
+import { CARD, HERO_BUTTON, HERO_BUTTON_OUTLINE } from "@/lib/styles";
 
 export const metadata: Metadata = {
   title: "Über uns – Dr. Ahlhoff GmbH Steuerberatung Berlin",
@@ -54,8 +54,10 @@ export default function UeberUnsPage() {
         image={{ src: "/images/specializations/slide-1.jpg", alt: "Begrüßung eines Mandanten in der Kanzlei" }}
         actions={
           <>
-            <Button href="#kontakt">Erstgespräch vereinbaren</Button>
-            <Button href="#team" variant="outline">
+            <Button href="#kontakt" className={HERO_BUTTON}>
+              Erstgespräch vereinbaren
+            </Button>
+            <Button href="#team" variant="outline" className={HERO_BUTTON_OUTLINE}>
               Unser Team
             </Button>
           </>

@@ -10,7 +10,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 import { ROUTES, SERVICES, SERVICE_BASE } from "@/lib/routes";
 import { SERVICE_FAQ, SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
-import { CARD } from "@/lib/styles";
+import { CARD, HERO_BUTTON, HERO_BUTTON_OUTLINE } from "@/lib/styles";
 
 
 /** Single service page (/leistungen/<slug>/): hero + info bar, overview + benefits, scope, other services, process, FAQ, contact. */
@@ -31,8 +31,10 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         image={service.image}
         actions={
           <>
-            <Button href="#kontakt">Erstgespräch vereinbaren</Button>
-            <Button href={ROUTES.leistungen} variant="outline">
+            <Button href="#kontakt" className={HERO_BUTTON}>
+              Erstgespräch vereinbaren
+            </Button>
+            <Button href={ROUTES.leistungen} variant="outline" className={HERO_BUTTON_OUTLINE}>
               Alle Leistungen
             </Button>
           </>
