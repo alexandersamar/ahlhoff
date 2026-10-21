@@ -7,6 +7,8 @@ import Faq from "@/components/Faq";
 import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
+import RatingRow from "@/components/RatingRow";
+import { OFFICE_HOURS } from "@/lib/firm";
 import { revealDelay } from "@/lib/reveal";
 
 export const metadata: Metadata = {
@@ -32,12 +34,21 @@ export default function KontaktPage() {
             unverbindlich. <span className="font-semibold text-dark">Wir melden uns innerhalb von 24 Stunden.</span>
           </>
         }
-      />
+      >
+        {/* rating 20 below the intro (gap 10 + 10) */}
+        <RatingRow className="mt-[10px]" />
+      </PageHeader>
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
         {/* contacts → map + form: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns too; phones 20 */}
         <div className="container-site flex flex-col gap-(--hg) max-md:gap-5">
-          <ContactStrip />
+          <div className="flex flex-col gap-5">
+            <ContactStrip />
+            {/* office hours: a quiet line 20 under the contact cards */}
+            <p className="text-center text-[14px] leading-5 text-dark/60" data-reveal style={revealDelay(250)}>
+              <strong className="font-bold text-dark">Bürozeiten</strong> {OFFICE_HOURS}
+            </p>
+          </div>
           <div className="grid gap-(--hg) max-md:gap-5 lg:grid-cols-2">
             {/* contact person card, then the map filling the rest of the form's height (homepage map: min 320 / 400 from sm) */}
             <div className="flex min-w-0 flex-col gap-(--hg) max-md:gap-5">

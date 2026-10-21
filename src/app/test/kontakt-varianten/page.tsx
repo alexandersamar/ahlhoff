@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import ContactStrip, { CONTACT_ITEMS, type ContactItem } from "@/components/ContactStrip";
 import InfoBar from "@/components/InfoBar";
 import PageShell from "@/components/PageShell";
+import { RATING as FIRM_RATING } from "@/lib/firm";
 import { CARD } from "@/lib/styles";
 import OpenStatus from "./OpenStatus";
 
@@ -15,7 +16,7 @@ import OpenStatus from "./OpenStatus";
  */
 export const metadata: Metadata = { title: "Test – Kontakt: Bürozeiten & Bewertung", robots: { index: false, follow: false } };
 
-const RATING = "5.0/5";
+const RATING = FIRM_RATING;
 const HOURS_SHORT = "Mo–Do 08:00–16:30 · Fr 08:00–16:00";
 const [PHONE, MAIL, ADDRESS] = CONTACT_ITEMS;
 
