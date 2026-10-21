@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import ContactMap from "@/components/ContactMap";
 import { ContactPersonQuote } from "@/components/ContactPerson";
@@ -8,6 +9,7 @@ import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
 import { revealDelay } from "@/lib/reveal";
+import { GOOGLE_PROFILE } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Kontakt – Dr. Ahlhoff GmbH Steuerberatung Berlin",
@@ -32,7 +34,24 @@ export default function KontaktPage() {
             unverbindlich. <span className="font-semibold text-dark">Wir melden uns innerhalb von 24 Stunden.</span>
           </>
         }
-      />
+      >
+        {/* Google rating (real profile data, lib/routes.ts): the hero info bar's star export, label size; 20 below the intro */}
+        <a
+          href={GOOGLE_PROFILE.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-[10px] flex flex-wrap items-center justify-center gap-x-[10px] gap-y-1 text-[14px] leading-5 text-dark/60"
+          data-reveal
+          style={revealDelay(300)}
+        >
+          <Image src="/images/hero/stars.svg" alt="" width={85} height={15} />
+          <span>
+            <strong className="font-bold text-dark">{GOOGLE_PROFILE.rating}</strong> · {GOOGLE_PROFILE.reviews} Google-Rezensionen
+          </span>
+          <span className="sr-only"> (öffnet Google Maps in neuem Tab)</span>
+          <span aria-hidden className="transition-colors group-hover:text-blue">↗</span>
+        </a>
+      </PageHeader>
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
         {/* contacts → map + form: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns too; phones 20 */}
