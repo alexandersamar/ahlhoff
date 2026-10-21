@@ -29,7 +29,7 @@ const CONTACTS = [
 /** One legal section as a card: heading + text in the prose style. */
 function LegalCard({ title, children, delay, wide }: { title: ReactNode; children: ReactNode; delay: number; wide?: boolean }) {
   return (
-    <section className={`${CARD} p-[30px] md:p-10 ${wide ? "md:col-span-2" : ""}`} data-reveal style={revealDelay(delay)}>
+    <section className={`${CARD} p-[30px] md:p-10 ${wide ? "lg:col-span-2" : ""}`} data-reveal style={revealDelay(delay)}>
       <div className="prose-site">
         <h2>{title}</h2>
         {children}
@@ -43,7 +43,7 @@ export default function ImpressumPage() {
     <PageShell>
       <PageHeader eyebrow="Rechtliches" title="Impressum" />
 
-      <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] md:grid-cols-2">
+      <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] lg:grid-cols-2">
         {/* "Angaben gemäß § 5 TMG" + "Kontakt": the highlighted card */}
         <section className="flex flex-col gap-5 bg-blue p-[30px] text-white md:p-10" data-reveal>
           <h2 className="font-display text-h3 font-bold uppercase">Angaben gemäß § 5 TMG</h2>
