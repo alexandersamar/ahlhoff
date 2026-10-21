@@ -59,7 +59,8 @@ function StepMarker({ index, arrow = true }: { index: number; arrow?: boolean })
 
 function Steps({ actions }: { actions: boolean }) {
   return (
-    <div className="flex flex-col gap-5 md:gap-[30px] xl:gap-10">
+    // min-w-0: long German words (Mandatsübernahmeersuchen) hyphenate instead of widening the column past 320 (360 phones)
+    <div className="flex min-w-0 flex-col gap-5 md:gap-[30px] xl:gap-10">
       {/* without the buttons (Kontakt) the steps share the column height, so both columns end level */}
       <ol className={`flex flex-col gap-[10px] ${actions ? "" : "flex-1"}`}>
         {STEPS.map((step, i) => (
@@ -74,22 +75,24 @@ function Steps({ actions }: { actions: boolean }) {
               style={revealDelay(i * 80 + 60)}
             >
               <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{step.title}</h3>
-              <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{step.text}</p>
+              <p className="leading-[26px] tracking-[-0.03em] hyphens-auto text-dark/60">{step.text}</p>
             </div>
           </li>
         ))}
       </ol>
 
       {actions && (
-        <div className="flex flex-col gap-[10px] sm:flex-row lg:max-2xl:flex-col">
-          <div className="flex sm:flex-1" data-reveal style={revealDelay(400)}>
-            <Button href="#kontakt" className="flex-1 text-center">
+        <div className="flex flex-col gap-[10px] md:flex-row lg:max-2xl:flex-col">
+          {/* phones (< 768): stacked, sized like the hero buttons (20 side padding, 15/20, 50 high) so they fit 360;
+              side by side from the 660 step (stacked again on the narrow 960 / 1180 columns) */}
+          <div className="flex md:flex-1" data-reveal style={revealDelay(400)}>
+            <Button href="#kontakt" className="flex-1 text-center max-md:px-[20px] max-md:text-[15px] max-md:leading-[20px]">
               Jetzt Beratungsgespräch vereinbaren
             </Button>
           </div>
           <a
             href="tel:+49303069850"
-            className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
+            className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-blue/40 bg-blue/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-blue backdrop-blur-glass transition-colors hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark max-md:px-[19px] max-md:text-[15px] max-md:leading-[20px]"
             data-reveal
             style={revealDelay(480)}
           >
