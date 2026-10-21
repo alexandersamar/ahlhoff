@@ -29,8 +29,8 @@ export default function LegalPage({
       <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] lg:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]">
         {/* sticky under the fixed header (on the aside, like the article sidebar, so the reveal transform stays on the card) */}
         <aside className="sticky top-[110px] self-start max-lg:hidden">
-          {/* card surface like the text card (client's pick 4b); reveals first, the text card follows (left → right) */}
-          <div className={`${CARD} p-[30px]`} data-reveal>
+          {/* card surface like the text card (client's pick 4b); drives in from the left first, the text card follows */}
+          <div className={`${CARD} p-[30px]`} data-reveal="left">
             <TocNav items={toc} />
           </div>
         </aside>
