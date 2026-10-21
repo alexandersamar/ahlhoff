@@ -34,7 +34,7 @@ export default function LeistungenPage() {
           </>
         }
       />
-      <Services number={null} linkToPages />
+      <Services number={null} />
       <Specializations nextLight />
       <Process number={null} />
       <Contact number={null} />

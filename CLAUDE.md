@@ -138,7 +138,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   Building blocks: `PageShell`, `CtaBanner`, `ArticleCard` / `ArticleFeature`, `ContactPerson` (large / compact),
   `ContactStrip`, `TocNav` (sticky "Inhaltsübersicht", Datenschutz + articles), `ShareBar`, `.prose-site` (long-form text,
   globals.css), `CARD` (`lib/styles.ts`, the card surface). Impressum = grid of cards; service FAQs in `SERVICE_FAQ`.
-  Homepage sections are reused with `number={null}` (no `01 —` eyebrow numbers); `Services linkToPages` links cards to the service pages.
+  Homepage sections are reused with `number={null}` (no `01 —` eyebrow numbers); the Services cards ("Mehr erfahren") always link to the service pages.
   Dynamic routes: `generateStaticParams` + `dynamicParams = false` (static export).
 - In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll that stops with the block's top
   right under the fixed header (its compact height), URL untouched so repeated clicks scroll again (like alexandersamar.com).

@@ -129,7 +129,7 @@ function PhotoTile({ photo }: { photo: Photo }) {
 }
 
 /** `number`: eyebrow number ("01" on the homepage); `null` hides it (sub-pages). */
-export default function Services({ number = "01", linkToPages = false }: { number?: string | null; linkToPages?: boolean } = {}) {
+export default function Services({ number = "01" }: { number?: string | null } = {}) {
   return (
     <section id="leistungen" aria-labelledby="leistungen-title" className="relative">
       {/* big logo-icon watermark (Figma 9403:6818): the full 1351×1556 vector at x −391…960 of the 1920 frame, i.e. its
@@ -169,8 +169,8 @@ export default function Services({ number = "01", linkToPages = false }: { numbe
                 <ServiceCard
                   service={tile}
                   delay={(i % 3) * 100}
-                  // homepage: "Mehr erfahren" scrolls to the contact form; the Leistungen page links each card to its page
-                  href={linkToPages ? SERVICES[TILES.filter((t) => t.kind === "service").indexOf(tile)].href : "#kontakt"}
+                  // "Mehr erfahren" opens the service's page (SERVICES is in the same order as the service tiles)
+                  href={SERVICES[TILES.filter((t) => t.kind === "service").indexOf(tile)].href}
                 />
               ) : (
                 <PhotoTile photo={tile} />
