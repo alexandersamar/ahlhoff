@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import ContactMap from "@/components/ContactMap";
+import { ContactPersonQuote } from "@/components/ContactPerson";
 import ContactStrip from "@/components/ContactStrip";
 import Faq from "@/components/Faq";
 import { PageHeader } from "@/components/PageHero";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     "Dr. Ahlhoff GmbH, Kaiserdamm 31, 14057 Berlin · Telefon (030) 306985-0 · email@ahlhoff.de — fordern Sie Ihren Rückruf an, wir melden uns innerhalb von 24 Stunden.",
 };
 
-/** Kontakt: compact title, contact details row, map + callback form, cooperation steps, FAQ. */
+/** Kontakt: compact title, contact details row, contact person + map beside the callback form, cooperation steps, FAQ. */
 export default function KontaktPage() {
   return (
     <PageShell>
@@ -40,11 +41,16 @@ export default function KontaktPage() {
         <div className="container-site flex flex-col gap-(--hg) max-md:gap-5">
           <ContactStrip />
           <div className="grid gap-(--hg) max-md:gap-5 lg:grid-cols-2">
-            {/* map as tall as the form, like the homepage Kontakt block (min 320 / 400 from sm) */}
-            <div className="flex min-w-0 flex-col" data-reveal="fade">
-              <ContactMap className="flex-1" />
+            {/* contact person card, then the map filling the rest of the form's height (homepage map: min 320 / 400 from sm) */}
+            <div className="flex min-w-0 flex-col gap-(--hg) max-md:gap-5">
+              <div data-reveal>
+                <ContactPersonQuote />
+              </div>
+              <div className="flex flex-1 flex-col" data-reveal="fade" style={revealDelay(100)}>
+                <ContactMap className="flex-1" />
+              </div>
             </div>
-            {/* stacked (660 and phones): form first, then the map */}
+            {/* stacked (660 and phones): form first, then the contact person and the map */}
             <div className="min-w-0 max-lg:order-first" data-reveal style={revealDelay(200)}>
               <ContactForm />
             </div>

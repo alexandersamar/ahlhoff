@@ -37,3 +37,41 @@ export default function ContactPerson() {
     </div>
   );
 }
+
+/**
+ * Kontakt page: the contact person as the homepage quote card (Kooperationsschritte figure) in its white version — card
+ * surface (CARD), 30 padding, 30 between the left column and the text, quote → line → name 20 — with the round 140px
+ * Figma "photo-circle" in place of the quote icon. Quote / name / role sizes = the homepage quote card; eyebrow = section eyebrow.
+ */
+export function ContactPersonQuote() {
+  return (
+    <figure className={`${CARD} flex flex-col gap-[30px] p-[30px] max-sm:items-center max-sm:text-center sm:flex-row`}>
+      {/* Figma "photo-circle" (9444:2243): 140×140, 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
+          to the face — Figma imageTransform scale 0.2681/0.3590, offset 0.3523/0.1101 of the 1400×1045 image */}
+      <span className="relative size-[140px] shrink-0 self-start overflow-hidden rounded-full max-sm:self-center">
+        <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+          <Image src={PERSON.photo} alt={PERSON.name} fill sizes="530px" />
+        </span>
+        <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-5">
+        {/* dash inline with the text, so it stays in front of the first line when the label wraps (phones) */}
+        <p className="text-label font-bold text-blue uppercase">
+          <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
+          Ihr persönlicher Ansprechpartner
+        </p>
+        <blockquote className="text-[18px] leading-[28px] font-light text-dark italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
+          <p>
+            „Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
+            und unverbindlich.“
+          </p>
+        </blockquote>
+        <div aria-hidden className="h-px w-full bg-dark/10" />
+        <figcaption className="flex flex-col gap-1">
+          <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>
+          <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
+        </figcaption>
+      </div>
+    </figure>
+  );
+}
