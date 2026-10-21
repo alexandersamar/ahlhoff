@@ -65,8 +65,8 @@ export function ContactPersonQuote() {
         </p>
         <blockquote className="text-[18px] leading-[28px] font-light text-dark italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
           <p>
-            &quot;Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
-            und unverbindlich.&quot;
+            “Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
+            und unverbindlich.”
           </p>
         </blockquote>
         <div aria-hidden className="h-px w-full bg-dark/10" />

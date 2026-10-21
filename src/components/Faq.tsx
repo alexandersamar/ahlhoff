@@ -26,7 +26,7 @@ const FAQ: FaqItem[] = [
       "Wir übernehmen die komplette Übergangskoordination: Anforderung der Unterlagen beim Vorgänger, Datenübernahme und Einrichtung der digitalen Infrastruktur. In der Regel ist der Wechsel innerhalb weniger Wochen abgeschlossen.",
   },
   {
-    question: "Was bedeutet \"steueroptimierte Mitarbeiter-Benefits\"?",
+    question: "Was bedeutet “steueroptimierte Mitarbeiter-Benefits”?",
     answer:
       "Wir gestalten Zusatzleistungen und Sachbezüge so, dass sie für Arbeitgeber und Arbeitnehmer steuerlich vorteilhaft sind — insbesondere für GmbH-Geschäftsführer. So lassen sich Nettovorteile erzielen, ohne die Lohnnebenkosten zu erhöhen.",
   },
