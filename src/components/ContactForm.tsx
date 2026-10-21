@@ -25,7 +25,8 @@ const LABEL = "text-[14px] leading-5 text-white";
 // Focus = Figma "active" field (e-mail in 9403:6154): fill white/10, stroke white/40, typed text white.
 const FIELD =
   "w-full border border-white/20 bg-white/20 px-5 pt-5 pb-[18px] text-body font-light text-white backdrop-blur-glass outline-none transition-[background-color,border-color] placeholder:text-white/80 hover:border-white/40 focus:border-white/40 focus:bg-white/10 md:px-[29px]";
-const SUBMIT = `${buttonClassName()} w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`;
+// phones: 16/20, 50 high like every other button on phones (hero, Kooperationsschritte, CTA banner)
+const SUBMIT = `${buttonClassName()} w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-md:text-[16px] max-md:leading-[20px]`;
 
 const SELECTS = [
   { label: "Wie ist Ihr aktueller Status?", name: "status", options: STATUS },
