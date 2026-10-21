@@ -3,8 +3,9 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import Button from "@/components/Button";
 import PageShell from "@/components/PageShell";
-import { RATING } from "@/lib/firm";
+import { OFFICE_HOURS, RATING } from "@/lib/firm";
 import { ROUTES } from "@/lib/routes";
+import { CARD } from "@/lib/styles";
 
 /*
  * TEST PAGE (not linked, noindex): 10 design variants for the closing CTA banner (CtaBanner), built from homepage parts
@@ -14,6 +15,7 @@ import { ROUTES } from "@/lib/routes";
 export const metadata: Metadata = { title: "Test – CTA-Banner", robots: { index: false, follow: false } };
 
 const TITLE = "Fragen? Wir sind für Sie da";
+const TEXT = "Rufen Sie uns an oder schreiben Sie uns — wir melden uns innerhalb von 24 Stunden.";
 
 /**
  * Phone pill with the homepage phone button's icon (Kooperationsschritte): on light backgrounds the blue icon that
@@ -75,6 +77,10 @@ const H = ({ children, light = true, className = "" }: { children: ReactNode; li
   <h2 className={`font-display text-h3-lg font-bold uppercase ${light ? "text-white" : "text-dark"} ${className}`}>{children}</h2>
 );
 
+const P = ({ children, light = true, className = "" }: { children: ReactNode; light?: boolean; className?: string }) => (
+  <p className={`text-lead font-light tracking-[-0.03em] max-xl:text-[16px] max-xl:leading-[24px] ${light ? "text-white/80" : "text-dark/80"} ${className}`}>{children}</p>
+);
+
 function Variant({ n, title, note, children, bleed }: { n: number | string; title: string; note: string; children: ReactNode; bleed?: boolean }) {
   return (
     <section aria-labelledby={`v${n}`} className="border-t border-dark/10 py-(--hg)">
@@ -120,7 +126,7 @@ export default function CtaVariantenPage() {
           Test: <span className="text-blue">CTA-Banner</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          Variante 1 mit Telefon-Icon im Button und fünf Versionen für die Liste der drei Versprechen (1a–1e).
+          Variante 1 mit fünf Versionen für die Liste (1a–1e), Variante 4 und ihre blaue Version (4b), Variante 8 und fünf ähnliche (8a–8e). Telefon-Buttons überall mit dem Icon der Startseite.
         </p>
       </div>
 
@@ -216,6 +222,197 @@ export default function CtaVariantenPage() {
             </dl>
           }
         />
+      </Variant>
+
+      {/* 4 — white card with the contact person */}
+      <Variant n={4} title="Weiße Karte mit Ansprechpartner" note="Heller Kasten (Kartenfläche der Startseite) mit Foto-Kreis von Karsten Ahlhoff — persönlicher statt plakativ.">
+        <div className={`${CARD} flex flex-col items-center gap-[30px] p-[30px] text-center md:p-10 lg:flex-row lg:text-left 2xl:p-[60px]`}>
+          <span className="relative size-[140px] shrink-0 overflow-hidden rounded-full">
+            <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+              <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="530px" />
+            </span>
+            <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
+          </span>
+          <div className="flex flex-1 flex-col gap-[10px]">
+            <p className="text-label font-bold text-blue uppercase">
+              <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
+              Ihr persönlicher Ansprechpartner
+            </p>
+            <H light={false}>{TITLE}</H>
+            <P light={false}>{TEXT}</P>
+          </div>
+          <div className="flex shrink-0 flex-col gap-[10px]">
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+            <PhonePill dark />
+          </div>
+        </div>
+      </Variant>
+
+      {/* 4b — variant 4 in blue */}
+      <Variant n="4b" title="Variante 4 in Blau" note="Wie Variante 4, aber auf der blauen Fläche des aktuellen Banners; Telefon-Button mit dem weißen Icon.">
+        <div className="flex flex-col items-center gap-[30px] bg-blue p-[30px] text-center md:p-10 lg:flex-row lg:text-left 2xl:p-[60px]">
+          <span className="relative size-[140px] shrink-0 overflow-hidden rounded-full">
+            <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+              <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="530px" />
+            </span>
+            <span aria-hidden className="absolute inset-0 rounded-full border border-white/40" />
+          </span>
+          <div className="flex flex-1 flex-col gap-[10px]">
+            <p className="text-label font-bold text-white/60 uppercase">
+              <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
+              Ihr persönlicher Ansprechpartner
+            </p>
+            <H>{TITLE}</H>
+            <P>{TEXT}</P>
+          </div>
+          <div className="flex shrink-0 flex-col gap-[10px]">
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+            <PhonePill />
+          </div>
+        </div>
+      </Variant>
+
+      {/* 8 — two tiles */}
+      <Variant n={8} title="Zwei Kacheln: Rückruf oder direkt anrufen" note="Zwei Wege nebeneinander — blau für den Rückruf, weiß für den direkten Anruf mit Bürozeiten.">
+        <div className="grid gap-[10px] lg:grid-cols-2">
+          <div className="flex flex-col items-start gap-5 bg-blue p-[30px] md:p-10 2xl:p-[60px]">
+            <H>Rückruf anfragen</H>
+            <P>Sie schildern kurz Ihr Anliegen — wir melden uns innerhalb von 24 Stunden.</P>
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+          </div>
+          <div className={`${CARD} flex flex-col items-start gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
+            <H light={false}>Lieber direkt anrufen?</H>
+            <a href="tel:+49303069850" className="font-display text-h3-lg font-bold text-blue transition-colors hover:text-red-dark">
+              (030) 306985-0
+            </a>
+            <p className="text-[14px] leading-5 text-dark/60">
+              <strong className="font-bold text-dark">Bürozeiten</strong> {OFFICE_HOURS}
+            </p>
+          </div>
+        </div>
+      </Variant>
+
+      {/* 8a — reversed colours */}
+      <Variant n="8a" title="Zwei Kacheln, Farben getauscht" note="Weiß für den Rückruf, Blau für den Anruf — die Telefonnummer wird zum Blickfang.">
+        <div className="grid gap-[10px] lg:grid-cols-2">
+          <div className={`${CARD} flex flex-col items-start gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
+            <H light={false}>Rückruf anfragen</H>
+            <P light={false}>Sie schildern kurz Ihr Anliegen — wir melden uns innerhalb von 24 Stunden.</P>
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+          </div>
+          <div className="flex flex-col items-start gap-5 bg-blue p-[30px] md:p-10 2xl:p-[60px]">
+            <H>Lieber direkt anrufen?</H>
+            <a href="tel:+49303069850" className="font-display text-h3-lg font-bold text-white transition-colors hover:text-white/40">
+              (030) 306985-0
+            </a>
+            <p className="text-[14px] leading-5 text-white/60">
+              <span className="font-bold text-white">Bürozeiten</span> {OFFICE_HOURS}
+            </p>
+          </div>
+        </div>
+      </Variant>
+
+      {/* 8b — three tiles */}
+      <Variant n="8b" title="Drei Kacheln: Rückruf, Anruf, E-Mail" note="Alle drei Wege gleichwertig nebeneinander; der Rückruf blau hervorgehoben.">
+        <div className="grid gap-[10px] lg:grid-cols-3">
+          <div className="flex flex-col items-start gap-5 bg-blue p-[30px] md:p-10">
+            <H>Rückruf</H>
+            <P>Wir melden uns innerhalb von 24 Stunden.</P>
+            <Button href={ROUTES.kontakt} className="mt-auto">
+              Erstgespräch vereinbaren
+            </Button>
+          </div>
+          <div className={`${CARD} flex flex-col items-start gap-5 p-[30px] md:p-10`}>
+            <H light={false}>Anrufen</H>
+            <a href="tel:+49303069850" className="font-display text-h3-lg font-bold text-blue transition-colors hover:text-red-dark">
+              (030) 306985-0
+            </a>
+            <p className="text-[14px] leading-5 text-dark/60">
+              <strong className="font-bold text-dark">Bürozeiten</strong> {OFFICE_HOURS}
+            </p>
+          </div>
+          <div className={`${CARD} flex flex-col items-start gap-5 p-[30px] md:p-10`}>
+            <H light={false}>Schreiben</H>
+            <a href="mailto:email@ahlhoff.de" className="font-display text-h3-lg font-bold break-all text-blue transition-colors hover:text-red-dark">
+              email@ahlhoff.de
+            </a>
+            <p className="text-[14px] leading-5 text-dark/60">Antwort innerhalb von 24 Stunden</p>
+          </div>
+        </div>
+      </Variant>
+
+      {/* 8c — with the contact person */}
+      <Variant n="8c" title="Zwei Kacheln mit Ansprechpartner" note="Die Anruf-Kachel zeigt, wer abnimmt — Foto-Kreis, Name und Rolle über der Nummer.">
+        <div className="grid gap-[10px] lg:grid-cols-2">
+          <div className="flex flex-col items-start gap-5 bg-blue p-[30px] md:p-10 2xl:p-[60px]">
+            <H>Rückruf anfragen</H>
+            <P>Sie schildern kurz Ihr Anliegen — wir melden uns innerhalb von 24 Stunden.</P>
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+          </div>
+          <div className={`${CARD} flex flex-col gap-5 p-[30px] sm:flex-row sm:items-center md:p-10 2xl:p-[60px]`}>
+            <span className="relative size-[100px] shrink-0 overflow-hidden rounded-full">
+              <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+                <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="380px" />
+              </span>
+              <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
+            </span>
+            <div className="flex flex-col gap-[10px]">
+              <span className="flex flex-col gap-1">
+                <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">Karsten Ahlhoff</span>
+                <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
+              </span>
+              <a href="tel:+49303069850" className="font-display text-h3-lg font-bold text-blue transition-colors hover:text-red-dark">
+              (030) 306985-0
+            </a>
+              <p className="text-[14px] leading-5 text-dark/60">
+              <strong className="font-bold text-dark">Bürozeiten</strong> {OFFICE_HOURS}
+            </p>
+            </div>
+          </div>
+        </div>
+      </Variant>
+
+      {/* 8d — icon tiles, centred */}
+      <Variant n="8d" title="Zwei Kacheln mit Icon, zentriert" note="Symmetrisch und ruhig: oben das Icon im blauen Kreis, darunter Titel, Text und Aktion.">
+        <div className="grid gap-[10px] lg:grid-cols-2">
+          <div className={`${CARD} flex flex-col items-center gap-5 p-[30px] text-center md:p-10 2xl:p-[60px]`}>
+            <span className="grid size-[52px] place-items-center rounded-full bg-blue shadow-button-inset">
+              <Image src="/images/hero/icon-user.svg" alt="" width={20} height={20} className="size-5" />
+            </span>
+            <H light={false}>Rückruf anfragen</H>
+            <P light={false}>Wir melden uns innerhalb von 24 Stunden.</P>
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+          </div>
+          <div className={`${CARD} flex flex-col items-center gap-5 p-[30px] text-center md:p-10 2xl:p-[60px]`}>
+            <span className="grid size-[52px] place-items-center rounded-full bg-blue shadow-button-inset">
+              <Image src="/images/social/phone.svg" alt="" width={20} height={20} />
+            </span>
+            <H light={false}>Direkt anrufen</H>
+            <P light={false}>{OFFICE_HOURS}</P>
+            <PhonePill dark />
+          </div>
+        </div>
+      </Variant>
+
+      {/* 8e — wide blue + narrow dark */}
+      <Variant n="8e" title="Breit Blau + schmal Dunkel" note="Der Rückruf bekommt zwei Drittel, rechts eine dunkle Kachel mit Nummer, E-Mail und Bürozeiten.">
+        <div className="grid gap-[10px] lg:grid-cols-[2fr_1fr]">
+          <div className="flex flex-col items-start gap-5 bg-blue p-[30px] md:p-10 2xl:p-[60px]">
+            <H>{TITLE}</H>
+            <P>{TEXT}</P>
+            <Button href={ROUTES.kontakt}>Erstgespräch vereinbaren</Button>
+          </div>
+          <div className="flex flex-col justify-center gap-[10px] bg-dark p-[30px] md:p-10">
+            <span className="text-label font-bold text-blue-light-new uppercase">Direkt erreichen</span>
+            <a href="tel:+49303069850" className="font-display text-h3 font-bold text-white transition-colors hover:text-blue-light-new">
+              (030) 306985-0
+            </a>
+            <a href="mailto:email@ahlhoff.de" className="font-bold text-white transition-colors hover:text-blue-light-new">
+              email@ahlhoff.de
+            </a>
+            <p className="text-[14px] leading-5 text-white/60">{OFFICE_HOURS}</p>
+          </div>
+        </div>
       </Variant>
       <div className="pb-[calc(var(--vs)*120px)]" />
     </PageShell>
