@@ -278,13 +278,13 @@ export default function KontaktVariantenPage() {
       <Variant n={11} title="Hybrid: Bewertung unter dem Intro, Bürozeiten als ruhige Zeile unter den Karten" note="Vertrauen auf dem ersten Blick (wie Variante 1), die Zeiten getrennt davon ruhig unter den Kontakten (wie Variante 10).">
         <Intro>
           {/* one row like variant 1 (stars · 4.9/5 · text), sizes from the homepage hero rating item: "4.9/5" = info-bar title
-              (24/30, 18/22 below 1180), text = its second line (16/20); weight 400, all on one baseline (stars sit on it) */}
+              (24/30, 18/22 below 1180), text 14/20; weight 400, all on one baseline (stars sit on it) */}
           <p className="mt-[10px] flex flex-wrap items-baseline justify-center gap-x-[10px] gap-y-1">
             <Stars />
             <span className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] tracking-[-0.05em] text-dark">
               {RATING}
             </span>
-            <span className="text-body text-dark/60">Bewertung unserer Mandanten</span>
+            <span className="text-[14px] leading-5 text-dark/60">Bewertung unserer Mandanten</span>
           </p>
         </Intro>
         <div className="flex flex-col gap-5">
