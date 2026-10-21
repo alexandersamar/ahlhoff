@@ -79,6 +79,8 @@ type PageHeaderProps = {
   children?: ReactNode;
   /** extra classes on the inner container (page-specific spacing overrides) */
   className?: string;
+  /** extra classes on the intro (e.g. a narrower max width on phones) */
+  introClassName?: string;
 };
 
 /**
@@ -87,7 +89,7 @@ type PageHeaderProps = {
  * Top spacing = the homepage hero's (110 / 140 / 190 / 210 to the text); title → content = --hg like every section
  * heading. The following block starts with no top padding.
  */
-export function PageHeader({ crumbs, eyebrow, title, intro, children, className = "" }: PageHeaderProps) {
+export function PageHeader({ crumbs, eyebrow, title, intro, children, className = "", introClassName = "" }: PageHeaderProps) {
   return (
     <section aria-labelledby="page-title">
       <div className={`container-site flex flex-col items-center gap-[10px] pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px] ${className}`}>
@@ -100,7 +102,7 @@ export function PageHeader({ crumbs, eyebrow, title, intro, children, className 
           {title}
         </h1>
         {intro && (
-          <div className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
+          <div className={`max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px] ${introClassName}`} data-reveal style={revealDelay(200)}>
             {intro}
           </div>
         )}
