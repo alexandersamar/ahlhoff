@@ -7,7 +7,7 @@ type Topic = { key: string | null; label: string; count: number };
 type V = { topics: Topic[]; active: string | null; set: (k: string | null) => void };
 
 const tag = (on: boolean) =>
-  `border px-[14px] py-[7px] text-[14px] leading-5 font-bold transition-colors ${on ? "border-blue bg-blue text-white" : "border-blue/20 bg-blue/5 text-blue hover:border-red-dark/40 hover:text-red-dark"}`;
+  `border px-[14px] py-[7px] text-[14px] leading-5 font-bold transition-colors ${on ? "border-blue bg-blue text-white" : "border-blue/20 bg-blue/5 text-blue hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"}`;
 const shownOf = (topics: Topic[], active: string | null) => topics.find((t) => t.key === active)?.count ?? 0;
 
 /* 10a — tags with their counts */
@@ -36,9 +36,10 @@ function B8({ topics, active, set }: V) {
         {topics.map((t) => {
           const on = t.key === active;
           return (
-            <button key={t.label} type="button" aria-pressed={on} onClick={() => set(t.key)} className={`flex items-center gap-[10px] ${tag(on)} pr-[6px]`}>
+            <button key={t.label} type="button" aria-pressed={on} onClick={() => set(t.key)} className={`group flex items-center gap-[10px] ${tag(on)} pr-[6px]`}>
               {t.label}
-              <span className={`grid size-6 place-items-center text-[12px] ${on ? "bg-white text-blue" : "bg-blue/10"}`}>{t.count}</span>
+              {/* 18 high (tag text line 20), hover = the tag's red-dark */}
+              <span className={`grid h-[18px] min-w-6 place-items-center px-[6px] text-[12px] leading-[18px] transition-colors ${on ? "bg-white text-blue" : "bg-blue/10 group-hover:bg-red-dark/10"}`}>{t.count}</span>
             </button>
           );
         })}
