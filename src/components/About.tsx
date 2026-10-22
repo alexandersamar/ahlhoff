@@ -1,6 +1,7 @@
 import Image from "next/image";
 import CornerFrame from "@/components/CornerFrame";
 import AboutHistory, { type Milestone } from "@/components/AboutHistory";
+import HistoryZigzag from "@/components/HistoryZigzag";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
@@ -159,7 +160,7 @@ function SubTitle({ id, accent, rest, semibold }: { id: string; accent: string; 
 /**
  * `number`: eyebrow number ("02" on the homepage); `null` hides it (sub-pages). `intro={false}` (Über uns, client's pick):
  * no photo / text / facts intro (all of it is on that page already) — the block starts with the history under a regular
- * section heading.
+ * section heading, shown as the zigzag timeline (HistoryZigzag) instead of the slider.
  */
 export default function About({ number = "02", intro = true }: { number?: string | null; intro?: boolean } = {}) {
   return (
@@ -237,7 +238,7 @@ export default function About({ number = "02", intro = true }: { number?: string
           )}
           {/* no reveal wrapper here — AboutHistory reveals its parts itself so the dots' / card's blur works at once */}
           <div>
-            <AboutHistory items={MILESTONES} />
+            {intro ? <AboutHistory items={MILESTONES} /> : <HistoryZigzag items={MILESTONES} />}
           </div>
         </div>
 
