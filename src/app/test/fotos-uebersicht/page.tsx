@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageShell from "@/components/PageShell";
-import { ROWS } from "./data";
+import { PROPOSALS, ROWS } from "./data";
 
 /* TEST PAGE (not linked, noindex): every photo on the site, its place, the license in ~/Desktop/photo and a fit verdict. Delete when done. */
 export const metadata: Metadata = { title: "Test – Fotos auf der Website", robots: { index: false, follow: false } };
@@ -26,6 +26,35 @@ export default function FotosUebersichtPage() {
           — це власні фото фірми (команда, офіс) і карта. Під кожним фото: де воно стоїть, ліцензія і чи підходить воно для свого місця.
         </p>
       </div>
+      <section aria-label="Заміни" className="container-site flex flex-col gap-[30px] pb-(--hg)">
+        <h2 className="font-display text-h3 font-bold uppercase">
+          Заміни для трьох фото <span className="text-blue">«із застереженням»</span>
+        </h2>
+        <ul className="grid gap-[30px] xl:grid-cols-3">
+          {PROPOSALS.map((p, i) => (
+            <li key={p.href} className="flex flex-col gap-4 border border-blue/20 bg-white p-5">
+              <span className="font-bold">{p.where}</span>
+              <span className="grid grid-cols-2 gap-[10px]">
+                <span className="flex flex-col gap-2">
+                  <span className="relative block aspect-[4/3] overflow-hidden bg-dark/5">
+                    <Image src={p.current} alt="" fill sizes="220px" className="object-cover" />
+                  </span>
+                  <span className="text-[13px] text-dark/60">Зараз</span>
+                </span>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-2">
+                  <span className="relative block aspect-[4/3] overflow-hidden border-2 border-blue">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- remote stock thumbnail, test page only */}
+                    <img src={p.src} alt="" className="absolute inset-0 size-full object-cover" />
+                    <span className="absolute top-2 left-2 bg-blue px-2 py-1 text-[12px] font-bold text-white">Z{i + 1}</span>
+                  </span>
+                  <span className="text-[13px] font-bold text-blue underline underline-offset-2 group-hover:text-red-dark">Пропозиція — відкрити на Magnific ↗</span>
+                </a>
+              </span>
+              <span className="text-[14px] leading-5 text-dark/80">{p.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="container-site flex flex-col gap-(--hg) pb-[calc(var(--vs)*120px)]">
         {groups.map((g) => (
           <section key={g} aria-label={g} className="flex flex-col gap-[30px] border-t border-dark/10 pt-(--hg)">
