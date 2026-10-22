@@ -137,7 +137,7 @@ export default function UeberUnsPage() {
                 Wofür wir <span className="text-blue">stehen</span>
               </>
             }
-            intro="Was uns seit über 40 Jahren auszeichnet — und was Sie von der Zusammenarbeit mit uns erwarten können."
+            intro="Was uns seit 45 Jahren auszeichnet — und was Sie von der Zusammenarbeit mit uns erwarten können."
           />
           <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-4">
             {VALUES.map((v, i) => (
