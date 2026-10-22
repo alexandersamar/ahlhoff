@@ -99,7 +99,7 @@ export default function UeberUnsPage() {
             />
             {/* client's pick (point 4): the personal address itself is the quote (18/28, 20/28 from 1180), full column width;
                 heading → quote 40, paragraphs 10, quote → name 40 */}
-            <figure className="flex w-full flex-col gap-10 max-lg:order-3 max-lg:items-center max-lg:text-center">
+            <figure className="flex w-full flex-col gap-10 max-lg:order-3 max-lg:gap-5 max-lg:items-center max-lg:text-center">
               <blockquote
                 className="flex flex-col gap-[10px] border-l-[3px] border-blue pl-5 text-left text-[18px] leading-[28px] font-light italic max-lg:border-l-0 max-lg:pl-0 max-lg:text-center xl:text-[20px]"
                 data-reveal
