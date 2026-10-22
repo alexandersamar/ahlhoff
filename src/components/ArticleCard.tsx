@@ -30,7 +30,8 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
         <Heading className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
           {article.title}
         </Heading>
-        <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
+        {/* at most 3 lines, then … */}
+        <span className="line-clamp-3 leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
         {/* client's pick (variant 7 of the card button test): a line as in the team cards, "Weiterlesen" left, the outline
             buttons' arrow right (blue → turns into a red-dark ↘ on card hover) */}
         <span className="mt-auto pt-[10px]">
