@@ -53,14 +53,13 @@ export default function UeberUnsPage() {
           </>
         }
         // client's pick (F1): facts about the firm instead of the homepage's facts — verified: Kammer + HRB (Impressum),
-        // DATEV Unternehmen online + languages (old site). TODO: own icons (court / document / cloud / globe), the
-        // homepage set is used for now
+        // DATEV Unternehmen online + languages (old site); icons from the client (images/ueber-uns/icon-*.svg)
         photos="about"
         info={[
           { title: "Steuerberaterkammer", text: "Berlin", icon: "/images/ueber-uns/icon-kammer.svg" },
           { title: "HRB 10855", text: "AG Charlottenburg", icon: "/images/ueber-uns/icon-register.svg" },
           { title: "DATEV online", text: "Belege digital", icon: "/images/ueber-uns/icon-cloud.svg" },
-          { title: "4 Sprachen", text: "DE · EN · TR · ZH", icon: "/images/hero/icon-star.svg" },
+          { title: "4 Sprachen", text: "DE · EN · TR · ZH", icon: "/images/ueber-uns/icon-languages.svg" },
         ]}
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
         actions={
