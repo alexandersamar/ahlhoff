@@ -133,7 +133,7 @@ function InlineCtaCompact() {
         <p className="font-display text-h3 font-bold tracking-normal uppercase">
           Fragen zu <span className="text-blue-light-new">Ihrem Fall?</span>
         </p>
-        <p className="text-lead font-light tracking-[-0.03em] text-white/70 max-xl:text-[16px] max-xl:leading-[24px]">Wir melden uns innerhalb von 24&nbsp;Stunden.</p>
+        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">Wir melden uns innerhalb von 24&nbsp;Stunden.</p>
       </div>
       <div className="flex shrink-0">
         <Button href={ROUTES.kontakt} size="sm">
