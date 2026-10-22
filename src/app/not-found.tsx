@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 /**
  * 404 for every unmatched URL (static export → out/404.html; Next adds robots noindex) — client's pick, variant 2 of the
  * former 404 test page: the big 404 in the hero's corner frame, then eyebrow / title / text exactly like the Blog & News
- * header (PageHeader: 10 apart, same sizes), 40 to the 404 and to the buttons. Top = the PageHeader's (110/140/190/210),
+ * header (PageHeader: 10 apart, same sizes), 40 to the 404 and to the buttons. The frame "scans" (animate-frame-scan). Top = the PageHeader's (110/140/190/210),
  * bottom → footer 120 × --vs (homepage rhythm).
  */
 export default function NotFound() {
@@ -23,7 +23,7 @@ export default function NotFound() {
         className="container-site flex flex-col items-center gap-10 pt-[110px] pb-[calc(var(--vs)*120px)] text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]"
       >
         <div className="relative px-10 py-6 md:px-16" data-reveal="zoom">
-          <CornerFrame className="absolute inset-0" />
+          <CornerFrame className="absolute inset-0 animate-frame-scan motion-reduce:animate-none" />
           <span className="font-display text-[120px] leading-none font-bold text-blue md:text-[200px]">404</span>
         </div>
         <div className="flex flex-col items-center gap-[10px]">

@@ -150,6 +150,18 @@
     }
   }
 
+  /* 404: the corner frame around the number slowly opens 10px and closes again — "scanning" (client's pick) */
+  --animate-frame-scan: frame-scan 3.2s ease-in-out infinite;
+  @keyframes frame-scan {
+    0%,
+    100% {
+      inset: 0;
+    }
+    50% {
+      inset: -10px;
+    }
+  }
+
   /* cookie notice: card rises in, crumbs keep falling from the cookie, card sinks away on a choice */
   --animate-cookie-in: cookie-in 0.8s var(--ease-out-soft) both;
   --animate-cookie-out: cookie-out 0.45s var(--ease-out-soft) forwards;
