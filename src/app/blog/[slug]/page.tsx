@@ -102,11 +102,11 @@ function Block({ block }: { block: ArticleBlock }) {
 
 /**
  * CTA inside the article text (before the 2nd H2): offer + advisor photo. spaced like a text section (Prose).
- * Dark surface only behind the text; the photo (300 wide, hidden on phones) stands 10 apart on the page.
+ * Dark surface only behind the text; the photo (300 wide from 1180, 200 on the 960 / 660 steps, hidden on phones) stands 10 apart.
  */
 function InlineCta() {
   return (
-    <aside className="relative grid gap-[10px] text-white sm:grid-cols-[minmax(0,1fr)_300px]">
+    <aside className="relative grid gap-[10px] text-white sm:grid-cols-[minmax(0,1fr)_200px] xl:grid-cols-[minmax(0,1fr)_300px]">
       <div className="flex flex-col gap-5 bg-dark p-[30px] max-sm:items-center max-sm:text-center">
         <div className="flex flex-col gap-[10px]">
           <p className="font-display text-h3 font-bold tracking-normal uppercase">
