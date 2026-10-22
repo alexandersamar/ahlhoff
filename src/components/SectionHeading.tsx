@@ -21,7 +21,7 @@ type SectionHeadingProps = {
   gap?: 10 | 20 | "lg-20";
   /** Hanken weight of the intro: Regular (services) or Light (steps, contact) */
   introWeight?: "regular" | "light";
-  /** intro max width class (default 760; Über uns values: 660, client's pick) */
+  /** intro max width class (default 760; Über uns values: 600, client's pick) */
   introWidth?: string;
   className?: string;
 };
