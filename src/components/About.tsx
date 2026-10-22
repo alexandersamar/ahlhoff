@@ -155,8 +155,11 @@ function SubTitle({ id, accent, rest, semibold }: { id: string; accent: string; 
   );
 }
 
-/** `number`: eyebrow number ("02" on the homepage); `null` hides it (sub-pages). */
-export default function About({ number = "02" }: { number?: string | null } = {}) {
+/**
+ * `number`: eyebrow number ("02" on the homepage); `null` hides it (sub-pages). `photo={false}` (Über uns, client's pick):
+ * no partners photo — the intro is centred (heading, text at most 860 wide, facts), the rest unchanged.
+ */
+export default function About({ number = "02", photo = true }: { number?: string | null; photo?: boolean } = {}) {
   return (
     <section id="ueber-uns" className="relative overflow-hidden bg-dark" aria-labelledby="about-title" data-header-dark>
       <Background />
@@ -166,26 +169,36 @@ export default function About({ number = "02" }: { number?: string | null } = {}
         {/* Intro: photo + text */}
         {/* Desktop: photo column 720 (scaled), photo → text 40 / 60 / 100 (960 / 1180 / 1420) like the hero; row 1 = the
             text (its height drives the frame), row 2 only takes what the partners cut-out needs beyond it */}
-        <div className="grid items-start gap-10 lg:grid-cols-[calc(var(--s)*720px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 xl:gap-x-[60px] 2xl:gap-x-[100px]">
-          {/* below lg: text first, photo under it */}
-          <div className="order-2 mx-auto w-full max-w-[720px] lg:hidden">
-            <Portrait />
-          </div>
-          <DesktopPortrait />
-          <div className="flex flex-col gap-10 lg:col-start-2 lg:row-start-1 lg:gap-[calc(var(--s)*40px)] lg:pt-[calc(var(--s)*20px)]">
+        <div
+          className={
+            photo
+              ? "grid items-start gap-10 lg:grid-cols-[calc(var(--s)*720px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 xl:gap-x-[60px] 2xl:gap-x-[100px]"
+              : "mx-auto w-full max-w-[860px]"
+          }
+        >
+          {photo && (
+            <>
+              {/* below lg: text first, photo under it */}
+              <div className="order-2 mx-auto w-full max-w-[720px] lg:hidden">
+                <Portrait />
+              </div>
+              <DesktopPortrait />
+            </>
+          )}
+          <div className={`flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)] ${photo ? "lg:col-start-2 lg:row-start-1 lg:pt-[calc(var(--s)*20px)]" : ""}`}>
             <SectionHeading
               id="about-title"
               number={number ?? undefined}
               eyebrow="Über uns"
               tone="dark"
-              align="lg-left"
+              align={photo ? "lg-left" : "center"}
               title={
                 <>
                   Kontinuität trifft <span className="text-blue-light-new">Neuanfang</span>
                 </>
               }
             />
-            <p className="text-center text-lead font-light tracking-[-0.03em] text-white/80 max-lg:-mt-[30px] max-xl:text-[16px] max-xl:leading-[24px] lg:text-left" data-reveal style={revealDelay(200)}>
+            <p className={`text-center text-lead font-light tracking-[-0.03em] text-white/80 max-lg:-mt-[30px] max-xl:text-[16px] max-xl:leading-[24px] ${photo ? "lg:text-left" : ""}`} data-reveal style={revealDelay(200)}>
               Seit über 40 Jahren beraten wir Unternehmen im Herzen Berlins. Mit Karsten Ahlhoff und Dr. Lars
               Hemling startet die Dr. Ahlhoff GmbH in eine neue Phase: mehr Fokus auf strategische
               Steuergestaltung, digitale Prozesse und bundesweite Beratung - bei gleichbleibender Verlässlichkeit
@@ -197,7 +210,7 @@ export default function About({ number = "02" }: { number?: string | null } = {}
               {FACTS.map((fact, i) => (
                 <li
                   key={fact.title}
-                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left px-[19px] py-[15px] md:max-lg:py-[19px] lg:min-w-[calc(var(--s)*200px)] xl:px-[29px] xl:py-[19px] ${CARD} ${FACT_STROKE}`}
+                  className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center ${photo ? "lg:text-left" : ""} px-[19px] py-[15px] md:max-lg:py-[19px] lg:min-w-[calc(var(--s)*200px)] xl:px-[29px] xl:py-[19px] ${CARD} ${FACT_STROKE}`}
                   data-reveal
                   style={revealDelay(300 + i * 100)}
                 >

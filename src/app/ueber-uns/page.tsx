@@ -123,7 +123,8 @@ export default function UeberUnsPage() {
         </div>
       </section>
 
-      <About number={null} />
+      {/* client's pick: without the partners photo (they're in the first screen already) */}
+      <About number={null} photo={false} />
 
       {/* light → light: Team below brings its own 120 (homepage rhythm), so no bottom padding here */}
       <section aria-labelledby="values-title" className="pt-[calc(var(--vs)*120px)]">
