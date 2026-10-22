@@ -23,7 +23,7 @@ export default function ContactPerson() {
             <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
           </span>
           {/* status dot outside the clipped circle, so it isn't cut */}
-          <span aria-hidden className="absolute right-0 bottom-0 size-[14px] rounded-full border-2 border-white bg-green" />
+          <span aria-hidden className="absolute right-0 bottom-0 size-4 rounded-full border-2 border-white bg-green" />
         </span>
         {/* name / role as in the homepage quote card */}
         <span className="flex flex-col gap-1">
