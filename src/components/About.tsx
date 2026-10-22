@@ -35,10 +35,11 @@ export const MILESTONES: Milestone[] = [
     image: "/images/about/history-2015.jpg",
   },
   {
-    year: "2023",
-    label: "Über 500 Mandanten",
-    text: "Heute betreuen wir über 500 Mandanten europaweit — mit einem Team aus 40 Steuerexperten und Beratern.",
-    image: "/images/about/history-2023.jpg",
+    // figures from the current site (ahlhoff.de: 650 Mandanten, 10 qualifizierte Mitarbeiter, Mittelstand + Privatpersonen)
+    year: "2026",
+    label: "Über 650 Mandanten",
+    text: "Heute betreuen wir über 650 Mandanten — vor allem mittelständische Unternehmen, Freiberufler und Privatpersonen — mit einem Team aus 10 qualifizierten Mitarbeitern.",
+    image: "/images/about/history-2026.jpg",
   },
 ];
 
