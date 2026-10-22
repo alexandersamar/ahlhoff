@@ -53,7 +53,7 @@ const VARIANTS: { title: string; note: string; panel: string; tone: Tone }[] = [
   { title: "Синя", note: "Фірмовий синій із внутрішньою тінню, як кнопки й блок форми на головній. Теги білі.", panel: "bg-blue shadow-button-inset", tone: "dark" },
   { title: "Темно-синя", note: "Колір фону «Über uns» і футера. Найсильніший контраст зі статтями.", panel: "bg-dark", tone: "dark" },
   { title: "Синій градієнт", note: "Від синього до світло-синього (blue-light-new).", panel: "bg-linear-to-r from-blue to-blue-light-new", tone: "dark" },
-  { title: "Світло-блакитна", note: "Легкий синій тон (blue 5 %) з тонкою рамкою — не біла, але й не важка.", panel: "border border-blue/20 bg-blue/5", tone: "light" },
+  { title: "Світло-блакитна + розмиття", note: "Легкий синій тон (blue 5 %) з тонкою рамкою і розмиттям фону (blur 30, як скло на головній) — візерунок під панеллю розмитий.", panel: "border border-blue/20 bg-blue/5 backdrop-blur-glass", tone: "light" },
   { title: "Блакитна насиченіша", note: "Blue 10 % без рамки — помітніше відділяється.", panel: "bg-blue/10", tone: "light" },
   { title: "Сіра (токен gray)", note: "Колір фону секцій #F5F7FA з тонкою рамкою.", panel: "border border-dark/10 bg-gray", tone: "light" },
   { title: "Скло", note: "Біле 40 % з розмиттям, крізь панель видно візерунок сторінки.", panel: "border border-blue/20 bg-white/40 backdrop-blur-glass", tone: "light" },
