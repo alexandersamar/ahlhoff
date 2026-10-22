@@ -41,12 +41,12 @@ export default function TocNav({ items, title = "Inhaltsübersicht" }: { items: 
           const on = item.id === active;
           return (
             <li key={item.id}>
-              {/* client's pick (variant 4b of the former TOC test page): number 01–05, active = blue line + light blue row + blue text (same weight — no reflow) */}
+              {/* client's pick (variant 4b of the former TOC test page): number 01–05, active = blue line + light blue row + bold blue */}
               <a
                 href={`#${item.id}`}
                 aria-current={on ? "location" : undefined}
                 className={`group -ml-px flex items-baseline gap-[14px] border-l py-2 pr-4 pl-4 text-body tracking-[-0.03em] transition-colors ${
-                  on ? "border-blue bg-blue/5 text-blue" : "border-transparent text-dark/60 hover:text-blue"
+                  on ? "border-blue bg-blue/5 font-bold text-blue" : "border-transparent text-dark/60 hover:text-blue"
                 }`}
               >
                 <span className={`shrink-0 font-bold transition-colors ${on ? "text-blue" : "text-blue/40 group-hover:text-blue"}`}>
