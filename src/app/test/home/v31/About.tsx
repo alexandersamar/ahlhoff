@@ -262,7 +262,7 @@ export default function About({ number = "02", intro = true }: { number?: string
         {/* Numbers */}
         <div className="mt-[calc(var(--vs)*60px)] flex flex-col gap-(--hg)" aria-labelledby="about-numbers-title" role="group">
           <SubTitle id="about-numbers-title" accent="Zahlen," rest="die für sich sprechen" />
-          <ul className="grid grid-cols-1 gap-[10px] min-[420px]:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-[10px] md:grid-cols-3">
             {STATS.map((stat, i) => (
               <li
                 key={stat.label}
