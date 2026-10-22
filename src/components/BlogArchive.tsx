@@ -78,7 +78,7 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
       <div className="flex flex-col gap-[30px]" aria-live="polite">
         {shown[0] && <div key={shown[0].slug}>{shown[0].feature}</div>}
         {shown.length > 1 && (
-          <ul className="grid gap-[30px] md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-3">
             {shown.slice(1).map((i) => (
               <li key={i.slug}>{i.card}</li>
             ))}
