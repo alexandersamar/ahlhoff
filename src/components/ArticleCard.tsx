@@ -10,14 +10,12 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
   const Heading = headingLevel;
   return (
     <Link href={articleHref(article.slug)} className={`${CARD} group flex h-full flex-col`}>
-      <span className="relative block aspect-[16/10] overflow-hidden">
-        <Image
-          src={article.image.src}
-          alt=""
-          fill
-          sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+      {/* the team photos' entrance (curtain); the hover zoom sits on a wrapper — a transition on the <img> itself would
+          override the curtain's slow settle */}
+      <span className="relative block aspect-[16/10] overflow-hidden" data-reveal="curtain">
+        <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+          <Image src={article.image.src} alt="" fill sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
+        </span>
       </span>
       <span className="flex flex-1 flex-col gap-[10px] p-[30px] max-md:p-5">
         <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
@@ -53,15 +51,13 @@ export function ArticleFeature({ article }: { article: Article }) {
           blue plate set 20 in from the photo edges (15 on phones) */}
       <span className="relative block aspect-[16/10] [--cut:90px] [--plate:15px] md:[--cut:120px] md:[--plate:20px] lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
         <span aria-hidden className="absolute inset-(--plate) bg-blue" />
-        <span className="absolute inset-0 overflow-hidden [clip-path:polygon(var(--cut)_0,100%_0,100%_100%,0_100%,0_var(--cut))]">
-          <Image
-            src={article.image.src}
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 710px, 100vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+        <span
+          className="absolute inset-0 overflow-hidden [clip-path:polygon(var(--cut)_0,100%_0,100%_100%,0_100%,0_var(--cut))]"
+          data-reveal="curtain"
+        >
+          <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+            <Image src={article.image.src} alt="" fill priority sizes="(min-width: 1024px) 710px, 100vw" className="object-cover" />
+          </span>
         </span>
       </span>
       {/* card surface (white, stroke, shadow) only behind the text; the photo stands on the page */}
