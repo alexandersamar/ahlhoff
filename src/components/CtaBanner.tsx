@@ -13,7 +13,13 @@ import { ROUTES } from "@/lib/routes";
 export default function CtaBanner({
   // client's pick (variant 2 of the proposed texts): the question the reader asks himself
   title = "Wo steht Ihr Unternehmen steuerlich?",
-  text = "Wir sehen es uns gemeinsam an — im kostenlosen Erstgespräch, persönlich oder per\u00a0Video.",
+  text = (
+    <>
+      Wir sehen es uns gemeinsam an — im kostenlosen Erstgespräch, {/* 660 step and phones: the second half on its own line */}
+      <br className="lg:hidden" />
+      persönlich oder per&nbsp;Video.
+    </>
+  ),
 }: {
   title?: string;
   text?: ReactNode;
