@@ -83,7 +83,7 @@ export default function UeberUnsPage() {
               <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="(min-width: 1024px) 560px, 460px" className="object-cover object-top" />
             </div>
           </div>
-          <div className="flex flex-col gap-[30px] max-lg:items-center max-lg:text-center">
+          <div className="flex flex-col gap-10 max-lg:items-center max-lg:text-center">
             <SectionHeading
               id="intro-title"
               eyebrow="Ein persönliches Wort"
@@ -94,11 +94,11 @@ export default function UeberUnsPage() {
                 </>
               }
             />
-            {/* client's pick (point 4): the personal address itself is the quote (the former quote's look); the name stands
-                below it, apart from the quote line */}
-            <figure className="flex max-w-[640px] flex-col gap-5 max-lg:items-center">
+            {/* client's pick (point 4): the personal address itself is the quote (18/28, 20/28 from 1180), full column width;
+                heading → quote 40, paragraphs 10, quote → name 40 */}
+            <figure className="flex w-full flex-col gap-10 max-lg:items-center">
               <blockquote
-                className="flex flex-col gap-4 border-l-[3px] border-blue pl-5 text-left text-[18px] leading-[28px] font-light italic max-lg:border-l-0 max-lg:pl-0 max-lg:text-center xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]"
+                className="flex flex-col gap-[10px] border-l-[3px] border-blue pl-5 text-left text-[18px] leading-[28px] font-light italic max-lg:border-l-0 max-lg:pl-0 max-lg:text-center xl:text-[20px]"
                 data-reveal
                 style={revealDelay(150)}
               >
