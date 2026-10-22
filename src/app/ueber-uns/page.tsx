@@ -143,9 +143,12 @@ export default function UeberUnsPage() {
           <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-4">
             {VALUES.map((v, i) => (
               <li key={v.title} className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className="text-step-number font-bold text-blue max-md:text-[28px] max-md:leading-8 lg:max-xl:text-[28px] lg:max-xl:leading-8">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{v.title}</h3>
-                <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{v.text}</p>
+                {/* client's pick: number 50/50 (the timeline years' size), → texts 20, title → text 10 */}
+                <span className="text-[50px] leading-[50px] font-bold tracking-[-0.05em] text-blue">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex flex-col gap-[10px]">
+                  <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{v.title}</h3>
+                  <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{v.text}</p>
+                </div>
               </li>
             ))}
           </ul>
