@@ -6,7 +6,6 @@ import Contact from "@/components/Contact";
 import CornerFrame from "@/components/CornerFrame";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
-import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
 import Team from "@/components/Team";
 import { revealDelay } from "@/lib/reveal";
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
     "Seit 1981 berät die Dr. Ahlhoff GmbH in Berlin-Charlottenburg mittelständische Unternehmen, Freiberufler und Privatpersonen — persönlich, digital und zukunftsorientiert.",
 };
 
-/* TODO (client): the personal introduction and quote are drafted for the new site — to be confirmed by Karsten Ahlhoff. */
+/* TODO (client): the personal address is drafted for the new site — to be confirmed by Karsten Ahlhoff. */
 
 /** Values from the current site (Philosophie, Digitalisierung, Vertrauen, Team). */
 const VALUES = [
@@ -52,7 +51,8 @@ export default function UeberUnsPage() {
           </>
         }
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
-        image={{ src: "/images/specializations/einbringung-gmbh.jpg", alt: "Berater erklärt einer Mandantin etwas am Laptop" }}
+        // client's pick (2C of the Über uns test page): the founder
+        image={{ src: "/images/team/hans-juergen-ahlhoff.jpg", alt: "Dr. Hans-Jürgen Ahlhoff, Gründer der Kanzlei" }}
         actions={
           <>
             <Button href="#kontakt" className={HERO_BUTTON}>
@@ -76,34 +76,36 @@ export default function UeberUnsPage() {
           <div className="flex flex-col gap-[30px] max-lg:items-center max-lg:text-center">
             <SectionHeading
               id="intro-title"
-              eyebrow="Persönlich vorgestellt"
+              eyebrow="Ein persönliches Wort"
               align="lg-left"
               title={
                 <>
-                  Eine Kanzlei, <span className="text-blue">zwei Generationen</span>
+                  Willkommen <span className="text-blue">in unserer Kanzlei</span>
                 </>
               }
             />
-            <Prose data-reveal style={revealDelay(150)}>
-              <p>
-                Mein Vater, Dr. Hans-Jürgen Ahlhoff, hat die Kanzlei 1981 in Berlin-Charlottenburg gegründet. Heute führe ich sie gemeinsam
-                mit Dr. Lars Hemling — mit demselben Anspruch: Steuerberatung, die nicht bei der Pflicht stehen bleibt, sondern vorausdenkt.
-              </p>
-              <p>
-                Unsere Mandanten sind Unternehmer, Gesellschafter und Familien, die eine Beratung auf Augenhöhe suchen. Wir kennen ihre Zahlen,
-                ihre Pläne und ihre Fragen — und sind da, bevor aus einer Frage ein Problem wird.
-              </p>
-            </Prose>
-            <blockquote className="flex max-w-[640px] flex-col gap-4 border-l-[3px] border-blue pl-5 text-left max-lg:text-center max-lg:border-l-0 max-lg:pl-0" data-reveal style={revealDelay(250)}>
-              <p className="text-[18px] leading-[28px] font-light italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
-                „Gute Steuerberatung erkennt man daran, dass sie Ihnen Entscheidungen erleichtert — nicht daran, wie viele Formulare sie
-                ausfüllt.“
-              </p>
-              <footer className="flex flex-col gap-1">
+            {/* client's pick (point 4): the personal address itself is the quote (the former quote's look); the name stands
+                below it, apart from the quote line */}
+            <figure className="flex max-w-[640px] flex-col gap-5 max-lg:items-center">
+              <blockquote
+                className="flex flex-col gap-4 border-l-[3px] border-blue pl-5 text-left text-[18px] leading-[28px] font-light italic max-lg:border-l-0 max-lg:pl-0 max-lg:text-center xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]"
+                data-reveal
+                style={revealDelay(150)}
+              >
+                <p>
+                  „Mein Vater, Dr. Hans-Jürgen Ahlhoff, hat die Kanzlei 1981 in Berlin-Charlottenburg gegründet. Heute führe ich sie gemeinsam
+                  mit Dr. Lars Hemling — mit demselben Anspruch: Steuerberatung, die nicht bei der Pflicht stehen bleibt, sondern vorausdenkt.
+                </p>
+                <p>
+                  Unsere Mandanten sind Unternehmer, Gesellschafter und Familien, die eine Beratung auf Augenhöhe suchen. Wir kennen ihre
+                  Zahlen, ihre Pläne und ihre Fragen — und sind da, bevor aus einer Frage ein Problem wird.“
+                </p>
+              </blockquote>
+              <figcaption className="flex flex-col gap-1" data-reveal style={revealDelay(250)}>
                 <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">Karsten Ahlhoff</span>
-                <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer & Steuerberater</span>
-              </footer>
-            </blockquote>
+                <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
