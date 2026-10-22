@@ -160,9 +160,10 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="relative border-t border-white/10">
-        <div className="container-site flex flex-col gap-4 py-[30px] text-[14px] leading-[20px] font-light text-white/60 max-md:items-center max-md:text-center md:flex-row md:items-center md:justify-between md:gap-8">
+        {/* 960 step and below: copyright as the first row, links as the second, both centred; side by side from 1180 */}
+        <div className="container-site flex flex-col gap-4 py-[30px] text-[14px] leading-[20px] font-light text-white/60 max-xl:items-center max-xl:text-center xl:flex-row xl:items-center xl:justify-between xl:gap-8">
           <p>2026 © Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft. Alle Rechte vorbehalten.</p>
-          <ul className="flex shrink-0 flex-wrap gap-x-[30px] gap-y-2 max-md:justify-center">
+          <ul className="flex shrink-0 flex-wrap gap-x-[30px] gap-y-2 max-xl:justify-center">
             {LEGAL.map((l) => (
               <li key={l.label}>
                 <Link href={l.href} className="transition-colors hover:text-white">
