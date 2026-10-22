@@ -11,8 +11,9 @@ import { ROUTES } from "@/lib/routes";
  * Last block before the footer: 60 above (the block before ends with 60 → 120 between, homepage rhythm), 120 below.
  */
 export default function CtaBanner({
-  title = "Lassen Sie uns über Ihre Situation sprechen",
-  text = "Ein kostenloses Erstgespräch zeigt, wo Ihr Unternehmen steuerlich steht und welche Gestaltungen sich lohnen.",
+  // client's pick (variant 2 of the proposed texts): the question the reader asks himself
+  title = "Wo steht Ihr Unternehmen steuerlich?",
+  text = "Wir sehen es uns gemeinsam an — im kostenlosen Erstgespräch, persönlich oder per\u00a0Video.",
 }: {
   title?: string;
   text?: ReactNode;
