@@ -137,7 +137,7 @@ export default function UeberUnsPage() {
                 Wofür wir <span className="text-blue">stehen</span>
               </>
             }
-            introWidth="max-w-[600px] lg:max-xl:max-w-[520px]"
+            introWidth="max-w-[520px] xl:max-w-[600px]"
             intro="Was uns seit 45 Jahren auszeichnet — und was Sie von der Zusammenarbeit mit uns erwarten können."
           />
           <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-4">
