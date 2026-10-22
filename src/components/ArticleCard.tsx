@@ -44,7 +44,7 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
 /** Featured (newest) article of the archive: photo and text side by side from lg. */
 export function ArticleFeature({ article }: { article: Article }) {
   return (
-    <Link href={articleHref(article.slug)} className={`${CARD} group grid lg:grid-cols-2`}>
+    <Link href={articleHref(article.slug)} className="group grid lg:grid-cols-2">
       {/* the team photos' cut corner (Team.tsx), mirrored to the top left: a 120 × 120 diagonal cut (90 on phones) shows a
           blue plate set 20 in from the photo edges (15 on phones) */}
       <span className="relative block aspect-[16/10] [--cut:90px] [--plate:15px] md:[--cut:120px] md:[--plate:20px] lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
@@ -60,7 +60,8 @@ export function ArticleFeature({ article }: { article: Article }) {
           />
         </span>
       </span>
-      <span className="flex flex-col justify-center gap-5 p-[30px] md:p-10 2xl:p-[60px]">
+      {/* card surface (white, stroke, shadow) only behind the text; the photo stands on the page */}
+      <span className={`${CARD} flex flex-col justify-center gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
         <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
           {article.category}
           <span aria-hidden className="h-px w-3 bg-current opacity-40" />
