@@ -54,7 +54,7 @@ const VARIANTS: { title: string; note: string; panel: string; tone: Tone }[] = [
   { title: "Темно-синя", note: "Колір фону «Über uns» і футера. Найсильніший контраст зі статтями.", panel: "bg-dark", tone: "dark" },
   { title: "Синій градієнт", note: "Від синього до світло-синього (blue-light-new).", panel: "bg-linear-to-r from-blue to-blue-light-new", tone: "dark" },
   { title: "Світло-блакитна + розмиття", note: "Легкий синій тон (blue 5 %) з тонкою рамкою і розмиттям фону (blur 30, як скло на головній) — візерунок під панеллю розмитий.", panel: "border border-blue/20 bg-blue/5 backdrop-blur-glass", tone: "light" },
-  { title: "Блакитна насиченіша", note: "Blue 10 % без рамки — помітніше відділяється.", panel: "bg-blue/10", tone: "light" },
+  { title: "Блакитна насиченіша + розмиття", note: "Blue 10 % без рамки, з розмиттям фону (blur 30) — помітніше відділяється.", panel: "bg-blue/10 backdrop-blur-glass", tone: "light" },
   { title: "Сіра (токен gray)", note: "Колір фону секцій #F5F7FA з тонкою рамкою.", panel: "border border-dark/10 bg-gray", tone: "light" },
   { title: "Скло", note: "Біле 40 % з розмиттям, крізь панель видно візерунок сторінки.", panel: "border border-blue/20 bg-white/40 backdrop-blur-glass", tone: "light" },
   { title: "Без панелі, лінії зверху й знизу", note: "Фону немає, лише дві тонкі сині лінії — фільтр стає частиною сторінки, а не карткою.", panel: "border-y border-blue/20", tone: "light" },
