@@ -5,7 +5,6 @@ import Button from "@/components/Button";
 import { c, CHANGED, M, R } from "./mark";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { revealDelay } from "@/lib/reveal";
-import { specialization } from "@/lib/routes";
 import { Rise, SLIDE_FADE, SLIDE_MOTION, SLIDE_POS, slideState, type SlideState } from "@/components/SlideMotion";
 
 type Specialization = {
@@ -215,8 +214,10 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
         </ul>
         </Rise>
         <Rise i={3}>
-          <Button href={specialization(item.slug)} size="sm">
-            Mehr erfahren<span className="sr-only">: {item.title.replace("\n", " ")}</span>
+          {/* client's pick: no specialization pages — the button asks for advice (scrolls to the contact form) */}
+          <Button href="#kontakt" size="sm">
+            <span className="bg-white px-1 text-red">Beratung anfragen</span>
+            <span className="sr-only">: {item.title.replace("\n", " ")}</span>
           </Button>
         </Rise>
       </div>
