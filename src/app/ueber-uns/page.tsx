@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "Seit 1981 berät die Dr. Ahlhoff GmbH in Berlin-Charlottenburg mittelständische Unternehmen, Freiberufler und Privatpersonen — persönlich, digital und zukunftsorientiert.",
 };
 
-/* TODO (client): the personal address is drafted for the new site — to be confirmed by Karsten Ahlhoff. */
+/* Approved by the client (texts, facts, timeline, personal address). */
 
 /** Values from the current site (Philosophie, Digitalisierung, Vertrauen, Team). */
 const VALUES = [

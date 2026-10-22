@@ -128,6 +128,10 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogIndex` + `BlogArchive` category filter) + `/blog/[slug]/` (content in
   `lib/blog.ts` — 14 placeholder articles). Blog paging (client's pick): 7 per page (feature + 6 cards),
   static `/blog/seite/<n>/` (`blogPage()`), variant 2 below the grid (one white pill, round numbers, 1 … n); with a category filter the matches page in place.
+  Über uns approved (client): homepage `Hero` with its own texts, the Figma photo pair (`photos="about"`) and firm facts in the
+  blue bar (Kammer / HRB / DATEV / 4 Sprachen, own icons in images/ueber-uns/); personal address of Karsten Ahlhoff as a
+  quote; the dark About block without intro (`intro={false}`) → `HistoryZigzag` (K2 cards, interlocked, CTA below); value
+  cards; Team; Contact. No office gallery (no photos).
   Blog page approved (client): cards — line + "Weiterlesen" + the outline buttons' arrow at the bottom, excerpt max 3 lines, short date
   (`formatDateShort`, "18. Sept. 2026"), photo curtain entrance; feature — photo / text 50 : 50, the team photos' cut corner (top left) with the blue plate,
   card surface only behind the text, texts top / button bottom; pagination circles 36 on phones. Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
