@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import About from "@/components/About";
+import About, { Portrait } from "@/components/About";
 import Button from "@/components/Button";
 import Contact from "@/components/Contact";
 import CornerFrame from "@/components/CornerFrame";
@@ -51,8 +51,8 @@ export default function UeberUnsPage() {
           </>
         }
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
-        // client's pick (2C of the Über uns test page): the founder
-        image={{ src: "/images/team/hans-juergen-ahlhoff.jpg", alt: "Dr. Hans-Jürgen Ahlhoff, Gründer der Kanzlei" }}
+        // client's pick: the homepage hero's kind of photo (office + partners cut-out), taken from the homepage About block
+        media={<Portrait frame="border-blue" priority />}
         actions={
           <>
             <Button href="#kontakt" className={HERO_BUTTON}>
