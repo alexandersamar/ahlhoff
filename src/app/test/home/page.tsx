@@ -21,9 +21,9 @@ const red = (t: ReactNode) => (<span className="bg-white px-1 text-red">{t}</spa
    "Über 40 Jahre Erfahrung", so "Berlin" isn't repeated); icons from the client (cloud upload, medal) */
 const INFO: InfoItem[] = [
   { title: "Standort Berlin", text: "Bundesweit für Sie da", icon: "/images/hero/icon-location.svg" },
-  { title: red("Digitale Kanzlei"), text: red("Belege online, optimierte Prozesse"), icon: "/images/hero/icon-upload.svg", iconScale: 0.9 },
+  { title: red("Digitale Kanzlei"), text: red("Belege online, optimierte Prozesse"), icon: "/images/hero/icon-upload.svg", iconScale: 0.82 },
   { title: "Persönliche Beratung", text: "Direkt auf Augenhöhe", icon: "/images/hero/icon-user.svg" },
-  { title: red("Seit 1981"), text: red("Über 40 Jahre Erfahrung"), icon: "/images/hero/icon-medal.svg", iconScale: 1.12 },
+  { title: red("Seit 1981"), text: red("Über 40 Jahre Erfahrung"), icon: "/images/hero/icon-medal.svg", iconScale: 1.2 },
 ];
 
 /* TEST PAGE (not linked, noindex): a copy of the homepage with the texts of the client's document
