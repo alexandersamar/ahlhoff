@@ -18,7 +18,7 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
     <div className="flex flex-col items-center gap-10">
       {/* denser (client's pick): from md a two-column grid — every card spans 4 rows and starts 3 rows below the previous
           one, so each card starts about ¾ down its neighbour (half the step of the plain list) */}
-      <ol className="relative flex w-full flex-col gap-[30px] md:grid md:grid-cols-2 md:gap-x-20 md:gap-y-[10px] md:before:absolute md:before:top-0 md:before:bottom-0 md:before:left-1/2 md:before:w-px md:before:bg-blue-light-new/60">
+      <ol className="relative flex w-full flex-col gap-[10px] md:grid md:grid-cols-2 md:gap-x-20 md:gap-y-[10px] md:before:absolute md:before:top-0 md:before:bottom-0 md:before:left-1/2 md:before:w-px md:before:bg-blue-light-new/60">
         {items.map((m, i) => (
           <li
             key={m.year}
