@@ -18,11 +18,11 @@ import type { ReactNode } from "react";
 const red = (t: ReactNode) => (<span className="bg-white px-1 text-red">{t}</span>) as unknown as string;
 
 /* v3.1 (client document): "Holding & Optimierung" → "Digitale Kanzlei"; Google rating out → "Seit 1981" (sub-line ours:
-   "Über 40 Jahre Erfahrung", so "Berlin" isn't repeated); icons from the client (cloud upload, medal) */
+   "Über 40 Jahre Erfahrung", so "Berlin" isn't repeated); icons from the client (cloud upload, consultation, medal) */
 const INFO: InfoItem[] = [
   { title: "Standort Berlin", text: "Bundesweit für Sie da", icon: "/images/hero/icon-location.svg" },
   { title: red("Digitale Kanzlei"), text: red("Belege online, optimierte Prozesse"), icon: "/images/hero/icon-upload.svg" },
-  { title: "Persönliche Beratung", text: "Direkt auf Augenhöhe", icon: "/images/hero/icon-user.svg" },
+  { title: "Persönliche Beratung", text: "Direkt auf Augenhöhe", icon: "/images/hero/icon-consult.svg" },
   { title: red("Seit 1981"), text: red("Über 40 Jahre Erfahrung"), icon: "/images/hero/icon-medal.svg" },
 ];
 
