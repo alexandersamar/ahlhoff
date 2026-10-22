@@ -271,7 +271,7 @@ export default function ContactForm() {
                   setKind(k);
                   setOpenSelect(null);
                 }}
-                className={`relative z-10 py-[10px] text-[14px] leading-[20px] font-bold transition-colors max-md:py-[7px] ${kind === k ? "text-blue" : "text-white/80 hover:text-white"}`}
+                className={`relative z-10 py-[10px] text-body font-bold transition-colors max-md:py-[7px] ${kind === k ? "text-blue" : "text-white/80 hover:text-white"}`}
               >
                 {KIND_LABEL[k]}
               </button>
