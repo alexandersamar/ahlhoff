@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Button from "@/components/Button";
+import Button, { buttonClassName } from "@/components/Button";
 import { ROUTES } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
 
@@ -8,7 +8,7 @@ const PERSON = {
   photo: "/images/team/karsten-ahlhoff.jpg",
 };
 
-/** "Ihr persönlicher Ansprechpartner" — avatar card with a CTA (article sidebar). */
+/** "Ihr persönlicher Ansprechpartner" — avatar card with two buttons (article sidebar). */
 export default function ContactPerson() {
   return (
     <div className={`${CARD} flex flex-col gap-5 p-[30px] max-lg:items-center max-lg:text-center`}>
@@ -24,15 +24,14 @@ export default function ContactPerson() {
         </span>
       </div>
       <p className="font-display text-h3 font-bold uppercase">Fragen zu diesem Thema?</p>
-      <p className="leading-[26px] tracking-[-0.03em] text-dark/60">
-        Wir prüfen, was das für Sie bedeutet — persönlich, verständlich und mit konkreten Empfehlungen.
-      </p>
-      <div className="flex flex-col gap-[10px] max-lg:items-center">
+      {/* client's pick (K6 of the article elements test): two equal buttons — red "Erstgespräch vereinbaren", outline phone;
+          full width in the sidebar, below lg as wide as the longer one (centred) */}
+      <div className="flex w-full flex-col gap-[10px] max-lg:w-fit">
         {/* narrow sidebar (1180 step): the homepage hero's 960-step button size (15/20 text, 16 padding) keeps it on one line */}
         <Button href={ROUTES.kontakt} size="sm" className="lg:max-2xl:px-[16px] lg:max-2xl:text-[15px]">
           Erstgespräch vereinbaren
         </Button>
-        <a href="tel:+49303069850" className="self-center font-bold text-blue transition-colors hover:text-red-dark lg:self-start">
+        <a href="tel:+49303069850" className={buttonClassName("outline", "sm")}>
           (030) 306985-0
         </a>
       </div>

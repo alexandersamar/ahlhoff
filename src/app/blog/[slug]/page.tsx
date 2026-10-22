@@ -243,8 +243,14 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
           <ShareBar title={a.title} />
 
           <p className="max-lg:text-center">
-            <Link href={ROUTES.blog} className="font-bold text-blue transition-colors hover:text-red-dark">
-              ← Zurück zur Übersicht
+            {/* client's pick (Z3): the slider arrow (tinted through a mask), nudges left on hover */}
+            <Link href={ROUTES.blog} className="group inline-flex items-center gap-[10px] font-bold text-blue transition-colors hover:text-red-dark">
+              <span
+                aria-hidden
+                className="block h-[14.3536px] w-[15.8107px] shrink-0 bg-current transition-transform group-hover:-translate-x-1"
+                style={{ mask: "url(/images/specializations/arrow-prev.svg) center / 100% 100% no-repeat" }}
+              />
+              Zurück zur Übersicht
             </Link>
           </p>
         </article>

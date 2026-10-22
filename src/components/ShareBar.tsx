@@ -48,7 +48,17 @@ export default function ShareBar({ title }: { title: string }) {
         >
           <Image src="/images/social/mail.svg" alt="" width={20} height={20} className="size-5" />
         </button>
-        <button type="button" onClick={copy} className="h-13 rounded-pill border border-white/40 px-6 text-body font-bold transition-colors hover:border-white hover:bg-white/10">
+        {/* client's pick (L6): a quiet text link — copy glyph + underline; hover blue-light-new (links on dark) */}
+        <button
+          type="button"
+          onClick={copy}
+          className="flex h-13 items-center gap-[10px] px-2 text-body font-bold underline decoration-white/40 underline-offset-4 transition-colors hover:text-blue-light-new hover:decoration-current"
+        >
+          {/* two sheets drawn with borders (no Figma icon for "copy") */}
+          <span aria-hidden className="relative block size-4 shrink-0">
+            <span className="absolute top-0 left-0 size-[11px] rounded-[2px] border-[1.5px] border-current" />
+            <span className="absolute right-0 bottom-0 size-[11px] rounded-[2px] border-[1.5px] border-current bg-dark" />
+          </span>
           <span aria-live="polite">{copied ? "Link kopiert ✓" : "Link kopieren"}</span>
         </button>
       </div>
