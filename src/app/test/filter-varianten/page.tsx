@@ -22,7 +22,7 @@ export default function FilterVariantenPage() {
           Test: <span className="text-blue">Blog-Filter</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          10 Varianten für die Themen-Auswahl im Blog. Jede Zeile ist klickbar; rechts steht, wie viele Artikel angezeigt würden.
+          Je 10 Versionen der gewählten Varianten 2 (+ Anzahl aus 3) und 10, darunter die ersten 10 Varianten. Jede Zeile ist klickbar; rechts steht, wie viele Artikel angezeigt würden.
         </p>
       </div>
       <FilterVariants topics={topics} />
