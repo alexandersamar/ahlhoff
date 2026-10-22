@@ -185,25 +185,29 @@ export default function About({ number = "02", photo = true }: { number?: string
               <DesktopPortrait />
             </>
           )}
-          <div className={`flex flex-col gap-10 lg:gap-[calc(var(--s)*40px)] ${photo ? "lg:col-start-2 lg:row-start-1 lg:pt-[calc(var(--s)*20px)]" : ""}`}>
-            <SectionHeading
-              id="about-title"
-              number={number ?? undefined}
-              eyebrow="Über uns"
-              tone="dark"
-              align={photo ? "lg-left" : "center"}
-              title={
-                <>
-                  Kontinuität trifft <span className="text-blue-light-new">Neuanfang</span>
-                </>
-              }
-            />
-            <p className={`text-center text-lead font-light tracking-[-0.03em] text-white/80 max-lg:-mt-[30px] max-xl:text-[16px] max-xl:leading-[24px] ${photo ? "lg:text-left" : ""}`} data-reveal style={revealDelay(200)}>
-              Seit über 40 Jahren beraten wir Unternehmen im Herzen Berlins. Mit Karsten Ahlhoff und Dr. Lars
-              Hemling startet die Dr. Ahlhoff GmbH in eine neue Phase: mehr Fokus auf strategische
-              Steuergestaltung, digitale Prozesse und bundesweite Beratung - bei gleichbleibender Verlässlichkeit
-              und persönlicher Betreuung.
-            </p>
+          {/* client's pick: heading → text 40 / 30 / 30 / 10 (1420 / 1180 / 960 / below), centred without photo 10 everywhere;
+              text → facts 40 / 30 / 30 / 40 */}
+          <div className={`flex flex-col gap-10 lg:gap-[30px] 2xl:gap-10 ${photo ? "lg:col-start-2 lg:row-start-1 lg:pt-[calc(var(--s)*20px)]" : ""}`}>
+            <div className={`flex flex-col ${photo ? "gap-[10px] lg:gap-[30px] 2xl:gap-10" : "gap-[10px]"}`}>
+              <SectionHeading
+                id="about-title"
+                number={number ?? undefined}
+                eyebrow="Über uns"
+                tone="dark"
+                align={photo ? "lg-left" : "center"}
+                title={
+                  <>
+                    Kontinuität trifft <span className="text-blue-light-new">Neuanfang</span>
+                  </>
+                }
+              />
+              <p className={`text-center text-lead font-light tracking-[-0.03em] text-white/80 max-xl:text-[16px] max-xl:leading-[24px] ${photo ? "lg:text-left" : ""}`} data-reveal style={revealDelay(200)}>
+                Seit über 40 Jahren beraten wir Unternehmen im Herzen Berlins. Mit Karsten Ahlhoff und Dr. Lars
+                Hemling startet die Dr. Ahlhoff GmbH in eine neue Phase: mehr Fokus auf strategische
+                Steuergestaltung, digitale Prozesse und bundesweite Beratung - bei gleichbleibender Verlässlichkeit
+                und persönlicher Betreuung.
+              </p>
+            </div>
             {/* reveal on the blurred boxes themselves: a fading ancestor would be a "backdrop root" and the blur would
                 only switch on after the animation */}
             <ul className="flex flex-wrap gap-[10px] max-md:flex-col">
