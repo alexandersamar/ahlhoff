@@ -543,9 +543,10 @@
       line-height: 26px;
     }
   }
+  /* heading → its text 20 (client's pick) */
   .prose-site h2 + *,
   .prose-site h3 + * {
-    margin-top: 10px;
+    margin-top: 20px;
   }
   .prose-site > :first-child {
     margin-top: 0;
