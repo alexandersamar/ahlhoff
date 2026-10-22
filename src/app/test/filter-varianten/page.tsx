@@ -9,10 +9,14 @@ import FilterVariants from "./FilterVariants";
 export const metadata: Metadata = { title: "Test – Blog-Filter", robots: { index: false, follow: false } };
 
 export default function FilterVariantenPage() {
-  const topics = [
-    { key: null, label: "Alle Themen", count: ARTICLES.length },
-    ...CATEGORIES.map((c) => ({ key: c, label: c, count: ARTICLES.filter((a) => a.category === c).length })),
-  ];
+  const real = CATEGORIES.map((c) => ({ key: c as string, label: c as string, count: ARTICLES.filter((a) => a.category === c).length }));
+  // TEMPORARY: 10 made-up topics to see the filter with many entries (test page only)
+  const extra = [
+    ["Umsatzsteuer", 4], ["Lohn & Gehalt", 3], ["Immobilien", 5], ["Erbschaft & Schenkung", 2], ["Existenzgründung", 3],
+    ["Freiberufler", 6], ["Internationales Steuerrecht", 1], ["Betriebsprüfung", 2], ["Fristen & Termine", 8], ["Kanzlei-News", 4],
+  ].map(([label, count]) => ({ key: label as string, label: label as string, count: count as number }));
+  const all = [...real, ...extra];
+  const topics = [{ key: null, label: "Alle Themen", count: all.reduce((n, t) => n + t.count, 0) }, ...all];
   return (
     <PageShell>
       <div className="container-site pt-[110px] pb-(--hg) md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]">
