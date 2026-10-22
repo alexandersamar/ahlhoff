@@ -106,9 +106,9 @@ function pageItems(pages: number, current: number): (number | "…")[] {
 }
 
 /**
- * Page numbers (client's pick, variant 8 of the pagination test): the filter bar's panel (blue 5 %, 1px blue 20 % border inside,
- * glass blur) full width — "Neuere Artikel" left, the numbers as small filter tags in the middle (active = solid blue,
- * hover = red-dark), "Ältere Artikel" right (texts hidden on phones, arrows stay); faded on the first / last page.
+ * Page numbers (client's try: variant 2 of the pagination test): one white pill with the card shadow (shadow-3), centred —
+ * round 44px arrows and numbers inside; the current page = a blue circle with the buttons' inner shadow, the others dark 60 %,
+ * hover = red-dark; arrows faded on the first / last page.
  * `href` → links (static pages), otherwise buttons calling `onGo`.
  */
 function Pagination({ pages, current, href, onGo }: { pages: number; current: number; href?: (n: number) => string; onGo: (n: number) => void }) {
@@ -123,65 +123,54 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
       </button>
     );
 
+  const CIRCLE = "grid size-11 place-items-center rounded-full transition-[color,background-color,box-shadow]";
+
   const step = (dir: "prev" | "next") => {
     const n = dir === "prev" ? current - 1 : current + 1;
-    const text = dir === "prev" ? "Neuere Artikel" : "Ältere Artikel";
     // the slider arrow file, tinted with the text colour through a mask
     const icon = (
       <span
         aria-hidden
-        className="block h-[14.3536px] w-[15.8107px] shrink-0 bg-current"
+        className="block h-[14.3536px] w-[15.8107px] bg-current"
         style={{ mask: `url(/images/specializations/arrow-${dir}.svg) center / 100% 100% no-repeat` }}
       />
     );
-    const content = (
-      <>
-        {dir === "prev" && icon}
-        <span className="max-md:hidden">{text}</span>
-        {dir === "next" && icon}
-      </>
-    );
-    const cls = "flex items-center gap-[10px] text-[14px] leading-5 font-bold text-blue transition-colors";
     return n < 1 || n > pages ? (
-      <span aria-hidden className={`${cls} opacity-30`}>
-        {content}
+      <span aria-hidden className={`${CIRCLE} text-blue opacity-30`}>
+        {icon}
       </span>
     ) : (
-      control(n, `${cls} hover:text-red-dark`, content, text)
+      control(n, `${CIRCLE} text-blue hover:bg-red-dark/5 hover:text-red-dark`, icon, dir === "prev" ? "Vorherige Seite" : "Nächste Seite")
     );
   };
 
   return (
-    <nav
-      aria-label="Seiten"
-      data-reveal
-      className="flex items-center justify-between gap-5 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:px-[19px]"
-    >
-      {step("prev")}
-      <ul className="flex items-center gap-[6px]">
-        {pageItems(pages, current).map((n, k) => (
-          <li key={n === "…" ? `gap${k}` : n}>
-            {n === "…" ? (
-              <span aria-hidden className="grid w-6 place-items-center text-[14px] leading-5 font-bold text-dark/40">
-                …
-              </span>
-            ) : (
-              control(
-                n,
-                `grid h-9 min-w-9 place-items-center border px-2 text-[14px] leading-5 font-bold transition-[color,background-color,border-color] ${
-                  n === current
-                    ? "pointer-events-none border-blue bg-blue text-white"
-                    : "border-blue/20 bg-blue/5 text-blue hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
-                }`,
-                String(n).padStart(2, "0"),
-                `Seite ${n}`,
-                n === current,
-              )
-            )}
-          </li>
-        ))}
-      </ul>
-      {step("next")}
+    <nav aria-label="Seiten" className="flex justify-center">
+      <div className="flex items-center gap-1 rounded-pill bg-white p-1 shadow-3" data-reveal>
+        {step("prev")}
+        <ul className="flex items-center gap-1">
+          {pageItems(pages, current).map((n, k) => (
+            <li key={n === "…" ? `gap${k}` : n}>
+              {n === "…" ? (
+                <span aria-hidden className="grid w-6 place-items-center text-[14px] leading-5 font-bold text-dark/40">
+                  …
+                </span>
+              ) : (
+                control(
+                  n,
+                  `${CIRCLE} text-[14px] leading-5 font-bold ${
+                    n === current ? "pointer-events-none bg-blue text-white shadow-button-inset" : "text-dark/60 hover:text-red-dark"
+                  }`,
+                  String(n).padStart(2, "0"),
+                  `Seite ${n}`,
+                  n === current,
+                )
+              )}
+            </li>
+          ))}
+        </ul>
+        {step("next")}
+      </div>
     </nav>
   );
 }
