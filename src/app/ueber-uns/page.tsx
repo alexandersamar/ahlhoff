@@ -57,7 +57,7 @@ export default function UeberUnsPage() {
         // homepage set is used for now
         photos="about"
         info={[
-          { title: "Steuerberaterkammer", text: "Berlin", icon: "/images/hero/icon-location.svg" },
+          { title: "Steuerberaterkammer", text: "Berlin", icon: "/images/ueber-uns/icon-kammer.svg" },
           { title: "HRB 10855", text: "AG Charlottenburg", icon: "/images/hero/icon-layers.svg" },
           { title: "DATEV online", text: "Belege digital", icon: "/images/hero/icon-user.svg" },
           { title: "4 Sprachen", text: "DE · EN · TR · ZH", icon: "/images/hero/icon-star.svg" },
