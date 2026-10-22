@@ -24,8 +24,8 @@ export function Background({ priority = true }: { priority?: boolean } = {}) {
 
 /**
  * The two hero images — an office photo and the cut-out of the same people, sharing one image frame so they line up —
- * with their crop classes. `home`: the homepage pair (untouched). `about` (Über uns only, client's pick): the About
- * block's pair as placed in Figma 9458:2067 / 9458:2070 — image frame 1109.6×1377 at −234.2/−238.6 from the corner
+ * with their crop classes. `home`: the homepage pair (untouched). `about` (Über uns only, client's pick): the photo
+ * pair the client placed in Figma 9458:2067 / 9458:2070 — image frame 1109.6×1377 at −234.2/−238.6 from the corner
  * frame's top left (Figma's two fills differ by ~1px; averaged); desktop clip box 808 wide, 44 left of the frame and 100
  * above it (hp units: 1 Figma px = hp / 720).
  */
@@ -41,8 +41,9 @@ const PHOTOS = {
     desktopCrop: "top-[-17.78%] left-[-33.25%] h-[143.29%] w-[157.15%]",
   },
   about: {
-    office: "/images/about/office.jpg",
-    team: "/images/about/team.png",
+    // Figma's full-size fills (3300×4096) at 2200 wide — the frame shows ~1110 CSS px, so 2× screens stay sharp
+    office: "/images/ueber-uns/hero-office.jpg",
+    team: "/images/ueber-uns/hero-team.webp",
     alt: "Karsten Ahlhoff und Dr. Lars Hemling",
     officeCrop: "top-[-53.43%] left-[-37.382%] h-[284.504%] w-[163.176%]",
     teamBox: "inset-0 lg:top-[calc(var(--hp)*-0.027778)] lg:left-[calc(var(--hp)*-0.061111)] lg:w-[calc(var(--hp)*1.122222)]",
