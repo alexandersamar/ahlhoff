@@ -9,7 +9,7 @@ const FACTS = [
   { title: "Deutschlandweit", text: "Tätigkeit" },
 ];
 
-const MILESTONES: Milestone[] = [
+export const MILESTONES: Milestone[] = [
   {
     year: "1981",
     label: "Gründung in Berlin",
@@ -42,7 +42,7 @@ const MILESTONES: Milestone[] = [
   },
 ];
 
-const STATS = [
+export const STATS = [
   { value: "45+", label: "Jahre Kanzleierfahrung" },
   { value: "400+", label: "Mandanten" },
   { value: "7", label: "qualifizierte Mitarbeiter" },
