@@ -10,14 +10,20 @@ import { SERVICES } from "@/lib/routes";
 const CLOSE_DELAY = 150;
 
 /**
+ * Active underline / submenu top on the header's bottom line (client, Figma header 9403:6945): nav items are 40 high and
+ * centred in the bar, so the line row sits (bar − 40) / 2 − 1 below an item — 34px in the 110 bar, 19px in the 80 one.
+ */
+export const navLineTop = (scrolled: boolean) => (scrolled ? "top-[calc(100%+19px)]" : "top-[calc(100%+34px)]");
+
+/**
  * Desktop "Leistungen" dropdown (Figma "submenu" 9403:10371).
  * Opens on mouse hover and on click / keyboard; Escape, outside click and focus leaving close it.
- * The panel hangs 20px left of the trigger and overlaps its last pixel row, so its red top line
- * (9403:10458) sits exactly where a nav item's underline would be.
+ * The panel hangs 20px left of the trigger from the header's bottom line, so its red top line (9403:10458) sits
+ * exactly where a nav item's underline is (`navLineTop`).
  * `active` (on a service page): the trigger gets the nav's active state (blue + underline, no hover), like "Blog" on an
  * article; the current service is blue in the panel.
  */
-export default function HeaderSubmenu({ label, active = false }: { label: string; active?: boolean }) {
+export default function HeaderSubmenu({ label, active = false, scrolled = false }: { label: string; active?: boolean; scrolled?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const current = (href: string) => pathname === href || `${pathname}/` === href;
@@ -80,8 +86,8 @@ export default function HeaderSubmenu({ label, active = false }: { label: string
           }
           setOpen((v) => !v);
         }}
-        className={`flex cursor-pointer items-center gap-1 border-b pt-[10px] pb-[9px] text-body transition-colors ${
-          open ? "border-transparent text-red-dark" : active ? "border-blue text-blue" : "border-transparent hover:text-red-dark"
+        className={`relative flex cursor-pointer items-center gap-1 py-[10px] text-body transition-colors ${
+          open ? "text-red-dark" : active ? "text-blue" : "hover:text-red-dark"
         }`}
       >
         {label}
@@ -110,12 +116,15 @@ export default function HeaderSubmenu({ label, active = false }: { label: string
             className={`absolute inset-0 origin-[50%_60%] rotate-180 transition-opacity ${open ? "" : "opacity-0"}`}
           />
         </span>
+        {active && !open && (
+          <span aria-hidden className={`absolute inset-x-0 h-px bg-blue transition-[top] duration-200 ease-[ease] motion-reduce:transition-none ${navLineTop(scrolled)}`} />
+        )}
       </button>
 
       {/* 260 wide: 1px border + 19px padding = Figma's 20px inner padding (inside stroke) around 220px items */}
       <div
         id={id}
-        className={`absolute top-[calc(100%-1px)] -left-5 w-[260px] border border-blue/10 bg-light/80 p-[19px] backdrop-blur-glass motion-reduce:transition-none ${
+        className={`absolute ${navLineTop(scrolled)} -left-5 w-[260px] border border-blue/10 bg-light/80 p-[19px] backdrop-blur-glass motion-reduce:transition-none ${
           // opening: visibility flips instantly (items focusable at once), only opacity fades;
           // closing: visibility is transitioned too, so the panel stays visible while it fades out
           open

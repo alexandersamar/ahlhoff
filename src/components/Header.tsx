@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { revealDelay } from "@/lib/reveal";
-import HeaderSubmenu from "@/components/HeaderSubmenu";
+import HeaderSubmenu, { navLineTop } from "@/components/HeaderSubmenu";
 import { ROUTES, SERVICE_BASE, SERVICES } from "@/lib/routes";
 
 /** `match`: path prefix that makes the item active when its href isn't a page (Leistungen → the service pages) */
@@ -220,18 +220,17 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
           >
             <ul className="flex items-center gap-[30px] 2xl:gap-10">
               {NAV.map((item) => {
-                if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} active={isActive(item.match ?? item.href)} />;
+                if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} active={isActive(item.match ?? item.href)} scrolled={scrolled} />;
                 const active = isActive(item.match ?? item.href);
                 return (
                   <li key={item.label}>
                     <Link
                       href={item.href === "/" ? home : item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex items-center gap-1 border-b pt-[10px] pb-[9px] text-body transition-colors ${
-                        active ? "border-blue text-blue" : "border-transparent hover:text-red-dark"
-                      }`}
+                      className={`relative flex items-center gap-1 py-[10px] text-body transition-colors ${active ? "text-blue" : "hover:text-red-dark"}`}
                     >
                       {item.label}
+                      {active && <span aria-hidden className={`absolute inset-x-0 h-px bg-blue ${ANIM} ${navLineTop(scrolled)}`} />}
                     </Link>
                   </li>
                 );
