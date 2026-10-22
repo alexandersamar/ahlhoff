@@ -163,17 +163,20 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
 
   return (
     <PageShell>
-      <div className="container-site grid gap-10 pt-[110px] pb-[calc(var(--vs)*60px)] md:pt-[140px] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] lg:pt-[190px] xl:gap-[60px] 2xl:gap-[100px] 2xl:pt-[210px]">
+      {/* breadcrumbs placed as in the BeKa article (Figma kCVDYeCpCn6rTY716R7RQj 7440:13045 / 7447:2765): own row 20 under the header
+          (70 / 80 / 110), left on every step, above both columns; title and table of contents start --hg below (60 on 1420 / 1180, 40 below — client's pick; BeKa 40) */}
+      <Breadcrumbs
+        items={[
+          { label: "Startseite", href: ROUTES.home },
+          { label: "Blog", href: ROUTES.blog },
+          { label: a.title, href: articleHref(a.slug) },
+        ]}
+        align="left"
+        className="container-site pt-[90px] md:pt-[100px] lg:pt-[130px]"
+      />
+      <div className="container-site grid gap-10 pt-(--hg) pb-[calc(var(--vs)*60px)] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] xl:gap-[60px] 2xl:gap-[100px]">
         <article aria-labelledby="page-title" className="flex min-w-0 flex-col gap-[30px]">
           <header className="flex flex-col gap-[10px] max-lg:items-center max-lg:text-center">
-            <Breadcrumbs
-              items={[
-                { label: "Startseite", href: ROUTES.home },
-                { label: "Blog", href: ROUTES.blog },
-                { label: a.title, href: articleHref(a.slug) },
-              ]}
-              className="mb-[10px]"
-            />
             <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
               <span aria-hidden className="h-px w-5 bg-current" />
               {a.category}

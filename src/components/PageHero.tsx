@@ -93,7 +93,7 @@ export function PageHeader({ crumbs, eyebrow, title, intro, children, className 
   return (
     <section aria-labelledby="page-title">
       <div className={`container-site flex flex-col items-center gap-[10px] pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px] ${className}`}>
-        {crumbs && <Breadcrumbs items={crumbs} center className="mb-[10px]" />}
+        {crumbs && <Breadcrumbs items={crumbs} align="center" className="mb-[10px]" />}
         <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
           <span aria-hidden className="h-px w-5 bg-current" />
           {eyebrow}
