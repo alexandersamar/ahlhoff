@@ -47,7 +47,7 @@ const ITEMS: Specialization[] = [
       "Gestaltung von Gewinnabführungs- und Beherrschungsverträgen",
       "Vorbereitung auf spätere Unternehmensnachfolge oder Exit-Szenarien",
     ],
-    icon: "/images/specializations/icon-2.svg",
+    icon: "/images/specializations/icon-holding.svg", // client: holding scheme (parent above two subsidiaries)
     slug: "gmbh-holding-modell",
     image: "/images/specializations/gmbh-holding.jpg",
     imageAlt: "Geschäftsführer besprechen sich am runden Tisch",
