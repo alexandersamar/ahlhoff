@@ -83,7 +83,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     description:
       "Holding-GmbH, Anteilstausch und Rechtsformwahl: Wir entwickeln Unternehmensstrukturen, die Gewinne steuerlich optimal vereinnahmen und Ihr Vermögen absichern.",
     icon: "/images/services/icon-holding.svg",
-    image: { src: "/images/specializations/slide-2.jpg", alt: "Geschäftsleute unterzeichnen einen Vertrag am Besprechungstisch" },
+    image: { src: "/images/specializations/gmbh-holding.jpg", alt: "Geschäftsführer besprechen sich am runden Tisch" },
     intro: [
       "Die richtige Struktur entscheidet darüber, wie viel vom Unternehmensgewinn am Ende bei Ihnen ankommt. Eine Holding-GmbH ermöglicht die steuerbegünstigte Vereinnahmung von Ausschüttungen und Veräußerungsgewinnen und schützt das operative Vermögen.",
       "Auf Basis Ihrer Zahlen und Ziele vergleichen wir die Steuerbelastung der möglichen Rechtsformen und setzen die passende Struktur gemeinsam mit Ihnen um — von der Konzeption bis zur Abstimmung mit dem Finanzamt.",
@@ -177,7 +177,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     description:
       "Unternehmensnachfolge mit Plan: Bewertung, Übertragung und erbschaft- und schenkungsteuerliche Gestaltung — damit Ihr Lebenswerk in guten Händen bleibt.",
     icon: "/images/services/icon-nachfolge.svg",
-    image: { src: "/images/specializations/slide-6.jpg", alt: "Mehrere Generationen einer Familie" },
+    image: { src: "/images/specializations/nachfolge-familien-kg.jpg", alt: "Familie bespricht die Unternehmensnachfolge mit einer Beraterin" },
     intro: [
       "Eine Unternehmensnachfolge braucht Zeit und eine Struktur, die steuerlich wie familiär trägt. Wir begleiten Sie von der ersten Bestandsaufnahme bis zur Übertragung — innerhalb der Familie oder an externe Nachfolger.",
       "Dabei verbinden wir die Unternehmensbewertung mit der erbschaft- und schenkungsteuerlichen Gestaltung und der passenden Gesellschaftsstruktur.",
@@ -271,7 +271,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     description:
       "DATEV Unternehmen online, DIGI-BEL und digitale Beratung: Wir digitalisieren Ihre Belegerfassung und Buchhaltung — für schnellere Zahlen und weniger Papier.",
     icon: "/images/services/icon-digital.svg",
-    image: { src: "/images/specializations/slide-5.jpg", alt: "Person arbeitet am Laptop mit Finanz-Dashboard" },
+    image: { src: "/images/specializations/prozessoptimierung.jpg", alt: "Zwei Mitarbeiter bearbeiten Buchhaltungsunterlagen am Laptop" },
     intro: [
       "Digitalisierung ist unser Anspruch — und Ihre Chance. Mit DATEV Unternehmen online tauschen Sie Belege und Daten für Buchführung und Lohn über die DATEV-Cloud mit uns aus; wir erledigen die Buchhaltung und stellen Ihnen die Auswertungen bereit.",
       "Mit DIGI-BEL fotografieren Sie Belege direkt mit dem Smartphone, und Beratungen führen wir auf Wunsch per Videokonferenz — ausschließlich über Plattformen mit Ende-zu-Ende-Verschlüsselung.",
