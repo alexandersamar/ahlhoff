@@ -4,7 +4,7 @@ import PageShell from "@/components/PageShell";
 import { articleBySlug } from "@/lib/blog";
 
 /*
- * TEST PAGE (not linked, noindex): proposed Magnific (ex Freepik) stock photos for the 14 articles — current photo next to
+ * TEST PAGE (not linked, noindex): proposed Magnific (ex Freepik) stock photos for the homepage Spezialgebiete slides and the 14 articles — current photo next to
  * the proposal, with the download links. The previews are Magnific's own thumbnails (hotlinked, test only). Delete when done.
  */
 export const metadata: Metadata = { title: "Test – Fotos", robots: { index: false, follow: false } };
@@ -25,6 +25,17 @@ const PICKS: { slug: string; cover: Pick; inline: Pick }[] = [
   { slug: "jahresabschluss-fristen-unterlagen", cover: { href: "https://www.magnific.com/free-photo/network-corporate-gadget-touchpad-hand-contemporary_1235235.htm", src: "https://img.magnific.com/free-photo/network-corporate-gadget-touchpad-hand-contemporary_1421-251.jpg?semt=ais_hybrid&w=740&q=80" }, inline: { href: "https://www.magnific.com/free-photo/man-scanning-barcode-from-cargo-woman-with-tablet_20879366.htm", src: "https://img.magnific.com/free-photo/man-scanning-barcode-from-cargo-woman-with-tablet_259150-56906.jpg?semt=ais_hybrid&w=740&q=80" } },
   { slug: "firmenwagen-ein-prozent-oder-fahrtenbuch", cover: { href: "https://www.magnific.com/free-photo/handsome-man-posing-near-luxury-car-showroom_27526768.htm", src: "https://img.magnific.com/free-photo/handsome-man-posing-near-luxury-car-showroom_7502-9569.jpg?semt=ais_hybrid&w=740&q=80" }, inline: { href: "https://www.magnific.com/free-photo/woman-charging-electro-car-by-her-house_6190051.htm", src: "https://img.magnific.com/free-photo/woman-charging-electro-car-by-her-house_1303-17810.jpg?semt=ais_hybrid&w=740&q=80" } },
   { slug: "investitionsabzugsbetrag-steuern-sparen", cover: { href: "https://www.magnific.com/free-photo/senior-quality-control-inspector-young-worker-cooperating-while-analyzing-manufactured-products-factory-plant_25856099.htm", src: "https://img.magnific.com/free-photo/senior-quality-control-inspector-young-worker-cooperating-while-analyzing-manufactured-products-factory-plant_637285-4152.jpg?semt=ais_hybrid&w=740&q=80" }, inline: { href: "https://www.magnific.com/free-photo/general-manager-using-her-card-purchase-clothes-treat-herself_416763374.htm", src: "https://img.magnific.com/free-photo/general-manager-using-her-card-purchase-clothes-treat-herself_482257-119848.jpg?semt=ais_hybrid&w=740&q=80" } }
+];
+
+/** homepage slider "Spezialgebiete & Gestaltungsberatung" (Specializations.tsx), slides 1–7 */
+const SPEZ: { title: string; current: string; pick: Pick }[] = [
+  { title: "Einbringung eines Einzelunternehmens in eine GmbH", current: "/images/specializations/slide-1.jpg", pick: { href: "https://www.magnific.com/free-photo/sharing-ideas-with-coworker_5400523.htm", src: "https://img.magnific.com/free-photo/sharing-ideas-with-coworker_1098-14504.jpg?semt=ais_hybrid&w=740&q=80" } },
+  { title: "1-stöckiges GmbH-Holding-Modell", current: "/images/specializations/slide-2.jpg", pick: { href: "https://www.magnific.com/free-photo/multiethnic-women-executives-uniting-forces-collaborative-meeting_417799002.htm", src: "https://img.magnific.com/free-photo/multiethnic-women-executives-uniting-forces-collaborative-meeting_482257-123989.jpg?semt=ais_hybrid&w=740&q=80" } },
+  { title: "Umstrukturierung einer GmbH in ein 1-stöckiges Holding-Modell (Anteilstausch)", current: "/images/specializations/slide-3.jpg", pick: { href: "https://www.magnific.com/free-photo/executives-finishing-up-meeting_857885.htm", src: "https://img.magnific.com/free-photo/executives-finishing-up-meeting_1098-1179.jpg?semt=ais_hybrid&w=740&q=80" } },
+  { title: "Steueroptimierte Mitarbeiter-Benefits und Zusatzleistungen (insb. für GmbH-Geschäftsführer)", current: "/images/specializations/slide-4.jpg", pick: { href: "https://www.magnific.com/free-photo/confident-successful-young-man-working-cafe_999232.htm", src: "https://img.magnific.com/free-photo/confident-successful-young-man-working-cafe_1262-1774.jpg?semt=ais_hybrid&w=740&q=80" } },
+  { title: "Prozessoptimierung in der Finanz- und Lohnbuchhaltung", current: "/images/specializations/slide-5.jpg", pick: { href: "https://www.magnific.com/free-photo/two-business-partners-paperwork_9616342.htm", src: "https://img.magnific.com/free-photo/two-business-partners-paperwork_273609-4662.jpg?semt=ais_hybrid&w=740&q=80" } },
+  { title: "Nachfolgeregelung im Zusammenhang mit Familien-KG", current: "/images/specializations/slide-6.jpg", pick: { href: "https://www.magnific.com/free-photo/positive-female-agent-showing-project-presentation-laptop-young-woman-mature-man-pointing-pen-display-explaining-details_11076324.htm", src: "https://img.magnific.com/free-photo/positive-female-agent-showing-project-presentation-laptop-young-woman-mature-man-pointing-pen-display-explaining-details_74855-10334.jpg?semt=ais_hybrid&w=740&q=80" } },
+  { title: "Steuerliche Gestaltung von Erwerbs- und Sanierungsmaßnahmen von Immobilien", current: "/images/specializations/slide-7.jpg", pick: { href: "https://www.magnific.com/free-photo/young-couple-examining-blueprints-with-real-estate-agent-while-buying-new-home_26345104.htm", src: "https://img.magnific.com/free-photo/young-couple-examining-blueprints-with-real-estate-agent-while-buying-new-home_637285-6111.jpg?semt=ais_hybrid&w=740&q=80" } }
 ];
 
 function Pair({ label, current, pick, index }: { label: string; current: string; pick: Pick; index: string }) {
@@ -67,7 +78,21 @@ export default function FotosTestPage() {
           безкоштовні, не AI, горизонтальні. Безкоштовна ліцензія вимагає підпис «Designed by Magnific».
         </p>
       </div>
+      <div className="container-site flex flex-col gap-(--hg) pb-(--hg)">
+        <h2 className="font-display text-h3 font-bold uppercase">Головна: Spezialgebiete &amp; Gestaltungsberatung</h2>
+        <div className="grid gap-x-[30px] gap-y-(--hg) lg:grid-cols-2">
+          {SPEZ.map((x, i) => (
+            <section key={x.title} aria-label={x.title} className="flex flex-col gap-5">
+              <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em]">
+                S{i + 1} — {x.title}
+              </h3>
+              <Pair label="Слайд" current={x.current} pick={x.pick} index={`S${i + 1}`} />
+            </section>
+          ))}
+        </div>
+      </div>
       <div className="container-site flex flex-col gap-(--hg) pb-[calc(var(--vs)*120px)]">
+        <h2 className="font-display text-h3 font-bold uppercase">Статті блогу</h2>
         {PICKS.map((p, i) => {
           const a = articleBySlug(p.slug)!;
           const inline = a.body.find((b) => b.type === "media");
