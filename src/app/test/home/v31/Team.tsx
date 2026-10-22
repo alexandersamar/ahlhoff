@@ -17,7 +17,7 @@ type Member = {
 const MEMBERS: Member[] = [
   {
     name: "Karsten Ahlhoff",
-    role: "Geschäftsführer & Steuerberater",
+    role: "Geschäftsführer",
     text: (
       <R>
         Verantwortet die strategische Ausrichtung im Rahmen der Digitalisierung und der Implementierung der KI. Ferner die
@@ -29,7 +29,7 @@ const MEMBERS: Member[] = [
   },
   {
     name: "Dr. Lars Hemling",
-    role: "Geschäftsführer & Steuerberater",
+    role: "Geschäftsführer",
     text: (
       <R>
         Der Schwerpunkt seiner Tätigkeit beinhaltet die zukunftsorientierte steuerliche Gestaltungsberatung in allen Bereichen.
@@ -42,7 +42,7 @@ const MEMBERS: Member[] = [
   },
   {
     name: "Dr. Hans-Jürgen Ahlhoff",
-    role: "Senior Advisor / Gründer",
+    role: "Gründer",
     text: (
       <>
         {/* Figma has a hard line break here */}
@@ -100,7 +100,7 @@ function MemberCard({ member }: { member: Member }) {
         <RiseBelowLg i={1} className="flex items-start gap-5 lg:gap-[calc(var(--s)*20px)]">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <h3 className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] 2xl:text-[24px] 2xl:leading-[26px]">{member.name}</h3>
-            <p className="text-label leading-[22px] tracking-[-0.03em] text-red/60 line-through">{member.role}</p>
+            <p className="text-label leading-[22px] tracking-[-0.03em] text-red">{member.role}</p>
           </div>
           <LinkedInButton member={member} />
         </RiseBelowLg>
