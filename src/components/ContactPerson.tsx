@@ -25,8 +25,8 @@ export default function ContactPerson() {
           {/* status dot outside the clipped circle, so it isn't cut */}
           <span aria-hidden className="absolute right-0 bottom-0 size-4 rounded-full border-2 border-white bg-green" />
         </span>
-        {/* name / role as in the homepage quote card; 2 apart on the 1180 / 960 steps (half, client's pick) */}
-        <span className="flex flex-col gap-1 lg:max-2xl:gap-0.5">
+        {/* name / role as in the homepage quote card; no gap on the 1180 / 960 steps (client's pick) */}
+        <span className="flex flex-col gap-1 lg:max-2xl:gap-0">
           <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>
           <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
         </span>
