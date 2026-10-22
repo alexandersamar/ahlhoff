@@ -33,7 +33,7 @@ const ITEMS: Specialization[] = [
       "Steuerliche und handelsrechtliche Begleitung\nder Gründung",
       "Beratung zu Sperrfristen und Nachbehaltensregelungen",
     ],
-    icon: "/images/specializations/icon-1.svg",
+    icon: "/images/specializations/icon-einbringung.svg", // client: house → taller buildings (sole proprietorship → corporation)
     slug: "einbringung-einzelunternehmen-gmbh",
     image: "/images/specializations/einbringung-gmbh.jpg",
     imageAlt: "Berater erklärt einer Mandantin etwas am Laptop",
