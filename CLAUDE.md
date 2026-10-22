@@ -126,6 +126,8 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   `/ueber-uns/`, `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
   `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogArchive` category filter) + `/blog/[slug]/` (content in
   `lib/blog.ts` — placeholder articles). Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
+  404: `app/not-found.tsx` (every unmatched URL → `out/404.html`, Next adds noindex) — big 404 in the `CornerFrame`, texts like the
+  Blog & News header, 40 to the 404 and to the buttons (client's pick).
   Two first-screen types (client's choice, modelled on the Zypern / BeKa / immobilien-nagel Figma files):
   `PageHero` — large, for landing pages (Über uns, Leistungen, service pages): homepage hero background, text + framed
   photo, `InfoBar` (the hero's blue facts bar, shared with the homepage); `PageHeader` — compact, centred title on the
