@@ -107,7 +107,7 @@ function pageItems(pages: number, current: number): (number | "…")[] {
 
 /**
  * Page numbers (client's try: variant 2 of the pagination test): one white pill with the card shadow (shadow-3), centred —
- * round 44px arrows and numbers inside; the current page = a blue circle with the buttons' inner shadow, the others dark 60 %,
+ * round 44px arrows and numbers inside (36 on phones, so 01 … 19 20 21 … 40 fits — test /test/seiten-40/, variant 2); the current page = a blue circle with the buttons' inner shadow, the others dark 60 %,
  * hover = red-dark; arrows faded on the first / last page.
  * `href` → links (static pages), otherwise buttons calling `onGo`.
  */
@@ -123,7 +123,7 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
       </button>
     );
 
-  const CIRCLE = "grid size-11 place-items-center rounded-full transition-[color,background-color,box-shadow]";
+  const CIRCLE = "grid size-11 max-md:size-9 place-items-center rounded-full transition-[color,background-color,box-shadow]";
 
   const step = (dir: "prev" | "next") => {
     const n = dir === "prev" ? current - 1 : current + 1;
