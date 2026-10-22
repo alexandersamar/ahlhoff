@@ -250,12 +250,17 @@ export default function ContactForm() {
       {/* Step 1 */}
       <fieldset ref={step1Ref} hidden={step !== 1} className="flex flex-col gap-5">
         <legend className="sr-only">Schritt 1 von 2: Ihre Situation</legend>
-        {/* v3.1: company or private person — two segments in the field look (white = selected); changes the fields below */}
+        {/* v3.1: company or private person — client's pick U3: a pill with a white slider that moves under the choice;
+            changes the fields below */}
         <div className="flex flex-col gap-[10px]">
           <p className={LABEL}>
             <span className="bg-white px-1 text-red">Sie fragen an als:</span>
           </p>
-          <div role="radiogroup" aria-label="Sie fragen an als" className="grid grid-cols-2 gap-[10px]">
+          <div role="radiogroup" aria-label="Sie fragen an als" className="relative grid grid-cols-2 rounded-pill border border-white/20 bg-white/10 p-1">
+            <span
+              aria-hidden
+              className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-pill bg-white shadow-3 transition-transform ${kind === "privat" ? "translate-x-full" : ""}`}
+            />
             {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
               <button
                 key={k}
@@ -266,9 +271,7 @@ export default function ContactForm() {
                   setKind(k);
                   setOpenSelect(null);
                 }}
-                className={`border px-5 py-[18px] text-body font-bold transition-[background-color,border-color,color] max-md:py-[13px] ${
-                  kind === k ? "border-white bg-white text-blue" : "border-white/20 bg-white/20 text-white hover:border-white/40"
-                }`}
+                className={`relative z-10 py-[15px] text-body font-bold transition-colors max-md:py-[10px] ${kind === k ? "text-blue" : "text-white/80 hover:text-white"}`}
               >
                 {KIND_LABEL[k]}
               </button>
