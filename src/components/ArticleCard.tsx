@@ -45,15 +45,20 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
 export function ArticleFeature({ article }: { article: Article }) {
   return (
     <Link href={articleHref(article.slug)} className={`${CARD} group grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]`}>
-      <span className="relative block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
-        <Image
-          src={article.image.src}
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1024px) 760px, 100vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-        />
+      {/* the team photos' cut corner (Team.tsx), mirrored to the top left: a 120 × 120 diagonal cut (90 on phones) shows a
+          blue plate set 20 in from the photo edges (15 on phones) */}
+      <span className="relative block aspect-[16/10] [--cut:90px] [--plate:15px] md:[--cut:120px] md:[--plate:20px] lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
+        <span aria-hidden className="absolute inset-(--plate) bg-blue" />
+        <span className="absolute inset-0 overflow-hidden [clip-path:polygon(var(--cut)_0,100%_0,100%_100%,0_100%,0_var(--cut))]">
+          <Image
+            src={article.image.src}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 760px, 100vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+        </span>
       </span>
       <span className="flex flex-col justify-center gap-5 p-[30px] md:p-10 2xl:p-[60px]">
         <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
