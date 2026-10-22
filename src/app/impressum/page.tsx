@@ -99,10 +99,10 @@ export default function ImpressumPage() {
           </p>
           <p>Es gelten folgende berufsrechtliche Regelungen:</p>
           <ol className="list-none">
-            <li>1) Steuerberatungsgesetz StBerG</li>
-            <li>2) Durchführungsverordnungen zum Steuerberatungsgesetz DVStB</li>
-            <li>3) Berufsordnung BOStB</li>
-            <li>4) Steuerberatergebührenverordnung StBGebV</li>
+            <li>Steuerberatungsgesetz StBerG</li>
+            <li>Durchführungsverordnungen zum Steuerberatungsgesetz DVStB</li>
+            <li>Berufsordnung BOStB</li>
+            <li>Steuerberatergebührenverordnung StBGebV</li>
           </ol>
           <p>
             Regelungen einsehbar unter:
