@@ -47,11 +47,6 @@ const TILES: Tile[] = [
     alt: "Beratungsgespräch: Mandantin und Berater unterzeichnen Unterlagen",
   },
   {
-    kind: "photo",
-    src: "/images/services/park.jpg",
-    alt: "Zwei Unternehmer besprechen sich mit Laptop im Freien",
-  },
-  {
     kind: "service",
     title: "Steuergestaltung für Kapitalgesellschaften",
     text: ["Laufende Optimierung und", "strategische Beratung."],
@@ -79,7 +74,7 @@ const TILES: Tile[] = [
     red: { text: true },
     icon: "/images/services/icon-digital.svg",
   },
-  // new 7th service (replaces the third photo so the 3 × 3 grid stays); no page yet, icon is a placeholder
+  // new 7th service (client: the second photo goes, the third stays → still 3 × 3); no page yet, icon is a placeholder
   {
     kind: "service",
     title: "Betriebswirtschaftliche Beratung",
@@ -88,6 +83,11 @@ const TILES: Tile[] = [
     icon: "/images/services/icon-steuergestaltung.svg",
     red: { title: true, text: true },
     href: "#kontakt",
+  },
+  {
+    kind: "photo",
+    src: "/images/services/documents.jpg",
+    alt: "Zwei Berater prüfen gemeinsam Dokumente",
   },
 ];
 
