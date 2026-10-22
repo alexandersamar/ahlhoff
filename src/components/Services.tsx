@@ -25,13 +25,13 @@ type Tile = Service | Photo;
 const TILES: Tile[] = [
   {
     kind: "service",
-    title: "Jahresabschluss & Buchführung",
-    text: ["Präzise, fristgerecht,", "vollständig digital."],
+    title: "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
+    text: ["Steueroptimiert unter Verwendung", "digitaler Schnittstellen."],
     icon: "/images/services/icon-jahresabschluss.svg",
   },
   {
     kind: "service",
-    title: "Holdingmodelle & Strukturen",
+    title: "Planung von Holdingmodellen",
     text: ["Steueroptimale Unternehmensstrukturen", "aufbauen und langfristig absichern."],
     icon: "/images/services/icon-holding.svg",
   },
@@ -41,38 +41,41 @@ const TILES: Tile[] = [
     alt: "Beratungsgespräch: Mandantin und Berater unterzeichnen Unterlagen",
   },
   {
-    kind: "photo",
-    src: "/images/services/park.jpg",
-    alt: "Zwei Unternehmer besprechen sich mit Laptop im Freien",
-  },
-  {
     kind: "service",
-    title: "Steuergestaltung GmbH",
-    text: ["Laufende Optimierung und strategische", "Beratung für Kapitalgesellschaften."],
+    title: "Steuergestaltung für Kapitalgesellschaften",
+    text: ["Laufende Optimierung und", "strategische Beratung."],
     icon: "/images/services/icon-steuergestaltung.svg",
   },
   {
     kind: "service",
     title: "Unternehmensnachfolge",
-    text: ["Strukturiert übergeben,", "Steuerlast minimieren."],
+    text: ["Schenkungs- und Erbschaftsteuer", "gezielt minimieren."],
     icon: "/images/services/icon-nachfolge.svg",
   },
   {
     kind: "service",
     title: "Steuerberatung Privatpersonen\u00a0", // trailing space as in Figma (affects centring)
-    text: ["Für gut verdienende Gesellschafter,", "Unternehmer und Führungskräfte."],
+    text: ["Für Unternehmer, Immobilienbesitzer und Führungskräfte,", "die bestehende Steuergesetze optimal ausschöpfen möchten."],
     icon: "/images/services/icon-privat.svg",
-  },
-  {
-    kind: "service",
-    title: "Digitale Prozessoptimierung\u00a0", // trailing space as in Figma (affects centring)
-    text: ["— DATEV, Digi-Bel, ortsunabhängige", "Zusammenarbeit."],
-    icon: "/images/services/icon-digital.svg",
   },
   {
     kind: "photo",
     src: "/images/services/documents.jpg",
     alt: "Zwei Berater prüfen gemeinsam Dokumente",
+  },
+  {
+    kind: "service",
+    title: "Digitale Prozessoptimierung\u00a0", // trailing space as in Figma (affects centring)
+    text: ["Beratung in allen Bereichen der Digitalisierung", "unter Anwendung moderner KI-Technologie."],
+    icon: "/images/services/icon-digital.svg",
+  },
+  // 7th service (v3.1): the second photo made room for it (3 × 3 grid stays)
+  {
+    kind: "service",
+    title: "Betriebswirtschaftliche Beratung",
+    // one paragraph, no manual break (client's pick)
+    text: ["Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung, Rentabilitäts-, Kosten- und Finanzplanung.", ""],
+    icon: "/images/services/icon-betriebswirtschaft.svg",
   },
 ];
 
@@ -88,13 +91,17 @@ function ServiceCard({ service, delay, href }: { service: Service; delay: number
       </span>
       </RiseMobile>
       <RiseMobile i={1} className="flex flex-col gap-[10px] leading-[26px]">
-        <h3 className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em] text-dark">{service.title}</h3>
+        <h3 className={`text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em] text-dark`}>{service.title}</h3>
         <p className="tracking-[-0.03em] text-dark/60">
           {service.text[0]}
           {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual
               break only from 1536 (full-size cards); narrower cards wrap naturally (a forced break left orphan lines). */}
-          <span className="hidden 2xl:inline">{"\u00a0"}</span> <br className="hidden 2xl:inline" />
-          {service.text[1]}
+          {service.text[1] && (
+            <>
+              <span className="hidden 2xl:inline">{"\u00a0"}</span> <br className="hidden 2xl:inline" />
+              {service.text[1]}
+            </>
+          )}
         </p>
       </RiseMobile>
       <RiseMobile i={2}>
@@ -152,13 +159,7 @@ export default function Services({ number = "01" }: { number?: string | null } =
               Wo wir wirklich <span className="text-blue">gut</span> sind
             </>
           }
-          intro={
-            <>
-              Sechs Kernbereiche für Kapitalgesellschaften und Unternehmer -
-              <span className="hidden md:inline">{"\u00a0"}</span> <br className="hidden md:inline" />
-              von der Struktur bis zur digitalen Buchführung und betriebswirtschaftlichen Beratung.
-            </>
-          }
+          intro="Sieben Kernbereiche für Unternehmen - von der digitalen Buchführung bis zur steuerlichen Gestaltung sowie der betriebswirtschaftlichen Beratung."
         />
 
         <ServicesCards

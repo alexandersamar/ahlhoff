@@ -4,7 +4,6 @@ import Image from "next/image";
 import Button from "@/components/Button";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { revealDelay } from "@/lib/reveal";
-import { specialization } from "@/lib/routes";
 import { Rise, SLIDE_FADE, SLIDE_MOTION, SLIDE_POS, slideState, type SlideState } from "@/components/SlideMotion";
 
 type Specialization = {
@@ -25,7 +24,7 @@ type Specialization = {
  */
 const ITEMS: Specialization[] = [
   {
-    title: "Einbringung eines Einzelunternehmens in eine GmbH",
+    title: "Einbringung von Einzelunternehmen in Kapitalgesellschaften",
     text: "Steueroptimierte Begleitung des Rechtsformwechsels vom Einzelunternehmen in eine GmbH — von der Strukturierung bis zur Umsetzung unter Nutzung der Buchwertfortführung.",
     points: [
       "Prüfung der Voraussetzungen für eine Einbringung zu Buchwerten (§ 20 UmwStG)",
@@ -33,13 +32,13 @@ const ITEMS: Specialization[] = [
       "Steuerliche und handelsrechtliche Begleitung\nder Gründung",
       "Beratung zu Sperrfristen und Nachbehaltensregelungen",
     ],
-    icon: "/images/specializations/icon-1.svg",
+    icon: "/images/specializations/icon-einbringung.svg",
     slug: "einbringung-einzelunternehmen-gmbh",
     image: "/images/specializations/einbringung-gmbh.jpg",
     imageAlt: "Berater erklärt einer Mandantin etwas am Laptop",
   },
   {
-    title: "1-stöckiges GmbH-Holding-Modell",
+    title: "Einstöckiges GmbH-Holding-Modell",
     text: "Aufbau einer Holdingstruktur zur steueroptimierten Vereinnahmung von Ausschüttungen und Veräußerungsgewinnen sowie zur Absicherung des Unternehmensvermögens.",
     points: [
       "Konzeption und Errichtung der Holding-GmbH",
@@ -47,13 +46,13 @@ const ITEMS: Specialization[] = [
       "Gestaltung von Gewinnabführungs- und Beherrschungsverträgen",
       "Vorbereitung auf spätere Unternehmensnachfolge oder Exit-Szenarien",
     ],
-    icon: "/images/specializations/icon-2.svg",
+    icon: "/images/specializations/icon-holding.svg",
     slug: "gmbh-holding-modell",
     image: "/images/specializations/gmbh-holding.jpg",
     imageAlt: "Geschäftsführer besprechen sich am runden Tisch",
   },
   {
-    title: "Umstrukturierung einer GmbH\nin ein 1-stöckiges Holding-Modell (Anteilstausch)",
+    title: "Umstrukturierung einer GmbH\nin ein einstöckiges Holding-Modell (Anteilstausch)",
     text: "Nachträgliche Errichtung einer Holdingstruktur für eine bestehende GmbH im Wege des steuerneutralen, qualifizierten Anteilstauschs.",
     points: [
       "Steuerneutrale Einbringung der Anteile (§ 21 UmwStG)",
@@ -82,7 +81,7 @@ const ITEMS: Specialization[] = [
   },
   {
     title: "Prozessoptimierung in der Finanz- und Lohnbuchhaltung",
-    text: "Digitalisierung und Effizienzsteigerung buchhalterischer Abläufe — von der Belegerfassung bis zur revisionssicheren Ablage.",
+    text: "Digitalisierung und Effizienzsteigerung im Rahmen KI-gesteuerter buchhalterischer Abläufe — von der Belegerfassung bis zur revisionssicheren Ablage.",
     points: [
       "Einführung digitaler Belegerfassung und DATEV-Schnittstellen",
       "Automatisierung wiederkehrender Buchungsvorgänge",
@@ -95,12 +94,12 @@ const ITEMS: Specialization[] = [
     imageAlt: "Zwei Mitarbeiter bearbeiten Buchhaltungsunterlagen am Laptop",
   },
   {
-    title: "Nachfolgeregelung im Zusammenhang mit Familien-KG",
+    title: "Optimierung von Erbschaft- und Schenkungsteuer durch Gründung eines Familienpools",
     text: "Steuerlich und familienrechtlich abgestimmte Gestaltung der Unternehmensnachfolge innerhalb von Familiengesellschaften.",
     points: [
-      "Gestaltung von Gesellschaftsverträgen für Familien-KGs",
-      "Übertragung von Kommanditanteilen (unter Nießbrauchsvorbehalt)",
-      "Nutzung erbschaft- und schenkungsteuerlicher Begünstigungen",
+      "Gestaltung von Gesellschaftsverträgen unterschiedlicher Rechtsformen",
+      "Übertragung von Gesellschaftsanteilen (unter Nießbrauchsvorbehalt)",
+      "Nutzung erbschaft- und schenkungsteuerlicher Vergünstigungen",
       "Abstimmung mit Pflichtteils- und Güterrechtsfragen",
     ],
     icon: "/images/specializations/icon-6.svg",
@@ -109,7 +108,7 @@ const ITEMS: Specialization[] = [
     imageAlt: "Familie bespricht die Unternehmensnachfolge mit einer Beraterin",
   },
   {
-    title: "Steuerliche Gestaltung von Erwerbs- und Sanierungsmaßnahmen von Immobilien",
+    title: "Steuerliche Gestaltung von Erwerbs- und Sanierungsmaßnahmen im Zusammenhang mit Immobilien",
     text: "Beratung bei Erwerb, Sanierung und Bestandshaltung von Immobilien mit dem Ziel einer steueroptimierten Struktur.",
     points: [
       "Gestaltung von Anschaffungs- vs. Herstellungskosten bei Sanierungen und Erwerb",
@@ -134,12 +133,12 @@ function Visual({ active, prev, dir }: { active: number; prev: number | null; di
   return (
     <div
       className="relative h-[320px] w-full shrink-0 [--cut:120px] lg:h-auto lg:w-[calc(var(--s)*460px)] lg:self-stretch lg:[--cut:calc(var(--s)*120px)]"
-      data-reveal="left"
+      data-reveal="right"
       style={revealDelay(200)}
     >
       <div aria-hidden className="absolute inset-[20px] bg-blue lg:inset-[calc(var(--s)*20px)]" />
       <div
-        className="absolute inset-0 grid overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,var(--cut)_100%,0_calc(100%_-_var(--cut)))]"
+        className="absolute inset-0 grid overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,var(--cut)_100%,0_calc(100%_-_var(--cut)))] lg:[clip-path:polygon(0_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%)]"
         data-reveal="curtain"
         style={{ "--dir": dir } as CSSProperties}
       >
@@ -213,8 +212,10 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
         </ul>
         </Rise>
         <Rise i={3}>
-          <Button href={specialization(item.slug)} size="sm">
-            Mehr erfahren<span className="sr-only">: {item.title.replace("\n", " ")}</span>
+          {/* client's pick: no specialization pages — the button asks for advice (scrolls to the contact form) */}
+          <Button href="#kontakt" size="sm">
+            Beratung anfragen
+            <span className="sr-only">: {item.title.replace("\n", " ")}</span>
           </Button>
         </Rise>
       </div>
@@ -292,9 +293,7 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
                 </span>
               </h2>
               <p className="text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(100)}>
-                Sieben vertiefte Themenfelder unserer Gestaltungsberatung - für komplexe Strukturen,{" "}
-                <br className="hidden lg:inline" />
-                Nachfolgefragen und individuelle Lösungen jenseits der laufenden Betreuung.
+                Spezielle Themenbereiche unserer innovativen Gestaltungsberatung.
               </p>
             </div>
           </div>
@@ -314,7 +313,8 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
               if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
             }}
           >
-            <div className="flex flex-col gap-[10px] lg:flex-row lg:items-stretch">
+            {/* text left, photo right from lg (client's pick; the cut corner mirrored to the outer bottom right); phones keep photo → text */}
+            <div className="flex flex-col gap-[10px] lg:flex-row-reverse lg:items-stretch">
               <Visual active={active} prev={prev} dir={dir} />
               {/* All slides share one grid cell; the wrapper animates to the active card's height
                   (Figma: card 1 = 378px, flush with the photo). Without JS it keeps the tallest card's height. Below lg (column
@@ -326,7 +326,7 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
                   className="grid"
                   style={{ ...revealDelay(300), "--dir": dir } as CSSProperties}
                   ref={slidesRef}
-                  data-reveal="right"
+                  data-reveal="left"
                 >
                   {ITEMS.map((item, i) => (
                     <Slide

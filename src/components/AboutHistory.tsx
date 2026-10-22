@@ -115,7 +115,13 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
           onKeyDown={onKeyDown}
           className="relative flex min-w-[720px] gap-[10px] md:min-w-0"
         >
-          <span aria-hidden className="absolute top-[15px] right-[10%] left-[10%] h-px bg-blue-light-new" data-reveal="fade" style={revealDelay(100)} />
+          {/* the line runs from the first dot's centre to the last one's (items share the width, 10px gaps) */}
+          <span
+            aria-hidden
+            className="absolute top-[15px] h-px bg-blue-light-new"
+            data-reveal="fade"
+            style={{ ...revealDelay(100), insetInline: `calc((100% - ${(items.length - 1) * 10}px) / ${items.length * 2})` }}
+          />
           {items.map((item, i) => {
             const selected = i === active;
             return (

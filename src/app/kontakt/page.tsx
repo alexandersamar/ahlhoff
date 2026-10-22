@@ -7,7 +7,6 @@ import Faq from "@/components/Faq";
 import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
-import RatingRow from "@/components/RatingRow";
 import { OFFICE_HOURS } from "@/lib/firm";
 import { revealDelay } from "@/lib/reveal";
 
@@ -38,10 +37,7 @@ export default function KontaktPage() {
             <strong className="font-bold text-dark">Wir melden uns innerhalb von 24&nbsp;Stunden.</strong>
           </>
         }
-      >
-        {/* rating 20 below the intro (PageHeader gap) */}
-        <RatingRow />
-      </PageHeader>
+      />
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">
         {/* contacts → map + form: --hg (60 on 1420 / 1180, 40 below, like heading → content); columns too; phones 20 */}

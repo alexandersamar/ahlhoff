@@ -62,7 +62,6 @@ Always use tokens; no hard-coded hex colors or font stacks in components.
 | `red` | `#AC2B54` | primary CTA |
 | `red-dark` | `#8E0D36` | hover: red & blue buttons, arrow pills, LinkedIn/social circles, outline buttons (text/border) |
 | `gray` / `light` | `#F5F7FA` / `#EEF2F9` | section backgrounds |
-| `yellow` | `#FFD000` | rating stars |
 | `green` | `#34C759` | "online" status dot of the article contact card (client's request, not in Figma) |
 | `white`, `black` | | |
 
@@ -119,10 +118,15 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   `data-reveal="left|right"` offsets never cause horizontal scroll.
 - Shared icons live in `public/images/ui/`.
 - Language switch (Header `locale` prop): German at `/`, English copy under `/en/`; the inactive language is a link.
-- Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 6 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
+- Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 7 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
   ticker and the footer link to separate pages (`/ueber-uns/`, `/leistungen/<slug>/`, …) — not to `#section` anchors;
-  specializations → `/spezialgebiete/<slug>/` (`specialization()`, pages not built yet). In-page anchors are only for CTAs (`#kontakt`) and Leistungen (`#leistungen`): there is no overview page (it duplicated the homepage) —
+  specializations have no pages (client): their "Beratung anfragen" buttons scroll to `#kontakt`. In-page anchors are only for CTAs (`#kontakt`) and Leistungen (`#leistungen`): there is no overview page (it duplicated the homepage) —
   `ROUTES.leistungen` = `/#leistungen` (nav, breadcrumbs, "Alle Leistungen"); the nav item is active on the service pages via `match: SERVICE_BASE`.
+- Homepage texts = the client's document v3.1 (`ahlhoff_homepage_v3.1_texte_LH.docx`, applied 2026-10-23): 7 services (new
+  "Betriebswirtschaftliche Beratung" + its page; the second photo tile gone), hero facts Digitale Kanzlei / Seit 1981 (no Google rating
+  anywhere — client), About "Tradition trifft Zukunft", 1981 / 40+ / 500+ / 15, no 2005 milestone, team roles "Geschäftsführer" /
+  "Gründer" (order Karsten, Lars, Hans-Jürgen), Spezialgebiete text left / photo right, contact form starts with the Unternehmen /
+  Privatperson switch (pill with a sliding thumb) — the fields below change with it. Sub-pages follow these facts.
 - Sub-pages (not in Figma — built from the homepage's language; the homepage itself stays untouched):
   `/ueber-uns/`, `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
   `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogIndex` + `BlogArchive` category filter) + `/blog/[slug]/` (content in

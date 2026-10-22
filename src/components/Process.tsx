@@ -8,12 +8,12 @@ type Step = { title: string; text: string };
 
 const STEPS: Step[] = [
   {
-    title: "Kostenloses Erstgespräch & Bestandsaufnahme",
+    title: "Kostenloses Erstgespräch und Bestandsaufnahme",
     text: "Unverbindliche Analyse der aktuellen Situation.",
   },
   {
     title: "Wir übernehmen die Kommunikation mit dem bisherigen Steuerberater",
-    text: "Mandatsübernahmeersuchen – keine Mehrarbeit für den Mandanten.",
+    text: "Mandatsübernahme – keine Mehrarbeit für den Mandanten.",
   },
   {
     title: "Reibungslose Datenübernahme über DATEV",
@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Digitales Onboarding",
-    text: "Vollmachten, Online-Zugänge und Belegerfassung per App sowie Schnittstellen zu PayPal etc. werden eingerichtet.",
+    text: "Vollmachten, Online-Zugänge und digitale Belegerfassung sowie Schnittstellen zu PayPal etc. werden eingerichtet.",
   },
   {
     title: "Nahtlose Weiterführung",

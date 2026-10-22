@@ -8,7 +8,7 @@ const FAQ: FaqItem[] = [
   {
     question: "Welche Unternehmen betreut die Dr. Ahlhoff GmbH?",
     answer:
-      "Wir betreuen vorwiegend wachstumsorientierte Unternehmer, GmbHs, Kapitalgesellschaften, Holding-Strukturen sowie Familienunternehmen — deutschlandweit. Unser Fokus liegt auf proaktiver Steuerberatung, die über die reine Pflichterfüllung hinausgeht.",
+      "Wir betreuen vorwiegend wachstumsorientierte Einzelunternehmen, Kapitalgesellschaften, Holding-Strukturen sowie Personengesellschaften — deutschlandweit. Unser Fokus liegt auf persönlicher, proaktiver Steuerberatung, die über die reine Abarbeitung steuerlicher Pflichten hinausgeht.",
   },
   {
     question: "Ist eine Zusammenarbeit auch ohne Standort in Berlin möglich?",
@@ -18,17 +18,21 @@ const FAQ: FaqItem[] = [
   {
     question: "Welche Leistungen umfasst die laufende Steuerberatung?",
     answer:
-      "Unser Leistungsspektrum reicht von der Finanzbuchhaltung und Lohnabrechnung über Jahresabschlüsse und Steuererklärungen bis hin zur strategischen Steuergestaltung, Unternehmensnachfolge und Immobilienberatung.",
+      "Unser Leistungsspektrum reicht von der Erstellung der Finanzbuchhaltung und der Lohnabrechnung über die Erstellung von Jahresabschlüssen und Steuererklärungen bis hin zur strategischen Steuergestaltung und der Konzeption von Steuersparmodellen. Die steuerliche Beratung in Fragen der Unternehmensnachfolge gehört ebenfalls zu unseren Kernkompetenzen.",
   },
   {
     question: "Wie läuft der Wechsel von meinem bisherigen Steuerberater ab?",
     answer:
-      "Wir übernehmen die komplette Übergangskoordination: Anforderung der Unterlagen beim Vorgänger, Datenübernahme und Einrichtung der digitalen Infrastruktur. In der Regel ist der Wechsel innerhalb weniger Wochen abgeschlossen.",
+      "Wir übernehmen die komplette Übergangskoordination: Anforderung der Unterlagen beim Vorgänger, Datenübernahme und Einrichtung der digitalen Infrastruktur. In der Regel ist der Wechsel innerhalb weniger Wochen abgeschlossen. Die Mandatsübernahme ist kostenlos.",
   },
   {
     question: "Was bedeutet „steueroptimierte Mitarbeiter-Benefits“?",
     answer:
-      "Wir gestalten Zusatzleistungen und Sachbezüge so, dass sie für Arbeitgeber und Arbeitnehmer steuerlich vorteilhaft sind — insbesondere für GmbH-Geschäftsführer. So lassen sich Nettovorteile erzielen, ohne die Lohnnebenkosten zu erhöhen.",
+      "Wir gestalten Zusatzleistungen und Sachbezüge so, dass sie für Arbeitgeber und Arbeitnehmer steuerlich vorteilhaft sind — insbesondere für GmbH-Geschäftsführer. So lassen sich für Arbeitgeber und Arbeitnehmer Nettovorteile erzielen, ohne die Lohnkosten zu erhöhen.",
+  },
+  {
+    question: "Wie wird der Prozess bei einer Umstrukturierung begleitet?",
+    answer: "Zunächst steht eine sorgfältige Analyse der bestehenden Struktur und der Ziele. Auf dieser Grundlage entwickeln wir ein steuerlich tragfähiges Konzept und stimmen es eng mit dem Mandanten ab. Für die Umsetzung arbeiten wir mit den Notaren und Rechtsanwälten des Mandanten zusammen oder empfehlen auf Wunsch Partner, mit denen uns eine langjährige Zusammenarbeit verbindet. Den gesamten Prozess koordinieren wir bis zum Abschluss.",
   },
 ];
 

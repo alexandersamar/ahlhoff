@@ -23,7 +23,7 @@ export const SERVICE_BASE = "/leistungen/";
 const service = (slug: string) => `${SERVICE_BASE}${slug}/`;
 
 /**
- * The 6 services, in the order of the Leistungen block (Services.tsx) — used by the header submenu,
+ * The 7 services, in the order of the Leistungen block (Services.tsx) — used by the header submenu,
  * the ticker under the hero and the footer column.
  */
 export const SERVICES: PageLink[] = [
@@ -33,6 +33,7 @@ export const SERVICES: PageLink[] = [
   { label: "Unternehmensnachfolge", href: service("unternehmensnachfolge") },
   { label: "Steuerberatung Privatpersonen", href: service("steuerberatung-privatpersonen") },
   { label: "Digitale Prozessoptimierung", href: service("digitale-prozessoptimierung") },
+  { label: "Betriebswirtschaftliche Beratung", href: service("betriebswirtschaftliche-beratung") },
 ];
 
 /** Blog article page. */
@@ -40,9 +41,6 @@ export const article = (slug: string) => `${ROUTES.blog}${slug}/`;
 
 /** Blog archive page n (1 = /blog/). */
 export const blogPage = (n: number) => (n <= 1 ? ROUTES.blog : `${ROUTES.blog}seite/${n}/`);
-
-/** Specialization pages (slider "Spezialgebiete & Gestaltungsberatung") — one page per slide. */
-export const specialization = (slug: string) => `/spezialgebiete/${slug}/`;
 
 /** Company social profiles (taken from the current site ahlhoff.de). */
 export const SOCIAL = {

@@ -1,5 +1,5 @@
 /**
- * Content of the six service pages (/leistungen/<slug>/), in the order of the Leistungen block.
+ * Content of the seven service pages (/leistungen/<slug>/), in the order of the Leistungen block.
  * Sources: the service texts of the current site ahlhoff.de (Steuerberatung für Unternehmen / Privatpersonen,
  * Unternehmensberatung, DATEV Unternehmen online, DIGI-BEL, Digitale Beratung) and the Spezialgebiete of the homepage.
  */
@@ -23,7 +23,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "jahresabschluss-buchfuehrung",
     title: "Jahresabschluss & Buchführung",
-    claim: "Präzise, fristgerecht, vollständig digital.",
+    claim: "Steueroptimiert unter Verwendung digitaler Schnittstellen.",
     description:
       "Jahresabschluss, Finanzbuchführung und Lohnabrechnung aus einer Hand — fristgerecht, digital und mit aussagekräftigen Auswertungen für Ihre Entscheidungen.",
     icon: "/images/services/icon-jahresabschluss.svg",
@@ -173,7 +173,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "unternehmensnachfolge",
     title: "Unternehmensnachfolge",
-    claim: "Strukturiert übergeben, Steuerlast minimieren.",
+    claim: "Schenkungs- und Erbschaftsteuer gezielt minimieren.",
     description:
       "Unternehmensnachfolge mit Plan: Bewertung, Übertragung und erbschaft- und schenkungsteuerliche Gestaltung — damit Ihr Lebenswerk in guten Händen bleibt.",
     icon: "/images/services/icon-nachfolge.svg",
@@ -220,7 +220,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "steuerberatung-privatpersonen",
     title: "Steuerberatung Privatpersonen",
-    claim: "Für gut verdienende Gesellschafter, Unternehmer und Führungskräfte.",
+    claim: "Für Unternehmer, Immobilienbesitzer und Führungskräfte, die bestehende Steuergesetze optimal ausschöpfen möchten.",
     description:
       "Einkommensteuererklärung, Bescheidprüfung und persönliche Beratung: Wir kümmern uns um Ihre Steuern — zeitnah, fristgerecht und mit Blick auf alle Vergünstigungen.",
     icon: "/images/services/icon-privat.svg",
@@ -267,7 +267,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "digitale-prozessoptimierung",
     title: "Digitale Prozessoptimierung",
-    claim: "DATEV, Digi-Bel, ortsunabhängige Zusammenarbeit.",
+    claim: "Beratung in allen Bereichen der Digitalisierung unter Anwendung moderner KI-Technologie.",
     description:
       "DATEV Unternehmen online, DIGI-BEL und digitale Beratung: Wir digitalisieren Ihre Belegerfassung und Buchhaltung — für schnellere Zahlen und weniger Papier.",
     icon: "/images/services/icon-digital.svg",
@@ -311,6 +311,53 @@ export const SERVICE_PAGES: ServiceContent[] = [
       },
     ],
   },
+  {
+    slug: "betriebswirtschaftliche-beratung",
+    title: "Betriebswirtschaftliche Beratung",
+    claim: "Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung, Rentabilitäts-, Kosten- und Finanzplanung.",
+    description:
+      "Analyse der Kostenstruktur, Kosten- und Leistungsrechnung sowie Rentabilitäts-, Kosten- und Finanzplanung — für fundierte unternehmerische Entscheidungen auf Basis Ihrer Zahlen.",
+    icon: "/images/services/icon-betriebswirtschaft.svg",
+    image: { src: "/images/services/betriebswirtschaft.jpg", alt: "Beraterin prüft Unterlagen mit Taschenrechner und Laptop" },
+    intro: [
+      "Steuerberatung endet für uns nicht bei der Steuererklärung. Aus Ihrer Buchführung und Ihrem Jahresabschluss wissen wir, wie Ihr Unternehmen wirtschaftlich dasteht — diese Zahlen nutzen wir, um Sie bei Ihren Entscheidungen zu unterstützen.",
+      "Wir analysieren Ihre Kostenstruktur, bauen eine Kosten- und Leistungsrechnung auf und erstellen Rentabilitäts-, Kosten- und Finanzpläne — als Grundlage für Investitionen, Gespräche mit Banken und die strategische Planung.",
+    ],
+    benefits: [
+      {
+        title: "Kosten im Griff",
+        text: "Wir zeigen, wo Ihre Kosten entstehen, welche Bereiche sich rechnen und wo sich Einsparpotenziale ergeben.",
+      },
+      {
+        title: "Planbare Zukunft",
+        text: "Rentabilitäts-, Kosten- und Finanzplanung machen sichtbar, wie sich Ihre Entscheidungen auf Ergebnis und Liquidität auswirken.",
+      },
+      {
+        title: "Steuern mitgedacht",
+        text: "Betriebswirtschaftliche und steuerliche Sicht kommen aus einer Hand — Ihre Planung berücksichtigt die steuerlichen Folgen von Anfang an.",
+      },
+    ],
+    scope: [
+      {
+        title: "Analyse & Kostenrechnung",
+        items: [
+          "Analyse und Optimierung der Kostenstruktur",
+          "Erstellung einer Kosten- und Leistungsrechnung",
+          "Auswertung der betriebswirtschaftlichen Kennzahlen",
+          "Vergleich mit Vorjahren und Planwerten",
+        ],
+      },
+      {
+        title: "Planung",
+        items: [
+          "Rentabilitätsplanung",
+          "Kostenplanung",
+          "Finanz- und Liquiditätsplanung",
+          "Unterlagen für Banken und Investitionsentscheidungen",
+        ],
+      },
+    ],
+  },
 ];
 
 export const serviceBySlug = (slug: string) => SERVICE_PAGES.find((s) => s.slug === slug);
@@ -321,7 +368,7 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
     {
       question: "Wie kommen meine Belege zu Ihnen?",
       answer:
-        "Am einfachsten digital über DATEV Unternehmen online — per App, Scanner oder automatisch aus dem Bankkonto. Wer lieber mit Papier arbeitet, kann uns die Unterlagen weiterhin bringen oder schicken.",
+        "Am einfachsten digital über DATEV Unternehmen online — per Upload, Scanner oder automatisch aus dem Bankkonto. Wer lieber mit Papier arbeitet, kann uns die Unterlagen weiterhin bringen oder schicken.",
     },
     {
       question: "Bis wann muss der Jahresabschluss fertig sein?",
@@ -404,7 +451,7 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
     {
       question: "Brauche ich spezielle Software?",
       answer:
-        "Nein. DATEV Unternehmen online läuft im Browser und per App. Wir richten den Zugang ein und binden Ihre Bankkonten und — wenn gewünscht — Ihr Rechnungsprogramm an.",
+        "Nein. DATEV Unternehmen online läuft im Browser. Wir richten den Zugang ein und binden Ihre Bankkonten und — wenn gewünscht — Ihr Rechnungsprogramm an.",
     },
     {
       question: "Wie sicher sind meine Daten?",
@@ -413,6 +460,22 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
     {
       question: "Wie lange dauert die Umstellung?",
       answer: "In der Regel wenige Wochen. Wir schulen Ihr Team und passen die Abläufe Schritt für Schritt an Ihren Betrieb an.",
+    },
+  ],
+  "betriebswirtschaftliche-beratung": [
+    {
+      question: "Für wen eignet sich eine betriebswirtschaftliche Beratung?",
+      answer:
+        "Für Unternehmen jeder Größe, die ihre Kosten kennen und ihre Entwicklung planen möchten — besonders vor Investitionen, bei Wachstum oder wenn die Ergebnisse hinter den Erwartungen bleiben.",
+    },
+    {
+      question: "Welche Unterlagen brauchen Sie dafür?",
+      answer:
+        "In der Regel genügen Buchführung und Jahresabschluss. Betreuen wir Ihre Buchhaltung bereits, liegen uns die Zahlen vor, und wir können direkt beginnen.",
+    },
+    {
+      question: "Unterstützen Sie auch bei Bankgesprächen?",
+      answer: "Ja. Rentabilitäts- und Finanzpläne bereiten wir so auf, dass sie als Grundlage für Finanzierungsgespräche dienen.",
     },
   ],
 };

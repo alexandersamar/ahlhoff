@@ -15,20 +15,14 @@ export const MILESTONES: Milestone[] = [
   {
     year: "1981",
     label: "Gründung in Berlin",
-    text: "Gründung der Kanzlei mit Fokus auf Steuerberatung für kleine und mittelständische Unternehmen in Berlin.",
+    text: "Gründung der Steuerberatungsgesellschaft mit Fokus auf Steuerberatung für mittelständische Unternehmen in Berlin.",
     image: "/images/about/history-1981.jpg",
   },
   {
     year: "1996",
     label: "Internationales Steuerrecht",
-    text: "Erweiterung des Leistungsportfolios um internationale Steuerplanung und grenzüberschreitende Unternehmensberatung.",
+    text: "Erweiterung des Leistungsportfolios um internationale Steuerplanung und grenzüberschreitende Steuerberatung.",
     image: "/images/about/history-1996.jpg",
-  },
-  {
-    year: "2005",
-    label: "Wirtschaftsprüfung",
-    text: "Aufnahme der Wirtschaftsprüfung und Einführung ganzheitlicher Beratungskonzepte für Mandanten jeder Größe.",
-    image: "/images/about/history-2005.jpg",
   },
   {
     year: "2015",
@@ -37,19 +31,18 @@ export const MILESTONES: Milestone[] = [
     image: "/images/about/history-2015.jpg",
   },
   {
-    // figures from the current site (ahlhoff.de: 650 Mandanten, 10 qualifizierte Mitarbeiter, Mittelstand + Privatpersonen)
-    year: "2026",
-    label: "Über 650 Mandanten",
-    text: "Heute betreuen wir über 650 Mandanten — vor allem mittelständische Unternehmen, Freiberufler und Privatpersonen — mit einem Team aus 10 qualifizierten Mitarbeitern.",
+    // figures from the client's v3.1 texts (500 Mandanten, 15 Mitarbeiter)
+    year: "2023",
+    label: "Über 500 Mandanten",
+    text: "Heute betreuen wir über 500 Mandanten deutschlandweit — mit einem Team aus 15 Steuerexperten und Beratern.",
     image: "/images/about/history-2026.jpg",
   },
 ];
 
 export const STATS = [
-  { value: "45", label: "Jahre Kanzleierfahrung" },
-  { value: "650+", label: "Mandanten" },
-  { value: "10", label: "qualifizierte Mitarbeiter" },
-  { value: "1", label: "direkter Ansprechpartner" },
+  { value: "40+", label: "Jahre Kanzleierfahrung" },
+  { value: "500+", label: "Mandanten" },
+  { value: "15", label: "qualifizierte Mitarbeiter" },
 ];
 
 /**
@@ -189,17 +182,19 @@ export default function About({ number = "02", intro = true }: { number?: string
                 eyebrow="Über uns"
                 tone="dark"
                 align="lg-left"
+                // v3.1: "Kontinuität trifft Neuanfang" deleted by the client → "Tradition trifft Zukunft" (from the text:
+                // traditionell zuverlässig + innovativ, zukunftsorientiert)
                 title={
                   <>
-                    Kontinuität trifft <span className="text-blue-light-new">Neuanfang</span>
+                    Tradition trifft <span className="text-blue-light-new">Zukunft</span>
                   </>
                 }
               />
               <p className={`text-center text-lead font-light tracking-[-0.03em] text-white/80 max-xl:text-[16px] max-xl:leading-[24px] lg:text-left`} data-reveal style={revealDelay(200)}>
-                Seit 45 Jahren beraten wir Unternehmen im Herzen Berlins. Mit Karsten Ahlhoff und Dr. Lars
-                Hemling startet die Dr. Ahlhoff GmbH in eine neue Phase: mehr Fokus auf strategische
-                Steuergestaltung, digitale Prozesse und bundesweite Beratung - bei gleichbleibender Verlässlichkeit
-                und persönlicher Betreuung.
+                Seit über 40 Jahren beraten wir als mittelständische Steuerberatungsgesellschaft bundesweit Unternehmen und
+                Privatpersonen. Der Unternehmensgründer Dr. Hans-Jürgen Ahlhoff und die Berater Karsten Ahlhoff und Dr. Lars
+                Hemling stehen für traditionell zuverlässige und qualifizierte Steuerberatung. Unser Schwerpunkt ist die
+                innovative, zukunftsorientierte Steuerplanung und die Gewährleistung der Rechtssicherheit unserer Mandanten.
               </p>
             </div>
             {/* reveal on the blurred boxes themselves: a fading ancestor would be a "backdrop root" and the blur would
@@ -224,7 +219,7 @@ export default function About({ number = "02", intro = true }: { number?: string
         {/* History timeline */}
         <div className="flex flex-col gap-(--hg)" aria-labelledby={intro ? "about-history-title" : "about-title"} role="group">
           {intro ? (
-            <SubTitle semibold id="about-history-title" accent="Über 45 Jahre" rest="Erfahrung in der Steuerberatung" />
+            <SubTitle semibold id="about-history-title" accent="Über 40 Jahre" rest="Erfahrung in der Steuerberatung" />
           ) : (
             <SectionHeading
               id="about-title"
@@ -232,7 +227,7 @@ export default function About({ number = "02", intro = true }: { number?: string
               tone="dark"
               title={
                 <>
-                  <span className="text-blue-light-new">Über 45 Jahre</span> Erfahrung
+                  <span className="text-blue-light-new">Über 40 Jahre</span> Erfahrung
                 </>
               }
             />
@@ -263,7 +258,7 @@ export default function About({ number = "02", intro = true }: { number?: string
         {/* Numbers */}
         <div className="mt-[calc(var(--vs)*60px)] flex flex-col gap-(--hg)" aria-labelledby="about-numbers-title" role="group">
           <SubTitle id="about-numbers-title" accent="Zahlen," rest="die für sich sprechen" />
-          <ul className="grid grid-cols-1 gap-[10px] min-[420px]:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-[10px] md:grid-cols-3">
             {STATS.map((stat, i) => (
               <li
                 key={stat.label}

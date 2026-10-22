@@ -16,14 +16,21 @@ type Member = {
 const MEMBERS: Member[] = [
   {
     name: "Karsten Ahlhoff",
-    role: "Geschäftsführer & Steuerberater",
-    text: "Führt die Kanzlei als geschäftsführender Gesellschafter und verantwortet die strategische Ausrichtung sowie die Betreuung unternehmerischer Mandate.",
+    role: "Geschäftsführer",
+    text: "Verantwortet die strategische Ausrichtung im Rahmen der Digitalisierung und der Implementierung der KI. Ferner die eigenverantwortliche und umfassende steuerliche Betreuung von Unternehmen, insbesondere Kapitalgesellschaften.",
     photo: "/images/team/karsten-ahlhoff.jpg",
     linkedin: "https://www.linkedin.com/",
   },
   {
+    name: "Dr. Lars Hemling",
+    role: "Geschäftsführer",
+    text: "Der Schwerpunkt seiner Tätigkeit beinhaltet die zukunftsorientierte steuerliche Gestaltungsberatung in allen Bereichen. Hervorzuheben ist die Beratung im Zusammenhang mit Holdingstrukturen und den damit einhergehenden komplexen steuerlichen Fragestellungen.",
+    photo: "/images/team/lars-hemling.jpg",
+    linkedin: "https://www.linkedin.com/",
+  },
+  {
     name: "Dr. Hans-Jürgen Ahlhoff",
-    role: "Senior Advisor / Gründer",
+    role: "Gründer",
     text: (
       <>
         {/* Figma has a hard line break here */}
@@ -32,13 +39,6 @@ const MEMBERS: Member[] = [
       </>
     ),
     photo: "/images/team/hans-juergen-ahlhoff.jpg",
-    linkedin: "https://www.linkedin.com/",
-  },
-  {
-    name: "Dr. Lars Hemling",
-    role: "Geschäftsführer & Steuerberater",
-    text: "Steuerberater und Geschäftsführer mit Schwerpunkt auf Gestaltungsberatung, Holdingstrukturen und komplexen steuerlichen Fragestellungen.",
-    photo: "/images/team/lars-hemling.jpg",
     linkedin: "https://www.linkedin.com/",
   },
 ];
@@ -112,7 +112,7 @@ export default function Team({ number = "03" }: { number?: string | null } = {})
           eyebrow="Team"
           title={
             <>
-              <span className="text-blue">Ihre</span> Ansprechpartner
+              <span className="text-blue">Ihre</span> Ansprechpartner auf der Führungsebene
             </>
           }
         />

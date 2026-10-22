@@ -58,7 +58,7 @@ export default function UeberUnsPage() {
         info={[
           { title: "Steuerberaterkammer", text: "Berlin", icon: "/images/ueber-uns/icon-kammer.svg" },
           { title: "HRB 10855", text: "AG Charlottenburg", icon: "/images/ueber-uns/icon-register.svg" },
-          { title: "DATEV online", text: "Belege digital", icon: "/images/ueber-uns/icon-cloud.svg" },
+          { title: "DATEV online", text: "Belege digital", icon: "/images/hero/icon-upload.svg" },
           { title: "4 Sprachen", text: "DE · EN · TR · ZH", icon: "/images/ueber-uns/icon-languages.svg" },
         ]}
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
@@ -138,7 +138,7 @@ export default function UeberUnsPage() {
               </>
             }
             introWidth="max-w-[520px] xl:max-w-[600px]"
-            intro="Was uns seit 45 Jahren auszeichnet — und was Sie von der Zusammenarbeit mit uns erwarten können."
+            intro="Was uns seit über 40 Jahren auszeichnet — und was Sie von der Zusammenarbeit mit uns erwarten können."
           />
           <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-4">
             {VALUES.map((v, i) => (

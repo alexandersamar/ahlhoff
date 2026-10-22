@@ -1,31 +1,24 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { RATING } from "@/lib/firm";
 
 export type InfoItem = {
   title: string;
   text: string;
   icon: string;
-  rating?: boolean;
 };
 
-/** The homepage hero's four facts (Figma hero info bar). */
+/**
+ * The homepage hero's four facts (Figma hero info bar; v3.1 texts: "Digitale Kanzlei" instead of "Holding & Optimierung",
+ * "Seit 1981" instead of the Google rating — sub-line ours; icons from the client).
+ */
 export const HERO_INFO: InfoItem[] = [
   { title: "Standort Berlin", text: "Bundesweit für Sie da", icon: "/images/hero/icon-location.svg" },
-  { title: "Holding & Optimierung", text: "Strukturen gezielt gestalten", icon: "/images/hero/icon-layers.svg" },
-  { title: "Persönliche Beratung", text: "Direkt auf Augenhöhe", icon: "/images/hero/icon-user.svg" },
-  { title: RATING, text: "5 von 5 Sternen", icon: "/images/hero/icon-star.svg", rating: true },
+  { title: "Digitale Kanzlei", text: "Belege online, optimierte Prozesse", icon: "/images/hero/icon-upload.svg" },
+  { title: "Persönliche Beratung", text: "Direkt auf Augenhöhe", icon: "/images/hero/icon-consult.svg" },
+  { title: "Seit 1981", text: "Über 40 Jahre Erfahrung", icon: "/images/hero/icon-medal.svg" },
 ];
 
 function InfoIcon({ item }: { item: InfoItem }) {
-  if (item.rating) {
-    // Star asset is exported upside-down in Figma and flipped there (rotate 180 + flip X)
-    return (
-      <span className="relative grid size-[30px] shrink-0 place-items-center overflow-clip lg:max-xl:size-6">
-        <Image src={item.icon} alt="" width={29.7422} height={28.5446} className="-scale-y-100 lg:max-xl:h-[22.84px] lg:max-xl:w-[23.79px]" />
-      </span>
-    );
-  }
   return <Image src={item.icon} alt="" width={30} height={30} className="shrink-0 lg:max-xl:size-6" />; // 24px on the 960 step
 }
 
@@ -61,15 +54,7 @@ export default function InfoBar({
             <p className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*30px),2px))] font-light tracking-[-0.05em] text-white">
               {item.title}
             </p>
-            {item.rating ? (
-              // Figma sets "★★★★★" as text in a glyph Hanken Grotesk doesn't have, so browsers would fall back to
-              // a different font — the outlined Figma export is used instead, at its offset in the 87×20 text box.
-              <p className="h-5" role="img" aria-label="5 von 5 Sternen">
-                <Image src="/images/hero/stars.svg" alt="" width={85} height={15} className="relative top-[1.33px] left-[0.92px]" />
-              </p>
-            ) : (
-              <p className="font-light text-white/60">{item.text}</p>
-            )}
+            <p className="font-light text-white/60">{item.text}</p>
           </div>
           <InfoIcon item={item} />
         </li>

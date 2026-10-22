@@ -124,7 +124,8 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               </>
             }
           />
-          <ul className="grid gap-[10px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {/* 6 other services: 3 × 2 from lg, 2 × 3 from sm */}
+          <ul className="grid gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
             {others.map((s, i) => (
               <li key={s.slug} data-reveal style={revealDelay(i * 80)}>
                 <Link
