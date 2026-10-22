@@ -240,12 +240,13 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
           </nav>
 
           <div className="relative flex items-center gap-[30px] 2xl:gap-10" data-reveal="down" style={revealDelay(200)}>
-            {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue */}
+            {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue — and rings like the phone
+                buttons (client's pick) */}
             <a
               href={PHONE.href}
-              className="hidden items-center gap-[10px] text-lead leading-[20px] font-bold whitespace-nowrap transition-colors hover:text-blue focus-visible:text-blue lg:flex"
+              className="group/phone hidden items-center gap-[10px] text-lead leading-[20px] font-bold whitespace-nowrap transition-colors hover:text-blue focus-visible:text-blue lg:flex"
             >
-              <Image src="/images/header/phone.svg" alt="" width={20} height={20} />
+              <Image src="/images/header/phone.svg" alt="" width={20} height={20} className="group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none" />
               {PHONE.label}
             </a>
             <div className="hidden sm:block">
@@ -314,8 +315,8 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
               </li>
             ))}
           </ul>
-          <a href={PHONE.href} className="flex items-center gap-[10px] text-body font-bold transition-colors hover:text-blue focus-visible:text-blue">
-            <Image src="/images/header/phone.svg" alt="" width={20} height={20} />
+          <a href={PHONE.href} className="group/phone flex items-center gap-[10px] text-body font-bold transition-colors hover:text-blue focus-visible:text-blue">
+            <Image src="/images/header/phone.svg" alt="" width={20} height={20} className="group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none" />
             {PHONE.label}
           </a>
           <div className="sm:hidden">
