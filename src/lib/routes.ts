@@ -38,6 +38,9 @@ export const SERVICES: PageLink[] = [
 /** Blog article page. */
 export const article = (slug: string) => `${ROUTES.blog}${slug}/`;
 
+/** Blog archive page n (1 = /blog/). */
+export const blogPage = (n: number) => (n <= 1 ? ROUTES.blog : `${ROUTES.blog}seite/${n}/`);
+
 /** Specialization pages (slider "Spezialgebiete & Gestaltungsberatung") — one page per slide. */
 export const specialization = (slug: string) => `/spezialgebiete/${slug}/`;
 

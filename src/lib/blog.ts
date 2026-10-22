@@ -35,7 +35,7 @@ export type Article = {
 export const CATEGORIES = ["Unternehmen", "Gestaltung", "Privatpersonen", "Digitalisierung"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   {
     slug: "handwerker-haushaltshilfe-steuern-sparen",
     title: "Handwerker und Haushaltshilfe: So sparen Sie Steuern",
@@ -594,6 +594,18 @@ export const ARTICLES: Article[] = [
     ],
   },
 ];
+
+/** TEMPORARY: copies of the 7 articles one year earlier, to see the blog pagination (7 per page) — remove before launch. */
+const COPIES: Article[] = BASE_ARTICLES.map((a) => ({ ...a, slug: `${a.slug}-2`, date: `${Number(a.date.slice(0, 4)) - 1}${a.date.slice(4)}` }));
+
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...COPIES];
+
+/** Blog archive: articles per page (/blog/, /blog/seite/2/, …) — one feature + 6 cards (two rows of 3). */
+export const ARTICLES_PER_PAGE = 7;
+
+export const articlesByDate = () => [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
+
+export const articlePageCount = () => Math.ceil(ARTICLES.length / ARTICLES_PER_PAGE);
 
 export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 

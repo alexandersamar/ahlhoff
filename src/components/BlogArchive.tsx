@@ -1,21 +1,43 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { CATEGORIES, type Category } from "@/lib/blog";
+import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState, type ReactNode } from "react";
+import { ARTICLES_PER_PAGE, CATEGORIES, type Category } from "@/lib/blog";
+import { blogPage } from "@/lib/routes";
 
 type Item = { slug: string; category: Category; card: ReactNode; feature: ReactNode };
 
 /**
- * Category filter (card bar with count tags), the newest matching article as a large feature, the rest as a card grid.
+ * Category filter (card bar with count tags), the newest article of the page as a large feature, the rest as a card grid,
+ * page numbers below. `ARTICLES_PER_PAGE` per page: without a filter the pages are the static /blog/seite/<n>/ pages
+ * (links, `page` = this one); with a filter the matching articles are paged in place (buttons, back to page 1 on every filter change).
  * Cards are rendered on the server and passed in.
  */
-export default function BlogArchive({ items }: { items: Item[] }) {
+export default function BlogArchive({ items, page }: { items: Item[]; page: number }) {
   const [active, setActive] = useState<Category | null>(null);
-  const shown = active ? items.filter((i) => i.category === active) : items;
+  const [filterPage, setFilterPage] = useState(1);
+  const top = useRef<HTMLDivElement>(null);
+  const matching = active ? items.filter((i) => i.category === active) : items;
+  const current = active ? filterPage : page;
+  const pages = Math.ceil(matching.length / ARTICLES_PER_PAGE);
+  const shown = matching.slice((current - 1) * ARTICLES_PER_PAGE, current * ARTICLES_PER_PAGE);
+
+  const choose = (c: Category | null) => {
+    setActive(c);
+    setFilterPage(1);
+  };
+  // filtered paging happens in place: bring the filter bar back under the fixed header if it was scrolled past
+  const goFiltered = (n: number) => {
+    setFilterPage(n);
+    const el = top.current;
+    const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    if (el && el.getBoundingClientRect().top < header) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - header - 20 });
+  };
   const filters: (Category | null)[] = [null, ...CATEGORIES.filter((c) => items.some((i) => i.category === c))];
 
   return (
-    <div className="flex flex-col gap-[30px]">
+    <div ref={top} className="flex flex-col gap-[30px]">
       {/* client's pick (variant 10h of the former filter test page; panel colour = variant 5 of the colour test: blue 5 %,
           1px blue 20 % border inside the box (29/19 padding = 30/20 with the stroke), glass blur — set off from the white article
           cards): a bar — "Thema:", square tags with a count
@@ -32,7 +54,7 @@ export default function BlogArchive({ items }: { items: Item[] }) {
                 key={c ?? "all"}
                 type="button"
                 aria-pressed={on}
-                onClick={() => setActive(c)}
+                onClick={() => choose(c)}
                 className={`group flex items-center gap-[10px] border py-[7px] pr-[6px] pl-[14px] text-[14px] leading-5 font-bold transition-[color,background-color,border-color,filter] ${
                   on ? "border-blue bg-blue text-white hover:brightness-110" : "border-blue/20 bg-blue/5 text-blue hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
                 }`}
@@ -51,7 +73,7 @@ export default function BlogArchive({ items }: { items: Item[] }) {
           })}
         </div>
         <span className="flex h-9 items-center text-[13px] leading-[18px] text-dark/60 max-md:col-start-3 max-md:row-start-1 max-md:h-auto">
-          {shown.length} Artikel
+          {matching.length} Artikel
         </span>
       </div>
       <div className="flex flex-col gap-[10px]" aria-live="polite">
@@ -64,6 +86,66 @@ export default function BlogArchive({ items }: { items: Item[] }) {
           </ul>
         )}
       </div>
+      {pages > 1 && <Pagination pages={pages} current={current} href={active ? undefined : blogPage} onGo={goFiltered} />}
     </div>
+  );
+}
+
+/**
+ * Page numbers: square tags in the filter's look (blue 5 % + blue 20 % border, active = solid blue; hover = red-dark), 44 high
+ * like the slider arrows, which are the Spezialgebiete pills (`CarouselNav`) — faded out on the first / last page.
+ * `href` → links (static pages), otherwise buttons calling `onGo`.
+ */
+function Pagination({ pages, current, href, onGo }: { pages: number; current: number; href?: (n: number) => string; onGo: (n: number) => void }) {
+  const NUMBER = "grid size-11 place-items-center border text-[14px] leading-5 font-bold transition-[color,background-color,border-color]";
+  const ARROW =
+    "flex h-[44px] w-[64px] items-center justify-center rounded-pill bg-blue shadow-button-inset transition-[background-color,box-shadow,opacity]";
+
+  const control = (n: number, className: string, content: ReactNode, label: string, isCurrent = false) =>
+    href ? (
+      <Link href={href(n)} aria-label={label} aria-current={isCurrent ? "page" : undefined} className={className}>
+        {content}
+      </Link>
+    ) : (
+      <button type="button" onClick={() => onGo(n)} aria-label={label} aria-current={isCurrent ? "page" : undefined} className={className}>
+        {content}
+      </button>
+    );
+
+  const arrow = (dir: "prev" | "next") => {
+    const n = dir === "prev" ? current - 1 : current + 1;
+    const icon = <Image src={`/images/specializations/arrow-${dir}.svg`} alt="" width={15.8107} height={14.3536} />;
+    const label = dir === "prev" ? "Vorherige Seite" : "Nächste Seite";
+    return n < 1 || n > pages ? (
+      <span aria-hidden className={`${ARROW} opacity-30`}>
+        {icon}
+      </span>
+    ) : (
+      control(n, `${ARROW} hover:bg-red-dark hover:shadow-button-inset-hover`, icon, label)
+    );
+  };
+
+  return (
+    <nav aria-label="Seiten" className="flex items-center justify-center gap-6">
+      {arrow("prev")}
+      <ul className="flex flex-wrap justify-center gap-[6px]">
+        {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+          <li key={n}>
+            {control(
+              n,
+              `${NUMBER} ${
+                n === current
+                  ? "pointer-events-none border-blue bg-blue text-white"
+                  : "border-blue/20 bg-blue/5 text-blue backdrop-blur-glass hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
+              }`,
+              String(n).padStart(2, "0"),
+              `Seite ${n}`,
+              n === current,
+            )}
+          </li>
+        ))}
+      </ul>
+      {arrow("next")}
+    </nav>
   );
 }

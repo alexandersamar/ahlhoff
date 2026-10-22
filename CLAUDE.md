@@ -124,8 +124,9 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   `ROUTES.leistungen` = `/#leistungen` (nav, breadcrumbs, "Alle Leistungen"); the nav item is active on the service pages via `match: SERVICE_BASE`.
 - Sub-pages (not in Figma — built from the homepage's language; the homepage itself stays untouched):
   `/ueber-uns/`, `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
-  `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogArchive` category filter) + `/blog/[slug]/` (content in
-  `lib/blog.ts` — placeholder articles). Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
+  `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogIndex` + `BlogArchive` category filter) + `/blog/[slug]/` (content in
+  `lib/blog.ts` — placeholder articles; 7 temporary copies `…-2` to show the paging). Blog paging (client's pick): 7 per page (feature + 6 cards),
+  static `/blog/seite/<n>/` (`blogPage()`), numbers + slider arrows below the grid; with a category filter the matches page in place. Team has no page: `ROUTES.team` = `/ueber-uns/#team`.
   404: `app/not-found.tsx` (every unmatched URL → `out/404.html`, Next adds noindex) — big 404 in the `CornerFrame`, texts like the
   Blog & News header, 40 to the 404 and to the buttons (client's pick).
   Two first-screen types (client's choice, modelled on the Zypern / BeKa / immobilien-nagel Figma files):
