@@ -75,14 +75,16 @@ export default function UeberUnsPage() {
       />
 
       <section aria-labelledby="intro-title" className="py-[calc(var(--vs)*120px)]">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-[calc(var(--s)*560px)_minmax(0,1fr)] xl:gap-[60px] 2xl:gap-[100px]">
-          <div className="relative mx-auto aspect-[560/640] w-full max-w-[460px] lg:max-w-none" data-reveal="fade">
+        {/* photo at least 560:640 (scaled); when the text column is taller, it grows to the text's height (client's pick) */}
+        <div className="container-site grid gap-10 lg:grid-cols-[calc(var(--s)*560px)_minmax(0,1fr)] xl:gap-[60px] 2xl:gap-[100px]">
+          <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none" data-reveal="fade">
+            <div aria-hidden className="aspect-[560/640]" />
             <CornerFrame className="absolute inset-0" />
             <div className="absolute inset-5 overflow-hidden lg:inset-[calc(var(--s)*20px)]" data-reveal="curtain">
               <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="(min-width: 1024px) 560px, 460px" className="object-cover object-top" />
             </div>
           </div>
-          <div className="flex flex-col gap-10 max-lg:items-center max-lg:text-center">
+          <div className="flex flex-col gap-10 self-center max-lg:items-center max-lg:text-center">
             <SectionHeading
               id="intro-title"
               eyebrow="Ein persönliches Wort"
