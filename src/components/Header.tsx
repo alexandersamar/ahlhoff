@@ -220,7 +220,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
           >
             <ul className="flex items-center gap-[30px] 2xl:gap-10">
               {NAV.map((item) => {
-                if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} />;
+                if (item.hasSubmenu) return <HeaderSubmenu key={item.label} label={item.label} active={isActive(item.match ?? item.href)} />;
                 const active = isActive(item.match ?? item.href);
                 return (
                   <li key={item.label}>
@@ -305,7 +305,12 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
                   <ul className="flex flex-col gap-[10px] pb-4 pl-4">
                     {SERVICES.map((s) => (
                       <li key={s.label}>
-                        <Link href={s.href} onClick={() => setOpen(false)} className="block text-body text-dark/80 transition-colors hover:text-blue">
+                        <Link
+                          href={s.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={isActive(s.href) ? "page" : undefined}
+                          className={`block text-body transition-colors hover:text-blue ${isActive(s.href) ? "text-blue" : "text-dark/80"}`}
+                        >
                           {s.label}
                         </Link>
                       </li>

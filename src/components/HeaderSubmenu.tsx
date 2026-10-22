@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SERVICES } from "@/lib/routes";
 
@@ -13,9 +14,13 @@ const CLOSE_DELAY = 150;
  * Opens on mouse hover and on click / keyboard; Escape, outside click and focus leaving close it.
  * The panel hangs 20px left of the trigger and overlaps its last pixel row, so its red top line
  * (9403:10458) sits exactly where a nav item's underline would be.
+ * `active` (on a service page): the trigger gets the nav's active state (blue + underline, no hover), like "Blog" on an
+ * article; the current service is blue in the panel.
  */
-export default function HeaderSubmenu({ label }: { label: string }) {
+export default function HeaderSubmenu({ label, active = false }: { label: string; active?: boolean }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const current = (href: string) => pathname === href || `${pathname}/` === href;
   const id = useId();
   const rootRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -66,6 +71,7 @@ export default function HeaderSubmenu({ label }: { label: string }) {
         type="button"
         aria-expanded={open}
         aria-controls={id}
+        aria-current={active ? "page" : undefined}
         onClick={() => {
           if (openedByHover.current) {
             openedByHover.current = false;
@@ -74,8 +80,8 @@ export default function HeaderSubmenu({ label }: { label: string }) {
           }
           setOpen((v) => !v);
         }}
-        className={`flex cursor-pointer items-center gap-1 border-b border-transparent pt-[10px] pb-[9px] text-body transition-colors hover:text-red-dark ${
-          open ? "text-red-dark" : ""
+        className={`flex cursor-pointer items-center gap-1 border-b pt-[10px] pb-[9px] text-body transition-colors ${
+          open ? "border-transparent text-red-dark" : active ? "border-blue text-blue" : "border-transparent hover:text-red-dark"
         }`}
       >
         {label}
@@ -89,7 +95,11 @@ export default function HeaderSubmenu({ label }: { label: string }) {
             alt=""
             width={10}
             height={20}
-            className={`absolute inset-0 transition-opacity ${open ? "opacity-0" : ""}`}
+            className={`absolute inset-0 transition-opacity ${open || active ? "opacity-0" : ""}`}
+          />
+          {/* active: the same chevron in blue (the dark export as a mask) */}
+          <span
+            className={`absolute inset-0 bg-blue [mask:url(/images/header/chevron-down.svg)_center/10px_20px_no-repeat] transition-opacity ${active && !open ? "" : "opacity-0"}`}
           />
           {/* the red export points up — pre-rotated so the turning wrapper brings it to exactly Figma's open state */}
           <Image
@@ -120,7 +130,8 @@ export default function HeaderSubmenu({ label }: { label: string }) {
               <Link
                 href={s.href}
                 onClick={() => setOpen(false)}
-                className="block text-[15px] leading-5 transition-colors hover:text-red-dark"
+                aria-current={current(s.href) ? "page" : undefined}
+                className={`block text-[15px] leading-5 transition-colors ${current(s.href) ? "text-blue" : "hover:text-red-dark"}`}
               >
                 {s.label}
               </Link>
