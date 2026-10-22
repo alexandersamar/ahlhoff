@@ -51,7 +51,7 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
       </ol>
       <div data-reveal>
         <Button href="#kontakt">Erstgespräch vereinbaren</Button>
-    </div>
+      </div>
     </div>
   );
 }

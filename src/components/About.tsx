@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Button from "@/components/Button";
 import CornerFrame from "@/components/CornerFrame";
 import AboutHistory, { type Milestone } from "@/components/AboutHistory";
 import HistoryZigzag from "@/components/HistoryZigzag";
@@ -238,7 +239,24 @@ export default function About({ number = "02", intro = true }: { number?: string
           )}
           {/* no reveal wrapper here — AboutHistory reveals its parts itself so the dots' / card's blur works at once */}
           <div>
-            {intro ? <AboutHistory items={MILESTONES} /> : <HistoryZigzag items={MILESTONES} />}
+            {intro ? (
+              <AboutHistory items={MILESTONES} />
+            ) : (
+              <>
+                {/* Über uns: the zigzag from md; phones keep the homepage slider (client's pick — the stacked cards made the page too long) */}
+                <div className="flex flex-col items-center gap-10 md:hidden">
+                  <div className="w-full">
+                    <AboutHistory items={MILESTONES} />
+                  </div>
+                  <div data-reveal>
+                    <Button href="#kontakt">Erstgespräch vereinbaren</Button>
+                  </div>
+                </div>
+                <div className="max-md:hidden">
+                  <HistoryZigzag items={MILESTONES} />
+                </div>
+              </>
+            )}
           </div>
         </div>
 
