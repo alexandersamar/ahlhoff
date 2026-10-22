@@ -43,9 +43,9 @@ export const MILESTONES: Milestone[] = [
 ];
 
 export const STATS = [
-  { value: "45+", label: "Jahre Kanzleierfahrung" },
-  { value: "400+", label: "Mandanten" },
-  { value: "7", label: "qualifizierte Mitarbeiter" },
+  { value: "45", label: "Jahre Kanzleierfahrung" },
+  { value: "650+", label: "Mandanten" },
+  { value: "10", label: "qualifizierte Mitarbeiter" },
   { value: "1", label: "direkter Ansprechpartner" },
 ];
 
