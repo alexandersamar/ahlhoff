@@ -14,7 +14,7 @@ const FACTS = [
 
 export const MILESTONES: Milestone[] = [
   {
-    year: c("1982"),
+    year: "1981",
     label: "Gründung in Berlin",
     text: c("Gründung der Steuerberatungsgesellschaft mit Fokus auf Steuerberatung für mittelständische Unternehmen in Berlin."),
     image: "/images/about/history-1981.jpg",
@@ -184,10 +184,12 @@ export default function About({ number = "02", intro = true }: { number?: string
                 tone="dark"
                 align="lg-left"
                 // v3.1: the headline "Kontinuität trifft Neuanfang" is deleted — shown struck through
+                // v3.1: "Kontinuität trifft Neuanfang" deleted by the client; new headline proposed (from the text: traditionell
+                // zuverlässig + innovativ, zukunftsorientiert)
                 title={
-                  <s className="text-red/60">
-                    Kontinuität trifft Neuanfang
-                  </s>
+                  <R>
+                    Tradition trifft <span className="text-blue-light-new">Zukunft</span>
+                  </R>
                 }
               />
               <p className={`text-center text-lead font-light tracking-[-0.03em] text-white/80 max-xl:text-[16px] max-xl:leading-[24px] lg:text-left`} data-reveal style={revealDelay(200)}>
