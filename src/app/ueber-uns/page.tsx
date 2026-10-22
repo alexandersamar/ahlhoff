@@ -27,7 +27,7 @@ const VALUES = [
   },
   {
     title: "Digital aus Überzeugung",
-    text: "Digitalisierung ist unser Anspruch — und Ihre Chance. DATEV Unternehmen online, DIGI-BEL und Videoberatung machen die Zusammenarbeit schnell und ortsunabhängig.",
+    text: "Digitalisierung ist unser Anspruch — und Ihre Chance. DATEV Unternehmen online und Videoberatung machen die Zusammenarbeit schnell und ortsunabhängig.",
   },
   {
     title: "Vertrauen auf Dauer",

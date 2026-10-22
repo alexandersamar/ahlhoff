@@ -1,7 +1,7 @@
 /**
  * Content of the seven service pages (/leistungen/<slug>/), in the order of the Leistungen block.
  * Sources: the service texts of the current site ahlhoff.de (Steuerberatung für Unternehmen / Privatpersonen,
- * Unternehmensberatung, DATEV Unternehmen online, DIGI-BEL, Digitale Beratung) and the Spezialgebiete of the homepage.
+ * Unternehmensberatung, DATEV Unternehmen online, Digitale Beratung) and the Spezialgebiete of the homepage.
  */
 export type ServiceContent = {
   slug: string;
@@ -19,15 +19,18 @@ export type ServiceContent = {
   scope: { title: string; items: string[] }[];
 };
 
+/** for now the same photo on every service page (client) */
+const SERVICE_PHOTO = { src: "/images/services/betriebswirtschaft.jpg", alt: "Beraterin prüft Unterlagen mit Taschenrechner und Laptop" };
+
 export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "jahresabschluss-buchfuehrung",
-    title: "Jahresabschluss & Buchführung",
+    title: "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
     claim: "Steueroptimiert unter Verwendung digitaler Schnittstellen.",
     description:
       "Jahresabschluss, Finanzbuchführung und Lohnabrechnung aus einer Hand — fristgerecht, digital und mit aussagekräftigen Auswertungen für Ihre Entscheidungen.",
     icon: "/images/services/icon-jahresabschluss.svg",
-    image: { src: "/images/services/documents.jpg", alt: "Zwei Berater prüfen gemeinsam Dokumente" },
+    image: SERVICE_PHOTO,
     intro: [
       "Bei der Steuerberatung für Unternehmen steht nicht nur die Einhaltung der Deklarationspflichten im Fokus — diese beziehen sich in der Regel auf die Vergangenheit. Wir möchten zukunftsorientiert für Sie tätig werden.",
       "Deshalb übernehmen wir die Aufgaben, für die Steuerberater qua Beruf prädestiniert sind, und halten Ihnen den Rücken frei: vom Jahresabschluss über die laufende Finanzbuchführung bis zur Lohn- und Gehaltsabrechnung.",
@@ -78,12 +81,12 @@ export const SERVICE_PAGES: ServiceContent[] = [
   },
   {
     slug: "holdingmodelle-strukturen",
-    title: "Holdingmodelle & Strukturen",
+    title: "Planung von Holdingmodellen",
     claim: "Steueroptimale Unternehmensstrukturen aufbauen und langfristig absichern.",
     description:
       "Holding-GmbH, Anteilstausch und Rechtsformwahl: Wir entwickeln Unternehmensstrukturen, die Gewinne steuerlich optimal vereinnahmen und Ihr Vermögen absichern.",
     icon: "/images/services/icon-holding.svg",
-    image: { src: "/images/specializations/gmbh-holding.jpg", alt: "Geschäftsführer besprechen sich am runden Tisch" },
+    image: SERVICE_PHOTO,
     intro: [
       "Die richtige Struktur entscheidet darüber, wie viel vom Unternehmensgewinn am Ende bei Ihnen ankommt. Eine Holding-GmbH ermöglicht die steuerbegünstigte Vereinnahmung von Ausschüttungen und Veräußerungsgewinnen und schützt das operative Vermögen.",
       "Auf Basis Ihrer Zahlen und Ziele vergleichen wir die Steuerbelastung der möglichen Rechtsformen und setzen die passende Struktur gemeinsam mit Ihnen um — von der Konzeption bis zur Abstimmung mit dem Finanzamt.",
@@ -125,12 +128,12 @@ export const SERVICE_PAGES: ServiceContent[] = [
   },
   {
     slug: "steuergestaltung-gmbh",
-    title: "Steuergestaltung GmbH",
+    title: "Steuergestaltung für Kapitalgesellschaften",
     claim: "Laufende Optimierung und strategische Beratung für Kapitalgesellschaften.",
     description:
       "Betriebliche Steuererklärungen, Steuersparmodelle und Betriebsprüfungen: laufende steuerliche Optimierung für GmbH und Gesellschafter-Geschäftsführer.",
     icon: "/images/services/icon-steuergestaltung.svg",
-    image: { src: "/images/services/meeting.jpg", alt: "Beratungsgespräch: Mandantin und Berater unterzeichnen Unterlagen" },
+    image: SERVICE_PHOTO,
     intro: [
       "Wir möchten zukunftsorientiert für Sie tätig werden: Auf Basis der Vergangenheitsdaten und vor dem Hintergrund der wirtschaftlichen Entwicklung entwickeln wir ein steuerliches Konzept, das auf Ihre GmbH zugeschnitten ist und Ihnen eine maximale Steuerentlastung bietet.",
       "Dazu gehören die laufenden betrieblichen Steuererklärungen ebenso wie die Gestaltung von Geschäftsführervergütung, Mitarbeiter-Benefits und die Begleitung bei Betriebsprüfungen.",
@@ -177,7 +180,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     description:
       "Unternehmensnachfolge mit Plan: Bewertung, Übertragung und erbschaft- und schenkungsteuerliche Gestaltung — damit Ihr Lebenswerk in guten Händen bleibt.",
     icon: "/images/services/icon-nachfolge.svg",
-    image: { src: "/images/specializations/nachfolge-familien-kg.jpg", alt: "Familie bespricht die Unternehmensnachfolge mit einer Beraterin" },
+    image: SERVICE_PHOTO,
     intro: [
       "Eine Unternehmensnachfolge braucht Zeit und eine Struktur, die steuerlich wie familiär trägt. Wir begleiten Sie von der ersten Bestandsaufnahme bis zur Übertragung — innerhalb der Familie oder an externe Nachfolger.",
       "Dabei verbinden wir die Unternehmensbewertung mit der erbschaft- und schenkungsteuerlichen Gestaltung und der passenden Gesellschaftsstruktur.",
@@ -224,7 +227,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     description:
       "Einkommensteuererklärung, Bescheidprüfung und persönliche Beratung: Wir kümmern uns um Ihre Steuern — zeitnah, fristgerecht und mit Blick auf alle Vergünstigungen.",
     icon: "/images/services/icon-privat.svg",
-    image: { src: "/images/services/park.jpg", alt: "Zwei Unternehmer besprechen sich mit Laptop im Freien" },
+    image: SERVICE_PHOTO,
     intro: [
       "Einmal jährlich muss die Einkommensteuererklärung beim Finanzamt eingereicht werden — selbst wenn Sie nur Renteneinkünfte beziehen. Wir erstellen Ihre Erklärung, übernehmen die Kommunikation mit dem Finanzamt und beraten Sie in allen damit zusammenhängenden Steuerfragen.",
       "Gerade für Gesellschafter, Unternehmer und Führungskräfte lohnt sich der Blick auf das Zusammenspiel von Gehalt, Ausschüttungen, Kapitalvermögen und Immobilien.",
@@ -269,12 +272,12 @@ export const SERVICE_PAGES: ServiceContent[] = [
     title: "Digitale Prozessoptimierung",
     claim: "Beratung in allen Bereichen der Digitalisierung unter Anwendung moderner KI-Technologie.",
     description:
-      "DATEV Unternehmen online, DIGI-BEL und digitale Beratung: Wir digitalisieren Ihre Belegerfassung und Buchhaltung — für schnellere Zahlen und weniger Papier.",
+      "DATEV Unternehmen online und digitale Beratung: Wir digitalisieren Ihre Belegerfassung und Buchhaltung — für schnellere Zahlen und weniger Papier.",
     icon: "/images/services/icon-digital.svg",
-    image: { src: "/images/specializations/prozessoptimierung.jpg", alt: "Zwei Mitarbeiter bearbeiten Buchhaltungsunterlagen am Laptop" },
+    image: SERVICE_PHOTO,
     intro: [
       "Digitalisierung ist unser Anspruch — und Ihre Chance. Mit DATEV Unternehmen online tauschen Sie Belege und Daten für Buchführung und Lohn über die DATEV-Cloud mit uns aus; wir erledigen die Buchhaltung und stellen Ihnen die Auswertungen bereit.",
-      "Mit DIGI-BEL fotografieren Sie Belege direkt mit dem Smartphone, und Beratungen führen wir auf Wunsch per Videokonferenz — ausschließlich über Plattformen mit Ende-zu-Ende-Verschlüsselung.",
+      "Belege reichen Sie digital ein, und Beratungen führen wir auf Wunsch per Videokonferenz — ausschließlich über Plattformen mit Ende-zu-Ende-Verschlüsselung.",
     ],
     benefits: [
       {
@@ -295,7 +298,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
         title: "Digitale Buchhaltung",
         items: [
           "DATEV Unternehmen online",
-          "DIGI-BEL: Belege per Smartphone erfassen",
+          "Digitale Belegübermittlung an die Kanzlei",
           "Einführung digitaler Belegerfassung und Schnittstellen",
           "Automatisierung wiederkehrender Buchungen",
         ],
@@ -318,7 +321,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     description:
       "Analyse der Kostenstruktur, Kosten- und Leistungsrechnung sowie Rentabilitäts-, Kosten- und Finanzplanung — für fundierte unternehmerische Entscheidungen auf Basis Ihrer Zahlen.",
     icon: "/images/services/icon-betriebswirtschaft.svg",
-    image: { src: "/images/services/betriebswirtschaft.jpg", alt: "Beraterin prüft Unterlagen mit Taschenrechner und Laptop" },
+    image: SERVICE_PHOTO,
     intro: [
       "Steuerberatung endet für uns nicht bei der Steuererklärung. Aus Ihrer Buchführung und Ihrem Jahresabschluss wissen wir, wie Ihr Unternehmen wirtschaftlich dasteht — diese Zahlen nutzen wir, um Sie bei Ihren Entscheidungen zu unterstützen.",
       "Wir analysieren Ihre Kostenstruktur, bauen eine Kosten- und Leistungsrechnung auf und erstellen Rentabilitäts-, Kosten- und Finanzpläne — als Grundlage für Investitionen, Gespräche mit Banken und die strategische Planung.",

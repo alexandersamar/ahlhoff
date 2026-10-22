@@ -27,9 +27,9 @@ const service = (slug: string) => `${SERVICE_BASE}${slug}/`;
  * the ticker under the hero and the footer column.
  */
 export const SERVICES: PageLink[] = [
-  { label: "Jahresabschluss & Buchführung", href: service("jahresabschluss-buchfuehrung") },
-  { label: "Holdingmodelle & Strukturen", href: service("holdingmodelle-strukturen") },
-  { label: "Steuergestaltung GmbH", href: service("steuergestaltung-gmbh") },
+  { label: "Erstellung von Jahresabschlüssen und Finanzbuchführungen", href: service("jahresabschluss-buchfuehrung") },
+  { label: "Planung von Holdingmodellen", href: service("holdingmodelle-strukturen") },
+  { label: "Steuergestaltung für Kapitalgesellschaften", href: service("steuergestaltung-gmbh") },
   { label: "Unternehmensnachfolge", href: service("unternehmensnachfolge") },
   { label: "Steuerberatung Privatpersonen", href: service("steuerberatung-privatpersonen") },
   { label: "Digitale Prozessoptimierung", href: service("digitale-prozessoptimierung") },
