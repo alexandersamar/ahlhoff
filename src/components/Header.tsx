@@ -191,10 +191,14 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Bottom line (both states) + Figma "fixed bg" (9403:9160): light 80%, background blur 30, faded in on scroll.
           Kept as a sibling of the content, so the submenu's own backdrop blur still sees the page. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 border-b border-blue/10">
-        <div
-          className={`absolute inset-0 backdrop-blur-glass ${ANIM} ${overDark ? "bg-light" : "bg-light/80"} ${scrolled ? "opacity-100" : "opacity-0"}`}
-        />
+      {/* entrance (client): the background slides down with the header items, the bottom line draws itself from the left */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0" data-reveal="down">
+          <div
+            className={`absolute inset-0 backdrop-blur-glass ${ANIM} ${overDark ? "bg-light" : "bg-light/80"} ${scrolled ? "opacity-100" : "opacity-0"}`}
+          />
+        </div>
+        <span className="absolute inset-x-0 bottom-0 h-px bg-blue/10" data-reveal="line" />
       </div>
 
       <div
@@ -230,7 +234,12 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
                       className={`relative flex items-center gap-1 py-[10px] text-body transition-colors ${active ? "text-blue" : "hover:text-red-dark"}`}
                     >
                       {item.label}
-                      {active && <span aria-hidden className={`absolute inset-x-0 h-px bg-blue ${ANIM} ${navLineTop(scrolled)}`} />}
+                      {active && (
+                        // outer span follows the header height (110 → 80), the inner one draws itself on load
+                        <span aria-hidden className={`absolute inset-x-0 h-px ${ANIM} ${navLineTop(scrolled)}`}>
+                          <span className="block h-full bg-blue" data-reveal="line-center" style={revealDelay(500)} />
+                        </span>
+                      )}
                     </Link>
                   </li>
                 );

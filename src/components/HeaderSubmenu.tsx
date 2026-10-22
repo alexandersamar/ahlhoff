@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { revealDelay } from "@/lib/reveal";
 import { SERVICES } from "@/lib/routes";
 
 
@@ -117,7 +118,13 @@ export default function HeaderSubmenu({ label, active = false, scrolled = false 
           />
         </span>
         {active && !open && (
-          <span aria-hidden className={`absolute inset-x-0 h-px bg-blue transition-[top] duration-200 ease-[ease] motion-reduce:transition-none ${navLineTop(scrolled)}`} />
+          // outer span follows the header height (110 → 80), the inner one draws itself on load
+          <span
+            aria-hidden
+            className={`absolute inset-x-0 h-px transition-[top] duration-200 ease-[ease] motion-reduce:transition-none ${navLineTop(scrolled)}`}
+          >
+            <span className="block h-full bg-blue" data-reveal="line-center" style={revealDelay(500)} />
+          </span>
         )}
       </button>
 

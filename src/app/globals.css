@@ -446,6 +446,20 @@
     will-change: transform;
   }
 
+  /* line: a 1px line draws itself from the left (header bottom line); line-center grows from its middle (active nav underline) */
+  html[data-js] [data-reveal="line"],
+  html[data-js] [data-reveal="line-center"] {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.4s var(--ease-out-soft) var(--reveal-delay, 0ms);
+    will-change: transform;
+  }
+  html[data-js] [data-reveal="line-center"] {
+    transform-origin: 50% 50%;
+    transition-duration: 0.9s;
+  }
+
   /* curtain: the box itself doesn't move — a panel covers it and slides off to the right, the image settles */
   html[data-js] [data-reveal="curtain"] {
     opacity: 1;
