@@ -36,7 +36,10 @@ export default function LegalPage({
           </div>
         </aside>
         <div className={`${CARD} p-[30px] md:p-10 2xl:p-[60px]`} data-reveal style={revealDelay(150)}>
-          <Prose className="max-w-[860px]">{children}</Prose>
+          {/* H3 → text 10 (client's pick) */}
+          <Prose className="max-w-[860px]" tightH3>
+            {children}
+          </Prose>
         </div>
       </div>
       <CtaBanner
