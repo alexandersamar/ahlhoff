@@ -186,8 +186,9 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
             </p>
             <div className="mt-[10px] flex flex-wrap items-center gap-x-[14px] gap-y-3 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
               <span className="flex items-center gap-[10px]">
-                <span className="grid size-10 place-items-center rounded-full border border-blue/20 bg-white">
-                  <Image src="/images/header/logo-mark.svg" alt="" width={20} height={24} className="h-6 w-auto" />
+                {/* the header logo in small: white mark on the blue square with a white frame (the mark alone loses its white lines on white) */}
+                <span className="grid size-10 shrink-0 place-items-center overflow-clip border-2 border-white bg-blue shadow-3">
+                  <Image src="/images/header/logo-mark.svg" alt="" width={66} height={66} className="size-9" />
                 </span>
                 <span>
                   Veröffentlicht von <strong className="font-bold text-dark">Dr. Ahlhoff GmbH</strong>
