@@ -24,7 +24,7 @@ const SERVICE_PHOTO = { src: "/images/services/betriebswirtschaft.jpg", alt: "Be
 
 export const SERVICE_PAGES: ServiceContent[] = [
   {
-    slug: "jahresabschluss-buchfuehrung",
+    slug: "erstellung-jahresabschluesse-finanzbuchfuehrungen",
     title: "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
     claim: "Steueroptimiert unter Verwendung digitaler Schnittstellen.",
     description:
@@ -80,7 +80,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     ],
   },
   {
-    slug: "holdingmodelle-strukturen",
+    slug: "planung-holdingmodelle",
     title: "Planung von Holdingmodellen",
     claim: "Steueroptimale Unternehmensstrukturen aufbauen und langfristig absichern.",
     description:
@@ -127,7 +127,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     ],
   },
   {
-    slug: "steuergestaltung-gmbh",
+    slug: "steuergestaltung-kapitalgesellschaften",
     title: "Steuergestaltung für Kapitalgesellschaften",
     claim: "Laufende Optimierung und strategische Beratung für Kapitalgesellschaften.",
     description:
@@ -367,7 +367,7 @@ export const serviceBySlug = (slug: string) => SERVICE_PAGES.find((s) => s.slug 
 
 /** Questions per service page (FAQ block). Written for the new site — to be reviewed by the firm. */
 export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]> = {
-  "jahresabschluss-buchfuehrung": [
+  "erstellung-jahresabschluesse-finanzbuchfuehrungen": [
     {
       question: "Wie kommen meine Belege zu Ihnen?",
       answer:
@@ -384,7 +384,7 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
         "Ja — von der monatlichen Abrechnung über Meldungen an Sozialversicherung und Finanzamt bis zur Beratung zu steuerfreien Zusatzleistungen für Ihr Team.",
     },
   ],
-  "holdingmodelle-strukturen": [
+  "planung-holdingmodelle": [
     {
       question: "Ab wann lohnt sich eine Holding?",
       answer:
@@ -401,7 +401,7 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
         "Eine zusätzliche Gesellschaft bedeutet eigene Buchführung, Jahresabschluss und Steuererklärungen. Diese Kosten stellen wir dem Steuervorteil gegenüber, bevor Sie entscheiden.",
     },
   ],
-  "steuergestaltung-gmbh": [
+  "steuergestaltung-kapitalgesellschaften": [
     {
       question: "Wie hoch sollte mein Geschäftsführergehalt sein?",
       answer:
