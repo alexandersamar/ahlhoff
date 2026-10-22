@@ -595,10 +595,460 @@ const BASE_ARTICLES: Article[] = [
   },
 ];
 
-/** TEMPORARY: copies of the 7 articles one year earlier, to see the blog pagination (7 per page) — remove before launch. */
-const COPIES: Article[] = BASE_ARTICLES.map((a) => ({ ...a, slug: `${a.slug}-2`, date: `${Number(a.date.slice(0, 4)) - 1}${a.date.slice(4)}` }));
+/** Older placeholder articles (second archive page). */
+const MORE_ARTICLES: Article[] = [
+  {
+    slug: "grundsteuer-bescheid-pruefen",
+    title: "Grundsteuer: So prüfen Sie Ihren Bescheid",
+    category: "Privatpersonen",
+    date: "2026-02-17",
+    readingTime: 6,
+    summary: [
+      "Seit 2025 gilt die neue Grundsteuer — in Berlin nach dem Bundesmodell.",
+      "Fehler entstehen meist im Grundsteuerwertbescheid, nicht beim Bescheid der Gemeinde.",
+      "Einspruch ist nur innerhalb eines Monats nach Bekanntgabe möglich.",
+    ],
+    excerpt:
+      "Die neuen Grundsteuerbescheide sind da — und nicht jeder stimmt. Wir zeigen, welche Angaben Sie prüfen sollten und wann sich ein Einspruch lohnt.",
+    image: { src: "/images/specializations/slide-7.jpg", alt: "Modellhaus mit Münzstapeln" },
+    body: [
+      {
+        type: "p",
+        text: "Mit der Grundsteuerreform wurden alle rund 36 Millionen Grundstücke in Deutschland neu bewertet. Seit dem 1. Januar 2025 wird die Steuer auf dieser Grundlage erhoben. Viele Eigentümer zahlen seitdem deutlich mehr — manchmal zu Recht, manchmal wegen eines Fehlers in der Erklärung oder im Bescheid.",
+      },
+      { type: "h2", text: "Drei Bescheide, eine Steuer" },
+      {
+        type: "p",
+        text: "Die Grundsteuer entsteht in drei Stufen. Wer Einspruch einlegen möchte, muss wissen, gegen welchen Bescheid er sich richtet — denn spätere Bescheide bauen auf den früheren auf.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Grundsteuerwertbescheid des Finanzamts: legt den Wert des Grundstücks fest.",
+          "Grundsteuermessbescheid des Finanzamts: multipliziert den Wert mit der Steuermesszahl.",
+          "Grundsteuerbescheid der Gemeinde: wendet den Hebesatz an und setzt die Zahlung fest.",
+        ],
+      },
+      {
+        type: "info",
+        title: "Gut zu wissen",
+        text: "Ein Fehler in der Grundstücksfläche oder im Bodenrichtwert lässt sich nur über den Grundsteuerwertbescheid korrigieren. Ein Einspruch gegen den Bescheid der Gemeinde hilft in diesem Fall nicht.",
+      },
+      { type: "h2", text: "Diese Angaben sollten Sie prüfen" },
+      {
+        type: "media",
+        image: { src: "/images/services/documents.jpg", alt: "Bescheide und Unterlagen auf dem Schreibtisch" },
+        items: [
+          "Grundstücksfläche laut Grundbuch oder Kataster",
+          "Wohnfläche und Anzahl der Garagen",
+          "Baujahr und Gebäudeart",
+          "Bodenrichtwert zum 1. Januar 2022",
+        ],
+        text: "Schon kleine Abweichungen bei der Fläche wirken sich über Jahre auf die Steuer aus.",
+      },
+      { type: "h2", text: "Einspruch: Fristen und Form" },
+      {
+        type: "p",
+        text: "Der Einspruch muss innerhalb eines Monats nach Bekanntgabe schriftlich oder elektronisch beim Finanzamt eingehen. Eine Begründung kann nachgereicht werden. Wichtig: Der Einspruch schiebt die Zahlung nicht auf — dafür ist ein gesonderter Antrag auf Aussetzung der Vollziehung nötig.",
+      },
+      {
+        type: "quote",
+        text: "Die meisten Fehler sehen wir nicht in der Berechnung, sondern bei den Flächenangaben aus der eigenen Erklärung.",
+      },
+      { type: "h2", text: "Wann sich ein Gutachten lohnt" },
+      {
+        type: "p",
+        text: "Liegt der tatsächliche Wert Ihres Grundstücks deutlich unter dem festgestellten Grundsteuerwert, können Sie einen niedrigeren Wert nachweisen — in der Regel mit einem Sachverständigengutachten. Ob sich das rechnet, hängt vom Unterschied und von der Höhe der Steuer ab. Wir prüfen Ihre Bescheide und sagen Ihnen ehrlich, ob ein Einspruch Aussicht auf Erfolg hat.",
+      },
+    ],
+  },
+  {
+    slug: "freiberufler-gmbh-oder-einzelpraxis",
+    title: "Freiberufler: GmbH oder Einzelpraxis?",
+    category: "Gestaltung",
+    date: "2026-01-28",
+    readingTime: 7,
+    summary: [
+      "Freiberufler zahlen keine Gewerbesteuer — eine GmbH dagegen immer.",
+      "Die GmbH lohnt sich vor allem, wenn Gewinne im Unternehmen bleiben.",
+      "Für viele Kammerberufe gelten eigene Regeln für die Rechtsform.",
+    ],
+    excerpt:
+      "Ärzte, Architekten, Berater: Ab welchem Gewinn rechnet sich eine GmbH für Freiberufler — und was spricht trotzdem für die Einzelpraxis?",
+    image: { src: "/images/specializations/slide-1.jpg", alt: "Handschlag nach einer Vertragsunterzeichnung" },
+    body: [
+      {
+        type: "p",
+        text: "Als Freiberufler genießen Sie einen Vorteil, den viele unterschätzen: Ihre Einkünfte unterliegen nicht der Gewerbesteuer. Gründen Sie eine GmbH, ändert sich das — eine Kapitalgesellschaft ist kraft Rechtsform gewerbesteuerpflichtig. Trotzdem kann sich der Schritt lohnen.",
+      },
+      { type: "h2", text: "So unterscheidet sich die Besteuerung" },
+      {
+        type: "p",
+        text: "In der Einzelpraxis zahlen Sie Einkommensteuer auf den gesamten Gewinn, ab etwa 68.000 € zu versteuerndem Einkommen mit dem Spitzensatz von 42 %. In der GmbH fallen Körperschaftsteuer, Solidaritätszuschlag und Gewerbesteuer an — in Berlin zusammen rund 30 %. Erst wenn Sie Gewinne ausschütten, kommt die Abgeltungsteuer hinzu.",
+      },
+      {
+        type: "info",
+        title: "Praxistipp",
+        text: "Entscheidend ist, wie viel Sie zum Leben entnehmen. Bleibt ein großer Teil des Gewinns im Unternehmen, wirkt der niedrigere Steuersatz der GmbH wie ein zinsloser Kredit vom Finanzamt.",
+      },
+      { type: "h2", text: "Was für die GmbH spricht" },
+      {
+        type: "ul",
+        items: [
+          "Haftung grundsätzlich auf das Gesellschaftsvermögen beschränkt",
+          "Niedrigere Steuerbelastung auf einbehaltene Gewinne",
+          "Geschäftsführergehalt und Pensionszusage als Gestaltungsmittel",
+          "Einfachere Aufnahme von Partnern und spätere Nachfolge",
+        ],
+      },
+      { type: "h2", text: "Was dagegen spricht" },
+      {
+        type: "ul",
+        items: [
+          "Gewerbesteuer und höhere laufende Kosten für Buchhaltung und Jahresabschluss",
+          "Bilanzierungs- und Offenlegungspflicht",
+          "Strenge Trennung zwischen privatem und betrieblichem Vermögen",
+          "Für manche Berufe Zulassungs- oder Kammerauflagen",
+        ],
+      },
+      {
+        type: "media",
+        image: { src: "/images/services/meeting.jpg", alt: "Beratungsgespräch zur Rechtsform" },
+        items: [
+          "Wie hoch ist Ihr Gewinn heute — und in fünf Jahren?",
+          "Wie viel entnehmen Sie jährlich für private Zwecke?",
+          "Planen Sie Investitionen oder Partner?",
+          "Welche Vorgaben macht Ihre Kammer?",
+        ],
+        text: "Diese vier Fragen klären wir im ersten Gespräch.",
+      },
+      {
+        type: "quote",
+        text: "Die Rechtsform ist keine Entscheidung für immer — aber ein Wechsel kostet Zeit und Geld. Deshalb rechnen wir vorher beide Wege durch.",
+      },
+      { type: "h2", text: "Unser Fazit" },
+      {
+        type: "p",
+        text: "Eine pauschale Gewinngrenze gibt es nicht. Wer viel entnimmt, fährt mit der Einzelpraxis oft besser; wer thesauriert und investiert, profitiert von der GmbH. Wir vergleichen beide Varianten mit Ihren Zahlen — inklusive der Kosten für den Wechsel.",
+      },
+    ],
+  },
+  {
+    slug: "gobd-ordnung-digitale-buchhaltung",
+    title: "GoBD: Ordnung in der digitalen Buchhaltung",
+    category: "Digitalisierung",
+    date: "2026-01-13",
+    readingTime: 6,
+    summary: [
+      "Die GoBD regeln, wie Bücher und Belege digital geführt und aufbewahrt werden.",
+      "Buchungsbelege müssen acht Jahre, Bücher und Abschlüsse zehn Jahre aufbewahrt werden.",
+      "Eine Verfahrensdokumentation ist Pflicht — auch für kleine Unternehmen.",
+    ],
+    excerpt:
+      "Unveränderbar, nachvollziehbar, vollständig: Was die GoBD von Ihrer Buchhaltung verlangen und wie Sie bei der nächsten Betriebsprüfung gelassen bleiben.",
+    image: { src: "/images/about/history-2015.jpg", alt: "Auswertungen und Diagramme auf dem Tisch" },
+    body: [
+      {
+        type: "p",
+        text: "Die Grundsätze zur ordnungsmäßigen Führung und Aufbewahrung von Büchern, Aufzeichnungen und Unterlagen in elektronischer Form — kurz GoBD — gelten für jedes Unternehmen, das Buchhaltung oder Belege digital verarbeitet. Also für fast alle.",
+      },
+      { type: "h2", text: "Die wichtigsten Grundsätze" },
+      {
+        type: "ol",
+        items: [
+          "Nachvollziehbarkeit: Jeder Geschäftsvorfall lässt sich vom Beleg bis zur Bilanz verfolgen.",
+          "Vollständigkeit: Alle Vorgänge werden lückenlos erfasst.",
+          "Zeitgerechte Erfassung: Buchungen erfolgen zeitnah, Kasseneinnahmen täglich.",
+          "Unveränderbarkeit: Änderungen bleiben erkennbar, das Original bleibt erhalten.",
+        ],
+      },
+      {
+        type: "info",
+        title: "Gut zu wissen",
+        text: "Seit 2025 beträgt die Aufbewahrungsfrist für Buchungsbelege acht statt zehn Jahre. Für Bücher, Inventare und Jahresabschlüsse bleibt es bei zehn Jahren.",
+      },
+      { type: "h2", text: "Die Verfahrensdokumentation" },
+      {
+        type: "p",
+        text: "Sie beschreibt, wie in Ihrem Unternehmen Belege eingehen, geprüft, erfasst und archiviert werden — und wer dafür zuständig ist. Fehlt sie, kann die Betriebsprüfung die Ordnungsmäßigkeit der Buchführung anzweifeln und Umsätze schätzen.",
+      },
+      {
+        type: "media",
+        image: { src: "/images/specializations/slide-5.jpg", alt: "Digitale Belegverarbeitung am Laptop" },
+        items: [
+          "Wie kommen Belege ins Unternehmen?",
+          "Wer prüft und gibt sie frei?",
+          "Wie werden Papierbelege digitalisiert?",
+          "Wo und wie lange werden die Daten gespeichert?",
+        ],
+      },
+      { type: "h2", text: "Ersetzendes Scannen" },
+      {
+        type: "p",
+        text: "Papierbelege dürfen nach dem Scannen vernichtet werden, wenn das Verfahren dokumentiert ist und das digitale Abbild dem Original entspricht. Mit DATEV Unternehmen online erfüllen Sie diese Anforderungen weitgehend automatisch.",
+      },
+      {
+        type: "quote",
+        text: "Eine gute Verfahrensdokumentation ist kein Aktenordner für das Finanzamt, sondern eine Anleitung für Ihr eigenes Team.",
+      },
+      { type: "h2", text: "Wir unterstützen Sie" },
+      {
+        type: "p",
+        text: "Wir erstellen mit Ihnen eine Verfahrensdokumentation, die zu Ihren Abläufen passt, und richten die digitale Belegverarbeitung so ein, dass sie GoBD-konform läuft.",
+      },
+    ],
+  },
+  {
+    slug: "erbschaft-schenkung-freibetraege-nutzen",
+    title: "Erbschaft und Schenkung: Freibeträge klug nutzen",
+    category: "Privatpersonen",
+    date: "2025-12-09",
+    readingTime: 7,
+    summary: [
+      "Kinder können von jedem Elternteil 400.000 € steuerfrei erhalten.",
+      "Die Freibeträge leben alle zehn Jahre neu auf.",
+      "Das selbst genutzte Familienheim kann unter Bedingungen steuerfrei übertragen werden.",
+    ],
+    excerpt:
+      "Wer früh schenkt, statt nur zu vererben, kann Freibeträge mehrfach nutzen. Wir erklären die wichtigsten Regeln und typische Fehler.",
+    image: { src: "/images/specializations/slide-3.jpg", alt: "Unterzeichnung eines Schenkungsvertrags" },
+    body: [
+      {
+        type: "p",
+        text: "Erbschaft- und Schenkungsteuer folgen denselben Regeln und denselben Freibeträgen. Der Unterschied liegt im Zeitpunkt: Eine Erbschaft fällt einmal an, Schenkungen lassen sich planen und wiederholen.",
+      },
+      { type: "h2", text: "Die persönlichen Freibeträge" },
+      {
+        type: "ul",
+        items: [
+          "Ehe- und eingetragene Lebenspartner: 500.000 €",
+          "Kinder und Stiefkinder: 400.000 €",
+          "Enkel: 200.000 €",
+          "Geschwister, Nichten, Neffen und andere Personen: 20.000 €",
+        ],
+      },
+      {
+        type: "info",
+        title: "Praxistipp",
+        text: "Die Freibeträge gelten für jeden Schenker einzeln und erneuern sich nach zehn Jahren. Eltern können ihrem Kind so innerhalb von zwanzig Jahren bis zu 1,6 Mio. € steuerfrei übertragen.",
+      },
+      { type: "h2", text: "Die Zehn-Jahres-Regel" },
+      {
+        type: "p",
+        text: "Alle Schenkungen derselben Person innerhalb von zehn Jahren werden zusammengerechnet. Wer früh beginnt, kann den Freibetrag also mehrfach ausschöpfen. Entscheidend ist das Datum der Ausführung — bei Immobilien in der Regel die Eintragung im Grundbuch.",
+      },
+      { type: "h2", text: "Das Familienheim" },
+      {
+        type: "media",
+        image: { src: "/images/specializations/slide-6.jpg", alt: "Familie vor ihrem Haus" },
+        items: [
+          "Unter Ehegatten zu Lebzeiten steuerfrei übertragbar",
+          "Im Erbfall an Kinder steuerfrei bis 200 m² Wohnfläche",
+          "Voraussetzung: Selbstnutzung über zehn Jahre",
+        ],
+        text: "Wer vorzeitig auszieht, verliert die Befreiung rückwirkend — außer aus zwingenden Gründen.",
+      },
+      { type: "h2", text: "Typische Fehler" },
+      {
+        type: "ul",
+        items: [
+          "Schenkungen werden dem Finanzamt nicht innerhalb von drei Monaten angezeigt.",
+          "Der Nießbrauch wird nicht vereinbart oder falsch bewertet.",
+          "Ein Rückforderungsrecht fehlt im Vertrag.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Die beste Nachfolgeplanung beginnt nicht mit dem Testament, sondern mit einer Übersicht über das gesamte Vermögen.",
+      },
+      {
+        type: "p",
+        text: "Wir erstellen mit Ihnen einen Plan, der Freibeträge, Immobilien und Unternehmensvermögen zusammen betrachtet — und stimmen ihn bei Bedarf mit Ihrem Notar ab.",
+      },
+    ],
+  },
+  {
+    slug: "jahresabschluss-fristen-unterlagen",
+    title: "Jahresabschluss: Fristen und Unterlagen im Überblick",
+    category: "Unternehmen",
+    date: "2025-11-18",
+    readingTime: 5,
+    summary: [
+      "Kleine Kapitalgesellschaften haben sechs Monate Zeit für die Aufstellung.",
+      "Offengelegt werden muss spätestens zwölf Monate nach Ende des Geschäftsjahres.",
+      "Mit einer guten Vorbereitung sinken Aufwand und Kosten deutlich.",
+    ],
+    excerpt:
+      "Inventur, offene Posten, Verträge: Was wir für Ihren Jahresabschluss brauchen und welche Fristen für Ihr Unternehmen gelten.",
+    image: { src: "/images/about/history-2005.jpg", alt: "Mitarbeiterin bereitet Unterlagen vor" },
+    body: [
+      {
+        type: "p",
+        text: "Der Jahresabschluss ist mehr als eine Pflicht: Er zeigt, wo Ihr Unternehmen steht, und ist Grundlage für Gespräche mit Banken und Investoren. Je besser die Vorbereitung, desto schneller liegen die Zahlen vor.",
+      },
+      { type: "h2", text: "Die wichtigsten Fristen" },
+      {
+        type: "ol",
+        items: [
+          "Aufstellung: große und mittelgroße Kapitalgesellschaften drei Monate, kleine bis zu sechs Monate nach dem Stichtag.",
+          "Feststellung durch die Gesellschafter: bei der GmbH innerhalb von acht bzw. elf Monaten.",
+          "Offenlegung im Unternehmensregister: spätestens zwölf Monate nach dem Stichtag.",
+        ],
+      },
+      {
+        type: "info",
+        title: "Gut zu wissen",
+        text: "Wer die Offenlegung versäumt, muss mit einem Ordnungsgeldverfahren rechnen. Kleinstgesellschaften können ihre Bilanz hinterlegen, statt sie zu veröffentlichen.",
+      },
+      { type: "h2", text: "Diese Unterlagen brauchen wir" },
+      {
+        type: "media",
+        image: { src: "/images/services/documents.jpg", alt: "Unterlagen für den Jahresabschluss" },
+        items: [
+          "Inventurlisten zum Stichtag",
+          "Kontoauszüge und Saldenbestätigungen",
+          "Listen offener Forderungen und Verbindlichkeiten",
+          "Neue oder geänderte Verträge, Darlehen und Leasing",
+        ],
+      },
+      { type: "h2", text: "So sparen Sie Zeit" },
+      {
+        type: "ul",
+        items: [
+          "Belege laufend digital übermitteln statt am Jahresende",
+          "Offene Posten monatlich abstimmen",
+          "Anlagenzugänge mit Rechnung und Nutzungsdauer melden",
+          "Rückstellungen frühzeitig besprechen",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Ein Jahresabschluss, der im Frühjahr vorliegt, ist ein Werkzeug für Entscheidungen — einer im Herbst nur noch Pflichterfüllung.",
+      },
+      {
+        type: "p",
+        text: "Wir stimmen mit Ihnen einen Zeitplan ab und schicken Ihnen eine Checkliste, die zu Ihrem Unternehmen passt.",
+      },
+    ],
+  },
+  {
+    slug: "firmenwagen-ein-prozent-oder-fahrtenbuch",
+    title: "Firmenwagen: 1-%-Regel oder Fahrtenbuch?",
+    category: "Unternehmen",
+    date: "2025-10-21",
+    readingTime: 6,
+    summary: [
+      "Bei der 1-%-Regel zählt der Bruttolistenpreis, nicht der Kaufpreis.",
+      "Für E-Autos und Hybride gelten deutlich niedrigere Sätze.",
+      "Ein Fahrtenbuch lohnt sich bei wenig Privatfahrten — wenn es sauber geführt wird.",
+    ],
+    excerpt:
+      "Wie wird die private Nutzung des Firmenwagens versteuert? Wir vergleichen pauschale und genaue Methode und zeigen, wann sich das Fahrtenbuch rechnet.",
+    image: { src: "/images/about/history-2023.jpg", alt: "Besprechung im Büro" },
+    body: [
+      {
+        type: "p",
+        text: "Wer einen Firmenwagen auch privat nutzt, muss diesen Vorteil versteuern — als Arbeitnehmer über die Lohnabrechnung, als Unternehmer über eine Entnahme. Dafür gibt es zwei Wege: die pauschale 1-%-Regel und das Fahrtenbuch.",
+      },
+      { type: "h2", text: "Die 1-%-Regel" },
+      {
+        type: "p",
+        text: "Monatlich wird 1 % des inländischen Bruttolistenpreises zum Zeitpunkt der Erstzulassung angesetzt, dazu 0,03 % pro Entfernungskilometer zwischen Wohnung und erster Tätigkeitsstätte. Sonderausstattung zählt mit, ein Rabatt beim Kauf dagegen nicht.",
+      },
+      {
+        type: "info",
+        title: "Gut zu wissen",
+        text: "Für reine Elektroautos wird unter bestimmten Voraussetzungen nur ein Viertel des Listenpreises angesetzt, für Plug-in-Hybride die Hälfte. Das macht den Unterschied zum Verbrenner oft größer als jede andere Stellschraube.",
+      },
+      { type: "h2", text: "Das Fahrtenbuch" },
+      {
+        type: "media",
+        image: { src: "/images/specializations/slide-2.jpg", alt: "Gespräch über Fahrzeugkosten" },
+        items: [
+          "Datum, Kilometerstand und Ziel jeder Fahrt",
+          "Reisezweck und aufgesuchte Geschäftspartner",
+          "Zeitnahe und lückenlose Eintragung",
+          "Keine nachträglichen Änderungen ohne Protokoll",
+        ],
+        text: "Excel-Tabellen erkennt das Finanzamt nicht an — elektronische Fahrtenbücher müssen Änderungen dokumentieren.",
+      },
+      { type: "h2", text: "Was rechnet sich?" },
+      {
+        type: "p",
+        text: "Das Fahrtenbuch lohnt sich vor allem bei teuren oder bereits abgeschriebenen Fahrzeugen und wenigen Privatfahrten. Wer viel privat fährt oder den Aufwand scheut, ist mit der 1-%-Regel meist besser bedient.",
+      },
+      {
+        type: "quote",
+        text: "Ein Fahrtenbuch, das bei der Prüfung verworfen wird, führt automatisch zur 1-%-Regel — oft für mehrere Jahre rückwirkend.",
+      },
+      {
+        type: "p",
+        text: "Wir rechnen beide Methoden für Ihr Fahrzeug durch und prüfen, ob sich ein Wechsel zum Jahresbeginn lohnt.",
+      },
+    ],
+  },
+  {
+    slug: "investitionsabzugsbetrag-steuern-sparen",
+    title: "Investitionsabzugsbetrag: Steuern sparen vor dem Kauf",
+    category: "Gestaltung",
+    date: "2025-09-30",
+    readingTime: 5,
+    summary: [
+      "Bis zu 50 % der geplanten Anschaffungskosten lassen sich vorab abziehen.",
+      "Voraussetzung: Gewinn bis 200.000 € im Jahr der Inanspruchnahme.",
+      "Die Investition muss innerhalb von drei Jahren erfolgen.",
+    ],
+    excerpt:
+      "Mit dem Investitionsabzugsbetrag senken kleine und mittlere Unternehmen ihre Steuer schon Jahre vor einer Anschaffung. So funktioniert es.",
+    image: { src: "/images/services/meeting.jpg", alt: "Planung einer Investition im Gespräch" },
+    body: [
+      {
+        type: "p",
+        text: "Planen Sie in den nächsten Jahren eine größere Anschaffung — eine Maschine, Fahrzeuge oder IT? Dann können Sie einen Teil der Kosten schon heute steuerlich geltend machen. Möglich macht das der Investitionsabzugsbetrag nach § 7g EStG.",
+      },
+      { type: "h2", text: "So funktioniert es" },
+      {
+        type: "ol",
+        items: [
+          "Sie ziehen bis zu 50 % der voraussichtlichen Anschaffungskosten vom Gewinn ab.",
+          "Innerhalb von drei Jahren schaffen Sie das Wirtschaftsgut an.",
+          "Der Abzugsbetrag wird dem Gewinn wieder hinzugerechnet und mindert gleichzeitig die Anschaffungskosten.",
+        ],
+      },
+      {
+        type: "info",
+        title: "Praxistipp",
+        text: "Zusätzlich ist im Jahr der Anschaffung eine Sonderabschreibung von bis zu 20 % möglich. Zusammen verschieben beide Instrumente einen großen Teil der Steuerlast in die Zukunft.",
+      },
+      { type: "h2", text: "Die Voraussetzungen" },
+      {
+        type: "media",
+        image: { src: "/images/specializations/slide-4.jpg", alt: "Gespräch über betriebliche Investitionen" },
+        items: [
+          "Gewinn höchstens 200.000 € im Abzugsjahr",
+          "Bewegliches Wirtschaftsgut des Anlagevermögens",
+          "Mindestens 90 % betriebliche Nutzung",
+          "Verbleib im Betrieb bis zum Ende des Folgejahres",
+        ],
+      },
+      { type: "h2", text: "Wenn die Investition ausbleibt" },
+      {
+        type: "p",
+        text: "Wird nicht investiert, wird der Abzug im ursprünglichen Jahr rückgängig gemacht — mit Zinsen auf die Steuernachzahlung. Planen Sie deshalb realistisch.",
+      },
+      {
+        type: "quote",
+        text: "Der Investitionsabzugsbetrag ist kein Steuergeschenk, sondern ein Liquiditätsvorteil — und den sollte man gezielt einsetzen.",
+      },
+      {
+        type: "p",
+        text: "Wir besprechen Ihre Investitionspläne vor dem Jahresabschluss und nutzen den Abzug dort, wo er Ihnen am meisten bringt.",
+      },
+    ],
+  },
+];
 
-export const ARTICLES: Article[] = [...BASE_ARTICLES, ...COPIES];
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...MORE_ARTICLES];
 
 /** Blog archive: articles per page (/blog/, /blog/seite/2/, …) — one feature + 6 cards (two rows of 3). */
 export const ARTICLES_PER_PAGE = 7;
