@@ -341,16 +341,16 @@ function V10() {
 }
 
 const VARIANTS: { title: string; note: string; C: () => ReactNode; bleed?: boolean }[] = [
-  { title: "Der Bescheid", note: "Ein amtlicher „Bescheid über die Nichtauffindbarkeit“ mit Aktenzeichen 404 und festgesetzten 0,00 €.", C: V1 },
-  { title: "Große 404 im Rahmen", note: "Die 404 im Eckrahmen der Hero-Fotos: „Leider nicht absetzbar“.", C: V2 },
-  { title: "Taschenrechner", note: "Ein Rechner zeigt 404: „Diese Rechnung geht nicht auf“.", C: V3 },
-  { title: "Ticker + Leistungen", note: "Das blaue Laufband mit „Seite nicht gefunden“, darunter die 6 Leistungen als Ausweg.", C: V4, bleed: true },
-  { title: "Kassenbon", note: "Ein Beleg mit gezacktem Rand, Summe 404: „Kein Beleg für diese Seite“.", C: V5 },
-  { title: "Leerer Ordner", note: "Aktenordner nach Jahren, der rote „404“ ist leer.", C: V6 },
-  { title: "§ 404", note: "Ein Paragraf mit drei Absätzen — „Gebühren werden nicht erhoben“.", C: V7 },
-  { title: "Drei Wege weiter", note: "Wie die Schritte der Startseite: Startseite, Leistungen, Kontakt.", C: V8 },
-  { title: "Unzustellbar", note: "Ein Briefumschlag mit rotem Stempel: „Empfänger unbekannt“.", C: V9 },
-  { title: "Dunkel mit Umriss-404", note: "Dunkle Fläche wie „Über uns“, 404 als Kontur, beliebte Seiten als Links.", C: V10, bleed: true },
+  { title: "Офіційний документ", note: "Офіційний «Bescheid über die Nichtauffindbarkeit»: номер справи 404, «встановлена сума» 0,00 € і жартівлива інструкція з оскарження.", C: V1 },
+  { title: "Велика 404 у рамці", note: "404 у кутовій рамці, як фото на першому екрані: «Leider nicht absetzbar» — сторінку не можна списати з податків.", C: V2 },
+  { title: "Калькулятор", note: "Калькулятор показує 404: «Diese Rechnung geht nicht auf» — розрахунок не сходиться.", C: V3 },
+  { title: "Тікер + послуги", note: "Синя бігуча стрічка «Seite nicht gefunden», під нею 6 послуг як вихід зі сторінки.", C: V4, bleed: true },
+  { title: "Касовий чек", note: "Чек із зубчастим краєм, «Summe 404»: «Kein Beleg für diese Seite» — для цієї сторінки немає чека.", C: V5 },
+  { title: "Порожня папка", note: "Папки з документами за роками, червона «404» порожня: «Dieser Ordner ist leer».", C: V6 },
+  { title: "§ 404", note: "Параграф закону з трьох пунктів, останній — «Gebühren werden nicht erhoben» (збір не стягується).", C: V7 },
+  { title: "Три шляхи далі", note: "Як кроки на головній: Startseite, Leistungen, Kontakt — три картки-посилання.", C: V8 },
+  { title: "Не доставлено", note: "Конверт із червоним штампом «Unzustellbar»: «Empfänger unbekannt» — адресата не знайдено.", C: V9 },
+  { title: "Темний фон з контурною 404", note: "Темний фон, як у «Über uns», 404 контуром, посилання на основні сторінки й телефон.", C: V10, bleed: true },
 ];
 
 export default function Varianten404() {
@@ -358,17 +358,17 @@ export default function Varianten404() {
     <PageShell>
       <div className="container-site pt-[110px] pb-(--hg) md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]">
         <h1 className="font-display text-h2 font-bold uppercase">
-          Test: <span className="text-blue">404-Seite</span>
+          Тест: <span className="text-blue">сторінка 404</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          10 Ideen für die Fehlerseite. Jeder Block steht für den Inhalt der ganzen Seite (Header und Footer bleiben gleich).
+          10 ідей для сторінки помилки. Кожен блок — це вміст усієї сторінки (шапка й футер лишаються ті самі). Тексти в макетах німецькою, як на сайті.
         </p>
       </div>
       {VARIANTS.map((v, i) => (
         <section key={v.title} aria-labelledby={`v${i + 1}`} className="flex flex-col gap-(--hg) border-t border-dark/10 py-[calc(var(--vs)*120px)]">
           <header className="container-site flex flex-col gap-1">
             <h2 id={`v${i + 1}`} className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] text-blue 2xl:text-[20px] 2xl:leading-[26px]">
-              Variante {i + 1} — {v.title}
+              Варіант {i + 1} — {v.title}
             </h2>
             <p className="text-[14px] leading-5 text-dark/60">{v.note}</p>
           </header>
