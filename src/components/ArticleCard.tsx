@@ -44,7 +44,7 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
 /** Featured (newest) article of the archive: photo and text side by side from lg. */
 export function ArticleFeature({ article }: { article: Article }) {
   return (
-    <Link href={articleHref(article.slug)} className={`${CARD} group grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]`}>
+    <Link href={articleHref(article.slug)} className={`${CARD} group grid lg:grid-cols-2`}>
       {/* the team photos' cut corner (Team.tsx), mirrored to the top left: a 120 × 120 diagonal cut (90 on phones) shows a
           blue plate set 20 in from the photo edges (15 on phones) */}
       <span className="relative block aspect-[16/10] [--cut:90px] [--plate:15px] md:[--cut:120px] md:[--plate:20px] lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
@@ -55,7 +55,7 @@ export function ArticleFeature({ article }: { article: Article }) {
             alt=""
             fill
             priority
-            sizes="(min-width: 1024px) 760px, 100vw"
+            sizes="(min-width: 1024px) 710px, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </span>
