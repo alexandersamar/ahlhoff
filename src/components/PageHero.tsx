@@ -31,14 +31,20 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden bg-light">
       <Background />
+      {/* breadcrumbs as on the article pages (client): own row 20 under the header (70 / 80 / 110), left from lg, centred below;
+          the hero content starts --hg below them */}
+      {crumbs && <Breadcrumbs items={crumbs} className="relative container-site pt-[90px] md:pt-[100px] lg:pt-[130px]" />}
       {/* text/photo → info bar: 40, 100 on the 1180 / 960 steps, 160 on 1420 (homepage hero) */}
-      <div className="relative container-site flex flex-col gap-10 pt-[110px] pb-5 md:pt-[140px] md:pb-[60px] lg:gap-[100px] lg:pt-[190px] lg:pb-[100px] 2xl:gap-[160px] 2xl:pt-[210px] 2xl:pb-[120px]">
+      <div
+        className={`relative container-site flex flex-col gap-10 pb-5 md:pb-[60px] lg:gap-[100px] lg:pb-[100px] 2xl:gap-[160px] 2xl:pb-[120px] ${
+          crumbs ? "pt-(--hg)" : "pt-[110px] md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]"
+        }`}
+      >
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*640px)] xl:gap-[60px] 2xl:gap-[100px]">
-          {/* breadcrumbs → eyebrow 20; eyebrow → H1 → intro: 10 / 10 like the homepage section titles (Leistungen); intro → buttons
+          {/* eyebrow → H1 → intro: 10 / 10 like the homepage section titles (Leistungen); intro → buttons
               30, on the desktop steps 40 × --s */}
           <div className="flex flex-col gap-[30px] max-lg:items-center max-lg:text-center lg:gap-[calc(var(--s)*40px)]">
             <div className="flex flex-col gap-5 max-lg:items-center">
-              {crumbs && <Breadcrumbs items={crumbs} />}
               <div className="flex flex-col gap-[10px] max-lg:items-center">
                 <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
                   <span aria-hidden className="h-px w-5 bg-current" />
