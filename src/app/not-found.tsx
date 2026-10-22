@@ -35,7 +35,9 @@ export default function NotFound() {
             Diese Seite ist <span className="text-blue">weitergezogen</span>
           </h1>
           <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(300)}>
-            Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.
+            {/* phones: the second sentence on its own line */}
+            Oder es hat sie nie gegeben. <br className="md:hidden" />
+            Auf der Startseite finden Sie alles Wichtige.
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-[10px] max-md:flex-col max-md:items-center" data-reveal style={revealDelay(400)}>
