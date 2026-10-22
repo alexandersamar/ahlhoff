@@ -7,8 +7,6 @@ export type InfoItem = {
   text: string;
   icon: string;
   rating?: boolean;
-  /** optical size correction for icons that look too big / small next to the others (visual only, layout keeps 30px) */
-  iconScale?: number;
 };
 
 /** The homepage hero's four facts (Figma hero info bar). */
@@ -28,16 +26,7 @@ function InfoIcon({ item }: { item: InfoItem }) {
       </span>
     );
   }
-  return (
-    <Image
-      src={item.icon}
-      alt=""
-      width={30}
-      height={30}
-      className="shrink-0 lg:max-xl:size-6" // 24px on the 960 step
-      style={item.iconScale ? { scale: item.iconScale } : undefined}
-    />
-  );
+  return <Image src={item.icon} alt="" width={30} height={30} className="shrink-0 lg:max-xl:size-6" />; // 24px on the 960 step
 }
 
 /**
