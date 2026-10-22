@@ -97,11 +97,14 @@ function Block({ block }: { block: ArticleBlock }) {
   }
 }
 
-/** CTA card inside the article text (before the 2nd H2): offer + advisor photo. 50 above and below = the prose H2 gap. */
+/**
+ * CTA inside the article text (before the 2nd H2): offer + advisor photo. 50 above and below = the prose H2 gap.
+ * Dark surface only behind the text; the photo (300 wide, hidden on phones) stands 10 apart on the page.
+ */
 function InlineCta() {
   return (
-    <aside className="relative my-[50px] grid overflow-hidden bg-dark text-white sm:grid-cols-[minmax(0,1fr)_200px]">
-      <div className="flex flex-col gap-[10px] p-[30px] max-sm:items-center max-sm:text-center">
+    <aside className="relative my-[50px] grid gap-[10px] text-white sm:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="flex flex-col gap-[10px] bg-dark p-[30px] max-sm:items-center max-sm:text-center">
         <p className="font-display text-h3 font-bold tracking-normal uppercase">
           Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
         </p>
@@ -114,8 +117,8 @@ function InlineCta() {
           </Button>
         </div>
       </div>
-      <div className="relative max-sm:hidden">
-        <Image src="/images/team/karsten-ahlhoff.jpg" alt="" fill sizes="200px" className="object-cover object-top" />
+      <div className="relative overflow-hidden max-sm:hidden">
+        <Image src="/images/team/karsten-ahlhoff.jpg" alt="" fill sizes="300px" className="object-cover object-top" />
       </div>
     </aside>
   );
