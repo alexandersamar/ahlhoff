@@ -9,8 +9,8 @@ const GLASS =
 
 /**
  * Über uns history (client's pick: T3 of the Über uns test page): all milestones at once, cards alternating left / right of
- * a centre line with the homepage timeline's active dot on it; one column with no line below md. Card: round photo,
- * to its right year → (20) title 34/40 → (10) text.
+ * a centre line with the homepage timeline's active dot on it; one column with no line below md. Card (K2): round photo 80 +
+ * year, then title 34/40 → (10) text on the full width.
  */
 export default function HistoryZigzag({ items }: { items: Milestone[] }) {
   return (
@@ -27,17 +27,17 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
               <span className="size-5 rounded-full bg-blue-light-new" />
             </span>
             {/* reveal on the blurred card itself (a fading ancestor would delay its backdrop blur) */}
-            {/* round photo; to its right the year, 20 below it the title (34/40) with the text 10 under it */}
-            <div className={`${GLASS} flex items-start gap-5 p-[29px]`} data-reveal={i % 2 ? "right" : "left"} style={revealDelay(100)}>
-              <span className="relative block size-[120px] shrink-0 overflow-hidden rounded-full border border-blue-light-new">
-                <Image src={m.image} alt="" fill sizes="120px" className="object-cover" />
-              </span>
-              <div className="flex min-w-0 flex-col gap-5">
-                <span className="text-[40px] leading-[40px] font-bold tracking-[-0.05em] text-blue-light-new 2xl:text-[50px] 2xl:leading-[50px]">{m.year}</span>
-                <div className="flex flex-col gap-[10px]">
-                  <h3 className="font-display text-[34px] leading-[40px] font-semibold tracking-[-0.05em] text-white uppercase">{m.label}</h3>
-                  <p className="text-lead font-light tracking-[-0.03em] text-white/60 max-lg:text-[16px] max-lg:leading-[24px]">{m.text}</p>
-                </div>
+            {/* client's pick (K2): round photo 80 with the year beside it; title 34/40 and text below on the full card width */}
+            <div className={`${GLASS} flex flex-col gap-5 p-[29px]`} data-reveal={i % 2 ? "right" : "left"} style={revealDelay(100)}>
+              <div className="flex items-center gap-5">
+                <span className="relative block size-20 shrink-0 overflow-hidden rounded-full border border-blue-light-new">
+                  <Image src={m.image} alt="" fill sizes="80px" className="object-cover" />
+                </span>
+                <span className="text-[50px] leading-[50px] font-bold tracking-[-0.05em] text-blue-light-new">{m.year}</span>
+              </div>
+              <div className="flex flex-col gap-[10px]">
+                <h3 className="font-display text-[34px] leading-[40px] font-semibold tracking-[-0.05em] text-white uppercase">{m.label}</h3>
+                <p className="text-lead font-light tracking-[-0.03em] text-white/60 max-lg:text-[16px] max-lg:leading-[24px]">{m.text}</p>
               </div>
             </div>
           </li>
