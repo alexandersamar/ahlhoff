@@ -8,8 +8,8 @@ const GLASS =
 
 /**
  * Über uns history (client's pick: T3 of the Über uns test page): all milestones at once, cards alternating left / right of
- * a centre line with the homepage timeline's active dot on it; one column with no line below md. Card: round photo +
- * year, title, text in the homepage timeline's type.
+ * a centre line with the homepage timeline's active dot on it; one column with no line below md. Card: round photo
+ * with year and title stacked to its right, text below, in the homepage timeline's type.
  */
 export default function HistoryZigzag({ items }: { items: Milestone[] }) {
   return (
@@ -24,14 +24,17 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
             <span className="size-5 rounded-full bg-blue-light-new" />
           </span>
           {/* reveal on the blurred card itself (a fading ancestor would delay its backdrop blur) */}
-          <div className={`${GLASS} flex flex-col gap-[15px] p-[29px]`} data-reveal={i % 2 ? "right" : "left"} style={revealDelay(100)}>
+          {/* round photo, to its right year and title stacked (T1 type); the text below */}
+          <div className={`${GLASS} flex flex-col gap-5 p-[29px]`} data-reveal={i % 2 ? "right" : "left"} style={revealDelay(100)}>
             <div className="flex items-center gap-5">
               <span className="relative block size-[70px] shrink-0 overflow-hidden rounded-full border border-blue-light-new">
                 <Image src={m.image} alt="" fill sizes="70px" className="object-cover" />
               </span>
-              <span className="text-[40px] leading-[40px] font-bold tracking-[-0.05em] text-blue-light-new 2xl:text-[50px] 2xl:leading-[50px]">{m.year}</span>
+              <span className="flex min-w-0 flex-col gap-[10px]">
+                <span className="text-[40px] leading-[40px] font-bold tracking-[-0.05em] text-blue-light-new 2xl:text-[50px] 2xl:leading-[50px]">{m.year}</span>
+                <h3 className="font-display text-milestone font-semibold text-white uppercase xl:max-2xl:text-[32px] xl:max-2xl:leading-[32px]">{m.label}</h3>
+              </span>
             </div>
-            <h3 className="font-display text-milestone font-semibold text-white uppercase xl:max-2xl:text-[32px] xl:max-2xl:leading-[32px]">{m.label}</h3>
             <p className="text-lead font-light tracking-[-0.03em] text-white/60 max-lg:text-[16px] max-lg:leading-[24px]">{m.text}</p>
           </div>
         </li>
