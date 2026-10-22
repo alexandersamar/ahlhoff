@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonArrow } from "@/components/Button";
 import { formatDate, type Article } from "@/lib/blog";
 import { article as articleHref } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
@@ -32,9 +33,8 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
         <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
         <span className="mt-auto flex items-center gap-[10px] pt-[10px] font-bold text-blue transition-colors group-hover:text-red-dark">
           Weiterlesen
-          <span aria-hidden className="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          {/* the outline buttons' arrow: blue → turns into a red-dark ↘ on card hover */}
+          <ButtonArrow variant="outline" />
         </span>
       </span>
     </Link>
@@ -73,9 +73,8 @@ export function ArticleFeature({ article }: { article: Article }) {
         <span className="text-lead tracking-[-0.03em] text-dark/70 max-xl:text-[16px] max-xl:leading-[26px]">{article.excerpt}</span>
         <span className="flex items-center gap-[10px] font-bold text-blue transition-colors group-hover:text-red-dark">
           Artikel lesen
-          <span aria-hidden className="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          {/* the outline buttons' arrow: blue → turns into a red-dark ↘ on card hover */}
+          <ButtonArrow variant="outline" />
         </span>
       </span>
     </Link>
