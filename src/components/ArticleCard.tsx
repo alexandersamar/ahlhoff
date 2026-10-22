@@ -74,9 +74,9 @@ export function ArticleFeature({ article }: { article: Article }) {
         </span>
         <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
         <span className="text-lead tracking-[-0.03em] text-dark/70 max-xl:text-[16px] max-xl:leading-[26px]">{article.excerpt}</span>
-        <span className="flex items-center gap-[10px] font-bold text-blue transition-colors group-hover:text-red-dark">
+        {/* as in ArticleCard: line, text left, the outline buttons' arrow right */}
+        <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
           Artikel lesen
-          {/* the outline buttons' arrow: blue → turns into a red-dark ↘ on card hover */}
           <ButtonArrow variant="outline" />
         </span>
       </span>
