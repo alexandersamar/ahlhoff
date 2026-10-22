@@ -134,12 +134,12 @@ function Visual({ active, prev, dir }: { active: number; prev: number | null; di
   return (
     <div
       className="relative h-[320px] w-full shrink-0 [--cut:120px] lg:h-auto lg:w-[calc(var(--s)*460px)] lg:self-stretch lg:[--cut:calc(var(--s)*120px)]"
-      data-reveal="left"
+      data-reveal="right"
       style={revealDelay(200)}
     >
       <div aria-hidden className="absolute inset-[20px] bg-blue lg:inset-[calc(var(--s)*20px)]" />
       <div
-        className="absolute inset-0 grid overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,var(--cut)_100%,0_calc(100%_-_var(--cut)))]"
+        className="absolute inset-0 grid overflow-hidden [clip-path:polygon(0_0,100%_0,100%_100%,var(--cut)_100%,0_calc(100%_-_var(--cut)))] lg:[clip-path:polygon(0_0,100%_0,100%_calc(100%_-_var(--cut)),calc(100%_-_var(--cut))_100%,0_100%)]"
         data-reveal="curtain"
         style={{ "--dir": dir } as CSSProperties}
       >
@@ -315,7 +315,8 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
               if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
             }}
           >
-            <div className="flex flex-col gap-[10px] lg:flex-row lg:items-stretch">
+            {/* v3.1 (proposal): text left, photo right from lg (the cut corner mirrored to the outer bottom right); phones keep photo → text */}
+            <div className="flex flex-col gap-[10px] lg:flex-row-reverse lg:items-stretch">
               <Visual active={active} prev={prev} dir={dir} />
               {/* All slides share one grid cell; the wrapper animates to the active card's height
                   (Figma: card 1 = 378px, flush with the photo). Without JS it keeps the tallest card's height. Below lg (column
@@ -327,7 +328,7 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
                   className="grid"
                   style={{ ...revealDelay(300), "--dir": dir } as CSSProperties}
                   ref={slidesRef}
-                  data-reveal="right"
+                  data-reveal="left"
                 >
                   {ITEMS.map((item, i) => (
                     <Slide
