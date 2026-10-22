@@ -21,6 +21,8 @@ type SectionHeadingProps = {
   gap?: 10 | 20 | "lg-20";
   /** Hanken weight of the intro: Regular (services) or Light (steps, contact) */
   introWeight?: "regular" | "light";
+  /** intro max width class (default 760; Über uns values: 660, client's pick) */
+  introWidth?: string;
   className?: string;
 };
 
@@ -39,6 +41,7 @@ export default function SectionHeading({
   weight = "bold",
   gap = 10,
   introWeight = "regular",
+  introWidth = "max-w-[760px]",
   className = "",
 }: SectionHeadingProps) {
   const centered = align === "center";
@@ -65,7 +68,7 @@ export default function SectionHeading({
       </h2>
       {intro && (
         <p
-          className={`max-w-[760px] text-lead tracking-[-0.03em] max-xl:text-[16px] max-xl:leading-[24px] ${introWeight === "light" ? "font-light" : ""} ${dark ? "text-white/80" : "text-dark/80"}`}
+          className={`${introWidth} text-lead tracking-[-0.03em] max-xl:text-[16px] max-xl:leading-[24px] ${introWeight === "light" ? "font-light" : ""} ${dark ? "text-white/80" : "text-dark/80"}`}
           data-reveal
           style={revealDelay(200)}
         >
