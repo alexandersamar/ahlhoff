@@ -30,21 +30,35 @@ const Eyebrow = ({ children, light = false }: { children: ReactNode; light?: boo
 );
 
 /* 2 — big 404 in the hero's photo frame */
+/** huge outlined "Seite nicht gefunden · 404" running slowly behind the content (variant 20) */
+const MarqueeBg = () => (
+  <div aria-hidden className="absolute inset-x-0 top-1/2 flex w-max -translate-y-1/2 animate-marquee motion-reduce:animate-none">
+    {[0, 1].map((n) => (
+      <span key={n} className="pr-16 font-display text-[160px] leading-none font-bold whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-blue)_30%,transparent)] md:text-[240px]">
+        Seite nicht gefunden · 404 · Seite nicht gefunden · 404 ·
+      </span>
+    ))}
+  </div>
+);
+
 function V2() {
   return (
-    <div className="flex flex-col items-center gap-6 text-center">
-      <div className="relative px-10 py-6 md:px-16">
-        <CornerFrame className="absolute inset-0" />
-        <span className="font-display text-[120px] leading-none font-bold text-blue md:text-[200px]">404</span>
+    <div className="relative overflow-hidden py-16">
+      <MarqueeBg />
+      <div className="relative container-site flex flex-col items-center gap-6 text-center">
+        <div className="relative px-10 py-6 md:px-16">
+          <CornerFrame className="absolute inset-0" />
+          <span className="font-display text-[120px] leading-none font-bold text-blue md:text-[200px]">404</span>
+        </div>
+        <Eyebrow>Seite nicht gefunden</Eyebrow>
+        <h3 className="font-display text-h2 font-bold uppercase">
+          Diese Seite ist <span className="text-blue">weitergezogen</span>
+        </h3>
+        <p className="max-w-[560px] text-lead font-light tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
+          Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.
+        </p>
+        <Actions />
       </div>
-      <Eyebrow>Seite nicht gefunden</Eyebrow>
-      <h3 className="font-display text-h2 font-bold uppercase">
-        Leider <span className="text-blue">nicht absetzbar</span>
-      </h3>
-      <p className="max-w-[560px] text-lead font-light tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-        Diese Seite gibt es nicht — und anders als Ihre Arbeitsmittel lässt sie sich auch nicht von der Steuer absetzen.
-      </p>
-      <Actions />
     </div>
   );
 }
@@ -69,13 +83,7 @@ function V7() {
 function V20() {
   return (
     <div className="relative overflow-hidden py-16">
-      <div aria-hidden className="absolute inset-x-0 top-1/2 flex w-max -translate-y-1/2 animate-marquee motion-reduce:animate-none">
-        {[0, 1].map((n) => (
-          <span key={n} className="pr-16 font-display text-[160px] leading-none font-bold whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-blue)_30%,transparent)] md:text-[240px]">
-            Seite nicht gefunden · 404 · Seite nicht gefunden · 404 ·
-          </span>
-        ))}
-      </div>
+      <MarqueeBg />
       <div className="relative container-site flex flex-col items-center gap-6 text-center">
         <Eyebrow>Fehler 404</Eyebrow>
         <h3 className="font-display text-h2 font-bold uppercase">
@@ -89,7 +97,7 @@ function V20() {
 }
 
 const VARIANTS: { n: number; title: string; note: string; C: () => ReactNode; bleed?: boolean }[] = [
-  { n: 2, title: "Велика 404 у рамці", note: "404 у кутовій рамці, як фото на першому екрані: «Leider nicht absetzbar» — сторінку не можна списати з податків.", C: V2 },
+  { n: 2, title: "Велика 404 у рамці + текст, що біжить", note: "404 у кутовій рамці, як фото на першому екрані; текст із варіанта 20 («Diese Seite ist weitergezogen» — сторінка переїхала) і той самий контурний напис на фоні.", C: V2, bleed: true },
   { n: 7, title: "§ 404", note: "Параграф закону з трьох пунктів, останній — «Gebühren werden nicht erhoben» (збір не стягується).", C: V7 },
   { n: 20, title: "Текст, що біжить", note: "Величезний контурний напис «Seite nicht gefunden · 404» повільно біжить на фоні, по центру текст і кнопки.", C: V20, bleed: true },
 ];
