@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { ARTICLES_PER_PAGE, CATEGORIES, type Category } from "@/lib/blog";
@@ -91,16 +90,20 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
   );
 }
 
+/** 1 … 4 5 6 … 12 — every page up to 7, otherwise the first, the last and the current one with its neighbours */
+function pageItems(pages: number, current: number): (number | "…")[] {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const keep = [...new Set([1, current - 1, current, current + 1, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  return keep.flatMap((n, i) => (i && n - keep[i - 1] > 1 ? [n - keep[i - 1] === 2 ? n - 1 : ("…" as const), n] : [n]));
+}
+
 /**
- * Page numbers: square tags in the filter's look (blue 5 % + blue 20 % border, active = solid blue; hover = red-dark), 44 high
- * like the slider arrows, which are the Spezialgebiete pills (`CarouselNav`) — faded out on the first / last page.
+ * Page numbers (client's pick, variant 8 of the pagination test): the filter bar's panel (blue 5 %, 1px blue 20 % border inside,
+ * glass blur) full width — "Neuere Artikel" left, the numbers as small filter tags in the middle (active = solid blue,
+ * hover = red-dark), "Ältere Artikel" right (texts hidden on phones, arrows stay); faded on the first / last page.
  * `href` → links (static pages), otherwise buttons calling `onGo`.
  */
 function Pagination({ pages, current, href, onGo }: { pages: number; current: number; href?: (n: number) => string; onGo: (n: number) => void }) {
-  const NUMBER = "grid size-11 place-items-center border text-[14px] leading-5 font-bold transition-[color,background-color,border-color]";
-  const ARROW =
-    "flex h-[44px] w-[64px] items-center justify-center rounded-pill bg-blue shadow-button-inset transition-[background-color,box-shadow,opacity]";
-
   const control = (n: number, className: string, content: ReactNode, label: string, isCurrent = false) =>
     href ? (
       <Link href={href(n)} aria-label={label} aria-current={isCurrent ? "page" : undefined} className={className}>
@@ -112,40 +115,64 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
       </button>
     );
 
-  const arrow = (dir: "prev" | "next") => {
+  const step = (dir: "prev" | "next") => {
     const n = dir === "prev" ? current - 1 : current + 1;
-    const icon = <Image src={`/images/specializations/arrow-${dir}.svg`} alt="" width={15.8107} height={14.3536} />;
-    const label = dir === "prev" ? "Vorherige Seite" : "Nächste Seite";
+    const text = dir === "prev" ? "Neuere Artikel" : "Ältere Artikel";
+    // the slider arrow file, tinted with the text colour through a mask
+    const icon = (
+      <span
+        aria-hidden
+        className="block h-[14.3536px] w-[15.8107px] shrink-0 bg-current"
+        style={{ mask: `url(/images/specializations/arrow-${dir}.svg) center / 100% 100% no-repeat` }}
+      />
+    );
+    const content = (
+      <>
+        {dir === "prev" && icon}
+        <span className="max-md:hidden">{text}</span>
+        {dir === "next" && icon}
+      </>
+    );
+    const cls = "flex items-center gap-[10px] text-[14px] leading-5 font-bold text-blue transition-colors";
     return n < 1 || n > pages ? (
-      <span aria-hidden className={`${ARROW} opacity-30`}>
-        {icon}
+      <span aria-hidden className={`${cls} opacity-30`}>
+        {content}
       </span>
     ) : (
-      control(n, `${ARROW} hover:bg-red-dark hover:shadow-button-inset-hover`, icon, label)
+      control(n, `${cls} hover:text-red-dark`, content, text)
     );
   };
 
   return (
-    <nav aria-label="Seiten" className="flex items-center justify-center gap-6">
-      {arrow("prev")}
-      <ul className="flex flex-wrap justify-center gap-[6px]">
-        {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
-          <li key={n}>
-            {control(
-              n,
-              `${NUMBER} ${
-                n === current
-                  ? "pointer-events-none border-blue bg-blue text-white"
-                  : "border-blue/20 bg-blue/5 text-blue backdrop-blur-glass hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
-              }`,
-              String(n).padStart(2, "0"),
-              `Seite ${n}`,
-              n === current,
+    <nav
+      aria-label="Seiten"
+      className="flex items-center justify-between gap-5 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:px-[19px]"
+    >
+      {step("prev")}
+      <ul className="flex items-center gap-[6px]">
+        {pageItems(pages, current).map((n, k) => (
+          <li key={n === "…" ? `gap${k}` : n}>
+            {n === "…" ? (
+              <span aria-hidden className="grid w-6 place-items-center text-[14px] leading-5 font-bold text-dark/40">
+                …
+              </span>
+            ) : (
+              control(
+                n,
+                `grid h-9 min-w-9 place-items-center border px-2 text-[14px] leading-5 font-bold transition-[color,background-color,border-color] ${
+                  n === current
+                    ? "pointer-events-none border-blue bg-blue text-white"
+                    : "border-blue/20 bg-blue/5 text-blue hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
+                }`,
+                String(n).padStart(2, "0"),
+                `Seite ${n}`,
+                n === current,
+              )
             )}
           </li>
         ))}
       </ul>
-      {arrow("next")}
+      {step("next")}
     </nav>
   );
 }
