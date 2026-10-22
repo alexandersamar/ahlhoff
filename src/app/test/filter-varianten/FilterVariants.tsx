@@ -13,8 +13,9 @@ const shownOf = (topics: Topic[], active: string | null) => topics.find((t) => t
 /* 10a — tags with their counts */
 function B1({ topics, active, set }: V) {
   return (
-    <div className={`${CARD} flex flex-wrap items-center gap-x-5 gap-y-4 px-[30px] py-5`}>
-      <span className="text-label font-bold text-dark/60 uppercase">Thema:</span>
+    <div className={`${CARD} grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 px-[30px] py-5`}>
+      {/* label and count stay centred on the FIRST row of tags (h-9 = one 36px tag) however many rows wrap */}
+      <span className="flex h-9 items-center text-label font-bold text-dark/60 uppercase">Thema:</span>
       <div className="flex flex-1 flex-wrap gap-[6px]">
         {topics.map((t) => (
           <button key={t.label} type="button" aria-pressed={t.key === active} onClick={() => set(t.key)} className={tag(t.key === active)}>
@@ -22,7 +23,7 @@ function B1({ topics, active, set }: V) {
           </button>
         ))}
       </div>
-      <span className="text-[13px] leading-[18px] text-dark/60">{shownOf(topics, active)} Artikel</span>
+      <span className="flex h-9 items-center text-[13px] leading-[18px] text-dark/60">{shownOf(topics, active)} Artikel</span>
     </div>
   );
 }
@@ -30,8 +31,9 @@ function B1({ topics, active, set }: V) {
 /* 10h — tags with a count square inside (variant 3 idea) */
 function B8({ topics, active, set }: V) {
   return (
-    <div className={`${CARD} flex flex-wrap items-center gap-x-5 gap-y-4 px-[30px] py-5`}>
-      <span className="text-label font-bold text-dark/60 uppercase">Thema:</span>
+    <div className={`${CARD} grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 px-[30px] py-5`}>
+      {/* label and count stay centred on the FIRST row of tags (h-9 = one 36px tag) however many rows wrap */}
+      <span className="flex h-9 items-center text-label font-bold text-dark/60 uppercase">Thema:</span>
       <div className="flex flex-1 flex-wrap gap-[6px]">
         {topics.map((t) => {
           const on = t.key === active;
@@ -44,7 +46,7 @@ function B8({ topics, active, set }: V) {
           );
         })}
       </div>
-      <span className="text-[13px] leading-[18px] text-dark/60">{shownOf(topics, active)} Artikel</span>
+      <span className="flex h-9 items-center text-[13px] leading-[18px] text-dark/60">{shownOf(topics, active)} Artikel</span>
     </div>
   );
 }
