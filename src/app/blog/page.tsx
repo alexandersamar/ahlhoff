@@ -24,6 +24,8 @@ export default function BlogPage() {
           </>
         }
         intro="Gesetzesänderungen, Fristen und Gestaltungsideen — verständlich aufbereitet für Unternehmer, Freiberufler und Privatpersonen."
+        // 960 step: intro at most 660 wide
+        introClassName="lg:max-xl:max-w-[660px]"
       />
       <section aria-label="Alle Artikel" className="pb-[calc(var(--vs)*60px)]">
         <div className="container-site">
