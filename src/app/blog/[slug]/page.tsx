@@ -79,11 +79,13 @@ function Block({ block }: { block: ArticleBlock }) {
       );
     case "media":
       return (
-        <div className="grid items-center gap-[30px] sm:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden" data-reveal="curtain">
+        // photo at least 4:3; when the text column is taller, the photo stretches to its height (client's pick)
+        <div className="grid gap-[30px] sm:grid-cols-2">
+          <div className="relative overflow-hidden" data-reveal="curtain">
+            <div aria-hidden className="aspect-[4/3]" />
             <Image src={block.image.src} alt={block.image.alt} fill sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 self-center">
             <ul>
               {block.items.map((item) => (
                 <li key={item}>{item}</li>
