@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { ARTICLES_PER_PAGE, CATEGORIES, type Category } from "@/lib/blog";
+import { revealDelay } from "@/lib/reveal";
 import { blogPage } from "@/lib/routes";
 
 type Item = { slug: string; category: Category; card: ReactNode; feature: ReactNode };
@@ -42,7 +43,7 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
           cards): a bar — "Thema:", square tags with a count
           badge, the number of shown articles on the right. Label and count stay centred on the FIRST row of tags
           (h-9 = one 36px tag) however many rows wrap; phones: label + count are the first row, the tags full width below. */}
-      <div role="group" aria-label="Nach Thema filtern" className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:items-center`}>
+      <div role="group" aria-label="Nach Thema filtern" data-reveal className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:items-center`}>
         <span className="flex h-9 items-center text-label font-bold text-dark/60 uppercase max-md:h-auto">Thema:</span>
         <div className="flex flex-wrap gap-[6px] max-md:col-span-3 max-md:row-start-2">
           {filters.map((c) => {
@@ -76,11 +77,18 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
         </span>
       </div>
       <div className="flex flex-col gap-[30px]" aria-live="polite">
-        {shown[0] && <div key={shown[0].slug}>{shown[0].feature}</div>}
+        {shown[0] && (
+          <div key={shown[0].slug} data-reveal style={revealDelay(100)}>
+            {shown[0].feature}
+          </div>
+        )}
         {shown.length > 1 && (
           <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-3">
-            {shown.slice(1).map((i) => (
-              <li key={i.slug}>{i.card}</li>
+            {/* staggered per row (3 from xl) */}
+            {shown.slice(1).map((i, k) => (
+              <li key={i.slug} data-reveal style={revealDelay((k % 3) * 100)}>
+                {i.card}
+              </li>
             ))}
           </ul>
         )}
@@ -146,6 +154,7 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
   return (
     <nav
       aria-label="Seiten"
+      data-reveal
       className="flex items-center justify-between gap-5 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:px-[19px]"
     >
       {step("prev")}
