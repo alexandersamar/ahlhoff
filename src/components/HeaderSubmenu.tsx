@@ -121,10 +121,10 @@ export default function HeaderSubmenu({ label, active = false, scrolled = false 
         )}
       </button>
 
-      {/* 260 wide: 1px border + 19px padding = Figma's 20px inner padding (inside stroke) around 220px items */}
+      {/* 340 wide (client: wider than Figma 260 for the long v3.1 names): 1px border + 19px padding = Figma's 20px inner padding */}
       <div
         id={id}
-        className={`absolute ${navLineTop(scrolled)} -left-5 w-[260px] border border-blue/10 bg-light/80 p-[19px] backdrop-blur-glass motion-reduce:transition-none ${
+        className={`absolute ${navLineTop(scrolled)} -left-5 w-[340px] border border-blue/10 bg-light/80 p-[19px] backdrop-blur-glass motion-reduce:transition-none ${
           // opening: visibility flips instantly (items focusable at once), only opacity fades;
           // closing: visibility is transitioned too, so the panel stays visible while it fades out
           open
