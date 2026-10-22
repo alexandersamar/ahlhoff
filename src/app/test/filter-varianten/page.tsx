@@ -4,9 +4,7 @@ import { ARTICLES, CATEGORIES } from "@/lib/blog";
 import FilterVariants from "./FilterVariants";
 
 /*
- * TEST PAGE (not linked, noindex): 10 designs for the blog's category filter, built from homepage parts (header nav
- * underline, section eyebrow, ticker strip, Leistungen cards + icons, card surface, pill buttons). Each row is live —
- * click a topic, the counter shows how many articles it would show. Delete before launch.
+ * TEST PAGE (not linked, noindex): the two finalists for the blog's category filter (10a, 10h), live. Delete before launch.
  */
 export const metadata: Metadata = { title: "Test – Blog-Filter", robots: { index: false, follow: false } };
 
@@ -22,7 +20,7 @@ export default function FilterVariantenPage() {
           Test: <span className="text-blue">Blog-Filter</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          Je 10 Versionen der gewählten Varianten 2 (+ Anzahl aus 3) und 10, darunter die ersten 10 Varianten. Jede Zeile ist klickbar; rechts steht, wie viele Artikel angezeigt würden.
+          Die zwei Finalisten zum Vergleich: 10a und 10h. Beide sind klickbar; rechts steht, wie viele Artikel angezeigt würden.
         </p>
       </div>
       <FilterVariants topics={topics} />
