@@ -43,8 +43,7 @@ const MarqueeBg = () => (
 
 function V2() {
   return (
-    <div className="relative overflow-hidden py-16">
-      <MarqueeBg />
+    <div className="py-16">
       <div className="relative container-site flex flex-col items-center gap-10 text-center">
         <div className="relative px-10 py-6 md:px-16">
           <CornerFrame className="absolute inset-0" />
@@ -101,7 +100,7 @@ function V20() {
 }
 
 const VARIANTS: { n: number; title: string; note: string; C: () => ReactNode; bleed?: boolean }[] = [
-  { n: 2, title: "Велика 404 у рамці + текст, що біжить", note: "404 у кутовій рамці, як фото на першому екрані; текст із варіанта 20 («Diese Seite ist weitergezogen» — сторінка переїхала) і той самий контурний напис на фоні.", C: V2, bleed: true },
+  { n: 2, title: "Велика 404 у рамці", note: "404 у кутовій рамці, як фото на першому екрані; текст із варіанта 20 («Diese Seite ist weitergezogen» — сторінка переїхала).", C: V2, bleed: true },
   { n: 7, title: "§ 404", note: "Параграф закону з трьох пунктів, останній — «Gebühren werden nicht erhoben» (збір не стягується).", C: V7 },
   { n: 20, title: "Текст, що біжить", note: "Величезний контурний напис «Seite nicht gefunden · 404» повільно біжить на фоні, по центру текст і кнопки.", C: V20, bleed: true },
 ];
