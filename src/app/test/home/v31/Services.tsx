@@ -80,13 +80,13 @@ const TILES: Tile[] = [
     red: { text: true },
     icon: "/images/services/icon-digital.svg",
   },
-  // new 7th service (client: the second photo goes, the third stays (first in the last row) → still 3 × 3); no page yet, icon is a placeholder
+  // new 7th service (client: the second photo goes, the third stays (first in the last row) → still 3 × 3); no page yet; pie-chart icon from the client
   {
     kind: "service",
     title: "Betriebswirtschaftliche Beratung",
     // one paragraph, no manual break (client's pick)
     text: ["Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung, Rentabilitäts-, Kosten- und Finanzplanung.", ""],
-    icon: "/images/services/icon-steuergestaltung.svg",
+    icon: "/images/services/icon-betriebswirtschaft.svg",
     red: { title: true, text: true },
     href: "#kontakt",
   },
