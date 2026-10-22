@@ -75,9 +75,9 @@ export default function Footer() {
     <footer className="relative bg-dark text-white" data-header-dark>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-blue-light-new/20 to-blue-light-new/0 to-50%" />
 
-      {/* Phones: one centred column. Desktop: the five columns spread with equal gaps (justify-between) — on 1420 that is Figma's layout
-          (≈167 between columns), on 1180 / 960 the gaps stay equal instead of following scaled x positions */}
-      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] max-md:justify-items-center max-md:text-center md:grid-cols-2 lg:flex lg:items-start lg:justify-between">
+      {/* Phones: one centred column. Desktop: 60 between the five columns (client); the Leistungen column takes the rest of the width
+          for the long service names */}
+      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] max-md:justify-items-center max-md:text-center md:grid-cols-2 lg:flex lg:items-start lg:gap-[60px]">
         {/* Brand */}
         <div className="flex max-w-[263px] flex-col gap-5 max-md:w-full max-md:max-w-[460px] max-md:items-center" data-reveal>
           <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">
@@ -99,7 +99,7 @@ export default function Footer() {
         </div>
 
         {/* lg widths = Figma column widths */}
-        <Column title="Leistungen" links={SERVICES} delay={100} className="lg:w-[211px]" />
+        <Column title="Leistungen" links={SERVICES} delay={100} className="lg:min-w-0 lg:flex-1" />
         <Column title="Kanzlei" links={FIRM_LINKS} delay={200} className="lg:w-[85px]" />
 
         {/* Contacts */}
