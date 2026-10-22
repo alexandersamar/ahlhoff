@@ -880,7 +880,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Inventur, offene Posten, Verträge: Was wir für Ihren Jahresabschluss brauchen und welche Fristen für Ihr Unternehmen gelten.",
-    image: { src: "/images/blog/jahresabschluss-fristen-unterlagen.jpg", alt: "Besprechung von Auswertungen und Diagrammen" },
+    image: { src: "/images/blog/jahresabschluss-fristen-unterlagen.jpg", alt: "Buchhalterin bearbeitet Unterlagen für den Jahresabschluss" },
     body: [
       {
         type: "p",
