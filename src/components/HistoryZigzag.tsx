@@ -27,8 +27,8 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
           {/* round photo, to its right year and title stacked (T1 type); the text below */}
           <div className={`${GLASS} flex flex-col gap-5 p-[29px]`} data-reveal={i % 2 ? "right" : "left"} style={revealDelay(100)}>
             <div className="flex items-center gap-5">
-              <span className="relative block size-[70px] shrink-0 overflow-hidden rounded-full border border-blue-light-new">
-                <Image src={m.image} alt="" fill sizes="70px" className="object-cover" />
+              <span className="relative block size-[100px] shrink-0 overflow-hidden rounded-full border border-blue-light-new">
+                <Image src={m.image} alt="" fill sizes="100px" className="object-cover" />
               </span>
               <span className="flex min-w-0 flex-col gap-[10px]">
                 <span className="text-[40px] leading-[40px] font-bold tracking-[-0.05em] text-blue-light-new 2xl:text-[50px] 2xl:leading-[50px]">{m.year}</span>
