@@ -77,15 +77,17 @@ export default function UeberUnsPage() {
       <section aria-labelledby="intro-title" className="py-[calc(var(--vs)*120px)]">
         {/* photo at least 560:640 (scaled); when the text column is taller, it grows to the text's height (client's pick) */}
         <div className="container-site grid gap-10 lg:grid-cols-[calc(var(--s)*560px)_minmax(0,1fr)] xl:gap-[60px] 2xl:gap-[100px]">
-          <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none" data-reveal="fade">
+          <div className="relative mx-auto w-full max-w-[460px] max-lg:order-2 lg:max-w-none" data-reveal="fade">
             <div aria-hidden className="aspect-[560/640]" />
             <CornerFrame className="absolute inset-0" />
             <div className="absolute inset-5 overflow-hidden lg:inset-[calc(var(--s)*20px)]" data-reveal="curtain">
               <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="(min-width: 1024px) 560px, 460px" className="object-cover object-top" />
             </div>
           </div>
-          <div className="flex flex-col gap-10 self-center max-lg:items-center max-lg:text-center">
+          {/* below lg the column dissolves (contents): heading → photo → quote, 40 apart (the grid gap) */}
+          <div className="flex flex-col gap-10 self-center max-lg:contents">
             <SectionHeading
+              className="max-lg:order-1"
               id="intro-title"
               eyebrow="Ein persönliches Wort"
               align="lg-left"
@@ -97,7 +99,7 @@ export default function UeberUnsPage() {
             />
             {/* client's pick (point 4): the personal address itself is the quote (18/28, 20/28 from 1180), full column width;
                 heading → quote 40, paragraphs 10, quote → name 40 */}
-            <figure className="flex w-full flex-col gap-10 max-lg:items-center">
+            <figure className="flex w-full flex-col gap-10 max-lg:order-3 max-lg:items-center max-lg:text-center">
               <blockquote
                 className="flex flex-col gap-[10px] border-l-[3px] border-blue pl-5 text-left text-[18px] leading-[28px] font-light italic max-lg:border-l-0 max-lg:pl-0 max-lg:text-center xl:text-[20px]"
                 data-reveal
