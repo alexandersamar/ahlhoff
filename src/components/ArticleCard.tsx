@@ -31,10 +31,13 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
           {article.title}
         </Heading>
         <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
-        <span className="mt-auto flex items-center gap-[10px] pt-[10px] font-bold text-blue transition-colors group-hover:text-red-dark">
-          Weiterlesen
-          {/* the outline buttons' arrow: blue → turns into a red-dark ↘ on card hover */}
-          <ButtonArrow variant="outline" />
+        {/* client's pick (variant 7 of the card button test): a line as in the team cards, "Weiterlesen" left, the outline
+            buttons' arrow right (blue → turns into a red-dark ↘ on card hover) */}
+        <span className="mt-auto pt-[10px]">
+          <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
+            Weiterlesen
+            <ButtonArrow variant="outline" />
+          </span>
         </span>
       </span>
     </Link>
