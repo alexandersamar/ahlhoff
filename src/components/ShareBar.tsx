@@ -48,18 +48,19 @@ export default function ShareBar({ title }: { title: string }) {
         >
           <Image src="/images/social/mail.svg" alt="" width={20} height={20} className="size-5" />
         </button>
-        {/* client's pick (L6): a quiet text link — copy glyph + underline; hover blue-light-new (links on dark) */}
+        {/* client's pick (L6): a quiet text link — link icon + underline, regular weight; hover blue-light-new (links on dark) */}
         <button
           type="button"
           onClick={copy}
-          className="flex h-13 items-center gap-[10px] px-2 text-body font-bold underline decoration-white/40 underline-offset-4 transition-colors hover:text-blue-light-new hover:decoration-current"
+          className="flex h-13 items-center gap-[10px] px-2 text-[14px] leading-5 font-normal underline decoration-white/40 underline-offset-4 transition-colors hover:text-blue-light-new hover:decoration-current"
         >
-          {/* two sheets drawn with borders (no Figma icon for "copy") */}
-          <span aria-hidden className="relative block size-4 shrink-0">
-            <span className="absolute top-0 left-0 size-[11px] rounded-[2px] border-[1.5px] border-current" />
-            <span className="absolute right-0 bottom-0 size-[11px] rounded-[2px] border-[1.5px] border-current bg-dark" />
-          </span>
-          <span aria-live="polite">{copied ? "Link kopiert ✓" : "Link kopieren"}</span>
+          {/* client's icons (images/ui/link.svg → check-copied.svg once copied), tinted with the text colour through a mask */}
+          <span
+            aria-hidden
+            className="block size-5 shrink-0 bg-current"
+            style={{ mask: `url(/images/ui/${copied ? "check-copied" : "link"}.svg) center / 100% 100% no-repeat` }}
+          />
+          <span aria-live="polite">{copied ? "Link kopiert" : "Link kopieren"}</span>
         </button>
       </div>
     </div>
