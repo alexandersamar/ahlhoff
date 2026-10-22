@@ -63,6 +63,7 @@ Always use tokens; no hard-coded hex colors or font stacks in components.
 | `red-dark` | `#8E0D36` | hover: red & blue buttons, arrow pills, LinkedIn/social circles, outline buttons (text/border) |
 | `gray` / `light` | `#F5F7FA` / `#EEF2F9` | section backgrounds |
 | `yellow` | `#FFD000` | rating stars |
+| `green` | `#34C759` | "online" status dot of the article contact card (client's request, not in Figma) |
 | `white`, `black` | | |
 
 The default Tailwind palette is **disabled** (`--color-*: initial`) — only the colors above exist.

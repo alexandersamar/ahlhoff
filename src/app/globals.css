@@ -23,6 +23,7 @@
   --color-gray: #f5f7fa;
   --color-light: #eef2f9; /* hero / section background */
   --color-yellow: #ffd000; /* rating stars */
+  --color-green: #34c759; /* "online" status dot (article contact card) — not in the Figma palette, client's request */
 
   /* ---------- Fonts (variables come from next/font in layout.tsx) ---------- */
   --font-sans: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
