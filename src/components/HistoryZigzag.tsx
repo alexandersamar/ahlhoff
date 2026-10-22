@@ -10,7 +10,7 @@ const GLASS =
 /**
  * Über uns history (client's pick: T3 of the Über uns test page): all milestones at once, cards alternating left / right of
  * a centre line with the homepage timeline's active dot on it; one column with no line below md. Card (K2): round photo 80 +
- * year, then title 34/40 → (10) text on the full width.
+ * year, then title (the homepage timeline size: 28 → 32 → 40) → (10) text on the full width.
  */
 export default function HistoryZigzag({ items }: { items: Milestone[] }) {
   return (
@@ -33,7 +33,7 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
               <span className="size-5 rounded-full bg-blue-light-new" />
             </span>
             {/* reveal on the blurred card itself (a fading ancestor would delay its backdrop blur) */}
-            {/* client's pick (K2): round photo 80 with the year beside it; title 34/40 and text below on the full card width */}
+            {/* client's pick (K2): round photo 80 with the year beside it; title (homepage timeline size) and text below on the full card width */}
             <div className={`${GLASS} flex flex-col gap-5 p-[29px]`} data-reveal={i % 2 ? "right" : "left"} style={revealDelay(100)}>
               <div className="flex items-center gap-5">
                 <span className="relative block size-20 shrink-0 overflow-hidden rounded-full border border-blue-light-new">
@@ -42,7 +42,7 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
                 <span className="text-[50px] leading-[50px] font-bold tracking-[-0.05em] text-blue-light-new">{m.year}</span>
               </div>
               <div className="flex flex-col gap-[10px]">
-                <h3 className="font-display text-[34px] leading-[40px] font-semibold tracking-[-0.05em] text-white uppercase">{m.label}</h3>
+                <h3 className="font-display text-milestone font-semibold text-white uppercase xl:max-2xl:text-[32px] xl:max-2xl:leading-[32px]">{m.label}</h3>
                 <p className="text-lead font-light tracking-[-0.03em] text-white/60 max-lg:text-[16px] max-lg:leading-[24px]">{m.text}</p>
               </div>
             </div>
