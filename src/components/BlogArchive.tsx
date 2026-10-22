@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import { CATEGORIES, type Category } from "@/lib/blog";
-import { CARD } from "@/lib/styles";
 
 type Item = { slug: string; category: Category; card: ReactNode; feature: ReactNode };
 
@@ -17,10 +16,12 @@ export default function BlogArchive({ items }: { items: Item[] }) {
 
   return (
     <div className="flex flex-col gap-[30px]">
-      {/* client's pick (variant 10h of the former filter test page): a card bar — "Thema:", square tags with a count
+      {/* client's pick (variant 10h of the former filter test page; panel colour = variant 5 of the colour test: blue 5 %,
+          1px blue 20 % border inside the box (29/19 padding = 30/20 with the stroke), glass blur — set off from the white article
+          cards): a bar — "Thema:", square tags with a count
           badge, the number of shown articles on the right. Label and count stay centred on the FIRST row of tags
           (h-9 = one 36px tag) however many rows wrap; phones: label + count are the first row, the tags full width below. */}
-      <div role="group" aria-label="Nach Thema filtern" className={`${CARD} grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 px-[30px] py-5 max-md:items-center`}>
+      <div role="group" aria-label="Nach Thema filtern" className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:items-center`}>
         <span className="flex h-9 items-center text-label font-bold text-dark/60 uppercase max-md:h-auto">Thema:</span>
         <div className="flex flex-wrap gap-[6px] max-md:col-span-3 max-md:row-start-2">
           {filters.map((c) => {
