@@ -39,8 +39,8 @@ export default function KontaktPage() {
           </>
         }
       >
-        {/* rating 20 below the intro (gap 10 + 10) */}
-        <RatingRow className="mt-[10px]" />
+        {/* rating 20 below the intro (PageHeader gap) */}
+        <RatingRow />
       </PageHeader>
 
       <section aria-label="Kontaktdaten und Rückrufformular" className="pb-[calc(var(--vs)*60px)]">

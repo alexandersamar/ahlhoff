@@ -140,11 +140,10 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   Spacing rule on every page = the homepage's: light → light sections 120 × `--vs` in total (60 + 60, or 120 + 0), after a
   coloured block 120, last block → footer 120 (`CtaBanner` has pb 120); `Specializations nextLight` when a light section follows.
   Sizes only from the homepage scale (card titles 18/24 → 20/26, card text 16/26, quotes 18/28 → 20 → 22/32, names, 13/18 roles);
-  `.prose-site` = 16/26 text, H2 on `text-h3`. Measure with a script, not by eye. Breadcrumbs only on deep
+  `<Prose>` (`.prose-site` typography: 16/26 text, H2 on `text-h3`) spaces long text with flex gaps — sections per H2 60 apart (40 on 660 / phones), blocks 20, 30 before H3. Spacing everywhere with `gap`, not margins (client's rule). Measure with a script, not by eye. Breadcrumbs only on deep
   pages (service page, article). Eyebrows on sub-pages: `— LABEL` (SectionHeading always draws the dash; the number only on the homepage).
   Building blocks: `PageShell`, `CtaBanner`, `ArticleCard` / `ArticleFeature`, `ContactPerson` (large / compact),
-  `ContactStrip`, `TocNav` (sticky "Inhaltsübersicht", Datenschutz + articles), `ShareBar`, `.prose-site` (long-form text,
-  globals.css), `CARD` (`lib/styles.ts`, the card surface). Impressum = grid of cards; service FAQs in `SERVICE_FAQ`.
+  `ContactStrip`, `TocNav` (sticky "Inhaltsübersicht", Datenschutz + articles), `ShareBar`, `Prose` (long-form text), `CARD` (`lib/styles.ts`, the card surface). Impressum = grid of cards; service FAQs in `SERVICE_FAQ`.
   Homepage sections are reused with `number={null}` (no `01 —` eyebrow numbers); the Services cards ("Mehr erfahren") always link to the service pages.
   Dynamic routes: `generateStaticParams` + `dynamicParams = false` (static export).
 - In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll that stops with the block's top

@@ -504,7 +504,8 @@
 }
 
 /*
- * Long-form text (legal pages, blog articles): `<div class="prose-site">` around plain HTML.
+ * Long-form text (legal pages, blog articles): typography only — the spacing between the blocks is done with flex gaps by
+ * `<Prose>` (components/Prose.tsx), which groups plain HTML children into sections.
  * Homepage type scale only: body 16/26 (card text), H2 Barlow uppercase on the `text-h3` token (30/30, card titles in
  * Barlow), H3 Hanken ExtraBold 18/24 → 20/26 from 1536 (card titles), lists with the red dash of the Spezialgebiete cards,
  * blue underlined links.
@@ -515,25 +516,6 @@
     font-size: 16px;
     line-height: 26px;
     letter-spacing: -0.03em;
-  }
-  /* spacing between the blocks: margins for plain HTML; `.prose-gaps` (blog articles) groups the blocks and spaces them
-     with flex gaps instead (the same values: 20 between blocks and after headings, 50 before H2, 30 before H3) */
-  .prose-site:not(.prose-gaps) > * + * {
-    margin-top: 20px;
-  }
-  .prose-site:not(.prose-gaps) h2 {
-    margin-top: 50px;
-  }
-  .prose-site:not(.prose-gaps) h3 {
-    margin-top: 30px;
-  }
-  /* heading → its text 20 (client's pick) */
-  .prose-site:not(.prose-gaps) h2 + *,
-  .prose-site:not(.prose-gaps) h3 + * {
-    margin-top: 20px;
-  }
-  .prose-site:not(.prose-gaps) > :first-child {
-    margin-top: 0;
   }
   .prose-site h2 {
     font-family: var(--font-display);

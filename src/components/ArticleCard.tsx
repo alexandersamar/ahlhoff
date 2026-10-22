@@ -17,26 +17,27 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
           <Image src={article.image.src} alt="" fill sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
         </span>
       </span>
-      <span className="flex flex-1 flex-col gap-[10px] p-[30px] max-md:p-5">
-        <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
-          {article.category}
-          <span aria-hidden className="h-px w-3 bg-current opacity-40" />
-          <time dateTime={article.date} className="font-normal text-dark/60 normal-case tracking-normal">
-            {formatDateShort(article.date)}
-          </time>
+      {/* texts on top (10 apart), the button at the bottom of the card, at least 20 below the excerpt */}
+      <span className="flex flex-1 flex-col justify-between gap-5 p-[30px] max-md:p-5">
+        <span className="flex flex-col gap-[10px]">
+          <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
+            {article.category}
+            <span aria-hidden className="h-px w-3 bg-current opacity-40" />
+            <time dateTime={article.date} className="font-normal text-dark/60 normal-case tracking-normal">
+              {formatDateShort(article.date)}
+            </time>
+          </span>
+          <Heading className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
+            {article.title}
+          </Heading>
+          {/* at most 3 lines, then … */}
+          <span className="line-clamp-3 leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
         </span>
-        <Heading className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
-          {article.title}
-        </Heading>
-        {/* at most 3 lines, then … */}
-        <span className="line-clamp-3 leading-[26px] tracking-[-0.03em] text-dark/60">{article.excerpt}</span>
         {/* client's pick (variant 7 of the card button test): a line as in the team cards, "Weiterlesen" left, the outline
             buttons' arrow right (blue → turns into a red-dark ↘ on card hover) */}
-        <span className="mt-auto pt-[10px]">
-          <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
-            Weiterlesen
-            <ButtonArrow variant="outline" />
-          </span>
+        <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
+          Weiterlesen
+          <ButtonArrow variant="outline" />
         </span>
       </span>
     </Link>
@@ -61,18 +62,20 @@ export function ArticleFeature({ article }: { article: Article }) {
         </span>
       </span>
       {/* card surface (white, stroke, shadow) only behind the text; the photo stands on the page */}
-      <span className={`${CARD} flex flex-col gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
-        <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
-          {article.category}
-          <span aria-hidden className="h-px w-3 bg-current opacity-40" />
-          <time dateTime={article.date} className="font-normal tracking-normal text-dark/60 normal-case">
-            {formatDateShort(article.date)} · {article.readingTime} Min. Lesezeit
-          </time>
+      <span className={`${CARD} flex flex-col justify-between gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
+        <span className="flex flex-col gap-5">
+          <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
+            {article.category}
+            <span aria-hidden className="h-px w-3 bg-current opacity-40" />
+            <time dateTime={article.date} className="font-normal tracking-normal text-dark/60 normal-case">
+              {formatDateShort(article.date)} · {article.readingTime} Min. Lesezeit
+            </time>
+          </span>
+          <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
+          <span className="text-lead tracking-[-0.03em] text-dark/70 max-xl:text-[16px] max-xl:leading-[26px]">{article.excerpt}</span>
         </span>
-        <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
-        <span className="text-lead tracking-[-0.03em] text-dark/70 max-xl:text-[16px] max-xl:leading-[26px]">{article.excerpt}</span>
         {/* as in ArticleCard: line, text left, the outline buttons' arrow right — at the bottom of the card, the texts at the top */}
-        <span className="mt-auto flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
+        <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
           Artikel lesen
           <ButtonArrow variant="outline" />
         </span>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import CtaBanner from "@/components/CtaBanner";
 import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
+import Prose from "@/components/Prose";
 import TocNav, { type TocItem } from "@/components/TocNav";
 import { revealDelay } from "@/lib/reveal";
 import { CARD } from "@/lib/styles";
@@ -35,7 +36,7 @@ export default function LegalPage({
           </div>
         </aside>
         <div className={`${CARD} p-[30px] md:p-10 2xl:p-[60px]`} data-reveal style={revealDelay(150)}>
-          <div className="prose-site max-w-[860px]">{children}</div>
+          <Prose className="max-w-[860px]">{children}</Prose>
         </div>
       </div>
       <CtaBanner

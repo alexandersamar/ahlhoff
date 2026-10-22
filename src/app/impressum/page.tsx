@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import CtaBanner from "@/components/CtaBanner";
 import { PageHeader } from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
+import Prose from "@/components/Prose";
 import { revealDelay } from "@/lib/reveal";
 import { CARD } from "@/lib/styles";
 
@@ -30,10 +31,10 @@ const CONTACTS = [
 function LegalCard({ title, children, delay, wide }: { title: ReactNode; children: ReactNode; delay: number; wide?: boolean }) {
   return (
     <section className={`${CARD} p-[30px] md:p-10 ${wide ? "lg:col-span-2" : ""}`} data-reveal style={revealDelay(delay)}>
-      <div className="prose-site">
+      <Prose>
         <h2>{title}</h2>
         {children}
-      </div>
+      </Prose>
     </section>
   );
 }
@@ -45,42 +46,47 @@ export default function ImpressumPage() {
 
       <div className="container-site grid gap-[10px] pb-[calc(var(--vs)*60px)] lg:grid-cols-2">
         {/* "Angaben gemäß § 5 TMG" + "Kontakt": the highlighted card */}
-        <section className="flex flex-col gap-5 bg-blue p-[30px] text-white md:p-10" data-reveal>
-          <h2 className="font-display text-h3 font-bold uppercase">Angaben gemäß § 5 TMG</h2>
-          <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
-            <strong className="text-white">Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft</strong>
-            <br />
-            Kaiserdamm 31
-            <br />
-            14057 Berlin
-          </p>
-          <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
-            Handelsregister: HRB10855
-            <br />
-            Registergericht: Amtsgericht Charlottenburg
-          </p>
-          <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
-            <strong className="text-white">Vertreten durch:</strong>
-            <br />
-            Dr. Jürgen Ahlhoff
-          </p>
-          <h2 className="mt-[10px] font-display text-h3 font-bold uppercase">Kontakt</h2>
-          <ul className="flex flex-col gap-4">
-            {CONTACTS.map((c) => (
-              <li key={c.label}>
-                <a href={c.href} className="group flex items-center gap-4">
-                  {/* 52 like the Kontakt cards / Team LinkedIn button; background = the form's active step number (blue + inner shadow) */}
-                  <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] group-hover:bg-red-dark group-hover:shadow-button-inset-hover">
-                    <Image src={c.icon} alt="" width={20} height={20} />
-                  </span>
-                  <span className="flex flex-col">
-                    <span className="text-[14px] leading-5 text-white/60">{c.label}:</span>
-                    <span className="font-bold transition-colors group-hover:text-white/80">{c.value}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        {/* two groups (address, contact) 30 apart, 20 inside */}
+        <section className="flex flex-col gap-[30px] bg-blue p-[30px] text-white md:p-10" data-reveal>
+          <div className="flex flex-col gap-5">
+            <h2 className="font-display text-h3 font-bold uppercase">Angaben gemäß § 5 TMG</h2>
+            <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
+              <strong className="text-white">Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft</strong>
+              <br />
+              Kaiserdamm 31
+              <br />
+              14057 Berlin
+            </p>
+            <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
+              Handelsregister: HRB10855
+              <br />
+              Registergericht: Amtsgericht Charlottenburg
+            </p>
+            <p className="leading-[26px] tracking-[-0.03em] text-white/80 xl:text-[18px]">
+              <strong className="text-white">Vertreten durch:</strong>
+              <br />
+              Dr. Jürgen Ahlhoff
+            </p>
+          </div>
+          <div className="flex flex-col gap-5">
+            <h2 className="font-display text-h3 font-bold uppercase">Kontakt</h2>
+            <ul className="flex flex-col gap-4">
+              {CONTACTS.map((c) => (
+                <li key={c.label}>
+                  <a href={c.href} className="group flex items-center gap-4">
+                    {/* 52 like the Kontakt cards / Team LinkedIn button; background = the form's active step number (blue + inner shadow) */}
+                    <span className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] group-hover:bg-red-dark group-hover:shadow-button-inset-hover">
+                      <Image src={c.icon} alt="" width={20} height={20} />
+                    </span>
+                    <span className="flex flex-col">
+                      <span className="text-[14px] leading-5 text-white/60">{c.label}:</span>
+                      <span className="font-bold transition-colors group-hover:text-white/80">{c.value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <LegalCard title="Berufsbezeichnung und berufsrechtliche Regelungen" delay={100}>

@@ -5,6 +5,7 @@ import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
+import Prose from "@/components/Prose";
 import Process from "@/components/Process";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
@@ -55,11 +56,11 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 </>
               }
             />
-            <div className="prose-site max-lg:text-center" data-reveal style={revealDelay(150)}>
+            <Prose className="max-lg:text-center" data-reveal style={revealDelay(150)}>
               {service.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-            </div>
+            </Prose>
           </div>
           <ul className="flex flex-col gap-[10px]">
             {service.benefits.map((b, i) => (
@@ -97,7 +98,10 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 <ul className="flex flex-col gap-2">
                   {block.items.map((item) => (
                     <li key={item} className="flex gap-[10px] leading-[26px] tracking-[-0.03em] text-dark/80">
-                      <span aria-hidden className="mt-[12.25px] h-[1.5px] w-3 shrink-0 bg-red" />
+                      {/* dash centred on the first 26px line */}
+                      <span aria-hidden className="flex h-[26px] shrink-0 items-center">
+                        <span className="h-[1.5px] w-3 bg-red" />
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -125,15 +129,18 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               <li key={s.slug} data-reveal style={revealDelay(i * 80)}>
                 <Link
                   href={`${SERVICE_BASE}${s.slug}/`}
-                  className={`${CARD} group flex h-full flex-col gap-5 p-[30px] transition-transform hover:-translate-y-1`}
+                  className={`${CARD} group flex h-full flex-col justify-between gap-5 p-[30px] transition-transform hover:-translate-y-1`}
                 >
-                  <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
-                    <Image src={s.icon} alt="" width={34} height={34} />
+                  {/* icon + title on top, the claim at the bottom of the card */}
+                  <span className="flex flex-col gap-5">
+                    <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
+                      <Image src={s.icon} alt="" width={34} height={34} />
+                    </span>
+                    <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
+                      {s.title}
+                    </span>
                   </span>
-                  <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
-                    {s.title}
-                  </span>
-                  <span className="mt-auto text-[14px] leading-[22px] tracking-[-0.03em] text-dark/60">{s.claim}</span>
+                  <span className="text-[14px] leading-[22px] tracking-[-0.03em] text-dark/60">{s.claim}</span>
                 </Link>
               </li>
             ))}

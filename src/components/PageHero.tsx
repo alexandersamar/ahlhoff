@@ -31,25 +31,31 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden bg-light">
       <Background />
-      <div className="relative container-site pt-[110px] pb-5 md:pt-[140px] md:pb-[60px] lg:pt-[190px] lg:pb-[100px] 2xl:pt-[210px] 2xl:pb-[120px]">
+      {/* text/photo → info bar: 40, 100 on the 1180 / 960 steps, 160 on 1420 (homepage hero) */}
+      <div className="relative container-site flex flex-col gap-10 pt-[110px] pb-5 md:pt-[140px] md:pb-[60px] lg:gap-[100px] lg:pt-[190px] lg:pb-[100px] 2xl:gap-[160px] 2xl:pt-[210px] 2xl:pb-[120px]">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*640px)] xl:gap-[60px] 2xl:gap-[100px]">
-          {/* eyebrow → H1 → intro: 10 / 10 like the homepage section titles (Leistungen) */}
-          <div className="flex flex-col gap-[10px] max-lg:items-center max-lg:text-center">
-            {crumbs && <Breadcrumbs items={crumbs} className="mb-[10px]" />}
-            <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
-              <span aria-hidden className="h-px w-5 bg-current" />
-              {eyebrow}
-            </p>
-            <h1 id="page-title" className="font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
-              {title}
-            </h1>
-            {intro && (
-              <div className="max-w-[640px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
-                {intro}
+          {/* breadcrumbs → eyebrow 20; eyebrow → H1 → intro: 10 / 10 like the homepage section titles (Leistungen); intro → buttons
+              30, on the desktop steps 40 × --s */}
+          <div className="flex flex-col gap-[30px] max-lg:items-center max-lg:text-center lg:gap-[calc(var(--s)*40px)]">
+            <div className="flex flex-col gap-5 max-lg:items-center">
+              {crumbs && <Breadcrumbs items={crumbs} />}
+              <div className="flex flex-col gap-[10px] max-lg:items-center">
+                <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
+                  <span aria-hidden className="h-px w-5 bg-current" />
+                  {eyebrow}
+                </p>
+                <h1 id="page-title" className="font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
+                  {title}
+                </h1>
+                {intro && (
+                  <div className="max-w-[640px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
+                    {intro}
+                  </div>
+                )}
               </div>
-            )}
+            </div>
             {actions && (
-              <div className="mt-5 flex flex-wrap gap-[10px] max-md:flex-col max-md:items-center max-lg:justify-center lg:mt-[calc(var(--s)*40px-10px)]" data-reveal style={revealDelay(300)}>
+              <div className="flex flex-wrap gap-[10px] max-md:flex-col max-md:items-center max-lg:justify-center" data-reveal style={revealDelay(300)}>
                 {actions}
               </div>
             )}
@@ -63,8 +69,7 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
           </div>
         </div>
 
-        {/* text/photo → info bar: 100 on the 1180 / 960 steps, 160 on 1420 (homepage hero) */}
-        <InfoBar items={info} className="mt-10 lg:mt-[100px] 2xl:mt-[160px]" style={revealDelay(400)} />
+        <InfoBar items={info} style={revealDelay(400)} />
       </div>
     </section>
   );
@@ -92,20 +97,23 @@ type PageHeaderProps = {
 export function PageHeader({ crumbs, eyebrow, title, intro, children, className = "", introClassName = "" }: PageHeaderProps) {
   return (
     <section aria-labelledby="page-title">
-      <div className={`container-site flex flex-col items-center gap-[10px] pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px] ${className}`}>
-        {crumbs && <Breadcrumbs items={crumbs} align="center" className="mb-[10px]" />}
-        <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
-          <span aria-hidden className="h-px w-5 bg-current" />
-          {eyebrow}
-        </p>
-        <h1 id="page-title" className="max-w-[1100px] font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
-          {title}
-        </h1>
-        {intro && (
-          <div className={`max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px] ${introClassName}`} data-reveal style={revealDelay(200)}>
-            {intro}
-          </div>
-        )}
+      {/* breadcrumbs → eyebrow and intro → extra content (children): 20; eyebrow → H1 → intro: 10 */}
+      <div className={`container-site flex flex-col items-center gap-5 pt-[110px] pb-(--hg) text-center md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px] ${className}`}>
+        {crumbs && <Breadcrumbs items={crumbs} align="center" />}
+        <div className="flex flex-col items-center gap-[10px]">
+          <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
+            <span aria-hidden className="h-px w-5 bg-current" />
+            {eyebrow}
+          </p>
+          <h1 id="page-title" className="max-w-[1100px] font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
+            {title}
+          </h1>
+          {intro && (
+            <div className={`max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px] ${introClassName}`} data-reveal style={revealDelay(200)}>
+              {intro}
+            </div>
+          )}
+        </div>
         {children}
       </div>
     </section>

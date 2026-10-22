@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fragment } from "react";
+import { cloneElement } from "react";
 import ArticleCard from "@/components/ArticleCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Button from "@/components/Button";
@@ -10,6 +10,7 @@ import ContactPerson from "@/components/ContactPerson";
 import CornerFrame from "@/components/CornerFrame";
 import CtaBanner from "@/components/CtaBanner";
 import PageShell from "@/components/PageShell";
+import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
 import ShareBar from "@/components/ShareBar";
 import TocNav from "@/components/TocNav";
@@ -98,41 +99,7 @@ function Block({ block }: { block: ArticleBlock }) {
 }
 
 /**
- * One text section with flex gaps instead of margins: blocks 20 apart (also after a heading), 30 before each H3 — the H3
- * starts a sub-group. A section whose H2 is directly followed by an H3 keeps the 20 after the H2.
- */
-function Flow({ blocks }: { blocks: ArticleBlock[] }) {
-  const groups: ArticleBlock[][] = [[]];
-  for (const b of blocks) {
-    if (b.type === "h3") groups.push([b]);
-    else groups[groups.length - 1].push(b);
-  }
-  const [head, ...subs] = groups;
-  const group = (g: ArticleBlock[], key: number) => (
-    <div key={key} className="flex flex-col gap-5">
-      {g.map((b, i) => (
-        <Block key={i} block={b} />
-      ))}
-    </div>
-  );
-  if (!subs.length) return group(head, 0);
-  if (head.length === 1 && head[0].type === "h2")
-    return (
-      <div className="flex flex-col gap-5">
-        <Block block={head[0]} />
-        <div className="flex flex-col gap-[30px]">{subs.map((g, i) => group(g, i))}</div>
-      </div>
-    );
-  return (
-    <div className="flex flex-col gap-[30px]">
-      {head.length > 0 && group(head, -1)}
-      {subs.map((g, i) => group(g, i))}
-    </div>
-  );
-}
-
-/**
- * CTA inside the article text (before the 2nd H2): offer + advisor photo. 50 above and below = the gap between the text sections.
+ * CTA inside the article text (before the 2nd H2): offer + advisor photo. spaced like a text section (Prose).
  * Dark surface only behind the text; the photo (300 wide, hidden on phones) stands 10 apart on the page.
  */
 function InlineCta() {
@@ -190,13 +157,6 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
   if (!a) notFound();
 
   const toc = a.body.filter((b) => b.type === "h2").map((b) => ({ id: anchor(b.text), label: b.text }));
-  // the text in sections: the blocks before the first H2, then one section per H2
-  const intro: ArticleBlock[] = [];
-  const sections: ArticleBlock[][] = [];
-  for (const b of a.body) {
-    if (b.type === "h2") sections.push([b]);
-    else (sections.length ? sections[sections.length - 1] : intro).push(b);
-  }
 
   // same category first, then the newest others
   const related = ARTICLES.filter((x) => x.slug !== a.slug)
@@ -274,17 +234,10 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
               </ul>
             </div>
 
-            {/* text sections (one per H2) 50 apart; the inline CTA before the 2nd section, the compact one before the 4th (long articles) */}
-            <div className="prose-site prose-gaps flex flex-col gap-[50px]" data-reveal>
-              {intro.length > 0 && <Flow blocks={intro} />}
-              {sections.map((blocks, k) => (
-                <Fragment key={k}>
-                  {k === 1 && <InlineCta />}
-                  {k === 3 && <InlineCtaCompact />}
-                  <Flow blocks={blocks} />
-                </Fragment>
-              ))}
-            </div>
+            {/* the inline CTA before the 2nd H2, the compact one before the 4th (long articles) */}
+            <Prose before={{ 1: <InlineCta />, 3: <InlineCtaCompact /> }} data-reveal>
+              {a.body.map((b, i) => cloneElement(Block({ block: b }), { key: i }))}
+            </Prose>
           </div>
 
           <ShareBar title={a.title} />

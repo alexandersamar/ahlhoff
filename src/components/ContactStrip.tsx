@@ -50,12 +50,15 @@ export default function ContactStrip({ items = CONTACT_ITEMS, className = "lg:gr
             ) : (
               <span aria-hidden className="size-[52px] shrink-0 rounded-full border border-dashed border-blue/40" />
             )}
-            <span className="flex min-w-0 flex-col">
-              <span className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.label}</span>
-              <span className="text-[18px] leading-[24px] font-bold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
-                {item.value}
+            {/* label + value, the note 4 below */}
+            <span className="flex min-w-0 flex-col gap-1">
+              <span className="flex flex-col">
+                <span className="text-body leading-[26px] tracking-[-0.03em] text-dark/60">{item.label}</span>
+                <span className="text-[18px] leading-[24px] font-bold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
+                  {item.value}
+                </span>
               </span>
-              {item.note && <span className="mt-1 text-[13px] leading-[18px] text-dark/60">{item.note}</span>}
+              {item.note && <span className="text-[13px] leading-[18px] text-dark/60">{item.note}</span>}
             </span>
           </>
         );

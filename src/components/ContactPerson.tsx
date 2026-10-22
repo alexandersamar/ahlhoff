@@ -57,18 +57,20 @@ export function ContactPersonQuote() {
         <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-5">
-        {/* dash inline with the text, so it stays in front of the first line when the label wraps (phones);
-            label → quote 10 (the rest of the card keeps 20) */}
-        <p className="-mb-[10px] text-label font-bold text-blue uppercase">
-          <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
-          Ihr persönlicher Ansprechpartner
-        </p>
-        <blockquote className="text-[18px] leading-[28px] font-light text-dark italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
-          <p>
-            „Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
-            und unverbindlich.“
+        {/* label → quote 10 (the rest of the card keeps 20); dash inline with the text, so it stays in front of the first line
+            when the label wraps (phones) */}
+        <div className="flex flex-col gap-[10px]">
+          <p className="text-label font-bold text-blue uppercase">
+            <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
+            Ihr persönlicher Ansprechpartner
           </p>
-        </blockquote>
+          <blockquote className="text-[18px] leading-[28px] font-light text-dark italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
+            <p>
+              „Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
+              und unverbindlich.“
+            </p>
+          </blockquote>
+        </div>
         <div aria-hidden className="h-px w-full bg-dark/10" />
         <figcaption className="flex flex-col gap-1">
           <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>

@@ -6,6 +6,7 @@ import Contact from "@/components/Contact";
 import CornerFrame from "@/components/CornerFrame";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
+import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
 import Team from "@/components/Team";
 import { revealDelay } from "@/lib/reveal";
@@ -83,7 +84,7 @@ export default function UeberUnsPage() {
                 </>
               }
             />
-            <div className="prose-site" data-reveal style={revealDelay(150)}>
+            <Prose data-reveal style={revealDelay(150)}>
               <p>
                 Mein Vater, Dr. Hans-Jürgen Ahlhoff, hat die Kanzlei 1981 in Berlin-Charlottenburg gegründet. Heute führe ich sie gemeinsam
                 mit Dr. Lars Hemling — mit demselben Anspruch: Steuerberatung, die nicht bei der Pflicht stehen bleibt, sondern vorausdenkt.
@@ -92,7 +93,7 @@ export default function UeberUnsPage() {
                 Unsere Mandanten sind Unternehmer, Gesellschafter und Familien, die eine Beratung auf Augenhöhe suchen. Wir kennen ihre Zahlen,
                 ihre Pläne und ihre Fragen — und sind da, bevor aus einer Frage ein Problem wird.
               </p>
-            </div>
+            </Prose>
             <blockquote className="flex max-w-[640px] flex-col gap-4 border-l-[3px] border-blue pl-5 text-left max-lg:text-center max-lg:border-l-0 max-lg:pl-0" data-reveal style={revealDelay(250)}>
               <p className="text-[18px] leading-[28px] font-light italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
                 „Gute Steuerberatung erkennt man daran, dass sie Ihnen Entscheidungen erleichtert — nicht daran, wie viele Formulare sie
