@@ -75,9 +75,9 @@ export default function Footer() {
     <footer className="relative bg-dark text-white" data-header-dark>
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-b from-blue-light-new/20 to-blue-light-new/0 to-50%" />
 
-      {/* Phones: one centred column. Desktop: equal gaps between the five columns (justify-between), at least 60 (client); when
-          the row is too narrow for that (960), only the Leistungen column gives way — its names wrap */}
-      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] max-md:justify-items-center max-md:text-center md:grid-cols-2 lg:flex lg:items-start lg:justify-between lg:gap-[60px]">
+      {/* Phones: one centred column. From 1180: equal gaps between the five columns (justify-between), at least 60 (client).
+          960 (client's pick A): the social icons move under the brand text (20 below), so Leistungen gets their column's width */}
+      <div className="relative container-site grid grid-cols-1 gap-10 pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)] max-md:justify-items-center max-md:text-center md:grid-cols-2 lg:gap-x-[60px] lg:max-xl:grid-cols-[263px_minmax(0,1fr)_85px_144px] lg:max-xl:grid-rows-[auto_1fr] lg:max-xl:gap-y-5 xl:flex xl:items-start xl:justify-between">
         {/* Brand */}
         <div className="flex max-w-[263px] flex-col gap-5 lg:shrink-0 max-md:w-full max-md:max-w-[460px] max-md:items-center" data-reveal>
           <Link href="/" className="flex items-center gap-[14px]" aria-label="Dr. Ahlhoff GmbH – Startseite">
@@ -99,11 +99,11 @@ export default function Footer() {
         </div>
 
         {/* lg widths = Figma column widths */}
-        <Column title="Leistungen" links={SERVICES} delay={100} className="lg:min-w-0" />
-        <Column title="Kanzlei" links={FIRM_LINKS} delay={200} className="lg:w-[85px] lg:shrink-0" />
+        <Column title="Leistungen" links={SERVICES} delay={100} className="lg:min-w-0 lg:max-xl:row-span-2" />
+        <Column title="Kanzlei" links={FIRM_LINKS} delay={200} className="lg:w-[85px] lg:shrink-0 lg:max-xl:row-span-2" />
 
         {/* Contacts */}
-        <div className="flex flex-col gap-5 max-md:items-center lg:w-[144px] lg:shrink-0" data-reveal style={revealDelay(300)}>
+        <div className="flex flex-col gap-5 max-md:items-center lg:w-[144px] lg:shrink-0 lg:max-xl:row-span-2" data-reveal style={revealDelay(300)}>
           <h2 className="text-label font-bold text-blue-light-new uppercase">Kontakt</h2>
           <address className="not-italic">
             <ul className="flex flex-col gap-[10px] text-[15px] leading-[20px] font-light max-md:items-center lg:max-xl:text-[14px]">
@@ -141,7 +141,7 @@ export default function Footer() {
         </div>
 
         {/* Social */}
-        <ul className="flex gap-[10px] lg:shrink-0 lg:flex-col" data-reveal style={revealDelay(400)}>
+        <ul className="flex gap-[10px] lg:shrink-0 lg:max-xl:col-start-1 lg:max-xl:row-start-2 xl:flex-col" data-reveal style={revealDelay(400)}>
           {SOCIALS.map((s) => (
             <li key={s.label}>
               <a
