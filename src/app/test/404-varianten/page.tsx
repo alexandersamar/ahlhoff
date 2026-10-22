@@ -45,18 +45,19 @@ function V2() {
   return (
     <div className="relative overflow-hidden py-16">
       <MarqueeBg />
-      <div className="relative container-site flex flex-col items-center gap-6 text-center">
+      <div className="relative container-site flex flex-col items-center gap-10 text-center">
         <div className="relative px-10 py-6 md:px-16">
           <CornerFrame className="absolute inset-0" />
           <span className="font-display text-[120px] leading-none font-bold text-blue md:text-[200px]">404</span>
         </div>
-        <Eyebrow>Seite nicht gefunden</Eyebrow>
-        <h3 className="font-display text-h2 font-bold uppercase">
-          Diese Seite ist <span className="text-blue">weitergezogen</span>
-        </h3>
-        <p className="max-w-[560px] text-lead font-light tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.
-        </p>
+        {/* eyebrow → title → text: the Blog & News header (PageHeader): 10 apart, intro regular weight */}
+        <div className="flex flex-col items-center gap-[10px]">
+          <Eyebrow>Seite nicht gefunden</Eyebrow>
+          <h3 className="font-display text-h2 font-bold uppercase">
+            Diese Seite ist <span className="text-blue">weitergezogen</span>
+          </h3>
+          <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.</p>
+        </div>
         <Actions />
       </div>
     </div>
@@ -84,12 +85,15 @@ function V20() {
   return (
     <div className="relative overflow-hidden py-16">
       <MarqueeBg />
-      <div className="relative container-site flex flex-col items-center gap-6 text-center">
-        <Eyebrow>Fehler 404</Eyebrow>
-        <h3 className="font-display text-h2 font-bold uppercase">
-          Diese Seite ist <span className="text-blue">weitergezogen</span>
-        </h3>
-        <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.</p>
+      <div className="relative container-site flex flex-col items-center gap-10 text-center">
+        {/* eyebrow → title → text: the Blog & News header (PageHeader): 10 apart, intro regular weight */}
+        <div className="flex flex-col items-center gap-[10px]">
+          <Eyebrow>Fehler 404</Eyebrow>
+          <h3 className="font-display text-h2 font-bold uppercase">
+            Diese Seite ist <span className="text-blue">weitergezogen</span>
+          </h3>
+          <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.</p>
+        </div>
         <Actions />
       </div>
     </div>
