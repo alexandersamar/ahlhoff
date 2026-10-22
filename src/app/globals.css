@@ -261,8 +261,18 @@
     cursor: default;
   }
 
+  /* sticky footer: on short pages in tall windows <main> takes the free height, so the footer always ends the page
+     (header, social rail and cookie notice are fixed — the column only holds main + footer) */
   body {
     @apply bg-light font-sans text-body text-dark antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  body > main {
+    flex: 1 0 auto;
+  }
+  body {
     /* reveal "left"/"right" start 48px off-axis — clip so they never cause a horizontal scroll (clip keeps sticky working) */
     overflow-x: clip;
     /* Figma "pattern" (9403:6349): 60×40 brick grid (1px lines, blue 6.7% on light) as a vector tile, from page top + 10px */
