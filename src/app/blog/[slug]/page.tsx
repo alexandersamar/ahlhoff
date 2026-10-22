@@ -68,7 +68,7 @@ function Block({ block }: { block: ArticleBlock }) {
       return <blockquote>{block.text}</blockquote>;
     case "info":
       return (
-        <div className="flex flex-col gap-[10px] border border-blue/20 bg-blue/5 p-[29px]">
+        <div className="flex flex-col gap-[10px] border border-blue/20 bg-blue/5 p-[29px] backdrop-blur-glass">
           <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase">
             <span aria-hidden className="h-px w-5 shrink-0 bg-current" />
             {block.title}
