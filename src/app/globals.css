@@ -122,10 +122,6 @@
   --shadow-3:
     -6px 2px 15px 0 rgb(18 41 76 / 0.02), -26px 7px 27px 0 rgb(18 41 76 / 0.02),
     -58px 15px 36px 0 rgb(18 41 76 / 0.01);
-  /* shadow-3 geometry at 3× strength — the header submenu (client: lift it more off the page) */
-  --shadow-menu:
-    -6px 2px 15px 0 rgb(18 41 76 / 0.06), -26px 7px 27px 0 rgb(18 41 76 / 0.06),
-    -58px 15px 36px 0 rgb(18 41 76 / 0.03);
 
   /* ---------- Motion ---------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
