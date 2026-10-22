@@ -518,7 +518,11 @@
     line-height: 26px;
     letter-spacing: -0.03em;
   }
+  /* TOC targets: AnchorScroll stops them 30 under the fixed header — level with the sticky TOC card (top 110 = compact
+     header 80 + 30); scroll-margin does the same for a page opened with the #hash (full header 110 + 30) */
   .prose-site h2 {
+    --anchor-gap: 30px;
+    scroll-margin-top: 140px;
     font-family: var(--font-display);
     font-size: var(--text-h3);
     line-height: var(--text-h3--line-height);

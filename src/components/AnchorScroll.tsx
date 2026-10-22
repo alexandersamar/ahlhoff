@@ -32,9 +32,12 @@ export default function AnchorScroll() {
       const from = window.scrollY;
       // re-measured every frame: the header shrinks to its compact height (110 → 80) once the page is scrolled
       const header = document.querySelector("header");
+      // headings (TOC targets) set --anchor-gap: they stop that far BELOW the header instead of OFFSET under it
+      const gap = parseFloat(getComputedStyle(target).getPropertyValue("--anchor-gap"));
+      const shift = Number.isNaN(gap) ? OFFSET : -gap;
       const destination = () =>
         Math.min(
-          target.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height ?? 0) + OFFSET,
+          target.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height ?? 0) + shift,
           document.documentElement.scrollHeight - innerHeight,
         );
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
