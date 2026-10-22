@@ -91,7 +91,7 @@ function ServiceCard({ service, delay, href }: { service: Service; delay: number
       </span>
       </RiseMobile>
       <RiseMobile i={1} className="flex flex-col gap-[10px] leading-[26px]">
-        <h3 className={`text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(22px,round(calc(var(--ts)*26px),2px))] font-extrabold tracking-[-0.05em] text-dark`}>{service.title}</h3>
+        <h3 className={`text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(24px,round(calc(var(--ts)*30px),2px))] font-extrabold tracking-[-0.05em] text-dark`}>{service.title}</h3>
         <p className="tracking-[-0.03em] text-dark/60">
           {service.text[0]}
           {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual
