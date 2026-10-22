@@ -516,11 +516,26 @@
     line-height: 26px;
     letter-spacing: -0.03em;
   }
-  .prose-site > * + * {
+  /* spacing between the blocks: margins for plain HTML; `.prose-gaps` (blog articles) groups the blocks and spaces them
+     with flex gaps instead (the same values: 20 between blocks and after headings, 50 before H2, 30 before H3) */
+  .prose-site:not(.prose-gaps) > * + * {
     margin-top: 20px;
   }
-  .prose-site h2 {
+  .prose-site:not(.prose-gaps) h2 {
     margin-top: 50px;
+  }
+  .prose-site:not(.prose-gaps) h3 {
+    margin-top: 30px;
+  }
+  /* heading → its text 20 (client's pick) */
+  .prose-site:not(.prose-gaps) h2 + *,
+  .prose-site:not(.prose-gaps) h3 + * {
+    margin-top: 20px;
+  }
+  .prose-site:not(.prose-gaps) > :first-child {
+    margin-top: 0;
+  }
+  .prose-site h2 {
     font-family: var(--font-display);
     font-size: var(--text-h3);
     line-height: var(--text-h3--line-height);
@@ -530,7 +545,6 @@
     color: var(--color-dark);
   }
   .prose-site h3 {
-    margin-top: 30px;
     font-size: 18px;
     line-height: 24px;
     font-weight: 800;
@@ -542,14 +556,6 @@
       font-size: 20px;
       line-height: 26px;
     }
-  }
-  /* heading → its text 20 (client's pick) */
-  .prose-site h2 + *,
-  .prose-site h3 + * {
-    margin-top: 20px;
-  }
-  .prose-site > :first-child {
-    margin-top: 0;
   }
   .prose-site strong {
     font-weight: 700;

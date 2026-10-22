@@ -98,21 +98,57 @@ function Block({ block }: { block: ArticleBlock }) {
 }
 
 /**
- * CTA inside the article text (before the 2nd H2): offer + advisor photo. 50 above and below = the prose H2 gap.
+ * One text section with flex gaps instead of margins: blocks 20 apart (also after a heading), 30 before each H3 — the H3
+ * starts a sub-group. A section whose H2 is directly followed by an H3 keeps the 20 after the H2.
+ */
+function Flow({ blocks }: { blocks: ArticleBlock[] }) {
+  const groups: ArticleBlock[][] = [[]];
+  for (const b of blocks) {
+    if (b.type === "h3") groups.push([b]);
+    else groups[groups.length - 1].push(b);
+  }
+  const [head, ...subs] = groups;
+  const group = (g: ArticleBlock[], key: number) => (
+    <div key={key} className="flex flex-col gap-5">
+      {g.map((b, i) => (
+        <Block key={i} block={b} />
+      ))}
+    </div>
+  );
+  if (!subs.length) return group(head, 0);
+  if (head.length === 1 && head[0].type === "h2")
+    return (
+      <div className="flex flex-col gap-5">
+        <Block block={head[0]} />
+        <div className="flex flex-col gap-[30px]">{subs.map((g, i) => group(g, i))}</div>
+      </div>
+    );
+  return (
+    <div className="flex flex-col gap-[30px]">
+      {head.length > 0 && group(head, -1)}
+      {subs.map((g, i) => group(g, i))}
+    </div>
+  );
+}
+
+/**
+ * CTA inside the article text (before the 2nd H2): offer + advisor photo. 50 above and below = the gap between the text sections.
  * Dark surface only behind the text; the photo (300 wide, hidden on phones) stands 10 apart on the page.
  */
 function InlineCta() {
   return (
-    <aside className="relative my-[50px] grid gap-[10px] text-white sm:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="flex flex-col gap-[10px] bg-dark p-[30px] max-sm:items-center max-sm:text-center">
-        <p className="font-display text-h3 font-bold tracking-normal uppercase">
-          Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
-        </p>
-        {/* 16/24 on every step (client's pick; the size this text already had below 1280) */}
-        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">
-          Wir prüfen Ihre Situation im kostenlosen Erstgespräch — persönlich oder per Video.
-        </p>
-        <div className="mt-[10px] flex max-sm:justify-center">
+    <aside className="relative grid gap-[10px] text-white sm:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="flex flex-col gap-5 bg-dark p-[30px] max-sm:items-center max-sm:text-center">
+        <div className="flex flex-col gap-[10px]">
+          <p className="font-display text-h3 font-bold tracking-normal uppercase">
+            Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
+          </p>
+          {/* 16/24 on every step (client's pick; the size this text already had below 1280) */}
+          <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">
+            Wir prüfen Ihre Situation im kostenlosen Erstgespräch — persönlich oder per Video.
+          </p>
+        </div>
+        <div className="flex max-sm:justify-center">
           <Button href={ROUTES.kontakt} size="sm">
             Erstgespräch vereinbaren
           </Button>
@@ -128,7 +164,7 @@ function InlineCta() {
 /** Second, compact CTA further down the text (before the 4th H2, BeKa layout): title + button, no photo. */
 function InlineCtaCompact() {
   return (
-    <aside className="my-[50px] flex flex-col gap-5 bg-dark p-[30px] text-white max-sm:items-center max-sm:text-center md:flex-row md:items-center md:justify-between">
+    <aside className="flex flex-col gap-5 bg-dark p-[30px] text-white max-sm:items-center max-sm:text-center md:flex-row md:items-center md:justify-between">
       <div className="flex flex-col gap-[10px]">
         <p className="font-display text-h3 font-bold tracking-normal uppercase">
           Fragen zu <span className="text-blue-light-new">Ihrem Fall?</span>
@@ -154,11 +190,13 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
   if (!a) notFound();
 
   const toc = a.body.filter((b) => b.type === "h2").map((b) => ({ id: anchor(b.text), label: b.text }));
-  // the inline CTA goes before the second H2
-  const h2s = a.body.flatMap((b, i) => (b.type === "h2" ? [i] : []));
-  const ctaBefore = h2s[1] ?? -1;
-  // the compact CTA before the 4th H2 (long articles only)
-  const cta2Before = h2s[3] ?? -1;
+  // the text in sections: the blocks before the first H2, then one section per H2
+  const intro: ArticleBlock[] = [];
+  const sections: ArticleBlock[][] = [];
+  for (const b of a.body) {
+    if (b.type === "h2") sections.push([b]);
+    else (sections.length ? sections[sections.length - 1] : intro).push(b);
+  }
 
   // same category first, then the newest others
   const related = ARTICLES.filter((x) => x.slug !== a.slug)
@@ -179,18 +217,21 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
       />
       <div className="container-site grid gap-10 pt-(--hg) pb-[calc(var(--vs)*60px)] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] xl:gap-[60px] 2xl:gap-[100px]">
         <article aria-labelledby="page-title" className="flex min-w-0 flex-col gap-[30px]">
-          <header className="flex flex-col gap-[10px] max-lg:items-center max-lg:text-center">
-            <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
-              <span aria-hidden className="h-px w-5 bg-current" />
-              {a.category}
-            </p>
-            <h1 id="page-title" className="font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
-              {a.title}
-            </h1>
-            <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
-              {a.excerpt}
-            </p>
-            <div className="mt-[10px] flex flex-wrap items-center gap-x-[14px] gap-y-3 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
+          {/* eyebrow / title / excerpt 10 apart, the meta row 20 below */}
+          <header className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
+            <div className="flex flex-col gap-[10px] max-lg:items-center">
+              <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase" data-reveal>
+                <span aria-hidden className="h-px w-5 bg-current" />
+                {a.category}
+              </p>
+              <h1 id="page-title" className="font-display text-h2 font-bold uppercase" data-reveal style={revealDelay(100)}>
+                {a.title}
+              </h1>
+              <p className="max-w-[760px] text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
+                {a.excerpt}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-[14px] gap-y-3 text-[14px] leading-5 text-dark/60 max-lg:justify-center" data-reveal style={revealDelay(250)}>
               <span className="flex items-center gap-[10px]">
                 {/* the header logo in small: white mark on the blue square with a white frame (the mark alone loses its white lines on white) */}
                 <span className="grid size-10 shrink-0 place-items-center overflow-clip border-2 border-white bg-blue shadow-3">
@@ -214,28 +255,36 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 bg-blue p-[30px] text-white md:p-10" data-reveal>
-            <p className="font-display text-h3 font-bold uppercase">
-              Das Wichtigste in Kürze
-            </p>
-            <ul className="flex flex-col gap-[10px]">
-              {a.summary.map((s) => (
-                <li key={s} className="flex gap-[14px] leading-[26px] tracking-[-0.03em] text-white/90 xl:text-[18px]">
-                  <span aria-hidden className="mt-[12.25px] h-[1.5px] w-3 shrink-0 bg-white" />
-                  <span>{s}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* key facts → text 40 */}
+          <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-4 bg-blue p-[30px] text-white md:p-10" data-reveal>
+              <p className="font-display text-h3 font-bold uppercase">
+                Das Wichtigste in Kürze
+              </p>
+              <ul className="flex flex-col gap-[10px]">
+                {a.summary.map((s) => (
+                  <li key={s} className="flex gap-[14px] leading-[26px] tracking-[-0.03em] text-white/90 xl:text-[18px]">
+                    {/* dash centred on the first 26px line */}
+                    <span aria-hidden className="flex h-[26px] shrink-0 items-center">
+                      <span className="h-[1.5px] w-3 bg-white" />
+                    </span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="prose-site mt-[10px]" data-reveal>
-            {a.body.map((block, i) => (
-              <Fragment key={i}>
-                {i === ctaBefore && <InlineCta />}
-                {i === cta2Before && <InlineCtaCompact />}
-                <Block block={block} />
-              </Fragment>
-            ))}
+            {/* text sections (one per H2) 50 apart; the inline CTA before the 2nd section, the compact one before the 4th (long articles) */}
+            <div className="prose-site prose-gaps flex flex-col gap-[50px]" data-reveal>
+              {intro.length > 0 && <Flow blocks={intro} />}
+              {sections.map((blocks, k) => (
+                <Fragment key={k}>
+                  {k === 1 && <InlineCta />}
+                  {k === 3 && <InlineCtaCompact />}
+                  <Flow blocks={blocks} />
+                </Fragment>
+              ))}
+            </div>
           </div>
 
           <ShareBar title={a.title} />
