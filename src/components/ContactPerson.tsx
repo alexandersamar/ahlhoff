@@ -13,9 +13,17 @@ export default function ContactPerson() {
   return (
     <div className={`${CARD} flex flex-col gap-5 p-[30px] max-lg:items-center max-lg:text-center`}>
       <div className="flex items-center gap-4 max-lg:flex-col">
-        <span className="relative size-16 shrink-0 overflow-hidden rounded-full">
-          <Image src={PERSON.photo} alt="" fill sizes="64px" className="object-cover object-top" />
-          <span aria-hidden className="absolute right-1 bottom-1 size-3 rounded-full border-2 border-white bg-blue" />
+        {/* as the photo circle of the CtaBanner below (client's pick): Figma "photo-circle" face crop, 1px ring inside —
+            blue-light-new on the white card, like the Kontakt quote card */}
+        <span className="relative size-16 shrink-0">
+          <span className="absolute inset-0 overflow-hidden rounded-full">
+            <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+              <Image src={PERSON.photo} alt="" fill sizes="240px" />
+            </span>
+            <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
+          </span>
+          {/* status dot outside the clipped circle, so it isn't cut */}
+          <span aria-hidden className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-white bg-blue" />
         </span>
         {/* name / role as in the homepage quote card */}
         <span className="flex flex-col gap-1">
