@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonArrow } from "@/components/Button";
-import { formatDate, formatDateShort, type Article } from "@/lib/blog";
+import { formatDateShort, type Article } from "@/lib/blog";
 import { article as articleHref } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
 
@@ -70,7 +70,7 @@ export function ArticleFeature({ article }: { article: Article }) {
           {article.category}
           <span aria-hidden className="h-px w-3 bg-current opacity-40" />
           <time dateTime={article.date} className="font-normal tracking-normal text-dark/60 normal-case">
-            {formatDate(article.date)} · {article.readingTime} Min. Lesezeit
+            {formatDateShort(article.date)} · {article.readingTime} Min. Lesezeit
           </time>
         </span>
         <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
