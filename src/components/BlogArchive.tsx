@@ -159,7 +159,7 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
                 control(
                   n,
                   `${CIRCLE} text-[14px] leading-5 font-bold ${
-                    n === current ? "pointer-events-none bg-blue text-white shadow-button-inset" : "text-dark/60 hover:text-red-dark"
+                    n === current ? "pointer-events-none bg-blue text-white shadow-button-inset" : "text-dark/60 hover:bg-red-dark/5 hover:text-red-dark"
                   }`,
                   String(n).padStart(2, "0"),
                   `Seite ${n}`,
