@@ -64,7 +64,7 @@ export function ArticleFeature({ article }: { article: Article }) {
         </span>
       </span>
       {/* card surface (white, stroke, shadow) only behind the text; the photo stands on the page */}
-      <span className={`${CARD} flex flex-col justify-center gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
+      <span className={`${CARD} flex flex-col gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
         <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
           {article.category}
           <span aria-hidden className="h-px w-3 bg-current opacity-40" />
@@ -74,8 +74,8 @@ export function ArticleFeature({ article }: { article: Article }) {
         </span>
         <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
         <span className="text-lead tracking-[-0.03em] text-dark/70 max-xl:text-[16px] max-xl:leading-[26px]">{article.excerpt}</span>
-        {/* as in ArticleCard: line, text left, the outline buttons' arrow right */}
-        <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
+        {/* as in ArticleCard: line, text left, the outline buttons' arrow right — at the bottom of the card, the texts at the top */}
+        <span className="mt-auto flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
           Artikel lesen
           <ButtonArrow variant="outline" />
         </span>
