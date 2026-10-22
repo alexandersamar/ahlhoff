@@ -108,7 +108,8 @@ function InlineCta() {
         <p className="font-display text-h3 font-bold tracking-normal uppercase">
           Steuerberatung, <span className="text-blue-light-new">die mitdenkt</span>
         </p>
-        <p className="text-lead font-light tracking-[-0.03em] text-white/70 max-xl:text-[16px] max-xl:leading-[24px]">
+        {/* 16/24 on every step (client's pick; the size this text already had below 1280) */}
+        <p className="text-[16px] leading-[24px] font-light tracking-[-0.03em] text-white/70">
           Wir prüfen Ihre Situation im kostenlosen Erstgespräch — persönlich oder per Video.
         </p>
         <div className="mt-[10px] flex max-sm:justify-center">
