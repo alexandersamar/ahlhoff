@@ -175,7 +175,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
         ]}
         className="container-site pt-[90px] md:pt-[100px] lg:pt-[130px]"
       />
-      <div className="container-site grid gap-10 pt-(--hg) pb-[calc(var(--vs)*60px)] lg:grid-cols-[minmax(0,1fr)_calc(var(--s)*380px)] xl:gap-[60px] 2xl:gap-[100px]">
+      <div className="container-site grid gap-10 pt-(--hg) pb-[calc(var(--vs)*60px)] lg:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-[60px] 2xl:gap-[100px]">
         <article aria-labelledby="page-title" className="flex min-w-0 flex-col gap-[30px]">
           {/* eyebrow / title / excerpt 10 apart, the meta row 20 below */}
           <header className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
