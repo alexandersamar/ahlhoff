@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Button from "@/components/Button";
+import ArticleCard from "@/components/ArticleCard";
 import CornerFrame from "@/components/CornerFrame";
 import PageShell from "@/components/PageShell";
-import { ROUTES, SERVICES } from "@/lib/routes";
+import { ARTICLES } from "@/lib/blog";
+import { ROUTES } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
 
 /*
@@ -32,39 +34,6 @@ const Eyebrow = ({ children, light = false }: { children: ReactNode; light?: boo
   </p>
 );
 
-/* 1 — the official notice */
-function V1() {
-  return (
-    <div className="flex justify-center">
-      <div className={`${CARD} flex w-full max-w-[720px] flex-col gap-6 p-[30px] md:p-10`}>
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dark/10 pb-5">
-          <div className="flex flex-col gap-1">
-            <span className="text-label font-bold text-blue uppercase">Dr. Ahlhoff GmbH · Website</span>
-            <span className="text-[13px] leading-[18px] text-dark/60">Kaiserdamm 31 · 14057 Berlin</span>
-          </div>
-          <div className="text-right text-[13px] leading-[18px] text-dark/60">
-            Aktenzeichen: <strong className="text-dark">404/NF</strong>
-            <br />
-            Datum: heute
-          </div>
-        </div>
-        <h3 className="font-display text-h3 font-bold uppercase">Bescheid über die Nichtauffindbarkeit dieser Seite</h3>
-        <p className="leading-[26px] tracking-[-0.03em] text-dark/80">
-          Nach Prüfung Ihrer Anfrage wird festgestellt, dass die aufgerufene Adresse nicht existiert oder verschoben wurde.
-        </p>
-        <div className="flex items-center justify-between bg-blue/5 px-5 py-4">
-          <span className="font-bold">Festgesetzter Betrag</span>
-          <span className="font-display text-h3 font-bold text-blue">0,00 €</span>
-        </div>
-        <p className="text-[13px] leading-[18px] text-dark/60">
-          Rechtsbehelfsbelehrung: Gegen diesen Bescheid hilft ein Klick auf die Startseite. Einspruch ist nicht erforderlich.
-        </p>
-        <Actions center={false} />
-      </div>
-    </div>
-  );
-}
-
 /* 2 — big 404 in the hero's photo frame */
 function V2() {
   return (
@@ -79,139 +48,6 @@ function V2() {
       </h3>
       <p className="max-w-[560px] text-lead font-light tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
         Diese Seite gibt es nicht — und anders als Ihre Arbeitsmittel lässt sie sich auch nicht von der Steuer absetzen.
-      </p>
-      <Actions />
-    </div>
-  );
-}
-
-/* 3 — calculator */
-function V3() {
-  const keys = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ",", "=", "+"];
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-2">
-      <div className="mx-auto w-full max-w-[320px] bg-dark p-5 shadow-3">
-        <div className="mb-4 bg-white/5 px-4 py-3 text-right">
-          <div className="text-[13px] leading-[18px] text-white/40">Seite gesucht …</div>
-          <div className="font-display text-[64px] leading-none font-bold text-white tabular-nums">404</div>
-        </div>
-        <div className="grid grid-cols-4 gap-[6px]">
-          {keys.map((k) => (
-            <span key={k} className={`grid h-12 place-items-center text-lead font-bold ${k === "=" ? "bg-red text-white" : "bg-white/10 text-white/80"}`}>
-              {k}
-            </span>
-          ))}
-        </div>
-      </div>
-      <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
-        <p className="flex items-center gap-[10px] text-label font-bold text-blue uppercase">
-          <span aria-hidden className="h-px w-5 bg-current" />
-          Fehler 404
-        </p>
-        <h3 className="font-display text-h2 font-bold uppercase">
-          Diese Rechnung <span className="text-blue">geht nicht auf</span>
-        </h3>
-        <p className="max-w-[480px] leading-[26px] tracking-[-0.03em] text-dark/80">
-          Wir haben nachgerechnet: Die Seite, die Sie suchen, existiert nicht. Unsere Zahlen stimmen trotzdem — versprochen.
-        </p>
-        <Actions center={false} />
-      </div>
-    </div>
-  );
-}
-
-/* 4 — ticker + Leistungen as a way out */
-function V4() {
-  const words = ["Seite nicht gefunden", "404", "Hier geht es weiter", "404"];
-  return (
-    <div className="flex flex-col gap-10">
-      <div className="overflow-hidden bg-blue py-[15px]">
-        <div className="flex w-max animate-marquee motion-reduce:animate-none">
-          {[0, 1].map((n) => (
-            <ul key={n} aria-hidden={n === 1 || undefined} className="flex shrink-0 items-center gap-10 pr-10">
-              {[...words, ...words, ...words].map((w, i) => (
-                <li key={i} className="flex items-center gap-10 font-medium whitespace-nowrap text-white">
-                  {w}
-                  <Image src="/images/ticker/circle.svg" alt="" width={6} height={6} />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
-      <div className="container-site flex flex-col gap-6 text-center">
-        <h3 className="font-display text-h2 font-bold uppercase">
-          Vielleicht suchen Sie <span className="text-blue">eine unserer Leistungen?</span>
-        </h3>
-        <ul className="grid gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s) => (
-            <li key={s.href}>
-              <Link href={s.href} className={`${CARD} flex h-full items-center justify-between gap-4 p-5 text-left font-extrabold tracking-[-0.05em] transition-colors hover:text-blue`}>
-                {s.label}
-                <span aria-hidden className="text-blue">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Actions />
-      </div>
-    </div>
-  );
-}
-
-/* 5 — receipt */
-function V5() {
-  const rows: [string, string][] = [["Gesuchte Seite", "—"], ["Gefundene Inhalte", "0,00"], ["Umsatzsteuer 19 %", "0,00"], ["Verlorene Zeit", "kurz"]];
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-2">
-      <div className="mx-auto w-full max-w-[360px] bg-white px-8 pt-8 pb-10 shadow-3 [clip-path:polygon(0_0,100%_0,100%_calc(100%-10px),95%_100%,90%_calc(100%-10px),85%_100%,80%_calc(100%-10px),75%_100%,70%_calc(100%-10px),65%_100%,60%_calc(100%-10px),55%_100%,50%_calc(100%-10px),45%_100%,40%_calc(100%-10px),35%_100%,30%_calc(100%-10px),25%_100%,20%_calc(100%-10px),15%_100%,10%_calc(100%-10px),5%_100%,0_calc(100%-10px))]">
-        <p className="text-center text-label font-bold uppercase">Dr. Ahlhoff GmbH</p>
-        <p className="mb-5 text-center text-[13px] leading-[18px] text-dark/60">Beleg Nr. 404</p>
-        <div className="flex flex-col gap-2 border-y border-dashed border-dark/20 py-4 text-[14px] leading-5 tabular-nums">
-          {rows.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4">
-              <span>{k}</span>
-              <span>{v}</span>
-            </div>
-          ))}
-        </div>
-        <div className="flex justify-between py-4 font-bold">
-          <span>Summe</span>
-          <span className="font-display text-h3 text-blue">404</span>
-        </div>
-        <p className="text-center text-[13px] leading-[18px] text-dark/60">Bitte bewahren Sie diesen Beleg nicht auf.</p>
-      </div>
-      <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
-        <h3 className="font-display text-h2 font-bold uppercase">
-          Kein Beleg <span className="text-blue">für diese Seite</span>
-        </h3>
-        <p className="max-w-[480px] leading-[26px] tracking-[-0.03em] text-dark/80">
-          Wir buchen nur, was es wirklich gibt. Diese Seite gehört leider nicht dazu.
-        </p>
-        <Actions center={false} />
-      </div>
-    </div>
-  );
-}
-
-/* 6 — empty file folder */
-function V6() {
-  return (
-    <div className="flex flex-col items-center gap-8 text-center">
-      <div className="flex items-end gap-3" aria-hidden>
-        {["2024", "2025", "404", "2026"].map((y) => (
-          <div key={y} className={`flex h-[220px] w-[64px] flex-col items-center justify-between py-4 shadow-3 ${y === "404" ? "-translate-y-6 bg-red" : "bg-blue"}`}>
-            <span className="size-5 rounded-full border-2 border-white/60" />
-            <span className="font-display text-[22px] font-bold text-white [writing-mode:vertical-rl]">{y}</span>
-            <span className="h-10 w-8 bg-white/90" />
-          </div>
-        ))}
-      </div>
-      <h3 className="font-display text-h2 font-bold uppercase">
-        Dieser Ordner <span className="text-blue">ist leer</span>
-      </h3>
-      <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">
-        Wir haben in allen Ordnern nachgesehen — Jahr für Jahr. Die gesuchte Seite war in keinem abgelegt.
       </p>
       <Actions />
     </div>
@@ -234,123 +70,276 @@ function V7() {
   );
 }
 
-/* 8 — three steps out (homepage Process) */
-function V8() {
-  const steps = [
-    { title: "Zur Startseite", text: "Alles Wichtige auf einen Blick.", href: ROUTES.home },
-    { title: "Leistungen ansehen", text: "Sechs Kernbereiche für Unternehmen und Privatpersonen.", href: ROUTES.leistungen },
-    { title: "Kontakt aufnehmen", text: "Wir melden uns innerhalb von 24 Stunden.", href: ROUTES.kontakt },
-  ];
+/* 11 — calendar sheet: deadline missed */
+function V11() {
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col items-center gap-[10px] text-center">
-        <Eyebrow>Fehler 404</Eyebrow>
-        <h3 className="font-display text-h2 font-bold uppercase">
-          Kein Problem — <span className="text-blue">so geht es weiter</span>
-        </h3>
+    <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className="mx-auto w-full max-w-[300px] bg-white text-center shadow-3">
+        <div className="bg-red py-3 text-label font-bold text-white uppercase shadow-button-inset">Frist</div>
+        <div className="relative py-8">
+          <span className="font-display text-[120px] leading-none font-bold text-dark">404</span>
+          <span aria-hidden className="absolute top-1/2 left-1/2 h-[150px] w-[230px] -translate-x-1/2 -translate-y-1/2 -rotate-6 rounded-[50%] border-4 border-red/80" />
+        </div>
+        <div className="border-t border-dark/10 py-3 text-[13px] leading-[18px] text-dark/60">Tag im Jahr, den es nicht gibt</div>
       </div>
-      <ol className="grid gap-[10px] lg:grid-cols-3">
-        {steps.map((s, i) => (
-          <li key={s.title}>
-            <Link href={s.href} className={`${CARD} group flex h-full items-center gap-5 p-[30px] transition-colors hover:text-blue`}>
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-blue/40 text-[28px] leading-8 font-bold text-blue">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="flex flex-col gap-1">
-                <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{s.title}</span>
-                <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{s.text}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
+        <h3 className="font-display text-h2 font-bold uppercase">
+          Frist verpasst? <span className="text-blue">Nur die Seite.</span>
+        </h3>
+        <p className="max-w-[480px] leading-[26px] tracking-[-0.03em] text-dark/80">
+          Ihre Fristen behalten wir im Blick — diese Seite leider nicht. Sie existiert nicht oder wurde verschoben.
+        </p>
+        <Actions center={false} />
+      </div>
     </div>
   );
 }
 
-/* 9 — undeliverable envelope with a stamp */
-function V9() {
+/* 12 — balance sheet (T-account) */
+function V12() {
   return (
     <div className="flex flex-col items-center gap-8 text-center">
-      <div className={`${CARD} relative w-full max-w-[560px] p-[30px] text-left md:p-10`}>
-        <div className="flex justify-between gap-4">
-          <span className="text-[13px] leading-[18px] text-dark/60">
-            Absender: Ihr Browser
-          </span>
-          <span className="grid h-16 w-14 place-items-center border-2 border-dashed border-blue/40 font-display text-[22px] font-bold text-blue">404</span>
+      <div className={`${CARD} w-full max-w-[640px] p-[30px] text-left`}>
+        <p className="mb-4 text-center font-display text-h3 font-bold uppercase">Bilanz dieser Seite</p>
+        <div className="grid grid-cols-2 border-t-2 border-dark text-[14px] leading-5 tabular-nums">
+          <div className="flex flex-col gap-2 border-r-2 border-dark py-3 pr-4">
+            <span className="text-label font-bold text-blue uppercase">Aktiva</span>
+            <span className="flex justify-between"><span>Inhalt</span><span>0,00</span></span>
+            <span className="flex justify-between"><span>Bilder</span><span>0,00</span></span>
+          </div>
+          <div className="flex flex-col gap-2 py-3 pl-4">
+            <span className="text-label font-bold text-blue uppercase">Passiva</span>
+            <span className="flex justify-between"><span>Suchaufwand</span><span>404,00</span></span>
+            <span className="flex justify-between"><span>Geduld</span><span>−404,00</span></span>
+          </div>
         </div>
-        <div className="mt-10 ml-auto w-fit text-[14px] leading-5">
-          <strong>An: die gesuchte Seite</strong>
-          <br />
-          Unbekannte Adresse
-          <br />
-          www.ahlhoff.de/???
+        <div className="flex justify-between border-t border-dark/20 pt-3 font-bold">
+          <span>Bilanzsumme</span>
+          <span className="text-blue">0,00 €</span>
         </div>
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 border-4 border-red px-5 py-2 font-display text-[40px] leading-none font-bold text-red uppercase opacity-80">
-          Unzustellbar
-        </span>
       </div>
       <h3 className="font-display text-h2 font-bold uppercase">
-        Empfänger <span className="text-blue">unbekannt</span>
+        Ausgeglichen — <span className="text-blue">aber leer</span>
       </h3>
-      <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">
-        Unter dieser Adresse ist leider niemand zu Hause. Die richtige Anschrift finden Sie auf der Startseite.
+      <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">Die Bilanz dieser Seite geht auf Null. Inhalte gibt es hier keine.</p>
+      <Actions />
+    </div>
+  );
+}
+
+/* 13 — the latest articles as the way out */
+function V13() {
+  const latest = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  return (
+    <div className="flex flex-col gap-(--hg)">
+      <div className="flex flex-col items-center gap-[10px] text-center">
+        <Eyebrow>Fehler 404</Eyebrow>
+        <h3 className="font-display text-h2 font-bold uppercase">
+          Diese Seite fehlt — <span className="text-blue">dafür gibt es Neues</span>
+        </h3>
+      </div>
+      <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-3">
+        {latest.map((a) => (
+          <li key={a.slug} className="max-xl:last:hidden">
+            <ArticleCard article={a} headingLevel="h3" />
+          </li>
+        ))}
+      </ul>
+      <Actions />
+    </div>
+  );
+}
+
+/* 14 — "4 ◯ 4": the zero is a step bubble with the logo mark */
+function V14() {
+  return (
+    <div className="flex flex-col items-center gap-6 text-center">
+      <div className="flex items-center gap-4 font-display text-[120px] leading-none font-bold text-blue md:text-[200px]">
+        <span>4</span>
+        <span className="grid size-[110px] place-items-center rounded-full border border-blue/40 bg-linear-to-b from-white to-white/60 shadow-3 md:size-[170px]">
+          <span className="grid size-[56px] place-items-center overflow-clip border-2 border-white bg-blue md:size-[80px]">
+            <Image src="/images/header/logo-mark.svg" alt="" width={66} height={66} className="size-[52px] md:size-[76px]" />
+          </span>
+        </span>
+        <span>4</span>
+      </div>
+      <h3 className="font-display text-h2 font-bold uppercase">
+        Hier fehlt <span className="text-blue">etwas</span>
+      </h3>
+      <p className="max-w-[560px] text-lead font-light tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
+        Die gesuchte Seite gibt es nicht. Wir zeigen Ihnen gern, was es stattdessen gibt.
       </p>
       <Actions />
     </div>
   );
 }
 
-/* 10 — dark surface, outlined 404, popular pages */
-function V10() {
-  const links = [
-    { label: "Startseite", href: ROUTES.home },
-    { label: "Über uns", href: ROUTES.ueberUns },
-    { label: "Blog", href: ROUTES.blog },
-    { label: "Kontakt", href: ROUTES.kontakt },
-  ];
+/* 15 — personal: the advisor offers help */
+function V15() {
   return (
-    <div className="bg-dark py-(--hg) text-white">
-      <div className="container-site grid items-center gap-10 lg:grid-cols-2">
-        <span className="font-display text-[140px] leading-none font-bold text-transparent [-webkit-text-stroke:2px_var(--color-blue-light-new)] max-lg:text-center md:text-[240px]">404</span>
-        <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
-          <p className="flex items-center gap-[10px] text-label font-bold text-white/60 uppercase">
-            <span aria-hidden className="h-px w-5 bg-current" />
-            Seite nicht gefunden
+    <div className="flex flex-col items-center gap-8 text-center">
+      <div className={`${CARD} flex w-full max-w-[720px] flex-col items-center gap-6 p-[30px] sm:flex-row sm:text-left md:p-10`}>
+        <span className="relative size-[100px] shrink-0 overflow-hidden rounded-full">
+          <span className="absolute" style={{ width: "373.051%", height: "278.513%", left: "-131.416%", top: "-30.656%" }}>
+            <Image src="/images/team/karsten-ahlhoff.jpg" alt="Karsten Ahlhoff" fill sizes="380px" />
+          </span>
+          <span aria-hidden className="absolute inset-0 rounded-full border border-blue-light-new" />
+        </span>
+        <div className="flex flex-col gap-4">
+          <p className="text-[18px] leading-[28px] font-light italic xl:text-[20px]">
+            „Diese Seite gibt es leider nicht. Aber erzählen Sie mir, was Sie suchen — ich helfe Ihnen gern persönlich weiter.“
           </p>
-          <h3 className="font-display text-h2 font-bold uppercase">
-            Hier ist <span className="text-blue-light-new">nichts zu holen</span>
-          </h3>
-          <p className="max-w-[480px] leading-[26px] tracking-[-0.03em] text-white/70">Nicht einmal eine Steuererstattung. Diese Seiten gibt es dafür wirklich:</p>
-          <ul className="flex flex-wrap gap-x-[30px] gap-y-2">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="font-bold transition-colors hover:text-blue-light-new">
-                  {l.label} →
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <a href="tel:+49303069850" className="text-white/70 transition-colors hover:text-blue-light-new">
-            Oder rufen Sie uns an: <strong className="text-white">(030) 306985-0</strong>
-          </a>
+          <span className="flex flex-col gap-1">
+            <span className="text-[18px] leading-[26px] font-bold">Karsten Ahlhoff</span>
+            <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
+          </span>
         </div>
+      </div>
+      <Actions />
+    </div>
+  );
+}
+
+/* 16 — the wrong address crossed out and corrected */
+function V16() {
+  return (
+    <div className="flex flex-col items-center gap-8 text-center">
+      <div className="flex flex-col items-center gap-2">
+        <span className="relative text-[22px] leading-[30px] text-dark/60 md:text-[32px] md:leading-[40px]">
+          www.ahlhoff.de/<span className="text-red">diese-seite</span>
+          <span aria-hidden className="absolute top-1/2 right-0 left-0 h-[3px] -rotate-2 bg-red" />
+        </span>
+        <span className="-rotate-2 font-display text-[40px] leading-none font-bold text-blue md:text-[56px]">www.ahlhoff.de ✓</span>
+      </div>
+      <h3 className="font-display text-h2 font-bold uppercase">
+        Kleine Korrektur <span className="text-blue">gefällig?</span>
+      </h3>
+      <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">
+        Fehler finden gehört zu unserem Beruf. Diese Adresse stimmt nicht — die Startseite schon.
+      </p>
+      <Actions />
+    </div>
+  );
+}
+
+/* 17 — audit report checklist */
+function V17() {
+  const checks: [boolean, string][] = [[true, "Adresse geprüft"], [true, "Archiv durchsucht"], [true, "Alle Ordner geöffnet"], [false, "Seite gefunden"]];
+  return (
+    <div className="grid items-center gap-10 lg:grid-cols-2">
+      <div className={`${CARD} mx-auto flex w-full max-w-[460px] flex-col gap-4 p-[30px]`}>
+        <p className="text-label font-bold text-blue uppercase">Prüfbericht Nr. 404</p>
+        <ul className="flex flex-col gap-3">
+          {checks.map(([ok, label]) => (
+            <li key={label} className="flex items-center gap-4 border-b border-dark/10 pb-3 last:border-b-0 last:pb-0">
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full font-bold text-white ${ok ? "bg-blue" : "bg-red"}`}>{ok ? "✓" : "✕"}</span>
+              <span className={ok ? "" : "font-bold text-red"}>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-5 max-lg:items-center max-lg:text-center">
+        <h3 className="font-display text-h2 font-bold uppercase">
+          Gründlich geprüft — <span className="text-blue">nichts gefunden</span>
+        </h3>
+        <p className="max-w-[480px] leading-[26px] tracking-[-0.03em] text-dark/80">
+          Wir arbeiten sorgfältig. Deshalb sind wir sicher: Diese Seite existiert nicht.
+        </p>
+        <Actions center={false} />
       </div>
     </div>
   );
 }
 
-const VARIANTS: { title: string; note: string; C: () => ReactNode; bleed?: boolean }[] = [
-  { title: "Офіційний документ", note: "Офіційний «Bescheid über die Nichtauffindbarkeit»: номер справи 404, «встановлена сума» 0,00 € і жартівлива інструкція з оскарження.", C: V1 },
-  { title: "Велика 404 у рамці", note: "404 у кутовій рамці, як фото на першому екрані: «Leider nicht absetzbar» — сторінку не можна списати з податків.", C: V2 },
-  { title: "Калькулятор", note: "Калькулятор показує 404: «Diese Rechnung geht nicht auf» — розрахунок не сходиться.", C: V3 },
-  { title: "Тікер + послуги", note: "Синя бігуча стрічка «Seite nicht gefunden», під нею 6 послуг як вихід зі сторінки.", C: V4, bleed: true },
-  { title: "Касовий чек", note: "Чек із зубчастим краєм, «Summe 404»: «Kein Beleg für diese Seite» — для цієї сторінки немає чека.", C: V5 },
-  { title: "Порожня папка", note: "Папки з документами за роками, червона «404» порожня: «Dieser Ordner ist leer».", C: V6 },
-  { title: "§ 404", note: "Параграф закону з трьох пунктів, останній — «Gebühren werden nicht erhoben» (збір не стягується).", C: V7 },
-  { title: "Три шляхи далі", note: "Як кроки на головній: Startseite, Leistungen, Kontakt — три картки-посилання.", C: V8 },
-  { title: "Не доставлено", note: "Конверт із червоним штампом «Unzustellbar»: «Empfänger unbekannt» — адресата не знайдено.", C: V9 },
-  { title: "Темний фон з контурною 404", note: "Темний фон, як у «Über uns», 404 контуром, посилання на основні сторінки й телефон.", C: V10, bleed: true },
+/* 18 — magnifier over the 404 */
+function V18() {
+  return (
+    <div className="flex flex-col items-center gap-6 text-center">
+      <div className="relative">
+        <span className="font-display text-[120px] leading-none font-bold text-dark/10 md:text-[200px]">404</span>
+        <span aria-hidden className="absolute top-1/2 left-1/2 grid size-[110px] -translate-x-1/2 -translate-y-[60%] place-items-center rounded-full border-[6px] border-blue bg-white/60 backdrop-blur-glass md:size-[150px]">
+          <span className="font-display text-[48px] font-bold text-blue md:text-[64px]">?</span>
+          <span className="absolute -right-[38px] -bottom-[30px] h-[14px] w-[60px] rotate-45 rounded-pill bg-blue" />
+        </span>
+      </div>
+      <h3 className="font-display text-h2 font-bold uppercase">
+        Wir haben <span className="text-blue">genau hingesehen</span>
+      </h3>
+      <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">Selbst unter der Lupe: Diese Seite gibt es nicht.</p>
+      <Actions />
+    </div>
+  );
+}
+
+/* 19 — blue panel (contact form box) + white card with links */
+function V19() {
+  const links = [
+    { label: "Startseite", href: ROUTES.home },
+    { label: "Leistungen", href: ROUTES.leistungen },
+    { label: "Über uns", href: ROUTES.ueberUns },
+    { label: "Blog", href: ROUTES.blog },
+    { label: "Kontakt", href: ROUTES.kontakt },
+  ];
+  return (
+    <div className="grid lg:grid-cols-2">
+      <div className="flex flex-col justify-center gap-4 bg-blue p-10 text-white shadow-button-inset xl:p-[60px]">
+        <span className="font-display text-[120px] leading-none font-bold">404</span>
+        <p className="font-display text-h3 font-bold uppercase">Seite nicht gefunden</p>
+        <p className="leading-[26px] tracking-[-0.03em] text-white/70">Die Adresse ist falsch oder die Seite wurde verschoben.</p>
+      </div>
+      <div className={`${CARD} flex flex-col gap-4 p-10 xl:p-[60px]`}>
+        <p className="text-label font-bold text-blue uppercase">Hier geht es weiter</p>
+        <ul className="flex flex-col">
+          {links.map((l) => (
+            <li key={l.href} className="border-b border-dark/10 last:border-b-0">
+              <Link href={l.href} className="flex items-center justify-between py-4 text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors hover:text-blue">
+                {l.label}
+                <span aria-hidden className="text-blue">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+/* 20 — huge outlined text running behind */
+function V20() {
+  return (
+    <div className="relative overflow-hidden py-16">
+      <div aria-hidden className="absolute inset-x-0 top-1/2 flex w-max -translate-y-1/2 animate-marquee motion-reduce:animate-none">
+        {[0, 1].map((n) => (
+          <span key={n} className="pr-16 font-display text-[160px] leading-none font-bold whitespace-nowrap text-transparent uppercase [-webkit-text-stroke:1px_color-mix(in_srgb,var(--color-blue)_30%,transparent)] md:text-[240px]">
+            Seite nicht gefunden · 404 · Seite nicht gefunden · 404 ·
+          </span>
+        ))}
+      </div>
+      <div className="relative container-site flex flex-col items-center gap-6 text-center">
+        <Eyebrow>Fehler 404</Eyebrow>
+        <h3 className="font-display text-h2 font-bold uppercase">
+          Diese Seite ist <span className="text-blue">weitergezogen</span>
+        </h3>
+        <p className="max-w-[560px] leading-[26px] tracking-[-0.03em] text-dark/80">Oder es hat sie nie gegeben. Auf der Startseite finden Sie alles Wichtige.</p>
+        <Actions />
+      </div>
+    </div>
+  );
+}
+
+const VARIANTS: { n: number; title: string; note: string; C: () => ReactNode; bleed?: boolean }[] = [
+  { n: 2, title: "Велика 404 у рамці", note: "404 у кутовій рамці, як фото на першому екрані: «Leider nicht absetzbar» — сторінку не можна списати з податків.", C: V2 },
+  { n: 7, title: "§ 404", note: "Параграф закону з трьох пунктів, останній — «Gebühren werden nicht erhoben» (збір не стягується).", C: V7 },
+  { n: 11, title: "Аркуш календаря", note: "Сторінка календаря «Frist» з обведеною 404: «Frist verpasst? Nur die Seite.» — пропущено не строк, а лише сторінку.", C: V11 },
+  { n: 12, title: "Баланс", note: "Бухгалтерський баланс сторінки (Aktiva / Passiva), сума 0,00 €: «Ausgeglichen — aber leer».", C: V12 },
+  { n: 13, title: "Останні статті", note: "Замість сторінки — три найновіші статті блогу як вихід: «Diese Seite fehlt — dafür gibt es Neues».", C: V13 },
+  { n: 14, title: "4 ◯ 4", note: "Нуль — це кружечок, як у кроках на головній, з логотипом усередині: «Hier fehlt etwas».", C: V14 },
+  { n: 15, title: "Особисто від консультанта", note: "Фото Karsten Ahlhoff і цитата: «я особисто допоможу знайти, що ви шукаєте».", C: V15 },
+  { n: 16, title: "Виправлення адреси", note: "Неправильна адреса перекреслена червоним, під нею правильна: «Kleine Korrektur gefällig?» — помилки шукати — наша робота.", C: V16 },
+  { n: 17, title: "Протокол перевірки", note: "Чекліст «Prüfbericht Nr. 404»: адресу перевірено ✓, архів ✓, папки ✓, сторінку знайдено ✕.", C: V17 },
+  { n: 18, title: "Лупа", note: "Лупа зі знаком питання над блідою 404: «Wir haben genau hingesehen» — роздивилися уважно.", C: V18 },
+  { n: 19, title: "Синя панель + посилання", note: "Ліворуч синя панель з 404 (як блок форми на головній), праворуч картка з п’ятьма посиланнями.", C: V19 },
+  { n: 20, title: "Текст, що біжить", note: "Величезний контурний напис «Seite nicht gefunden · 404» повільно біжить на фоні, по центру текст і кнопки.", C: V20, bleed: true },
 ];
 
 export default function Varianten404() {
@@ -361,14 +350,14 @@ export default function Varianten404() {
           Тест: <span className="text-blue">сторінка 404</span>
         </h1>
         <p className="mt-[10px] max-w-[760px] text-lead text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]">
-          10 ідей для сторінки помилки. Кожен блок — це вміст усієї сторінки (шапка й футер лишаються ті самі). Тексти в макетах німецькою, як на сайті.
+          Обрані варіанти 2 і 7 та 10 нових (11–20). Кожен блок — це вміст усієї сторінки (шапка й футер лишаються ті самі). Тексти в макетах німецькою, як на сайті.
         </p>
       </div>
-      {VARIANTS.map((v, i) => (
-        <section key={v.title} aria-labelledby={`v${i + 1}`} className="flex flex-col gap-(--hg) border-t border-dark/10 py-[calc(var(--vs)*120px)]">
+      {VARIANTS.map((v) => (
+        <section key={v.title} aria-labelledby={`v${v.n}`} className="flex flex-col gap-(--hg) border-t border-dark/10 py-[calc(var(--vs)*120px)]">
           <header className="container-site flex flex-col gap-1">
-            <h2 id={`v${i + 1}`} className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] text-blue 2xl:text-[20px] 2xl:leading-[26px]">
-              Варіант {i + 1} — {v.title}
+            <h2 id={`v${v.n}`} className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] text-blue 2xl:text-[20px] 2xl:leading-[26px]">
+              Варіант {v.n} — {v.title}
             </h2>
             <p className="text-[14px] leading-5 text-dark/60">{v.note}</p>
           </header>
