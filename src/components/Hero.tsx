@@ -22,9 +22,36 @@ export function Background({ priority = true }: { priority?: boolean } = {}) {
   );
 }
 
-/** The two hero images: an office photo and the cut-out of the same people (identical framing, so they line up). */
-type HeroPhotos = { office: string; team: string; alt: string };
-const HOME_PHOTOS: HeroPhotos = { office: "/images/hero/office.jpg", team: "/images/hero/team.png", alt: "Das Team der Dr. Ahlhoff GmbH" };
+/**
+ * The two hero images — an office photo and the cut-out of the same people, sharing one image frame so they line up —
+ * with their crop classes. `home`: the homepage pair (untouched). `about` (Über uns only, client's pick): the About
+ * block's pair as placed in Figma 9458:2067 / 9458:2070 — image frame 1109.6×1377 at −234.2/−238.6 from the corner
+ * frame's top left (Figma's two fills differ by ~1px; averaged); desktop clip box 808 wide, 44 left of the frame and 100
+ * above it (hp units: 1 Figma px = hp / 720).
+ */
+const PHOTOS = {
+  home: {
+    office: "/images/hero/office.jpg",
+    team: "/images/hero/team.png",
+    alt: "Das Team der Dr. Ahlhoff GmbH",
+    // Figma (updated): 680×484 at 20/100 in the 720×980 box; crop unchanged (image 1131×1404 at −259/−274)
+    officeCrop: "top-[-56.66%] left-[-38.14%] h-[290.13%] w-[166.39%]",
+    teamBox: "top-0 left-[5.556%] h-full w-[88.889%]",
+    teamCrop: "top-[-17.78%] left-[-43.65%] h-[143.29%] w-[176.79%] lg:top-[calc(var(--hp)*-0.24201)] lg:h-[calc(var(--hp)*1.95033)]",
+    desktopCrop: "top-[-17.78%] left-[-33.25%] h-[143.29%] w-[157.15%]",
+  },
+  about: {
+    office: "/images/about/office.jpg",
+    team: "/images/about/team.png",
+    alt: "Karsten Ahlhoff und Dr. Lars Hemling",
+    officeCrop: "top-[-53.43%] left-[-37.382%] h-[284.504%] w-[163.176%]",
+    teamBox: "inset-0 lg:top-[calc(var(--hp)*-0.027778)] lg:left-[calc(var(--hp)*-0.061111)] lg:w-[calc(var(--hp)*1.122222)]",
+    teamCrop:
+      "top-[-16.184%] left-[-32.528%] h-[140.51%] w-[154.111%] lg:top-[calc(var(--hp)*-0.1925)] lg:left-[calc(var(--hp)*-0.264167)] lg:h-[calc(var(--hp)*1.9125)] lg:w-[calc(var(--hp)*1.541111)]",
+    desktopCrop: "top-[-16.184%] left-[-32.528%] h-[140.51%] w-[154.111%]",
+  },
+};
+type HeroPhotos = (typeof PHOTOS)["home"];
 
 /** Portrait composition: frame border + office photo + team cut-out. Box ratio 720×980 (Figma). */
 function Portrait({ photos }: { photos: HeroPhotos }) {
@@ -33,15 +60,14 @@ function Portrait({ photos }: { photos: HeroPhotos }) {
       <CornerFrame className="absolute top-[8.163%] left-0 h-[54.082%] w-full lg:hidden" />
       {/* office photo, cropped (desktop: DesktopPhoto) */}
       <div className="absolute top-[10.204%] left-[2.778%] h-[49.388%] w-[94.444%] overflow-hidden lg:hidden">
-        {/* Figma (updated): 680×484 at 20/100 in the 720×980 box; crop unchanged (image 1131×1404 at −259/−274) */}
-        <div className="absolute top-[-56.66%] left-[-38.14%] h-[290.13%] w-[166.39%]">
+        <div className={`absolute ${photos.officeCrop}`}>
           <Image src={photos.office} alt="" fill priority sizes="(min-width: 1024px) 1150px, 160vw" />
         </div>
       </div>
       {/* team cut-out — below lg the figures run on past the box (behind the info boxes) to the section bottom,
           which clips them, instead of stopping at the box edge */}
-      <div className="absolute top-0 left-[5.556%] h-full w-[88.889%] lg:overflow-hidden">
-        <div className="absolute top-[-17.78%] left-[-43.65%] h-[143.29%] w-[176.79%] lg:top-[calc(var(--hp)*-0.24201)] lg:h-[calc(var(--hp)*1.95033)]">
+      <div className={`absolute ${photos.teamBox} lg:overflow-hidden`}>
+        <div className={`absolute ${photos.teamCrop}`}>
           <Image
             src={photos.team}
             alt={photos.alt}
@@ -83,7 +109,7 @@ function DesktopPhoto({ photos }: { photos: HeroPhotos }) {
   return (
     <div aria-hidden className="hidden h-full lg:block" style={{ clipPath: "inset(calc(var(--s) * 20px))" }}>
       <div className="absolute top-[calc(190px-var(--hp)/9)] right-[calc((var(--s)*720px-var(--hp))/2)] aspect-[720/980] w-(--hp) 2xl:top-[130px]">
-        <div className="absolute top-[-17.78%] left-[-33.25%] h-[143.29%] w-[157.15%]">
+        <div className={`absolute ${photos.desktopCrop}`}>
           <Image src={photos.office} alt="" fill priority sizes="1150px" />
         </div>
       </div>
@@ -93,21 +119,21 @@ function DesktopPhoto({ photos }: { photos: HeroPhotos }) {
 
 /**
  * Homepage first screen. Über uns reuses it (client's pick: "exactly like the homepage") with its own texts, buttons and
- * the About block's photo pair; every prop defaults to the homepage content.
+ * `photos="about"`; every prop defaults to the homepage content.
  */
 export default function Hero({
   chip,
   title,
   intro,
   actions,
-  photos = HOME_PHOTOS,
+  photos = "home",
   info = HERO_INFO,
 }: {
   chip?: ReactNode;
   title?: ReactNode;
   intro?: ReactNode;
   actions?: ReactNode;
-  photos?: HeroPhotos;
+  photos?: keyof typeof PHOTOS;
   info?: InfoItem[];
 } = {}) {
   return (
@@ -183,12 +209,12 @@ export default function Hero({
             data-reveal="fade-group"
             style={revealDelay(200)}
           >
-            <DesktopPhoto photos={photos} />
+            <DesktopPhoto photos={PHOTOS[photos]} />
 
             {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
                 centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
             <div className="relative mx-auto mt-10 w-full md:mt-12 lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
-              <Portrait photos={photos} />
+              <Portrait photos={PHOTOS[photos]} />
             </div>
           </div>
 

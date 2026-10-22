@@ -43,17 +43,26 @@ const VALUES = [
 export default function UeberUnsPage() {
   return (
     <PageShell>
-      {/* client's pick: the homepage first screen 1:1 (layout, sizes, photo composition) with the About block's photo pair */}
+      {/* client's pick: the homepage first screen 1:1 (layout, sizes), with the About block's photo pair as placed in Figma */}
       <Hero
-        chip={<span>Über uns · Seit 1981 in Berlin</span>}
+        chip={<span>Über uns</span>}
         title={
           <>
             Seit 1981 <br />
             <span className="text-blue">an Ihrer Seite</span>
           </>
         }
+        // client's pick (F1): facts about the firm instead of the homepage's facts — verified: Kammer + HRB (Impressum),
+        // DATEV Unternehmen online + languages (old site). TODO: own icons (court / document / cloud / globe), the
+        // homepage set is used for now
+        photos="about"
+        info={[
+          { title: "Steuerberaterkammer", text: "Berlin", icon: "/images/hero/icon-location.svg" },
+          { title: "HRB 10855", text: "AG Charlottenburg", icon: "/images/hero/icon-layers.svg" },
+          { title: "DATEV online", text: "Belege digital", icon: "/images/hero/icon-user.svg" },
+          { title: "4 Sprachen", text: "DE · EN · TR · ZH", icon: "/images/hero/icon-star.svg" },
+        ]}
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
-        photos={{ office: "/images/about/office.jpg", team: "/images/about/team.png", alt: "Karsten Ahlhoff und Dr. Lars Hemling" }}
         actions={
           <>
             <Button href="#kontakt" className={`${HERO_BUTTON} lg:flex-1 2xl:min-w-[320px]`}>
