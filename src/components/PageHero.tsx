@@ -17,9 +17,7 @@ type PageHeroProps = {
   /** buttons under the intro */
   actions?: ReactNode;
   /** framed photo on the right (desktop) / under the text (mobile) */
-  image?: { src: string; alt: string };
-  /** own photo composition in place of the framed photo (Über uns: the homepage About block's portrait) */
-  media?: ReactNode;
+  image: { src: string; alt: string };
   /** the blue facts bar under the hero (default: the homepage facts) */
   info?: InfoItem[];
 };
@@ -29,7 +27,7 @@ type PageHeroProps = {
  * smaller form: the same blurred office background, eyebrow, Barlow H1 (h2 scale), lead, buttons, a photo in the
  * corner frame and the blue info bar. Same top spacing as the homepage hero; centred below lg.
  */
-export default function PageHero({ crumbs, eyebrow, title, intro, actions, image, media, info = HERO_INFO }: PageHeroProps) {
+export default function PageHero({ crumbs, eyebrow, title, intro, actions, image, info = HERO_INFO }: PageHeroProps) {
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden bg-light">
       <Background />
@@ -63,20 +61,12 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
             )}
           </div>
 
-          {media ? (
-            <div className="mx-auto w-full max-w-[640px] lg:max-w-none" style={revealDelay(200)}>
-              {media}
+          <div className="relative mx-auto aspect-[640/480] w-full max-w-[640px] lg:max-w-none" data-reveal="fade" style={revealDelay(200)}>
+            <CornerFrame className="absolute inset-0" />
+            <div className="absolute inset-[calc(var(--s)*20px)] overflow-hidden max-lg:inset-5" data-reveal="curtain">
+              <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
             </div>
-          ) : (
-            image && (
-              <div className="relative mx-auto aspect-[640/480] w-full max-w-[640px] lg:max-w-none" data-reveal="fade" style={revealDelay(200)}>
-                <CornerFrame className="absolute inset-0" />
-                <div className="absolute inset-[calc(var(--s)*20px)] overflow-hidden max-lg:inset-5" data-reveal="curtain">
-                  <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
-                </div>
-              </div>
-            )
-          )}
+          </div>
         </div>
 
         <InfoBar items={info} style={revealDelay(400)} />

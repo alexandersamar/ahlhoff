@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import About, { Portrait } from "@/components/About";
+import About from "@/components/About";
 import Button from "@/components/Button";
 import Contact from "@/components/Contact";
 import CornerFrame from "@/components/CornerFrame";
-import PageHero from "@/components/PageHero";
+import Hero from "@/components/Hero";
 import PageShell from "@/components/PageShell";
 import SectionHeading from "@/components/SectionHeading";
 import Team from "@/components/Team";
@@ -43,22 +43,23 @@ const VALUES = [
 export default function UeberUnsPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Über uns"
+      {/* client's pick: the homepage first screen 1:1 (layout, sizes, photo composition) with the About block's photo pair */}
+      <Hero
+        chip={<span>Über uns · Seit 1981 in Berlin</span>}
         title={
           <>
-            Seit 1981 <span className="text-blue">an Ihrer Seite</span>
+            Seit 1981 <br />
+            <span className="text-blue">an Ihrer Seite</span>
           </>
         }
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
-        // client's pick: the homepage hero's kind of photo (office + partners cut-out), taken from the homepage About block
-        media={<Portrait frame="border-blue" priority />}
+        photos={{ office: "/images/about/office.jpg", team: "/images/about/team.png", alt: "Karsten Ahlhoff und Dr. Lars Hemling" }}
         actions={
           <>
-            <Button href="#kontakt" className={HERO_BUTTON}>
+            <Button href="#kontakt" className={`${HERO_BUTTON} lg:flex-1 2xl:min-w-[320px]`}>
               Erstgespräch vereinbaren
             </Button>
-            <Button href="#team" variant="outline" className={HERO_BUTTON_OUTLINE}>
+            <Button href="#team" variant="outline" className={`${HERO_BUTTON_OUTLINE} 2xl:min-w-[250px]`}>
               Unser Team
             </Button>
           </>

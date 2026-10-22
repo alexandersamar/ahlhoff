@@ -88,18 +88,15 @@ function Background() {
   );
 }
 
-/**
- * Photo composition: corner frame + office photo + partners cut-out. Box ratio 720×590 (Figma). Also the Über uns hero
- * photo (`frame="border-blue"` on the light background).
- */
-export function Portrait({ frame = "border-blue-light-new", priority = false }: { frame?: string; priority?: boolean }) {
+/** Photo composition: corner frame + office photo + partners cut-out. Box ratio 720×590 (Figma). */
+function Portrait() {
   return (
     <div className="relative aspect-[720/590] w-full" data-reveal="fade">
-      <CornerFrame className="absolute top-[3.39%] left-0 h-[76.271%] w-full" color={frame} />
+      <CornerFrame className="absolute top-[3.39%] left-0 h-[76.271%] w-full" color="border-blue-light-new" />
       {/* office photo, cropped (680×410) */}
       <div className="absolute top-[6.78%] left-[2.778%] h-[69.492%] w-[94.444%] overflow-hidden">
         <div className="absolute top-[-46.2%] left-[-19.24%] h-[266.14%] w-[129.28%]">
-          <Image src="/images/about/office.jpg" alt="" fill priority={priority} sizes="(min-width: 1024px) 900px, 120vw" />
+          <Image src="/images/about/office.jpg" alt="" fill sizes="(min-width: 1024px) 900px, 120vw" />
         </div>
       </div>
       {/* partners cut-out (640×590), bottom 20% fades out */}
@@ -109,7 +106,6 @@ export function Portrait({ frame = "border-blue-light-new", priority = false }: 
             src="/images/about/team.png"
             alt="Karsten Ahlhoff und Dr. Lars Hemling"
             fill
-            priority={priority}
             sizes="(min-width: 1024px) 900px, 130vw"
           />
         </div>

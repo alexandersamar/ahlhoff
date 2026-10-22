@@ -134,7 +134,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   404: `app/not-found.tsx` (every unmatched URL → `out/404.html`, Next adds noindex) — big 404 in the `CornerFrame`, texts like the
   Blog & News header, 40 to the 404 and to the buttons (client's pick).
   Two first-screen types (client's choice, modelled on the Zypern / BeKa / immobilien-nagel Figma files):
-  `PageHero` — large, for landing pages (Über uns, Leistungen, service pages): homepage hero background, text + framed
+  `PageHero` — large, for landing pages (Leistungen, service pages; Über uns uses the homepage `Hero` itself with props — client's pick): homepage hero background, text + framed
   photo, `InfoBar` (the hero's blue facts bar, shared with the homepage); `PageHeader` — compact, centred title on the
   brick pattern (Kontakt, Blog, Impressum, Datenschutz): top = the homepage hero's (110/140/190/210), title → content
   `--hg`, the next block starts with no top padding. Sub-pages also get the Figma "subpage" top shadow (`body:has(main.subpage)`).

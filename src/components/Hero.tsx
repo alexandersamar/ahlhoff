@@ -1,7 +1,8 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import CornerFrame from "@/components/CornerFrame";
 import Button from "@/components/Button";
-import InfoBar from "@/components/InfoBar";
+import InfoBar, { HERO_INFO, type InfoItem } from "@/components/InfoBar";
 import { revealDelay } from "@/lib/reveal";
 
 /** Also the background of the sub-page heroes (PageHero). */
@@ -21,8 +22,12 @@ export function Background({ priority = true }: { priority?: boolean } = {}) {
   );
 }
 
+/** The two hero images: an office photo and the cut-out of the same people (identical framing, so they line up). */
+type HeroPhotos = { office: string; team: string; alt: string };
+const HOME_PHOTOS: HeroPhotos = { office: "/images/hero/office.jpg", team: "/images/hero/team.png", alt: "Das Team der Dr. Ahlhoff GmbH" };
+
 /** Portrait composition: frame border + office photo + team cut-out. Box ratio 720×980 (Figma). */
-function Portrait() {
+function Portrait({ photos }: { photos: HeroPhotos }) {
   return (
     <div className="relative aspect-[720/980] w-full lg:aspect-auto lg:h-full" data-reveal="fade" data-reveal-mobile-only style={revealDelay(200)}>
       <CornerFrame className="absolute top-[8.163%] left-0 h-[54.082%] w-full lg:hidden" />
@@ -30,7 +35,7 @@ function Portrait() {
       <div className="absolute top-[10.204%] left-[2.778%] h-[49.388%] w-[94.444%] overflow-hidden lg:hidden">
         {/* Figma (updated): 680×484 at 20/100 in the 720×980 box; crop unchanged (image 1131×1404 at −259/−274) */}
         <div className="absolute top-[-56.66%] left-[-38.14%] h-[290.13%] w-[166.39%]">
-          <Image src="/images/hero/office.jpg" alt="" fill priority sizes="(min-width: 1024px) 1150px, 160vw" />
+          <Image src={photos.office} alt="" fill priority sizes="(min-width: 1024px) 1150px, 160vw" />
         </div>
       </div>
       {/* team cut-out — below lg the figures run on past the box (behind the info boxes) to the section bottom,
@@ -38,8 +43,8 @@ function Portrait() {
       <div className="absolute top-0 left-[5.556%] h-full w-[88.889%] lg:overflow-hidden">
         <div className="absolute top-[-17.78%] left-[-43.65%] h-[143.29%] w-[176.79%] lg:top-[calc(var(--hp)*-0.24201)] lg:h-[calc(var(--hp)*1.95033)]">
           <Image
-            src="/images/hero/team.png"
-            alt="Das Team der Dr. Ahlhoff GmbH"
+            src={photos.team}
+            alt={photos.alt}
             fill
             priority
             sizes="(min-width: 1024px) 1150px, 160vw"
@@ -74,19 +79,37 @@ function DesktopFrame() {
  * DesktopFrame and clips with clip-path (it stays `static`, so the image's containing block is the hero grid — clip-path
  * still clips it, overflow wouldn't).
  */
-function DesktopPhoto() {
+function DesktopPhoto({ photos }: { photos: HeroPhotos }) {
   return (
     <div aria-hidden className="hidden h-full lg:block" style={{ clipPath: "inset(calc(var(--s) * 20px))" }}>
       <div className="absolute top-[calc(190px-var(--hp)/9)] right-[calc((var(--s)*720px-var(--hp))/2)] aspect-[720/980] w-(--hp) 2xl:top-[130px]">
         <div className="absolute top-[-17.78%] left-[-33.25%] h-[143.29%] w-[157.15%]">
-          <Image src="/images/hero/office.jpg" alt="" fill priority sizes="1150px" />
+          <Image src={photos.office} alt="" fill priority sizes="1150px" />
         </div>
       </div>
     </div>
   );
 }
 
-export default function Hero() {
+/**
+ * Homepage first screen. Über uns reuses it (client's pick: "exactly like the homepage") with its own texts, buttons and
+ * the About block's photo pair; every prop defaults to the homepage content.
+ */
+export default function Hero({
+  chip,
+  title,
+  intro,
+  actions,
+  photos = HOME_PHOTOS,
+  info = HERO_INFO,
+}: {
+  chip?: ReactNode;
+  title?: ReactNode;
+  intro?: ReactNode;
+  actions?: ReactNode;
+  photos?: HeroPhotos;
+  info?: InfoItem[];
+} = {}) {
   return (
     <section className="relative overflow-hidden bg-light" aria-labelledby="hero-title">
       <Background />
@@ -104,11 +127,13 @@ export default function Hero() {
               >
                 <Image src="/images/hero/circle.svg" alt="" width={6} height={6} className="shrink-0 max-sm:hidden" />
                 {/* phones: two lines (no separator) so the chip keeps its content width instead of wrapping full-width */}
-                <span>
-                  Steuerberatungsgesellschaft<span className="max-sm:hidden"> · </span>
-                  <br className="sm:hidden" />
-                  Berlin-Charlottenburg
-                </span>
+                {chip ?? (
+                  <span>
+                    Steuerberatungsgesellschaft<span className="max-sm:hidden"> · </span>
+                    <br className="sm:hidden" />
+                    Berlin-Charlottenburg
+                  </span>
+                )}
               </p>
               <h1
                 id="hero-title"
@@ -116,12 +141,16 @@ export default function Hero() {
                 data-reveal
                 style={revealDelay(100)}
               >
-                Proaktive Steuerberatung, <br />
-                die <span className="text-blue">mitdenkt</span>
+                {title ?? (
+                  <>
+                    Proaktive Steuerberatung, <br />
+                    die <span className="text-blue">mitdenkt</span>
+                  </>
+                )}
               </h1>
               <p className="text-lead max-lg:text-center max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
-                Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung
-                und strategischen Entscheidungen - deutschlandweit.
+                {intro ??
+                  "Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung und strategischen Entscheidungen - deutschlandweit."}
               </p>
             </div>
 
@@ -129,12 +158,16 @@ export default function Hero() {
                 widths and tighten (1180: 24px side padding; 960: 15px text, 50px high, 16px padding) to stay on one row;
                 on the 660 step: the 1180 size (18/30, 60 high, 24px side padding); phones 16/20, 30px padding; centred at their own width */}
             <div className="flex flex-wrap justify-center gap-[10px] max-md:flex-col max-md:items-center lg:flex-nowrap lg:justify-start" data-reveal style={revealDelay(300)}>
-              <Button href="#kontakt" className="max-lg:px-[30px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] md:max-lg:px-[24px] md:max-lg:text-[18px] md:max-lg:leading-[30px] lg:flex-1 lg:max-xl:px-[16px] xl:max-2xl:px-[24px] 2xl:min-w-[320px]">
-                Erstgespräch vereinbaren
-              </Button>
-              <Button href="#leistungen" variant="outline" className="max-lg:px-[29px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] md:max-lg:px-[23px] md:max-lg:text-[18px] md:max-lg:leading-[30px] lg:max-xl:px-[15px] xl:max-2xl:px-[23px] 2xl:min-w-[250px]">
-                Unsere Leistungen
-              </Button>
+              {actions ?? (
+                <>
+                <Button href="#kontakt" className="max-lg:px-[30px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] md:max-lg:px-[24px] md:max-lg:text-[18px] md:max-lg:leading-[30px] lg:flex-1 lg:max-xl:px-[16px] xl:max-2xl:px-[24px] 2xl:min-w-[320px]">
+                  Erstgespräch vereinbaren
+                </Button>
+                <Button href="#leistungen" variant="outline" className="max-lg:px-[29px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] md:max-lg:px-[23px] md:max-lg:text-[18px] md:max-lg:leading-[30px] lg:max-xl:px-[15px] xl:max-2xl:px-[23px] 2xl:min-w-[250px]">
+                  Unsere Leistungen
+                </Button>
+                </>
+              )}
             </div>
           </div>
 
@@ -150,17 +183,17 @@ export default function Hero() {
             data-reveal="fade-group"
             style={revealDelay(200)}
           >
-            <DesktopPhoto />
+            <DesktopPhoto photos={photos} />
 
             {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
                 centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
             <div className="relative mx-auto mt-10 w-full md:mt-12 lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
-              <Portrait />
+              <Portrait photos={photos} />
             </div>
           </div>
 
           {/* Info bar (below lg: 100px below the frame — portrait W×1.361W, frame bottom at 62.245% → overlap 51.389%·W − 100; % margins resolve against the width) — pinned 120px above the section bottom on desktop (Figma: top 894, 96px tall, section 1110) */}
-          <InfoBar className="-mt-[calc(51.389%-100px)] lg:row-start-2 lg:mt-[100px] 2xl:mt-[160px]" style={revealDelay(400)} />
+          <InfoBar items={info} className="-mt-[calc(51.389%-100px)] lg:row-start-2 lg:mt-[100px] 2xl:mt-[160px]" style={revealDelay(400)} />
         </div>
       </div>
     </section>
