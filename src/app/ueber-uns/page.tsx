@@ -59,7 +59,7 @@ export default function UeberUnsPage() {
         info={[
           { title: "Steuerberaterkammer", text: "Berlin", icon: "/images/ueber-uns/icon-kammer.svg" },
           { title: "HRB 10855", text: "AG Charlottenburg", icon: "/images/ueber-uns/icon-register.svg" },
-          { title: "DATEV online", text: "Belege digital", icon: "/images/hero/icon-user.svg" },
+          { title: "DATEV online", text: "Belege digital", icon: "/images/ueber-uns/icon-cloud.svg" },
           { title: "4 Sprachen", text: "DE · EN · TR · ZH", icon: "/images/hero/icon-star.svg" },
         ]}
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
