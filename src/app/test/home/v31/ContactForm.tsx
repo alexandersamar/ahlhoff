@@ -9,7 +9,6 @@ import FormSelect from "@/components/FormSelect";
 /** Address the request is sent to (shown in the contact section). */
 const CONTACT_EMAIL = "email@ahlhoff.de";
 
-const STATUS = ["Angestellter", "Selbstständig / Freiberufler", "Unternehmer (GmbH, UG, AG)", "Existenzgründer", "Privatperson"];
 const REQUEST_TYPE = ["einmaliges Anliegen", "langfristige Zusammenarbeit"];
 // two per row from md; the long "Einkommensteuererklärung" (227px with its box) goes last, on its own full row, so the
 // others fit two-up even in the 1180 / 960 columns (215 / 180px per cell). Figma order differs (it is 3rd there).
@@ -30,15 +29,45 @@ const FIELD =
 // phones: 16/20, 50 high like every other button on phones (hero, Kooperationsschritte, CTA banner)
 const SUBMIT = `${buttonClassName()} w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white max-md:text-[16px] max-md:leading-[20px]`;
 
-const SELECTS = [
-  { label: "Wie ist Ihr aktueller Status?", name: "status", options: STATUS },
-  {
-    label: "Haben Sie eine einmalige Anfrage oder interessieren Sie sich für eine langfristige Zusammenarbeit?",
-    name: "anfrage",
-    options: REQUEST_TYPE,
-  },
-  // v3.1: the revenue question is deleted
-];
+/*
+ * v3.1 (comments of K. Ahlhoff / Dr. Hemling): the visitor first picks "Unternehmen" or "Privatperson" (replaces the
+ * status question); the fields then differ — company: legal form + revenue, private: income types + income; the request
+ * type and the services stay for both. Option lists from the comments (income types: the German Einkunftsarten).
+ */
+type Kind = "unternehmen" | "privat";
+const KIND_LABEL: Record<Kind, string> = { unternehmen: "Unternehmen", privat: "Privatperson" };
+const REQUEST = {
+  label: "Haben Sie eine einmalige Anfrage oder interessieren Sie sich für eine langfristige Zusammenarbeit?",
+  name: "anfrage",
+  options: REQUEST_TYPE,
+};
+/** new field labels: white chip with red text on the test copy (FormSelect takes a string label; it only renders it) */
+const red = (t: string) => (<span className="bg-white px-1 text-red">{t}</span>) as unknown as string;
+const SELECTS_BY_KIND: Record<Kind, { label: string; name: string; options: string[] }[]> = {
+  unternehmen: [
+    { label: red("Welche Rechtsform hat Ihr Unternehmen?"), name: "rechtsform", options: ["GmbH", "UG (haftungsbeschränkt)", "KG", "GbR", "OHG"] },
+    {
+      label: red("Wie hoch ist Ihr Jahresumsatz?"),
+      name: "umsatz",
+      options: ["bis 300.000 €", "300.000 – 600.000 €", "600.000 € – 1 Mio. €", "1 – 5 Mio. €", "über 5 Mio. €"],
+    },
+  ],
+  privat: [
+    {
+      label: red("Welche Einkunftsarten haben Sie?"),
+      name: "einkuenfte",
+      options: [
+        "Nichtselbständige Arbeit",
+        "Selbständige Arbeit",
+        "Gewerbebetrieb",
+        "Vermietung und Verpachtung",
+        "Kapitalvermögen",
+        "Sonstige Einkünfte",
+      ],
+    },
+    { label: red("Wie hoch ist Ihr Jahreseinkommen (ca.)?"), name: "einkommen", options: ["bis 100.000 €", "100.000 – 200.000 €", "über 200.000 €"] },
+  ],
+};
 
 type Step = 1 | 2;
 
@@ -133,6 +162,8 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false);
   /** name of the open dropdown — only one list is open at a time */
   const [openSelect, setOpenSelect] = useState<string | null>(null);
+  const [kind, setKind] = useState<Kind>("unternehmen");
+  const selects = [...SELECTS_BY_KIND[kind], REQUEST];
   const step1Ref = useRef<HTMLFieldSetElement>(null);
   const step2Ref = useRef<HTMLFieldSetElement>(null);
   const titleId = useId();
@@ -162,7 +193,8 @@ export default function ContactForm() {
       `Name: ${get("name")}`,
       `E-Mail: ${get("email")}`,
       "",
-      `Aktueller Status: ${get("status")}`,
+      `Anfrage als: ${KIND_LABEL[kind]}`,
+      ...SELECTS_BY_KIND[kind].map((f) => `${f.name}: ${get(f.name)}`),
       `Art der Anfrage: ${get("anfrage")}`,
       `Angefragte Leistungen: ${services.length ? services.join(", ") : "–"}`,
       "",
@@ -218,9 +250,34 @@ export default function ContactForm() {
       {/* Step 1 */}
       <fieldset ref={step1Ref} hidden={step !== 1} className="flex flex-col gap-5">
         <legend className="sr-only">Schritt 1 von 2: Ihre Situation</legend>
-        {SELECTS.map((f) => (
+        {/* v3.1: company or private person — two segments in the field look (white = selected); changes the fields below */}
+        <div className="flex flex-col gap-[10px]">
+          <p className={LABEL}>
+            <span className="bg-white px-1 text-red">Sie fragen an als:</span>
+          </p>
+          <div role="radiogroup" aria-label="Sie fragen an als" className="grid grid-cols-2 gap-[10px]">
+            {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
+              <button
+                key={k}
+                type="button"
+                role="radio"
+                aria-checked={kind === k}
+                onClick={() => {
+                  setKind(k);
+                  setOpenSelect(null);
+                }}
+                className={`border px-5 py-[18px] text-body font-bold transition-[background-color,border-color,color] max-md:py-[13px] ${
+                  kind === k ? "border-white bg-white text-blue" : "border-white/20 bg-white/20 text-white hover:border-white/40"
+                }`}
+              >
+                {KIND_LABEL[k]}
+              </button>
+            ))}
+          </div>
+        </div>
+        {selects.map((f) => (
           <FormSelect
-            key={f.name}
+            key={`${kind}-${f.name}`}
             {...f}
             open={openSelect === f.name}
             onOpenChange={(o) => setOpenSelect((cur) => (o ? f.name : cur === f.name ? null : cur))}

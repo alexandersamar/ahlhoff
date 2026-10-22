@@ -68,7 +68,7 @@ const TILES: Tile[] = [
   {
     kind: "service",
     title: "Steuerberatung Privatpersonen\u00a0", // trailing space as in Figma (affects centring)
-    text: ["Für Unternehmer, Immobilienbesitzer und Führungskräfte,", "die bestehenden Steuergesetze optimal ausschöpfen."],
+    text: ["Für Unternehmer, Immobilienbesitzer und Führungskräfte,", "die bestehende Steuergesetze optimal ausschöpfen möchten."],
     red: { text: true },
     icon: "/images/services/icon-privat.svg",
   },
@@ -83,7 +83,8 @@ const TILES: Tile[] = [
   {
     kind: "service",
     title: "Betriebswirtschaftliche Beratung",
-    text: ["Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung,", "Rentabilitäts-, Kosten- und Finanzplanung."],
+    // one paragraph, no manual break (client's pick)
+    text: ["Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung, Rentabilitäts-, Kosten- und Finanzplanung.", ""],
     icon: "/images/services/icon-steuergestaltung.svg",
     red: { title: true, text: true },
     href: "#kontakt",
@@ -107,8 +108,12 @@ function ServiceCard({ service, delay, href }: { service: Service; delay: number
           {service.text[0]}
           {/* Figma keeps a trailing space on the first line, which shifts the centred line by half a space. The manual
               break only from 1536 (full-size cards); narrower cards wrap naturally (a forced break left orphan lines). */}
-          <span className="hidden 2xl:inline">{"\u00a0"}</span> <br className="hidden 2xl:inline" />
-          {service.text[1]}
+          {service.text[1] && (
+            <>
+              <span className="hidden 2xl:inline">{"\u00a0"}</span> <br className="hidden 2xl:inline" />
+              {service.text[1]}
+            </>
+          )}
         </p>
       </RiseMobile>
       <RiseMobile i={2}>
