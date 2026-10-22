@@ -31,7 +31,12 @@ export default function ContactPerson() {
         <Button href={ROUTES.kontakt} size="sm" className="lg:max-2xl:px-[16px] lg:max-2xl:text-[15px]">
           Erstgespräch vereinbaren
         </Button>
-        <a href="tel:+49303069850" className={buttonClassName("outline", "sm")}>
+        {/* phone icon as on the homepage outline phone button (Process): blue → red-dark cross-fade, rings on hover */}
+        <a href="tel:+49303069850" className={`group/phone ${buttonClassName("outline", "sm")}`}>
+          <span className="relative size-5 shrink-0 group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none">
+            <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
+            <Image src="/images/process/icon-phone.svg" alt="" width={20} height={20} className="absolute inset-0 transition-opacity group-hover/phone:opacity-0" />
+          </span>
           (030) 306985-0
         </a>
       </div>
