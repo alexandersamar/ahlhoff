@@ -35,20 +35,7 @@ export default function ShareBar({ title }: { title: string }) {
     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4 bg-dark px-[30px] py-5 text-white sm:justify-between">
       <p className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">Artikel teilen</p>
       <div className="flex flex-wrap items-center gap-[10px]">
-        {NETWORKS.map((n) => (
-          <button key={n.label} type="button" onClick={open(n.url)} aria-label={`Auf ${n.label} teilen`} className={CIRCLE}>
-            <Image src={n.icon} alt="" width={20} height={20} className="size-5 brightness-0 invert" />
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => (location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(location.href)}`)}
-          aria-label="Per E-Mail teilen"
-          className={CIRCLE}
-        >
-          <Image src="/images/social/mail.svg" alt="" width={20} height={20} className="size-5" />
-        </button>
-        {/* client's pick (L6): a quiet text link — link icon + underline, regular weight; hover blue-light-new (links on dark) */}
+        {/* client's pick (L6), in front of the share circles: a quiet text link — link icon + underline, regular weight; hover blue-light-new (links on dark) */}
         <button
           type="button"
           onClick={copy}
@@ -61,6 +48,19 @@ export default function ShareBar({ title }: { title: string }) {
             style={{ mask: `url(/images/ui/${copied ? "check-copied" : "link"}.svg) center / 100% 100% no-repeat` }}
           />
           <span aria-live="polite">{copied ? "Link kopiert" : "Link kopieren"}</span>
+        </button>
+        {NETWORKS.map((n) => (
+          <button key={n.label} type="button" onClick={open(n.url)} aria-label={`Auf ${n.label} teilen`} className={CIRCLE}>
+            <Image src={n.icon} alt="" width={20} height={20} className="size-5 brightness-0 invert" />
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => (location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(location.href)}`)}
+          aria-label="Per E-Mail teilen"
+          className={CIRCLE}
+        >
+          <Image src="/images/social/mail.svg" alt="" width={20} height={20} className="size-5" />
         </button>
       </div>
     </div>
