@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonArrow } from "@/components/Button";
-import { formatDate, type Article } from "@/lib/blog";
+import { formatDate, formatDateShort, type Article } from "@/lib/blog";
 import { article as articleHref } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
 
@@ -24,7 +24,7 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
           {article.category}
           <span aria-hidden className="h-px w-3 bg-current opacity-40" />
           <time dateTime={article.date} className="font-normal text-dark/60 normal-case tracking-normal">
-            {formatDate(article.date)}
+            {formatDateShort(article.date)}
           </time>
         </span>
         <Heading className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">

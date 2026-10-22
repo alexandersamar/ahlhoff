@@ -612,3 +612,7 @@ export const articleBySlug = (slug: string) => ARTICLES.find((a) => a.slug === s
 /** "18. September 2026" */
 export const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+
+/** "18. Sept. 2026" — article cards (the long date doesn't fit next to the category on the 660 step) */
+export const formatDateShort = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "numeric" });
