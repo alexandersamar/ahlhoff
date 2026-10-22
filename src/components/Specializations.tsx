@@ -36,7 +36,7 @@ const ITEMS: Specialization[] = [
     icon: "/images/specializations/icon-1.svg",
     slug: "einbringung-einzelunternehmen-gmbh",
     image: "/images/specializations/einbringung-gmbh.jpg",
-    imageAlt: "Unternehmer bespricht Unterlagen mit seiner Beraterin",
+    imageAlt: "Berater erklärt einer Mandantin etwas am Laptop",
   },
   {
     title: "1-stöckiges GmbH-Holding-Modell",

@@ -52,7 +52,7 @@ export default function UeberUnsPage() {
           </>
         }
         intro="Die Dr. Ahlhoff GmbH ist eine mittelständische Steuerberatungsgesellschaft in Berlin-Charlottenburg. Gegründet von Dr. Hans-Jürgen Ahlhoff, beraten wir heute Unternehmen, Freiberufler und Privatpersonen in ganz Deutschland."
-        image={{ src: "/images/about/beratung.jpg", alt: "Beraterin und Mandant besprechen sich am Laptop im Büro" }}
+        image={{ src: "/images/specializations/einbringung-gmbh.jpg", alt: "Berater erklärt einer Mandantin etwas am Laptop" }}
         actions={
           <>
             <Button href="#kontakt" className={HERO_BUTTON}>
