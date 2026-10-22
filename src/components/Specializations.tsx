@@ -35,8 +35,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-1.svg",
     slug: "einbringung-einzelunternehmen-gmbh",
-    image: "/images/specializations/slide-1.jpg",
-    imageAlt: "Zwei Geschäftsleute besiegeln eine Vereinbarung per Handschlag am Schreibtisch",
+    image: "/images/specializations/einbringung-gmbh.jpg",
+    imageAlt: "Unternehmer bespricht Unterlagen mit seiner Beraterin",
   },
   {
     title: "1-stöckiges GmbH-Holding-Modell",
@@ -49,8 +49,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-2.svg",
     slug: "gmbh-holding-modell",
-    image: "/images/specializations/slide-2.jpg",
-    imageAlt: "Geschäftsleute unterzeichnen einen Vertrag am Besprechungstisch",
+    image: "/images/specializations/gmbh-holding.jpg",
+    imageAlt: "Geschäftsführer besprechen sich am runden Tisch",
   },
   {
     title: "Umstrukturierung einer GmbH\nin ein 1-stöckiges Holding-Modell (Anteilstausch)",
@@ -63,8 +63,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-3.svg",
     slug: "umstrukturierung-holding-anteilstausch",
-    image: "/images/specializations/slide-3.jpg",
-    imageAlt: "Mann und Frau besprechen Unterlagen an einem weißen Tisch",
+    image: "/images/specializations/umstrukturierung.jpg",
+    imageAlt: "Führungskräfte unterzeichnen Unterlagen nach einer Besprechung",
   },
   {
     title: "Steueroptimierte Mitarbeiter-Benefits und Zusatzleistungen\n(insb. für GmbH-Geschäftsführer)",
@@ -77,8 +77,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-4.svg",
     slug: "mitarbeiter-benefits",
-    image: "/images/specializations/slide-4.jpg",
-    imageAlt: "Team arbeitet gemeinsam mit Laptops an einem Tisch",
+    image: "/images/specializations/mitarbeiter-benefits.jpg",
+    imageAlt: "Geschäftsführer am Schreibtisch, im Hintergrund sein Team",
   },
   {
     title: "Prozessoptimierung in der Finanz- und Lohnbuchhaltung",
@@ -91,8 +91,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-5.svg",
     slug: "prozessoptimierung-buchhaltung",
-    image: "/images/specializations/slide-5.jpg",
-    imageAlt: "Person arbeitet am Laptop mit Finanz-Dashboard",
+    image: "/images/specializations/prozessoptimierung.jpg",
+    imageAlt: "Zwei Mitarbeiter bearbeiten Buchhaltungsunterlagen am Laptop",
   },
   {
     title: "Nachfolgeregelung im Zusammenhang mit Familien-KG",
@@ -105,8 +105,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-6.svg",
     slug: "nachfolge-familien-kg",
-    image: "/images/specializations/slide-6.jpg",
-    imageAlt: "Mehrere Generationen einer Familie",
+    image: "/images/specializations/nachfolge-familien-kg.jpg",
+    imageAlt: "Familie bespricht die Unternehmensnachfolge mit einer Beraterin",
   },
   {
     title: "Steuerliche Gestaltung von Erwerbs- und Sanierungsmaßnahmen von Immobilien",
@@ -120,8 +120,8 @@ const ITEMS: Specialization[] = [
     ],
     icon: "/images/specializations/icon-7.svg",
     slug: "immobilien-erwerb-sanierung",
-    image: "/images/specializations/slide-7.jpg",
-    imageAlt: "Modellhaus und Münzstapel auf einem Tisch",
+    image: "/images/specializations/immobilien.jpg",
+    imageAlt: "Paar prüft mit einer Beraterin die Pläne einer Immobilie",
   },
 ];
 

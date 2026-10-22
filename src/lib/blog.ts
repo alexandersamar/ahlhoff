@@ -49,7 +49,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Malerarbeiten, Gartenpflege, Reinigungskraft: Viele Kosten rund um Haus und Wohnung senken direkt Ihre Steuer. Wir zeigen, was zählt und worauf Sie achten müssen.",
-    image: { src: "/images/specializations/slide-6.jpg", alt: "Familie vor ihrem Haus" },
+    image: { src: "/images/blog/handwerker-haushaltshilfe-steuern-sparen.jpg", alt: "Handwerker streicht eine Wand in einer Wohnung" },
     body: [
       {
         type: "p",
@@ -75,7 +75,7 @@ const BASE_ARTICLES: Article[] = [
       { type: "h3", text: "Typische Handwerkerleistungen" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-7.jpg", alt: "Modellhaus mit Münzstapeln" },
+        image: { src: "/images/blog/handwerker-haushaltshilfe-steuern-sparen-detail.jpg", alt: "Techniker wartet eine Heizungsanlage" },
         items: [
           "Renovierung von Wänden, Decken und Böden",
           "Reparatur und Wartung von Heizung, Sanitär und Elektrik",
@@ -142,7 +142,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Seit 2025 müssen Unternehmen E-Rechnungen empfangen können, ab 2027 beginnt schrittweise die Pflicht zum Versand. Wir zeigen, wie Sie sich rechtzeitig vorbereiten.",
-    image: { src: "/images/services/documents.jpg", alt: "Unterlagen auf einem Schreibtisch" },
+    image: { src: "/images/blog/e-rechnung-pflicht-was-unternehmen-jetzt-tun-sollten.jpg", alt: "Laptop und Rechnungsunterlagen auf einem Schreibtisch" },
     body: [
       {
         type: "p",
@@ -175,7 +175,7 @@ const BASE_ARTICLES: Article[] = [
       { type: "h3", text: "Was eine gültige E-Rechnung ausmacht" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-3.jpg", alt: "Unterzeichnung von Dokumenten" },
+        image: { src: "/images/blog/e-rechnung-pflicht-was-unternehmen-jetzt-tun-sollten-detail.jpg", alt: "Mitarbeiter überträgt Rechnungsdaten in den Computer" },
         items: [
           "Strukturiertes Format nach der europäischen Norm EN 16931",
           "Alle Pflichtangaben einer Rechnung nach § 14 UStG",
@@ -227,7 +227,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Gewinne fast steuerfrei ansparen, Risiken trennen, die Nachfolge vorbereiten: Eine Holding bietet viel — aber nicht für jedes Unternehmen. Ein Überblick.",
-    image: { src: "/images/specializations/slide-2.jpg", alt: "Besprechung zu Unternehmensstrukturen" },
+    image: { src: "/images/blog/holding-gmbh-wann-lohnt-sie-sich.jpg", alt: "Besprechung von Gesellschaftern im Büro" },
     body: [
       {
         type: "p",
@@ -254,7 +254,7 @@ const BASE_ARTICLES: Article[] = [
       { type: "h2", text: "Wann sich eine Holding lohnt" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-1.jpg", alt: "Handschlag nach einer Vertragsunterzeichnung" },
+        image: { src: "/images/blog/holding-gmbh-wann-lohnt-sie-sich-detail.jpg", alt: "Handschlag nach einer Vertragsbesprechung" },
         items: [
           "Die GmbH erzielt regelmäßig Gewinne, die nicht privat benötigt werden",
           "Ein späterer Verkauf der operativen GmbH ist denkbar",
@@ -305,7 +305,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Je vollständiger die Unterlagen, desto schneller die Erklärung — und desto höher oft die Erstattung. Unsere Checkliste für Ihre Einkommensteuererklärung.",
-    image: { src: "/images/services/meeting.jpg", alt: "Beratungsgespräch in der Kanzlei" },
+    image: { src: "/images/blog/steuererklaerung-diese-unterlagen-brauchen-wir.jpg", alt: "Zwei Personen sichten Unterlagen für die Steuererklärung" },
     body: [
       {
         type: "p",
@@ -332,7 +332,7 @@ const BASE_ARTICLES: Article[] = [
       },
       {
         type: "media",
-        image: { src: "/images/services/documents.jpg", alt: "Belege und Unterlagen auf dem Schreibtisch" },
+        image: { src: "/images/blog/steuererklaerung-diese-unterlagen-brauchen-wir-detail.jpg", alt: "Hände mit Taschenrechner und Belegen am Schreibtisch" },
         items: [
           "Fahrten zur Arbeit (Arbeitstage und Entfernung)",
           "Homeoffice-Tage — bis zu 1.260 € im Jahr",
@@ -385,7 +385,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Freibeträge, Verschonungsregeln und Fristen: Wer die Übergabe seines Unternehmens rechtzeitig vorbereitet, spart Steuern und sichert den Fortbestand.",
-    image: { src: "/images/specializations/slide-4.jpg", alt: "Generationenwechsel im Familienunternehmen" },
+    image: { src: "/images/blog/unternehmensnachfolge-frueh-planen.jpg", alt: "Vater und Sohn besprechen die Übergabe des Betriebs" },
     body: [
       {
         type: "p",
@@ -431,7 +431,7 @@ const BASE_ARTICLES: Article[] = [
       { type: "h2", text: "Den Nachfolger vorbereiten" },
       {
         type: "media",
-        image: { src: "/images/about/office.jpg", alt: "Zwei Generationen im Büro" },
+        image: { src: "/images/blog/unternehmensnachfolge-frueh-planen-detail.jpg", alt: "Handschlag zwischen erfahrenem und jungem Unternehmer" },
         items: [
           "Nachfolger frühzeitig in Entscheidungen einbinden",
           "Verantwortung schrittweise übergeben",
@@ -464,7 +464,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Kein Pendelordner mehr, tagesaktuelle Zahlen und weniger Rückfragen: So funktioniert die digitale Zusammenarbeit mit unserer Kanzlei.",
-    image: { src: "/images/specializations/slide-5.jpg", alt: "Digitale Buchhaltung am Laptop" },
+    image: { src: "/images/blog/datev-unternehmen-online-belege-digital.jpg", alt: "Frau fotografiert einen Beleg mit dem Smartphone" },
     body: [
       {
         type: "p",
@@ -492,7 +492,7 @@ const BASE_ARTICLES: Article[] = [
       { type: "h2", text: "Ihre Vorteile" },
       {
         type: "media",
-        image: { src: "/images/services/meeting.jpg", alt: "Gemeinsamer Blick auf aktuelle Zahlen" },
+        image: { src: "/images/blog/datev-unternehmen-online-belege-digital-detail.jpg", alt: "Handwerker arbeitet am Laptop in seiner Werkstatt" },
         items: [
           "Kein Sammeln, Kopieren und Abgeben von Ordnern",
           "Tagesaktuelle Zahlen statt Monate alter Auswertungen",
@@ -534,7 +534,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     excerpt:
       "50 € im Monat, Jobticket, Gesundheitsförderung: Mit den richtigen Benefits kommt mehr Netto beim Team an — ohne höhere Lohnkosten.",
-    image: { src: "/images/services/park.jpg", alt: "Mitarbeitende in einer Pause im Park" },
+    image: { src: "/images/blog/sachbezuege-mitarbeiter-steuerfrei-belohnen.jpg", alt: "Zufriedene Kolleginnen und Kollegen im Büro" },
     body: [
       {
         type: "p",
@@ -563,7 +563,7 @@ const BASE_ARTICLES: Article[] = [
       { type: "h2", text: "Gutscheine und Guthabenkarten" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-3.jpg", alt: "Besprechung zur Lohnabrechnung" },
+        image: { src: "/images/blog/sachbezuege-mitarbeiter-steuerfrei-belohnen-detail.jpg", alt: "Mitarbeiter fährt mit dem Fahrrad zur Arbeit" },
         items: [
           "Nur für Waren oder Dienstleistungen, nicht für Bargeld",
           "Begrenzt auf bestimmte Händler, eine Region oder Produktgruppen",
@@ -610,7 +610,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Die neuen Grundsteuerbescheide sind da — und nicht jeder stimmt. Wir zeigen, welche Angaben Sie prüfen sollten und wann sich ein Einspruch lohnt.",
-    image: { src: "/images/specializations/slide-7.jpg", alt: "Modellhaus mit Münzstapeln" },
+    image: { src: "/images/blog/grundsteuer-bescheid-pruefen.jpg", alt: "Straße mit Wohnhäusern im Abendlicht" },
     body: [
       {
         type: "p",
@@ -637,7 +637,7 @@ const MORE_ARTICLES: Article[] = [
       { type: "h2", text: "Diese Angaben sollten Sie prüfen" },
       {
         type: "media",
-        image: { src: "/images/services/documents.jpg", alt: "Bescheide und Unterlagen auf dem Schreibtisch" },
+        image: { src: "/images/blog/grundsteuer-bescheid-pruefen-detail.jpg", alt: "Ausfüllen eines Dokuments mit Hausmodell" },
         items: [
           "Grundstücksfläche laut Grundbuch oder Kataster",
           "Wohnfläche und Anzahl der Garagen",
@@ -675,7 +675,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Ärzte, Architekten, Berater: Ab welchem Gewinn rechnet sich eine GmbH für Freiberufler — und was spricht trotzdem für die Einzelpraxis?",
-    image: { src: "/images/specializations/slide-1.jpg", alt: "Handschlag nach einer Vertragsunterzeichnung" },
+    image: { src: "/images/blog/freiberufler-gmbh-oder-einzelpraxis.jpg", alt: "Architekt arbeitet an Plänen in seinem Büro" },
     body: [
       {
         type: "p",
@@ -713,7 +713,7 @@ const MORE_ARTICLES: Article[] = [
       },
       {
         type: "media",
-        image: { src: "/images/services/meeting.jpg", alt: "Beratungsgespräch zur Rechtsform" },
+        image: { src: "/images/blog/freiberufler-gmbh-oder-einzelpraxis-detail.jpg", alt: "Arzt im Gespräch mit einem Patienten" },
         items: [
           "Wie hoch ist Ihr Gewinn heute — und in fünf Jahren?",
           "Wie viel entnehmen Sie jährlich für private Zwecke?",
@@ -746,7 +746,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Unveränderbar, nachvollziehbar, vollständig: Was die GoBD von Ihrer Buchhaltung verlangen und wie Sie bei der nächsten Betriebsprüfung gelassen bleiben.",
-    image: { src: "/images/about/history-2015.jpg", alt: "Auswertungen und Diagramme auf dem Tisch" },
+    image: { src: "/images/blog/gobd-ordnung-digitale-buchhaltung.jpg", alt: "Mann sucht Unterlagen in einem Archiv" },
     body: [
       {
         type: "p",
@@ -774,7 +774,7 @@ const MORE_ARTICLES: Article[] = [
       },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-5.jpg", alt: "Digitale Belegverarbeitung am Laptop" },
+        image: { src: "/images/blog/gobd-ordnung-digitale-buchhaltung-detail.jpg", alt: "Mitarbeiterin scannt Dokumente im Büro" },
         items: [
           "Wie kommen Belege ins Unternehmen?",
           "Wer prüft und gibt sie frei?",
@@ -811,7 +811,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Wer früh schenkt, statt nur zu vererben, kann Freibeträge mehrfach nutzen. Wir erklären die wichtigsten Regeln und typische Fehler.",
-    image: { src: "/images/specializations/slide-3.jpg", alt: "Unterzeichnung eines Schenkungsvertrags" },
+    image: { src: "/images/blog/erbschaft-schenkung-freibetraege-nutzen.jpg", alt: "Großeltern verbringen Zeit mit ihrer Enkelin" },
     body: [
       {
         type: "p",
@@ -840,7 +840,7 @@ const MORE_ARTICLES: Article[] = [
       { type: "h2", text: "Das Familienheim" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-6.jpg", alt: "Familie vor ihrem Haus" },
+        image: { src: "/images/blog/erbschaft-schenkung-freibetraege-nutzen-detail.jpg", alt: "Unterzeichnung eines Vertrags" },
         items: [
           "Unter Ehegatten zu Lebzeiten steuerfrei übertragbar",
           "Im Erbfall an Kinder steuerfrei bis 200 m² Wohnfläche",
@@ -880,7 +880,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Inventur, offene Posten, Verträge: Was wir für Ihren Jahresabschluss brauchen und welche Fristen für Ihr Unternehmen gelten.",
-    image: { src: "/images/about/history-2005.jpg", alt: "Mitarbeiterin bereitet Unterlagen vor" },
+    image: { src: "/images/blog/jahresabschluss-fristen-unterlagen.jpg", alt: "Besprechung von Auswertungen und Diagrammen" },
     body: [
       {
         type: "p",
@@ -903,7 +903,7 @@ const MORE_ARTICLES: Article[] = [
       { type: "h2", text: "Diese Unterlagen brauchen wir" },
       {
         type: "media",
-        image: { src: "/images/services/documents.jpg", alt: "Unterlagen für den Jahresabschluss" },
+        image: { src: "/images/blog/jahresabschluss-fristen-unterlagen-detail.jpg", alt: "Inventur im Lager mit Scanner und Tablet" },
         items: [
           "Inventurlisten zum Stichtag",
           "Kontoauszüge und Saldenbestätigungen",
@@ -944,7 +944,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Wie wird die private Nutzung des Firmenwagens versteuert? Wir vergleichen pauschale und genaue Methode und zeigen, wann sich das Fahrtenbuch rechnet.",
-    image: { src: "/images/about/history-2023.jpg", alt: "Besprechung im Büro" },
+    image: { src: "/images/blog/firmenwagen-ein-prozent-oder-fahrtenbuch.jpg", alt: "Geschäftsmann neben einem Firmenwagen" },
     body: [
       {
         type: "p",
@@ -963,7 +963,7 @@ const MORE_ARTICLES: Article[] = [
       { type: "h2", text: "Das Fahrtenbuch" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-2.jpg", alt: "Gespräch über Fahrzeugkosten" },
+        image: { src: "/images/blog/firmenwagen-ein-prozent-oder-fahrtenbuch-detail.jpg", alt: "Elektroauto wird an der Wallbox geladen" },
         items: [
           "Datum, Kilometerstand und Ziel jeder Fahrt",
           "Reisezweck und aufgesuchte Geschäftspartner",
@@ -1000,7 +1000,7 @@ const MORE_ARTICLES: Article[] = [
     ],
     excerpt:
       "Mit dem Investitionsabzugsbetrag senken kleine und mittlere Unternehmen ihre Steuer schon Jahre vor einer Anschaffung. So funktioniert es.",
-    image: { src: "/images/services/meeting.jpg", alt: "Planung einer Investition im Gespräch" },
+    image: { src: "/images/blog/investitionsabzugsbetrag-steuern-sparen.jpg", alt: "Geschäftsführer und Mitarbeiter in der Produktion" },
     body: [
       {
         type: "p",
@@ -1023,7 +1023,7 @@ const MORE_ARTICLES: Article[] = [
       { type: "h2", text: "Die Voraussetzungen" },
       {
         type: "media",
-        image: { src: "/images/specializations/slide-4.jpg", alt: "Gespräch über betriebliche Investitionen" },
+        image: { src: "/images/blog/investitionsabzugsbetrag-steuern-sparen-detail.jpg", alt: "Unternehmerin plant Investitionen am Laptop" },
         items: [
           "Gewinn höchstens 200.000 € im Abzugsjahr",
           "Bewegliches Wirtschaftsgut des Anlagevermögens",
