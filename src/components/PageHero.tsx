@@ -34,9 +34,9 @@ export default function PageHero({ crumbs, eyebrow, title, intro, actions, image
       {/* breadcrumbs as on the article pages (client): own row 20 under the header (70 / 80 / 110), left from lg, centred below;
           the hero content starts --hg below them */}
       {crumbs && <Breadcrumbs items={crumbs} className="relative container-site pt-[90px] md:pt-[100px] lg:pt-[130px]" />}
-      {/* text/photo → info bar: 40, 100 on the 1180 / 960 steps, 160 on 1420 (homepage hero) */}
+      {/* text/photo → info bar = info bar → section end (client): 20 / 60 / 100 / 100 / 120 */}
       <div
-        className={`relative container-site flex flex-col gap-10 pb-5 md:pb-[60px] lg:gap-[100px] lg:pb-[100px] 2xl:gap-[160px] 2xl:pb-[120px] ${
+        className={`relative container-site flex flex-col gap-5 pb-5 md:gap-[60px] md:pb-[60px] lg:gap-[100px] lg:pb-[100px] 2xl:gap-[120px] 2xl:pb-[120px] ${
           crumbs ? "pt-(--hg)" : "pt-[110px] md:pt-[140px] lg:pt-[190px] 2xl:pt-[210px]"
         }`}
       >
