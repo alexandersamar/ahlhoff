@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { revealDelay } from "@/lib/reveal";
 import HeaderSubmenu, { navLineTop } from "@/components/HeaderSubmenu";
+import { phoneLabel } from "@/lib/firm";
 import { alternatePath, type Locale } from "@/lib/i18n";
 import { routesFor, serviceBaseFor, servicesFor } from "@/lib/routes";
 import { useLocale } from "@/lib/use-locale";
@@ -26,7 +27,7 @@ function navFor(locale: Locale): NavItem[] {
   ];
 }
 
-const PHONE = { label: "(030) 306985-0", href: "tel:+49303069850" };
+const PHONE_HREF = "tel:+49303069850";
 
 // Header size/background transition (reference: `transition: all .2s ease`); none under reduced motion.
 const ANIM = "transition-all duration-200 ease-[ease] motion-reduce:transition-none";
@@ -260,11 +261,11 @@ export default function Header() {
             {/* Figma hovers (9403:9259 → 9403:9312): the number turns blue, the icon stays blue — and rings like the phone
                 buttons (client's pick) */}
             <a
-              href={PHONE.href}
+              href={PHONE_HREF}
               className="group/phone hidden items-center gap-[10px] text-lead leading-[20px] font-bold whitespace-nowrap transition-colors hover:text-blue focus-visible:text-blue lg:flex"
             >
               <Image src="/images/header/phone.svg" alt="" width={20} height={20} className="group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none" />
-              {PHONE.label}
+              {phoneLabel(locale)}
             </a>
             <div className="hidden sm:block">
               <LangSwitch current={locale} />
@@ -337,9 +338,9 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <a href={PHONE.href} className="group/phone flex items-center gap-[10px] text-body font-bold transition-colors hover:text-blue focus-visible:text-blue">
+          <a href={PHONE_HREF} className="group/phone flex items-center gap-[10px] text-body font-bold transition-colors hover:text-blue focus-visible:text-blue">
             <Image src="/images/header/phone.svg" alt="" width={20} height={20} className="group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none" />
-            {PHONE.label}
+            {phoneLabel(locale)}
           </a>
           <div className="sm:hidden">
             <LangSwitch current={locale} />

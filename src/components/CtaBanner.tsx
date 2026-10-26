@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Button from "@/components/Button";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { routesFor } from "@/lib/routes";
 
@@ -66,7 +67,7 @@ export default function CtaBanner({
               className="group/phone flex items-center justify-center gap-[10px] rounded-pill border border-white/20 bg-white/[0.01] px-[34px] py-[14px] text-lead leading-[30px] font-bold whitespace-nowrap text-white backdrop-blur-glass transition-colors hover:border-white/60 max-md:px-[29px] max-md:text-[16px] max-md:leading-[20px] max-[374px]:px-[19px]!"
             >
               <Image src="/images/social/phone.svg" alt="" width={20} height={20} className="shrink-0 group-hover/phone:animate-ring motion-reduce:group-hover/phone:animate-none" />
-              (030) 306985-0
+              {phoneLabel(locale)}
             </a>
           </div>
         </div>

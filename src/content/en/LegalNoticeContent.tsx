@@ -10,7 +10,7 @@ import { CARD } from "@/lib/styles";
  */
 
 const CONTACTS = [
-  { label: "Phone", value: "(030) 306985 – 0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
+  { label: "Phone", value: "+49 30 306985-0", href: "tel:+49303069850", icon: "/images/social/phone.svg" },
   { label: "E-mail", value: "email@ahlhoff.de", href: "mailto:email@ahlhoff.de", icon: "/images/social/mail.svg" },
 ];
 

@@ -6,5 +6,8 @@
 export const OFFICE_HOURS = "Mo–Do 08:00–16:30 · Fr 08:00–16:00";
 
 /** Canonical site URL (the current site redirects ahlhoff.de → www.ahlhoff.de) — metadataBase, sitemap, robots, JSON-LD. */
+/** Phone as shown: German local format on German pages, international on English pages (the link is always tel:+49…). */
+export const phoneLabel = (locale: "de" | "en") => (locale === "en" ? "+49 30 306985-0" : "(030) 306985-0");
+
 export const SITE_URL = "https://www.ahlhoff.de";
 export const FIRM_NAME = "Dr. Ahlhoff GmbH Steuerberatungsgesellschaft Treuhandgesellschaft";

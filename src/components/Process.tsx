@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import Button from "@/components/Button";
 import QuoteBox from "@/components/QuoteBox";
@@ -119,7 +120,7 @@ function Steps({ actions, steps, locale }: { actions: boolean; steps: Step[]; lo
                 className="absolute inset-0 transition-opacity group-hover/phone:opacity-0"
               />
             </span>
-            (030) 306985-0
+            {phoneLabel(locale)}
           </a>
         </div>
       )}

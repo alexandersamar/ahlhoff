@@ -1,6 +1,7 @@
 import ContactForm from "@/components/ContactForm";
 import ContactMap, { MAPS_URL } from "@/components/ContactMap";
 import SectionHeading from "@/components/SectionHeading";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
 
@@ -74,7 +75,7 @@ export default function Contact({ number = "06", locale = "de" }: { number?: str
                   {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="text-[18px] leading-[24px] font-bold tracking-[-0.05em] transition-colors hover:text-blue focus-visible:text-blue 2xl:text-[20px] 2xl:leading-[26px]"
                 >
-                  {item.value}
+                  {item.href.startsWith("tel:") ? phoneLabel(locale) : item.value}
                 </a>
               </li>
             ))}

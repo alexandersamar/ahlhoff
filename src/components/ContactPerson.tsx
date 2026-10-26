@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Button, { buttonClassName } from "@/components/Button";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { routesFor } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
@@ -47,7 +48,7 @@ export default function ContactPerson({ locale = "de" }: { locale?: Locale } = {
             <Image src="/images/process/icon-phone-hover.svg" alt="" width={20} height={20} className="absolute inset-0" />
             <Image src="/images/process/icon-phone.svg" alt="" width={20} height={20} className="absolute inset-0 transition-opacity group-hover/phone:opacity-0" />
           </span>
-          (030) 306985-0
+          {phoneLabel(locale)}
         </a>
       </div>
     </div>

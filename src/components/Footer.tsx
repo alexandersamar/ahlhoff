@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
 import { revealDelay } from "@/lib/reveal";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { firmFor, routesFor, servicesFor, SOCIAL, type PageLink } from "@/lib/routes";
 
@@ -147,7 +148,7 @@ export default function Footer({ locale = "de" }: { locale?: Locale }) {
                         className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-40 group-focus-visible:opacity-40"
                       />
                     </span>
-                    <span>{c.label}</span>
+                    <span>{c.href.startsWith("tel:") ? phoneLabel(locale) : c.label}</span>
                   </a>
                 </li>
               ))}

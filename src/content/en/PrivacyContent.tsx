@@ -78,7 +78,7 @@ export default function PrivacyContent() {
         <br />
         14057 Berlin
         <br />
-        Phone: <a href="tel:+49303069850">(030) 306985-0</a>
+        Phone: <a href="tel:+49303069850">+49 30 306985-0</a>
         <br />
         E-mail: <a href="mailto:email@ahlhoff.de">email@ahlhoff.de</a>
       </address>
@@ -128,7 +128,7 @@ export default function PrivacyContent() {
         <br />
         14057 Berlin
         <br />
-        Phone: <a href="tel:+49303069850">030 / 30 69 85 0</a>
+        Phone: <a href="tel:+49303069850">+49 30 306985-0</a>
         <br />
         E-mail: <a href="mailto:email@ahlhoff.de">email@ahlhoff.de</a>
       </address>

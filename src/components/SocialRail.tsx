@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 
 const LINKS = [
@@ -62,7 +63,7 @@ export default function SocialRail({ locale = "de" }: { locale?: Locale }) {
                 aria-hidden
                 className="pointer-events-none absolute top-1/2 right-[calc(100%+1px)] flex -translate-y-1/2 translate-x-[10px] items-center rounded-l-[50px] bg-red-dark py-[15px] pr-[15px] pl-5 text-body whitespace-nowrap text-white opacity-0 shadow-button-inset-hover transition-[opacity,translate] after:absolute after:inset-y-0 after:left-full after:w-px group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
               >
-                {l.text}
+                {l.href.startsWith("tel:") ? phoneLabel(locale) : l.text}
               </span>
             </a>
           </li>

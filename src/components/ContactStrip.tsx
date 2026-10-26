@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { MAPS_URL } from "@/components/ContactMap";
 import { revealDelay } from "@/lib/reveal";
+import { phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { CARD } from "@/lib/styles";
 
@@ -45,7 +46,8 @@ export default function ContactStrip({
   className = "lg:grid-cols-3",
   locale = "de",
 }: { items?: ContactItem[]; className?: string; locale?: Locale } = {}) {
-  if (locale === "en") items = items.map((it) => ({ ...it, label: LABEL_EN[it.label] ?? it.label }));
+  if (locale === "en")
+    items = items.map((it) => ({ ...it, label: LABEL_EN[it.label] ?? it.label, value: it.href?.startsWith("tel:") ? phoneLabel("en") : it.value }));
   return (
     <ul className={`grid gap-[10px] ${className}`}>
       {items.map((item, i) => {
