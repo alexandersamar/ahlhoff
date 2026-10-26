@@ -191,6 +191,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
       },
       {
         title: "Lohnbuchhaltung (auf Wunsch)",
+        icon: "/images/services/icon-lohn.svg",
         items: [
           "Monatliche Abrechnungen und Lohnjournal",
           "Meldungen an Finanzämter und Krankenkassen",
@@ -372,6 +373,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
       },
       {
         title: "Prüfung & Verfahren",
+        icon: "/images/services/icon-pruefung.svg",
         items: [
           "Mitwirkung bei Betriebsprüfungen",
           "Prüfung von Steuerbescheiden und Einsprüche",
@@ -662,6 +664,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
       },
       {
         title: "Digitale Zusammenarbeit",
+        icon: "/images/services/icon-zusammenarbeit.svg",
         items: [
           "Beratung per Videokonferenz mit Ende-zu-Ende-Verschlüsselung",
           "Digitale Lohnprozesse und Mitarbeiter-Self-Service",
@@ -758,6 +761,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
       },
       {
         title: "Planung",
+        icon: "/images/services/icon-planung.svg",
         items: [
           "Rentabilitätsplanung",
           "Kostenplanung",
