@@ -7,6 +7,8 @@ export const metadata: Metadata = { title: "Test – Fotos Leistungen", robots: 
 const SERVICES = [
   {
     "slug": "erstellung-jahresabschluesse-finanzbuchfuehrungen",
+    "best": 0,
+    "why": "heller Arbeitsplatz, Unterlagen + Laptop — passt zu Abschluss und digitaler Buchführung",
     "title": "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
     "photos": [
       {
@@ -28,6 +30,8 @@ const SERVICES = [
   },
   {
     "slug": "planung-holdingmodelle",
+    "best": 2,
+    "why": "Gesellschafter am Tisch mit Auswertungen — Strategie und Struktur",
     "title": "Planung von Holdingmodellen",
     "photos": [
       {
@@ -49,6 +53,8 @@ const SERVICES = [
   },
   {
     "slug": "steuergestaltung-kapitalgesellschaften",
+    "best": 1,
+    "why": "Beratung einer Geschäftsführerin mit Zahlen — GmbH-Ebene",
     "title": "Steuergestaltung für Kapitalgesellschaften",
     "photos": [
       {
@@ -70,6 +76,8 @@ const SERVICES = [
   },
   {
     "slug": "unternehmensnachfolge",
+    "best": 0,
+    "why": "Seniorpaar mit Berater — Übergabe in der Familie",
     "title": "Unternehmensnachfolge",
     "photos": [
       {
@@ -91,6 +99,8 @@ const SERVICES = [
   },
   {
     "slug": "steuerberatung-privatpersonen",
+    "best": 0,
+    "why": "Paar im Beratungsgespräch — persönlich, privat",
     "title": "Steuerberatung Privatpersonen",
     "photos": [
       {
@@ -112,6 +122,8 @@ const SERVICES = [
   },
   {
     "slug": "digitale-prozessoptimierung",
+    "best": 0,
+    "why": "Bildschirm mit Cloud-Schema — sofort als „digital“ lesbar",
     "title": "Digitale Prozessoptimierung",
     "photos": [
       {
@@ -133,6 +145,8 @@ const SERVICES = [
   },
   {
     "slug": "betriebswirtschaftliche-beratung",
+    "best": 1,
+    "why": "Analysen und Diagramme auf dem Tisch — Kosten und Planung",
     "title": "Betriebswirtschaftliche Beratung",
     "photos": [
       {
@@ -165,9 +179,10 @@ export default function FotosLeistungenPage() {
           </h2>
           <ul className="grid gap-[10px] md:grid-cols-3">
             {s.photos.map((p, i) => (
-              <li key={p.href} className="flex flex-col gap-[10px]">
+              <li key={p.href} className={`flex flex-col gap-[10px] ${i === s.best ? "outline-[3px] outline-offset-[6px] outline-red outline" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- remote preview on a test page */}
                 <img src={p.src} alt="" className="aspect-[3/2] w-full object-cover" />
+                {i === s.best && <span className="w-fit bg-red px-2 py-1 text-[13px] leading-[18px] font-bold text-white">Empfehlung: {s.why}</span>}
                 <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] leading-5 text-blue underline">
                   {s.slug.slice(0, 3).toUpperCase()}-{i + 1} · {p.premium ? "Premium" : "Free"} · auf Magnific öffnen / herunterladen
                 </a>
