@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 
 /** Strength = how much slower the layer moves than the page (0.2 = 20 % of the scroll distance). Desktop only. */
+// client: the framed photo and the cut-out move together (same speed), as one picture
 const VARIANTS = [
-  { name: "Leicht", office: 0.12, team: 0.04 },
-  { name: "Mittel", office: 0.25, team: 0.1 },
-  { name: "Stark", office: 0.4, team: 0.18 },
+  { name: "Leicht", office: 0.1, team: 0.1 },
+  { name: "Mittel", office: 0.2, team: 0.2 },
+  { name: "Stark", office: 0.3, team: 0.3 },
 ];
 
 export default function ParallaxDemo() {
@@ -56,7 +57,7 @@ export default function ParallaxDemo() {
         ))}
       </div>
       <p className="text-[12px] leading-[16px] text-dark/60">
-        Büro-Foto {Math.round(VARIANTS[v].office * 100)} %, Team {Math.round(VARIANTS[v].team * 100)} % langsamer als die Seite
+        Foto + Team zusammen {Math.round(VARIANTS[v].office * 100)} % langsamer als die Seite
       </p>
     </div>
   );

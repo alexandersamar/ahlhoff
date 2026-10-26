@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Test – OG-Bild", robots: { index: 
 const VARIANTS = [
   { src: "/og.jpg", name: "Jetzt", note: "Hell, wie der erste Bildschirm der Startseite" },
   { src: "/test-og/og-1.jpg", name: "Variante 1 — Dunkel", note: "Navy, weiße Headline, rote Linie unten — fällt im Feed am stärksten auf" },
-  { src: "/test-og/og-2.jpg", name: "Variante 2 — Geteilt", note: "Blaue Fläche + Bürofoto; Text „Steuerberatung in Berlin-Charlottenburg“ — lokal, sachlich" },
+  { src: "/test-og/og-2.jpg", name: "Variante 2 — Geteilt", note: "Blaue Fläche + Bürofoto, Texte wie jetzt" },
   { src: "/test-og/og-3.jpg", name: "Variante 3 — Minimal", note: "Ohne Foto, mit der Fakten-Leiste der Startseite — ruhig, aber wenig Persönlichkeit" },
   { src: "/test-og/og-4.jpg", name: "Variante 4 — Dunkel mit Claim", note: "„Ihre Steuern. Unsere Expertise.“ über dem unscharfen Büro, Partner rechts" },
-  { src: "/test-og/og-5.jpg", name: "Variante 5 — Rahmen", note: "Hell, Bürofoto im Eckrahmen der Website, Adresse und Telefon" },
+  { src: "/test-og/og-5.jpg", name: "Variante 5 — Rahmen", note: "Hell, Bürofoto im Eckrahmen der Website, Texte wie jetzt" },
 ];
 
 export default function OgTestPage() {
