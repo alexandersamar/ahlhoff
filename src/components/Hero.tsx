@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import CornerFrame from "@/components/CornerFrame";
 import Button from "@/components/Button";
+import HeroParallax from "@/components/HeroParallax";
 import InfoBar, { HERO_INFO, type InfoItem } from "@/components/InfoBar";
 import { revealDelay } from "@/lib/reveal";
 
@@ -68,7 +69,7 @@ function Portrait({ photos }: { photos: HeroPhotos }) {
       {/* team cut-out — below lg the figures run on past the box (behind the info boxes) to the section bottom,
           which clips them, instead of stopping at the box edge */}
       <div className={`absolute ${photos.teamBox} lg:overflow-hidden`}>
-        <div className={`absolute ${photos.teamCrop}`}>
+        <div className={`absolute ${photos.teamCrop}`} data-parallax>
           <Image
             src={photos.team}
             alt={photos.alt}
@@ -110,7 +111,7 @@ function DesktopPhoto({ photos }: { photos: HeroPhotos }) {
   return (
     <div aria-hidden className="hidden h-full lg:block" style={{ clipPath: "inset(calc(var(--s) * 20px))" }}>
       <div className="absolute top-[calc(190px-var(--hp)/9)] right-[calc((var(--s)*720px-var(--hp))/2)] aspect-[720/980] w-(--hp) 2xl:top-[130px]">
-        <div className={`absolute ${photos.desktopCrop}`}>
+        <div className={`absolute ${photos.desktopCrop}`} data-parallax>
           <Image src={photos.office} alt="" fill priority sizes="1150px" />
         </div>
       </div>
@@ -211,6 +212,7 @@ export default function Hero({
             style={revealDelay(200)}
           >
             <DesktopPhoto photos={PHOTOS[photos]} />
+            <HeroParallax />
 
             {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
                 centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
