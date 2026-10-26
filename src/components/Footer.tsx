@@ -6,8 +6,7 @@ import { FIRM, ROUTES, SERVICES, SOCIAL, type PageLink } from "@/lib/routes";
 
 type FooterLink = PageLink;
 
-// TODO: DATEV-Login URL
-const FIRM_LINKS: FooterLink[] = [...FIRM, { label: "DATEV-Login", href: "#" }];
+const FIRM_LINKS: FooterLink[] = [...FIRM, { label: "DATEV-Login", href: ROUTES.datevLogin }];
 
 const CONTACTS = [
   {
