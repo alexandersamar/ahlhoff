@@ -143,7 +143,11 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
         </div>
       </section>
 
-      <Process number={null} steps={extras.steps} eyebrow="Ablauf" title={extras.stepsTitle} intro={extras.stepsIntro} />
+      <Process number={null} steps={extras.steps} eyebrow="Ablauf" title={
+          <>
+            {extras.stepsTitle[0]} <span className="text-blue">{extras.stepsTitle[1]}</span>
+          </>
+        } intro={extras.stepsIntro} weight="bold" />
 
       <Faq number={null} items={extras.faq} />
 

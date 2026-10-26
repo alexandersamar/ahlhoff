@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 /**
  * Content of the seven service pages (/leistungen/<slug>/), in the order of the Leistungen block.
  * Sources: the service texts of the current site ahlhoff.de (Steuerberatung für Unternehmen / Privatpersonen,
@@ -510,7 +508,8 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
 export type ServiceExtras = {
   occasions: { title: string; text: string }[];
   scope: { title: string; items: string[] }[];
-  stepsTitle: ReactNode;
+  /** [lead, blue accent] */
+  stepsTitle: [string, string];
   stepsIntro: string;
   steps: { title: string; text: string }[];
   faq: { question: string; answer: string }[];
@@ -569,7 +568,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
         ],
       },
     ],
-    stepsTitle: "Vom Beleg zum Abschluss",
+    stepsTitle: ["Vom Beleg", "zum Abschluss"],
     stepsIntro: "Vom ersten Gespräch bis zur Abschlussbesprechung — klar geregelt.",
     steps: [
       { title: "Erstgespräch und Bestandsaufnahme", text: "Wir klären Rechtsform, Umfang der Buchführung und Ihre Fristen." },
