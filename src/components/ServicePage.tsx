@@ -1,18 +1,29 @@
 import Image from "next/image";
-import Link from "next/link";
+import ArticleCard from "@/components/ArticleCard";
 import Button from "@/components/Button";
 import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
-import Prose from "@/components/Prose";
 import Process from "@/components/Process";
+import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
+import { ServiceCard } from "@/components/Services";
+import ServicesCards from "@/components/ServicesCards";
+import { articleBySlug } from "@/lib/blog";
 import { revealDelay } from "@/lib/reveal";
 import { ROUTES, SERVICES, SERVICE_BASE } from "@/lib/routes";
-import { SERVICE_FAQ, SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
+import { SERVICE_EXTRAS, SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
 import { CARD, HERO_BUTTON, HERO_BUTTON_OUTLINE } from "@/lib/styles";
 
+/** icon ring of the homepage Leistungen cards (64 → 80 from 1180) */
+const RING =
+  "grid size-16 shrink-0 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20";
+/** card title / text sizes of the homepage scale */
+const CARD_TITLE = "text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]";
+const CARD_TEXT = "leading-[26px] tracking-[-0.03em] text-dark/60";
+/** light → light sections: 60 + 60 (homepage rhythm); the first one after the hero 120 on top */
+const SECTION = "py-[calc(var(--vs)*60px)]";
 
 /** Service H1: the title with its accent (the end of the title) in blue — a one-word title is all blue. */
 export function ServiceTitle({ title, accent }: { title: string; accent: string }) {
@@ -26,9 +37,13 @@ export function ServiceTitle({ title, accent }: { title: string; accent: string 
   );
 }
 
-/** Single service page (/leistungen/<slug>/): hero + info bar, overview + benefits, scope, other services, process, FAQ, contact. */
+/**
+ * Service page (/leistungen/<slug>/), structure after the competitor review: who it is for / typical occasions, concrete scope, the service's own process, a longer FAQ (incl. fees), related articles, other services, contact form.
+ */
 export default function ServicePage({ service }: { service: ServiceContent }) {
+  const extras = SERVICE_EXTRAS[service.slug];
   const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
+  const related = extras.related.map(articleBySlug).filter((a) => a !== undefined);
 
   return (
     <PageShell>
@@ -54,13 +69,13 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         }
       />
 
-      {/* Overview: intro text + benefit cards */}
-      <section aria-labelledby="overview-title" className="py-[calc(var(--vs)*120px)]">
+      {/* Who it is for: intro text + typical occasions (numbered, like the benefit cards of v1) */}
+      <section aria-labelledby="overview-title" className="pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)]">
         <div className="container-site grid gap-(--hg) lg:grid-cols-2 lg:gap-x-10 xl:gap-x-[60px] 2xl:gap-x-[100px]">
           <div className="flex flex-col gap-[30px]">
             <SectionHeading
               id="overview-title"
-              eyebrow="Überblick"
+              eyebrow="Für wen"
               align="lg-left"
               title={
                 <>
@@ -74,22 +89,29 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               ))}
             </Prose>
           </div>
-          <ul className="flex flex-col gap-[10px]">
-            {service.benefits.map((b, i) => (
-              <li key={b.title} className={`${CARD} flex gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className="text-step-number font-bold text-blue max-md:text-[28px] max-md:leading-8 lg:max-xl:text-[28px] lg:max-xl:leading-8">{String(i + 1).padStart(2, "0")}</span>
-                <div className="flex flex-col gap-[10px]">
-                  <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{b.title}</h3>
-                  <p className="leading-[26px] tracking-[-0.03em] text-dark/60">{b.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-5">
+            <p className="text-label font-bold text-blue uppercase max-lg:text-center" data-reveal>
+              Typische Anlässe
+            </p>
+            <ul className="flex flex-col gap-[10px]">
+              {extras.occasions.map((o, i) => (
+                <li key={o.title} className={`${CARD} flex gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
+                  <span className="text-step-number font-bold text-blue max-md:text-[28px] max-md:leading-8 lg:max-xl:text-[28px] lg:max-xl:leading-8">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="flex flex-col gap-[10px]">
+                    <h3 className={CARD_TITLE}>{o.title}</h3>
+                    <p className={CARD_TEXT}>{o.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* Scope */}
-      <section aria-labelledby="scope-title" className="pb-[calc(var(--vs)*120px)]">
+      <section aria-labelledby="scope-title" className={SECTION}>
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="scope-title"
@@ -100,32 +122,80 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               </>
             }
           />
-          <div className={`grid gap-[10px] ${service.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
-            {service.scope.map((block, i) => (
-              <div key={block.title} className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className="grid size-16 shrink-0 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
-                  <Image src={service.icon} alt="" width={34} height={34} />
-                </span>
-                <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{block.title}</h3>
-                <ul className="flex flex-col gap-2">
-                  {block.items.map((item) => (
-                    <li key={item} className="flex gap-[10px] leading-[26px] tracking-[-0.03em] text-dark/80">
-                      {/* dash centred on the first 26px line */}
-                      <span aria-hidden className="flex h-[26px] shrink-0 items-center">
-                        <span className="h-[1.5px] w-3 bg-red" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {/* phones: the slider of the other card rows (client) */}
+          <ServicesCards
+            id="scope-cards"
+            label="Leistungsbereich"
+            gridClassName={extras.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}
+            tiles={extras.scope.map((block, i) => ({
+              key: block.title,
+              photo: false,
+              delay: i * 100,
+              node: (
+                <div className={`${CARD} flex h-full flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
+                  {/* an icon that exists on the site, else the ring stays empty until the new icon is added */}
+                  <span className={RING}>{block.icon && <Image src={block.icon} alt="" width={34} height={34} />}</span>
+                  <h3 className={CARD_TITLE}>{block.title}</h3>
+                  <ul className="flex flex-col gap-2">
+                    {block.items.map((item) => (
+                      <li key={item} className="flex gap-[10px] leading-[26px] tracking-[-0.03em] text-dark/80">
+                        <span aria-hidden className="flex h-[26px] shrink-0 items-center">
+                          <span className="h-[1.5px] w-3 bg-red" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            }))}
+          />
         </div>
       </section>
 
+      <Process number={null} steps={extras.steps} eyebrow="Ablauf" title={
+          <>
+            {extras.stepsTitle[0]} <span className="text-blue">{extras.stepsTitle[1]}</span>
+          </>
+        } intro={extras.stepsIntro} />
+
+      <Faq number={null} items={extras.faq} />
+
+      {/* Related articles */}
+      {related.length > 0 && (
+        <section aria-labelledby="related-title" className={SECTION}>
+          <div className="container-site flex flex-col gap-(--hg)">
+            <SectionHeading
+              id="related-title"
+              eyebrow="Fachartikel"
+              title={
+                <>
+                  Mehr zum Thema <span className="text-blue">im Blog</span>
+                </>
+              }
+            />
+            {/* phones: the slider of the other card rows (client) */}
+            <ServicesCards
+              id="related-cards"
+              label="Artikel"
+              gridClassName="md:grid-cols-2 xl:grid-cols-3"
+              tiles={related.map((r, i) => ({
+                key: r.slug,
+                photo: false,
+                delay: i * 100,
+                className: i === 2 ? "md:max-xl:hidden" : "",
+                node: <ArticleCard article={r} headingLevel="h3" />,
+              }))}
+            />
+          </div>
+        </section>
+      )}
+
+      <Contact number={null} />
+
       {/* Other services */}
-      <section aria-labelledby="more-title" className="pb-[calc(var(--vs)*60px)]">
+      {/* last block (client: after the form): the form's own 120 bottom is the gap (phones 20 + 40 = 60), 120 to the footer */}
+      <section aria-labelledby="more-title" className="pb-[calc(var(--vs)*120px)] max-md:pt-10">
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="more-title"
@@ -136,35 +206,24 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               </>
             }
           />
-          {/* 6 other services: 3 × 2 from lg, 2 × 3 from sm */}
-          <ul className="grid gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((s, i) => (
-              <li key={s.slug} data-reveal style={revealDelay(i * 80)}>
-                <Link
+          {/* the homepage Leistungen cards (client) — same grid, phones the same slider */}
+          <ServicesCards
+            id="more-cards"
+            tiles={others.map((s, i) => ({
+              key: s.slug,
+              photo: false,
+              delay: (i % 3) * 100,
+              node: (
+                <ServiceCard
+                  service={{ kind: "service", title: s.title, text: [s.claim, ""], icon: s.icon }}
+                  delay={(i % 3) * 100}
                   href={`${SERVICE_BASE}${s.slug}/`}
-                  className={`${CARD} group flex h-full flex-col justify-between gap-5 p-[30px] transition-transform hover:-translate-y-1`}
-                >
-                  {/* icon + title on top, the claim at the bottom of the card; icon ring 64 → 80 from 1180 like the homepage cards */}
-                  <span className="flex flex-col gap-5">
-                    <span className="grid size-16 shrink-0 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
-                      <Image src={s.icon} alt="" width={34} height={34} />
-                    </span>
-                    {/* title / text as the homepage Leistungen cards (24/30 → 20/24 → 18/24, 16/26) */}
-                    <span className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(24px,round(calc(var(--ts)*30px),2px))] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue">
-                      {s.title}
-                    </span>
-                  </span>
-                  <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{s.claim}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                />
+              ),
+            }))}
+          />
         </div>
       </section>
-
-      <Process number={null} />
-      {SERVICE_FAQ[service.slug] && <Faq number={null} items={SERVICE_FAQ[service.slug]} />}
-      <Contact number={null} />
     </PageShell>
   );
 }

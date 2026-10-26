@@ -128,7 +128,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   "Gründer" (order Karsten, Lars, Hans-Jürgen), Spezialgebiete text left / photo right, contact form starts with the Unternehmen /
   Privatperson switch (pill with a sliding thumb) — the fields below change with it. Sub-pages follow these facts.
 - Sub-pages (not in Figma — built from the homepage's language; the homepage itself stays untouched):
-  `/ueber-uns/`, `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`), `/kontakt/`,
+  `/ueber-uns/`, `/leistungen/[slug]/` (`ServicePage`, content in `lib/services-content.ts`: `SERVICE_PAGES` + `SERVICE_EXTRAS`), `/kontakt/`,
   `/impressum/`, `/datenschutz/` (`LegalPage`), `/blog/` (`BlogIndex` + `BlogArchive` category filter) + `/blog/[slug]/` (content in
   `lib/blog.ts` — 14 placeholder articles). Blog paging (client's pick): 7 per page (feature + 6 cards),
   static `/blog/seite/<n>/` (`blogPage()`), variant 2 below the grid (one white pill, round numbers, 1 … n); with a category filter the matches page in place.
@@ -153,6 +153,10 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   pages (service page, article). Eyebrows on sub-pages: `— LABEL` (SectionHeading always draws the dash; the number only on the homepage).
   Building blocks: `PageShell`, `CtaBanner`, `ArticleCard` / `ArticleFeature`, `ContactPerson` (large / compact),
   `ContactStrip`, `TocNav` (sticky "Inhaltsübersicht", Datenschutz + articles), `ShareBar`, `Prose` (long-form text), `CARD` (`lib/styles.ts`, the card surface). Impressum = grid of cards; service FAQs in `SERVICE_FAQ`.
+  Service pages (client-approved structure after the competitor review): hero (H1 with the title's end in blue) → Für wen (intro +
+  4 typical occasions) → Leistungsumfang (cards with an existing site icon, else an empty ring until new icons come; phone slider) →
+  Ablauf (the service's own 5 steps in `Process`) → FAQ (6, incl. fees per StBVV) → Fachartikel (3 blog cards, phone slider) →
+  contact form → Weitere Leistungen (homepage Leistungen cards via `ServicesCards`, last block). One photo per service in images/services/<slug>.jpg.
   Homepage sections are reused with `number={null}` (no `01 —` eyebrow numbers); the Services cards ("Mehr erfahren") always link to the service pages.
   Dynamic routes: `generateStaticParams` + `dynamicParams = false` (static export).
 - In-page anchors (`#kontakt`, `#leistungen`): `AnchorScroll` (layout) — 700ms swing scroll that stops with the block's top
