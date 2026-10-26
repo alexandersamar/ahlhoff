@@ -7,7 +7,6 @@ import { createPortal } from "react-dom";
 import { buttonClassName, ButtonArrow } from "@/components/Button";
 import { allowMap, CONSENT_EVENT, mapAllowed } from "@/lib/consent";
 import { useLocale } from "@/lib/use-locale";
-import { MAPS_URL } from "@/lib/firm";
 
 // Kaiserdamm 31, 14057 Berlin (OpenStreetMap geocoding) — MapLibre order: [lng, lat]
 const POSITION: [number, number] = [13.2788755, 52.5100709];
