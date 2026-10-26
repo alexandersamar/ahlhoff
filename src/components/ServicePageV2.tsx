@@ -150,13 +150,19 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
                 </>
               }
             />
-            <ul className="grid gap-[10px] md:grid-cols-2 xl:grid-cols-3">
-              {related.map((r, i) => (
-                <li key={r.slug} className={i === 2 ? "md:max-xl:hidden" : ""} data-reveal style={revealDelay(i * 100)}>
-                  <ArticleCard article={r} headingLevel="h3" />
-                </li>
-              ))}
-            </ul>
+            {/* phones: the slider of the other card rows (client) */}
+            <ServicesCards
+              id="related-cards"
+              label="Artikel"
+              gridClassName="md:grid-cols-2 xl:grid-cols-3"
+              tiles={related.map((r, i) => ({
+                key: r.slug,
+                photo: false,
+                delay: i * 100,
+                className: i === 2 ? "md:max-xl:hidden" : "",
+                node: <ArticleCard article={r} headingLevel="h3" />,
+              }))}
+            />
           </div>
         </section>
       )}
@@ -178,6 +184,7 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
           />
           {/* the homepage Leistungen cards (client) — same grid, phones the same slider */}
           <ServicesCards
+            id="more-cards"
             tiles={others.map((s, i) => ({
               key: s.slug,
               photo: false,

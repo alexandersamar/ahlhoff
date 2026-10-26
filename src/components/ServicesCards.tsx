@@ -5,14 +5,27 @@ import CarouselNav from "@/components/CarouselNav";
 import { revealDelay } from "@/lib/reveal";
 import { SLIDE_MOTION_MOBILE, SLIDE_POS_MOBILE, slideState } from "@/components/SlideMotion";
 
-export type ServiceTile = { key: string; photo: boolean; delay: number; node: ReactNode };
+/** `className`: extra classes on the list item from md (e.g. `md:max-xl:hidden`) — phones always keep the slide */
+export type ServiceTile = { key: string; photo: boolean; delay: number; node: ReactNode; className?: string };
 
 /**
  * Leistungen tiles. From md: the 2 / 3 column grid (photos from lg). Phones: the service cards are a slider with the
  * Spezialgebiete motion — all cards share one grid cell (so it is as tall as the tallest card), the active one drives in
  * from the side of travel and its content rises in; swipe or use the controls below.
+ * Also used for other card rows that become a phone slider (service pages: other services, related articles) —
+ * `id` / `label` for the controls, `gridClassName` for the md+ grid.
  */
-export default function ServicesCards({ tiles }: { tiles: ServiceTile[] }) {
+export default function ServicesCards({
+  tiles,
+  id = "leistungen-cards",
+  label = "Leistung",
+  gridClassName = "md:grid-cols-2 lg:grid-cols-3",
+}: {
+  tiles: ServiceTile[];
+  id?: string;
+  label?: string;
+  gridClassName?: string;
+}) {
   const serviceIdx = tiles.flatMap((t, i) => (t.photo ? [] : [i]));
   const count = serviceIdx.length;
   const [active, setActive] = useState(0);
@@ -31,9 +44,9 @@ export default function ServicesCards({ tiles }: { tiles: ServiceTile[] }) {
   return (
     <>
       <ul
-        id="leistungen-cards"
+        id={id}
         aria-roledescription="Karussell"
-        className="grid max-md:-mx-5 max-md:overflow-x-clip max-md:px-5 md:grid-cols-2 md:gap-[10px] lg:grid-cols-3"
+        className={`grid max-md:-mx-5 max-md:overflow-x-clip max-md:px-5 md:gap-[10px] ${gridClassName}`}
         style={{ "--dir": dir } as CSSProperties}
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
@@ -55,7 +68,7 @@ export default function ServicesCards({ tiles }: { tiles: ServiceTile[] }) {
             );
           const state = slideState(serviceIdx.indexOf(i), active, prev);
           return (
-            <li key={tile.key} data-state={state} className={`${SLIDE_MOTION_MOBILE} ${SLIDE_POS_MOBILE[state]}`}>
+            <li key={tile.key} data-state={state} className={`${SLIDE_MOTION_MOBILE} ${SLIDE_POS_MOBILE[state]} ${tile.className ?? ""}`}>
               {tile.node}
             </li>
           );
@@ -66,8 +79,8 @@ export default function ServicesCards({ tiles }: { tiles: ServiceTile[] }) {
         count={count}
         active={active}
         onGo={go}
-        label="Leistung"
-        controlsId="leistungen-cards"
+        label={label}
+        controlsId={id}
         className="-mt-5 md:hidden"
       />
     </>
