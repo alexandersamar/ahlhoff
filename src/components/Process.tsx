@@ -1,10 +1,11 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import Button from "@/components/Button";
 import QuoteBox from "@/components/QuoteBox";
 import SectionHeading from "@/components/SectionHeading";
 import { revealDelay } from "@/lib/reveal";
 
-type Step = { title: string; text: string };
+export type Step = { title: string; text: string };
 
 const STEPS: Step[] = [
   {
@@ -57,18 +58,18 @@ function StepMarker({ index, arrow = true }: { index: number; arrow?: boolean })
   );
 }
 
-function Steps({ actions }: { actions: boolean }) {
+function Steps({ actions, steps }: { actions: boolean; steps: Step[] }) {
   return (
     // min-w-0: long German words (Mandatsübernahmeersuchen) hyphenate instead of widening the column past 320 (360 phones)
     <div className="flex min-w-0 flex-col gap-5 md:gap-[30px] xl:gap-10">
       {/* without the buttons (Kontakt) the steps share the column height, so both columns end level */}
       <ol className={`flex flex-col gap-[10px] ${actions ? "" : "flex-1"}`}>
-        {STEPS.map((step, i) => (
+        {steps.map((step, i) => (
           <li key={step.title} className={`flex gap-5 ${actions ? "" : "flex-1"}`}>
             {/* reveal sits on the bubble, the connector and the blurred card themselves: a fading ancestor would be a backdrop root and
                 the card's blur would only switch on after the animation */}
             {/* the last arrow points to the buttons — none without them */}
-            <StepMarker index={i} arrow={actions || i < STEPS.length - 1} />
+            <StepMarker index={i} arrow={actions || i < steps.length - 1} />
             {/* Figma: 1px INSIDE stroke blue 60% → 20% (border-image, no radius) over a white → white 60% fill; both to bottom over the item height (fill spans the stroke area → bg-origin-border); background blur 30 */}
             <div className="flex min-w-0 flex-1 flex-col justify-center gap-[10px] border [border-image:linear-gradient(to_bottom,color-mix(in_srgb,var(--color-blue)_60%,transparent),color-mix(in_srgb,var(--color-blue)_20%,transparent))_1] bg-linear-to-b from-white to-white/60 bg-origin-border px-[29px] py-[19px] shadow-3 backdrop-blur-glass lg:max-2xl:px-[23px]"
               data-reveal="left"
@@ -121,6 +122,7 @@ function Steps({ actions }: { actions: boolean }) {
  * `number`: eyebrow number ("04" on the homepage); `null` hides it (sub-pages).
  * `actions`: the two buttons under the steps (off on the Kontakt page, where the form is right above).
  * `photo` / `photoAlt` / `photoClassName`: another photo or crop for the quote box; `withQuote={false}`: photo without the quote card.
+ * `steps` / `eyebrow` / `title` / `intro`: a service's own process (service pages) instead of the homepage's onboarding steps.
  */
 export default function Process({
   number = "04",
@@ -129,6 +131,10 @@ export default function Process({
   photoAlt,
   photoClassName,
   withQuote = true,
+  steps = STEPS,
+  eyebrow = "Kooperationsschritte",
+  title,
+  intro = "Einfach, transparent und strukturiert zum Ziel.",
 }: {
   number?: string | null;
   actions?: boolean;
@@ -136,6 +142,10 @@ export default function Process({
   photoAlt?: string;
   photoClassName?: string;
   withQuote?: boolean;
+  steps?: Step[];
+  eyebrow?: string;
+  title?: ReactNode;
+  intro?: string;
 } = {}) {
   return (
     <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
@@ -144,19 +154,21 @@ export default function Process({
           id="zusammenarbeit-title"
           number={number ?? undefined}
           weight="semibold"
-          eyebrow="Kooperationsschritte"
+          eyebrow={eyebrow}
           title={
-            <>
-              So arbeiten wir <span className="text-blue">zusammen</span>
-            </>
+            title ?? (
+              <>
+                So arbeiten wir <span className="text-blue">zusammen</span>
+              </>
+            )
           }
-          intro="Einfach, transparent und strukturiert zum Ziel."
+          intro={intro}
           introWeight="light"
         />
 
         {/* desktop steps (lg+): two columns, an evenly scaled copy of the 1420 layout (sizes × --s, see globals.css) */}
         <div className="grid gap-[60px] md:gap-20 lg:grid-cols-2 lg:gap-10 xl:gap-[60px]">
-          <Steps actions={actions} />
+          <Steps actions={actions} steps={steps} />
           <QuoteBox photo={photo} alt={photoAlt} photoClassName={photoClassName} withQuote={withQuote} />
         </div>
       </div>

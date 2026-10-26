@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Test – Fotos Leistungen", robots: 
 const SERVICES = [
   {
     "slug": "erstellung-jahresabschluesse-finanzbuchfuehrungen",
-    "best": 0,
-    "why": "heller Arbeitsplatz, Unterlagen + Laptop — passt zu Abschluss und digitaler Buchführung",
+    "best": 3,
+    "why": "das jetzige Foto (schon lizenziert): Taschenrechner, Belege, Laptop — passt am besten zu Abschluss und Buchführung",
     "title": "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
     "photos": [
       {
@@ -25,6 +25,12 @@ const SERVICES = [
         "href": "https://www.magnific.com/premium-photo/closeup-womans-hand-checking-financial-paper-beside-laptop-wooden-desk-bookkeeping-finance-audit-taxes_328368815.htm",
         "src": "https://img.magnific.com/premium-photo/closeup-womans-hand-checking-financial-paper-beside-laptop-wooden-desk-bookkeeping-finance-audit-taxes_663268-3953.jpg?ga=GA1.1.667347231.1793006410&semt=ais_hybrid&w=740&q=80",
         "premium": true
+      },
+      {
+        "href": "/images/services/betriebswirtschaft.jpg",
+        "src": "/images/services/betriebswirtschaft.jpg",
+        "premium": false,
+        "current": true
       }
     ]
   },
@@ -177,14 +183,14 @@ export default function FotosLeistungenPage() {
           <h2 className="text-[20px] leading-[26px] font-extrabold">
             {si + 1}. {s.title}
           </h2>
-          <ul className="grid gap-[10px] md:grid-cols-3">
+          <ul className={`grid gap-[10px] md:grid-cols-3 ${s.photos.length > 3 ? "xl:grid-cols-4" : ""}`}>
             {s.photos.map((p, i) => (
               <li key={p.href} className={`flex flex-col gap-[10px] ${i === s.best ? "outline-[3px] outline-offset-[6px] outline-red outline" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- remote preview on a test page */}
                 <img src={p.src} alt="" className="aspect-[3/2] w-full object-cover" />
                 {i === s.best && <span className="w-fit bg-red px-2 py-1 text-[13px] leading-[18px] font-bold text-white">Empfehlung: {s.why}</span>}
                 <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] leading-5 text-blue underline">
-                  {s.slug.slice(0, 3).toUpperCase()}-{i + 1} · {p.premium ? "Premium" : "Free"} · auf Magnific öffnen / herunterladen
+                  {"current" in p ? "Aktuelles Foto (bereits auf der Seite, lizenziert)" : `${s.slug.slice(0, 3).toUpperCase()}-${i + 1} · ${p.premium ? "Premium" : "Free"} · auf Magnific öffnen / herunterladen`}
                 </a>
               </li>
             ))}

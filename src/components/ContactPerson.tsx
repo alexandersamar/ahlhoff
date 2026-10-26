@@ -57,7 +57,9 @@ export default function ContactPerson() {
  * surface (CARD), 30 padding, 30 between the left column and the text, quote → line → name 20 — with the round 100px
  * Figma "photo-circle" in place of the quote icon. Quote / name / role sizes = the homepage quote card; eyebrow = section eyebrow.
  */
-export function ContactPersonQuote() {
+export function ContactPersonQuote({
+  quote = "Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos und unverbindlich.",
+}: { quote?: string } = {}) {
   return (
     <figure className={`${CARD} flex flex-col gap-[30px] p-[30px] max-sm:items-center max-sm:text-center sm:flex-row`}>
       {/* Figma "photo-circle" (9444:2243), 100×100 on every step (client's pick; Figma 140), 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
@@ -77,10 +79,7 @@ export function ContactPersonQuote() {
             Ihr persönlicher Ansprechpartner
           </p>
           <blockquote className="text-[18px] leading-[28px] font-light text-dark italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
-            <p>
-              „Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos
-              und unverbindlich.“
-            </p>
+            <p>„{quote}“</p>
           </blockquote>
         </div>
         <div aria-hidden className="h-px w-full bg-dark/10" />

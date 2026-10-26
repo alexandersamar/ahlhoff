@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /**
  * Content of the seven service pages (/leistungen/<slug>/), in the order of the Leistungen block.
  * Sources: the service texts of the current site ahlhoff.de (Steuerberatung für Unternehmen / Privatpersonen,
@@ -490,4 +492,131 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
       answer: "Ja. Rentabilitäts- und Finanzpläne bereiten wir so auf, dass sie als Grundlage für Finanzierungsgespräche dienen.",
     },
   ],
+};
+
+/**
+ * Version 2 of the service pages (competitor review, test copy /test/leistung-neu/ first): occasions, concrete scope,
+ * facts table (deadlines etc.), contact quote, the service's own process, longer FAQ (incl. fees), related articles.
+ */
+export type ServiceExtras = {
+  occasions: { title: string; text: string }[];
+  scope: { title: string; items: string[] }[];
+  facts: { eyebrow: string; title: [string, string]; intro?: string; rows: [string, string][] };
+  /** placeholder until the firm names the contact person per service and approves the quote */
+  contactQuote: string;
+  stepsTitle: ReactNode;
+  stepsIntro: string;
+  steps: { title: string; text: string }[];
+  faq: { question: string; answer: string }[];
+  /** blog article slugs */
+  related: string[];
+};
+
+export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
+  "erstellung-jahresabschluesse-finanzbuchfuehrungen": {
+    occasions: [
+      {
+        title: "Sie gründen eine GmbH oder UG",
+        text: "Ab dem ersten Geschäftsjahr gelten Bilanzierungs-, Offenlegungs- und E-Bilanz-Pflichten — wir richten Buchführung und Abschluss von Anfang an richtig ein.",
+      },
+      {
+        title: "Ihr Unternehmen wächst",
+        text: "Mit steigendem Umsatz wird die Buchführung umfangreicher. Wir übernehmen sie, damit Sie sich auf Ihr Geschäft konzentrieren können.",
+      },
+      {
+        title: "Sie brauchen belastbare Zahlen",
+        text: "Für Bankgespräche, Investitionen oder Gesellschafterentscheidungen liefern wir aktuelle Auswertungen und einen erläuterten Abschluss.",
+      },
+      {
+        title: "Sie wechseln den Steuerberater",
+        text: "Wir übernehmen Ihre Daten aus DATEV und führen die Buchführung ohne Lücke fort — rückständige Abschlüsse holen wir nach.",
+      },
+    ],
+    scope: [
+      {
+        title: "Jahresabschluss",
+        items: [
+          "Bilanz, Gewinn- und Verlustrechnung, bei Kapitalgesellschaften mit Anhang",
+          "Steueroptimierte Nutzung von Ansatz- und Bewertungswahlrechten",
+          "Übermittlung der E-Bilanz an das Finanzamt",
+          "Offenlegung im Unternehmensregister",
+          "Abschlussbesprechung mit Vorjahresvergleich",
+        ],
+      },
+      {
+        title: "Laufende Finanzbuchführung",
+        items: [
+          "Monatliche Buchführung digital über DATEV",
+          "Anbindung von Bank, Kasse und Rechnungsprogramm per Schnittstelle",
+          "Betriebswirtschaftliche Auswertung (BWA) jeden Monat",
+          "Umsatzsteuer-Voranmeldungen",
+          "GoBD-konforme, revisionssichere Archivierung",
+        ],
+      },
+      {
+        title: "Lohnbuchhaltung (auf Wunsch)",
+        items: [
+          "Monatliche Abrechnungen und Lohnjournal",
+          "Meldungen an Finanzämter und Krankenkassen",
+          "Versand der Abrechnungen an Ihre Mitarbeiter",
+          "Begleitung bei Lohnsteuer- und Sozialversicherungsprüfungen",
+        ],
+      },
+    ],
+    facts: {
+      eyebrow: "Fristen",
+      title: ["Fristen", "im Überblick"],
+      intro: "Für Kapitalgesellschaften mit Geschäftsjahr = Kalenderjahr. Wir behalten alle Termine für Sie im Blick.",
+      rows: [
+        ["Aufstellung des Jahresabschlusses", "Große und mittelgroße Kapitalgesellschaften: 3 Monate nach dem Stichtag, kleine bis zu 6 Monate (§ 264 HGB)."],
+        ["Offenlegung im Unternehmensregister", "Spätestens 12 Monate nach dem Stichtag (§ 325 HGB) — bei Verspätung drohen Ordnungsgelder."],
+        ["Steuererklärungen und E-Bilanz", "Mit Steuerberater gilt eine verlängerte Abgabefrist; wir planen sie mit Ihnen und erinnern rechtzeitig an fehlende Unterlagen."],
+        ["Umsatzsteuer-Voranmeldung", "Monatlich oder vierteljährlich bis zum 10. des Folgemonats, mit Dauerfristverlängerung einen Monat später."],
+      ],
+    },
+    contactQuote:
+      "Ein guter Jahresabschluss beantwortet nicht nur die Fragen des Finanzamts, sondern auch Ihre eigenen. Deshalb besprechen wir jeden Abschluss persönlich mit Ihnen.",
+    stepsTitle: "Vom Beleg zum Abschluss",
+    stepsIntro: "Vom ersten Gespräch bis zur Abschlussbesprechung — klar geregelt.",
+    steps: [
+      { title: "Erstgespräch und Bestandsaufnahme", text: "Wir klären Rechtsform, Umfang der Buchführung und Ihre Fristen." },
+      { title: "Digitale Anbindung", text: "Bankkonten, Kasse und Rechnungsprogramm werden über DATEV angebunden; Belege reichen Sie digital ein." },
+      { title: "Laufende Buchführung", text: "Monatlich gebucht, mit BWA und Umsatzsteuer-Voranmeldungen." },
+      { title: "Jahresabschluss und E-Bilanz", text: "Erstellung, steuerliche Optimierung und Übermittlung an das Finanzamt." },
+      { title: "Abschlussbesprechung", text: "Wir erläutern Ihre Zahlen und besprechen Gestaltungsmöglichkeiten für das neue Jahr." },
+    ],
+    faq: [
+      {
+        question: "Was kostet die Erstellung des Jahresabschlusses?",
+        answer:
+          "Unsere Vergütung richtet sich nach der Steuerberatervergütungsverordnung (StBVV) und hängt vor allem von Bilanzsumme und Umsatz ab. Nach dem Erstgespräch erhalten Sie ein schriftliches Angebot — für die laufende Buchführung auf Wunsch als monatliche Pauschale.",
+      },
+      {
+        question: "Wie kommen meine Belege zu Ihnen?",
+        answer:
+          "Am einfachsten digital über DATEV Unternehmen online — per Upload, Scanner oder automatisch aus dem Bankkonto. Wer lieber mit Papier arbeitet, kann uns die Unterlagen weiterhin bringen oder schicken.",
+      },
+      {
+        question: "Welche Unterlagen brauchen Sie für den Jahresabschluss?",
+        answer:
+          "Kontoauszüge, Eingangs- und Ausgangsrechnungen, Kassenbuch, Inventur- bzw. Bestandslisten, Darlehens- und Leasingverträge sowie Angaben zu offenen Forderungen und Verbindlichkeiten. Sie erhalten von uns eine Checkliste.",
+      },
+      {
+        question: "Muss ich als Einzelunternehmer bilanzieren?",
+        answer:
+          "Erst ab bestimmten Grenzen — seit 2024 ab 800.000 € Umsatz oder 80.000 € Gewinn im Jahr. Darunter genügt in der Regel eine Einnahmen-Überschuss-Rechnung, die wir ebenfalls für Sie erstellen.",
+      },
+      {
+        question: "Können Sie auch rückständige Jahresabschlüsse erstellen?",
+        answer:
+          "Ja. Wir holen fehlende Abschlüsse nach und stimmen das Vorgehen mit dem Finanzamt ab — je früher, desto besser, denn eine verspätete Offenlegung kann Ordnungsgelder nach sich ziehen.",
+      },
+      {
+        question: "Übernehmen Sie auch die Lohnabrechnung?",
+        answer:
+          "Ja — von der monatlichen Abrechnung über Meldungen an Sozialversicherung und Finanzamt bis zur Beratung zu steuerfreien Zusatzleistungen für Ihr Team.",
+      },
+    ],
+    related: ["jahresabschluss-fristen-unterlagen", "gobd-ordnung-digitale-buchhaltung", "datev-unternehmen-online-belege-digital"],
+  },
 };
