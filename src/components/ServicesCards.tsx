@@ -27,7 +27,8 @@ export default function ServicesCards({
   label?: string;
   gridClassName?: string;
 }) {
-  const navLabel = label ?? (useLocale() === "en" ? "service" : "Leistung");
+  const locale = useLocale();
+  const navLabel = label ?? (locale === "en" ? "service" : "Leistung");
   const serviceIdx = tiles.flatMap((t, i) => (t.photo ? [] : [i]));
   const count = serviceIdx.length;
   const [active, setActive] = useState(0);
