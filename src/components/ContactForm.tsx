@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClassName, ButtonArrow } from "@/components/Button";
 import FormSelect from "@/components/FormSelect";
+import { useLocale } from "@/lib/use-locale";
 
 /** Address the request is sent to (shown in the contact section). */
 const CONTACT_EMAIL = "email@ahlhoff.de";
@@ -63,6 +64,56 @@ const SELECTS_BY_KIND: Record<Kind, { label: string; name: string; options: stri
     },
     { label: "Wie hoch ist Ihr Jahreseinkommen (ca.)?", name: "einkommen", options: ["bis 100.000 €", "100.000 – 200.000 €", "über 200.000 €"] },
   ],
+};
+
+/** English copy of the form (same field names; the values in the e-mail are the English labels) */
+const KIND_LABEL_EN: Record<Kind, string> = { unternehmen: "Company", privat: "Private individual" };
+const SERVICES_EN = ["Financial accounting", "Payroll accounting", "Annual financial statements", "Tax advice", "Income tax returns"];
+const REQUEST_EN = {
+  label: "Do you have a one-off request or are you interested in a long-term collaboration?",
+  name: "anfrage",
+  options: ["One-off request", "Long-term collaboration"],
+};
+const SELECTS_BY_KIND_EN: Record<Kind, { label: string; name: string; options: string[] }[]> = {
+  unternehmen: [
+    { label: "What is the legal form of your company?", name: "rechtsform", options: ["GmbH", "UG (haftungsbeschränkt)", "KG", "GbR", "OHG"] },
+    {
+      label: "What is your annual turnover?",
+      name: "umsatz",
+      options: ["up to €300,000", "€300,000 – €600,000", "€600,000 – €1 million", "€1 – 5 million", "over €5 million"],
+    },
+  ],
+  privat: [
+    {
+      label: "What types of income do you have?",
+      name: "einkuenfte",
+      options: ["Employment", "Self-employment", "Business income", "Rental and leasing", "Capital income", "Other income"],
+    },
+    { label: "What is your approximate annual income?", name: "einkommen", options: ["up to €100,000", "€100,000 – €200,000", "over €200,000"] },
+  ],
+};
+
+const COPY = {
+  de: {
+    kinds: KIND_LABEL, services: SERVICES, request: REQUEST, selects: SELECTS_BY_KIND,
+    title: "Rückruf anfragen", subtitle: "Wir rufen Sie zu Ihrem Wunschtermin zurück.", progress: "Fortschritt",
+    step: "Schritt", of: "von", step1: "Ihre Situation", step2: "Ihre Kontaktdaten", askingAs: "Sie fragen an als:", askingAsAria: "Sie fragen an als",
+    servicesLegend: "Welche Dienstleistungen werden angefragt?", next: "Nächster Schritt", name: "Vorname & Nachname*", namePh: "Ihr Name",
+    emailPh: "name@unternehmen.de", message: "Nachricht", messagePh: "Worum geht es?", privacyBefore: "Ich habe die", privacy: "Datenschutzerklärung",
+    privacyAfter: "gelesen und akzeptiere diese.", privacyHref: "/datenschutz/", submit: "Rückruf anfragen", back: "Vorheriger Schritt",
+    sent: `Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht an ${CONTACT_EMAIL} ab.`,
+    mail: { subject: "Rückrufanfrage", as: "Anfrage als", type: "Art der Anfrage", services: "Angefragte Leistungen", message: "Nachricht" },
+  },
+  en: {
+    kinds: KIND_LABEL_EN, services: SERVICES_EN, request: REQUEST_EN, selects: SELECTS_BY_KIND_EN,
+    title: "Request a callback", subtitle: "We will call you back at a time that suits you.", progress: "Progress",
+    step: "Step", of: "of", step1: "Your situation", step2: "Your contact details", askingAs: "You are enquiring as:", askingAsAria: "You are enquiring as",
+    servicesLegend: "Which services are you interested in?", next: "Next step", name: "First & last name*", namePh: "Your name",
+    emailPh: "name@company.com", message: "Message", messagePh: "What is it about?", privacyBefore: "I have read and accept the", privacy: "privacy policy",
+    privacyAfter: ".", privacyHref: "/en/privacy/", submit: "Request a callback", back: "Previous step",
+    sent: `Thank you! Your e-mail program has opened — please send the message to ${CONTACT_EMAIL}.`,
+    mail: { subject: "Callback request", as: "Enquiry as", type: "Type of enquiry", services: "Services requested", message: "Message" },
+  },
 };
 
 type Step = 1 | 2;
@@ -154,12 +205,13 @@ function Checkbox({
  * Static export → no server: the submit composes a mailto: link.
  */
 export default function ContactForm() {
+  const c = COPY[useLocale()];
   const [step, setStep] = useState<Step>(1);
   const [sent, setSent] = useState(false);
   /** name of the open dropdown — only one list is open at a time */
   const [openSelect, setOpenSelect] = useState<string | null>(null);
   const [kind, setKind] = useState<Kind>("unternehmen");
-  const selects = [...SELECTS_BY_KIND[kind], REQUEST];
+  const selects = [...c.selects[kind], c.request];
   const step1Ref = useRef<HTMLFieldSetElement>(null);
   const step2Ref = useRef<HTMLFieldSetElement>(null);
   const titleId = useId();
@@ -189,19 +241,19 @@ export default function ContactForm() {
       `Name: ${get("name")}`,
       `E-Mail: ${get("email")}`,
       "",
-      `Anfrage als: ${KIND_LABEL[kind]}`,
-      ...SELECTS_BY_KIND[kind].map((f) => `${f.name}: ${get(f.name)}`),
-      `Art der Anfrage: ${get("anfrage")}`,
-      `Angefragte Leistungen: ${services.length ? services.join(", ") : "–"}`,
+      `${c.mail.as}: ${c.kinds[kind]}`,
+      ...c.selects[kind].map((f) => `${f.label} ${get(f.name)}`),
+      `${c.mail.type}: ${get("anfrage")}`,
+      `${c.mail.services}: ${services.length ? services.join(", ") : "–"}`,
       "",
-      "Nachricht:",
+      `${c.mail.message}:`,
       get("nachricht") || "–",
     ].join("\n");
 
     // TODO: replace the mailto fallback with a real form endpoint (e.g. a form service or
     // a serverless function) — the site is a static export and has no server to POST to.
     const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      `Rückrufanfrage – ${get("name")}`,
+      `${c.mail.subject} – ${get("name")}`,
     )}&body=${encodeURIComponent(body)}`;
     window.location.href = href;
     setSent(true);
@@ -215,47 +267,47 @@ export default function ContactForm() {
     >
       <div className="flex flex-col gap-[10px]">
         <h3 id={titleId} className="font-display text-h3 font-semibold text-white">
-          Rückruf anfragen
+          {c.title}
         </h3>
         {/* top-px: Chrome draws Hanken 16px 1px higher than Figma */}
         <p className="relative top-px text-body leading-[26px] tracking-[-0.03em] text-white/60">
-          Wir rufen Sie zu Ihrem Wunschtermin zurück.
+          {c.subtitle}
         </p>
       </div>
 
       {/* Step line: 60px high incl. the 1px borders (Figma strokes sit inside the frame) */}
-      <ol aria-label="Fortschritt" className="flex items-center gap-3 border-y border-white/10 py-[9px] sm:gap-5">
+      <ol aria-label={c.progress} className="flex items-center gap-3 border-y border-white/10 py-[9px] sm:gap-5">
         <li aria-current={step === 1 ? "step" : undefined} className="shrink-0">
           <StepBadge n={1} active={step === 1} />
-          <span className="sr-only">Schritt 1: Ihre Situation</span>
+          <span className="sr-only">{c.step} 1: {c.step1}</span>
         </li>
         <StepConnector dim={false} />
         <li aria-hidden className="relative top-px shrink-0 text-body leading-[26px] tracking-[-0.03em] whitespace-nowrap text-white/40">
-          <span className="font-semibold text-white">Schritt {step}</span> von 2
+          <span className="font-semibold text-white">{c.step} {step}</span> {c.of} 2
         </li>
         <StepConnector dim={step === 1} />
         <li aria-current={step === 2 ? "step" : undefined} className="shrink-0">
           <StepBadge n={2} active={step === 2} />
-          <span className="sr-only">Schritt 2: Ihre Kontaktdaten</span>
+          <span className="sr-only">{c.step} 2: {c.step2}</span>
         </li>
       </ol>
       <p className="sr-only" aria-live="polite">
-        Schritt {step} von 2
+        {c.step} {step} {c.of} 2
       </p>
 
       {/* Step 1 */}
       <fieldset ref={step1Ref} hidden={step !== 1} className="flex flex-col gap-5">
-        <legend className="sr-only">Schritt 1 von 2: Ihre Situation</legend>
+        <legend className="sr-only">{c.step} 1 {c.of} 2: {c.step1}</legend>
         {/* v3.1: company or private person — client's pick U3: a pill with a white slider that moves under the choice;
             changes the fields below */}
         <div className="flex flex-col gap-[10px]">
-          <p className={LABEL}>Sie fragen an als:</p>
-          <div role="radiogroup" aria-label="Sie fragen an als" className="relative grid grid-cols-2 rounded-pill border border-white/20 bg-white/10 p-1">
+          <p className={LABEL}>{c.askingAs}</p>
+          <div role="radiogroup" aria-label={c.askingAsAria} className="relative grid grid-cols-2 rounded-pill border border-white/20 bg-white/10 p-1">
             <span
               aria-hidden
               className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-pill bg-white shadow-3 transition-transform ${kind === "privat" ? "translate-x-full" : ""}`}
             />
-            {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
+            {(Object.keys(c.kinds) as Kind[]).map((k) => (
               <button
                 key={k}
                 type="button"
@@ -267,7 +319,7 @@ export default function ContactForm() {
                 }}
                 className={`relative z-10 py-[10px] text-body font-bold transition-colors max-md:py-[7px] ${kind === k ? "text-blue" : "text-white/80 hover:text-white"}`}
               >
-                {KIND_LABEL[k]}
+                {c.kinds[k]}
               </button>
             ))}
           </div>
@@ -283,11 +335,11 @@ export default function ContactForm() {
           />
         ))}
         <fieldset className="flex flex-col gap-[10px]">
-          <legend className="mb-[10px] text-[14px] leading-6 text-white">Welche Dienstleistungen werden angefragt?</legend>
+          <legend className="mb-[10px] text-[14px] leading-6 text-white">{c.servicesLegend}</legend>
           <div className="grid gap-[10px] md:grid-cols-2">
-            {SERVICES.map((s, i) => (
-              <div key={s} className={i === SERVICES.length - 1 ? "md:col-span-2" : undefined}>
-                <Checkbox name="leistungen" value={s} defaultChecked={SERVICES_DEFAULT.includes(s)}>
+            {c.services.map((s, i) => (
+              <div key={s} className={i === c.services.length - 1 ? "md:col-span-2" : undefined}>
+                <Checkbox name="leistungen" value={s} defaultChecked={SERVICES_DEFAULT.includes(SERVICES[i])}>
                   {/* 1420: Figma centres the 20px text on the 24px box (+2px), +1px for Chrome's higher Hanken 16px;
                       1180 and below 14/24 — the line is as tall as the box (+1px for Chrome) */}
                   <span className="mt-px text-[14px] leading-6 font-light text-white/80 max-md:mt-0 max-md:leading-5 2xl:mt-[3px] 2xl:text-body 2xl:leading-5">{s}</span>
@@ -297,16 +349,16 @@ export default function ContactForm() {
           </div>
         </fieldset>
         <button type="button" onClick={() => goTo(2)} className={SUBMIT}>
-          Nächster Schritt
+          {c.next}
           <ButtonArrow />
         </button>
       </fieldset>
 
       {/* Step 2 */}
       <fieldset ref={step2Ref} hidden={step !== 2} disabled={step !== 2} className="flex flex-col gap-5">
-        <legend className="sr-only">Schritt 2 von 2: Ihre Kontaktdaten</legend>
-        <Field label="Vorname & Nachname*">
-          {(id) => <input id={id} name="name" required autoComplete="name" placeholder="Ihr Name" className={FIELD} />}
+        <legend className="sr-only">{c.step} 2 {c.of} 2: {c.step2}</legend>
+        <Field label={c.name}>
+          {(id) => <input id={id} name="name" required autoComplete="name" placeholder={c.namePh} className={FIELD} />}
         </Field>
         <Field label="E-Mail*">
           {(id) => (
@@ -316,7 +368,7 @@ export default function ContactForm() {
               type="email"
               required
               autoComplete="email"
-              placeholder="name@unternehmen.de"
+              placeholder={c.emailPh}
               className={FIELD}
             />
           )}
@@ -324,7 +376,7 @@ export default function ContactForm() {
         <Field
           label={
             <>
-              Nachricht <span className="text-white/40">(optional)</span>
+              {c.message} <span className="text-white/40">(optional)</span>
             </>
           }
         >
@@ -333,22 +385,22 @@ export default function ContactForm() {
               id={id}
               name="nachricht"
               rows={3}
-              placeholder="Worum geht es?"
+              placeholder={c.messagePh}
               className={`${FIELD} h-[100px] resize-y`}
             />
           )}
         </Field>
         <Checkbox name="datenschutz" required>
           <span className="text-[14px] leading-6 text-white max-md:leading-5">
-            Ich habe die{" "}
-            <Link href="/datenschutz" className="underline transition-colors hover:text-white/40">
-              Datenschutzerklärung
-            </Link>{" "}
-            gelesen und akzeptiere diese.
+            {c.privacyBefore}{" "}
+            <Link href={c.privacyHref} className="underline transition-colors hover:text-white/40">
+              {c.privacy}
+            </Link>
+            {c.privacyAfter === "." ? "." : ` ${c.privacyAfter}`}
           </span>
         </Checkbox>
         <button type="submit" className={SUBMIT}>
-          Rückruf anfragen
+          {c.submit}
           <ButtonArrow />
         </button>
         <button
@@ -358,12 +410,10 @@ export default function ContactForm() {
         >
           {/* hover (Figma 9403:7871): text + arrow → white/40 */}
           <RightArrow className="rotate-180 transition-opacity group-hover:opacity-40" />
-          Vorheriger Schritt
+          {c.back}
         </button>
         <p aria-live="polite" className={`text-center text-[14px] leading-6 text-white/80 ${sent ? "" : "sr-only"}`}>
-          {sent
-            ? `Vielen Dank! Ihr E-Mail-Programm wurde geöffnet – bitte senden Sie die Nachricht an ${CONTACT_EMAIL} ab.`
-            : ""}
+          {sent ? c.sent : ""}
         </p>
       </fieldset>
     </form>

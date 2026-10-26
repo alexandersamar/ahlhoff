@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { CONSENT_EVENT, getConsent, setConsent, type Consent } from "@/lib/consent";
+import { useLocale } from "@/lib/use-locale";
 
 /** Horizontal drift of each falling crumb (px); they start one after another. */
 const CRUMBS = [-10, -3, 4, 10, -6, 7];
@@ -12,6 +13,7 @@ const CRUMBS = [-10, -3, 4, 10, -6, 7];
  * crumbs keep falling from the cookie. Shown until a choice is stored (see `@/lib/consent`).
  */
 export default function CookieNotice() {
+  const en = useLocale() === "en";
   const [state, setState] = useState<"hidden" | "open" | "closing">("hidden");
 
   useEffect(() => {
@@ -42,7 +44,7 @@ export default function CookieNotice() {
   return (
     <div
       role="region"
-      aria-label="Cookie-Hinweis"
+      aria-label={en ? "Cookie notice" : "Cookie-Hinweis"}
       className={`fixed right-5 bottom-5 left-5 z-50 flex items-start gap-4 bg-white p-4 shadow-3 sm:right-auto sm:w-[340px] motion-reduce:animate-none ${
         state === "closing" ? "animate-cookie-out" : "animate-cookie-in"
       }`}
@@ -59,21 +61,21 @@ export default function CookieNotice() {
         ))}
       </span>
       <div className="flex flex-col gap-3">
-        <p className="text-[14px] leading-[20px] text-dark/80">Wir verwenden Cookies, um unsere Website zu verbessern.</p>
+        <p className="text-[14px] leading-[20px] text-dark/80">{en ? "We use cookies to improve our website." : "Wir verwenden Cookies, um unsere Website zu verbessern."}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <button
             type="button"
             onClick={() => choose("all")}
             className="inline-flex h-9 items-center rounded-pill bg-red px-4 text-[14px] leading-none font-bold whitespace-nowrap text-white shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover"
           >
-            Alle akzeptieren
+            {en ? "Accept all" : "Alle akzeptieren"}
           </button>
           <button
             type="button"
             onClick={() => choose("necessary")}
             className="text-[13px] font-bold whitespace-nowrap text-blue underline-offset-2 hover:underline"
           >
-            Nur notwendige
+            {en ? "Necessary only" : "Nur notwendige"}
           </button>
         </div>
       </div>

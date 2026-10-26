@@ -1,5 +1,6 @@
 import FaqCardToggle from "@/components/FaqCardToggle";
 import SectionHeading from "@/components/SectionHeading";
+import type { Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
 
 export type FaqItem = { question: string; answer: string };
@@ -36,6 +37,39 @@ const FAQ: FaqItem[] = [
   },
 ];
 
+const FAQ_EN: FaqItem[] = [
+  {
+    question: "Which businesses does Dr. Ahlhoff GmbH advise?",
+    answer:
+      "We mainly advise growth-oriented sole proprietorships, corporations, holding structures and partnerships — across Germany. Our focus is on personal, proactive tax advice that goes beyond simply meeting tax obligations.",
+  },
+  {
+    question: "Can we work together if you are not based in Berlin?",
+    answer:
+      "Yes. Thanks to digital client management, we work with clients all over Germany regardless of location. Receipts, coordination and consultations are handled entirely digitally — efficiently and audit-proof.",
+  },
+  {
+    question: "What does ongoing tax advice include?",
+    answer:
+      "Our services range from financial bookkeeping and payroll to annual financial statements and tax returns, through to strategic tax planning and the design of tax-saving structures. Tax advice on business succession is also one of our core competencies.",
+  },
+  {
+    question: "How does switching from my current tax adviser work?",
+    answer:
+      "We coordinate the entire transition: requesting the documents from your previous adviser, transferring the data and setting up the digital infrastructure. The switch is usually completed within a few weeks. Taking over the mandate is free of charge.",
+  },
+  {
+    question: "What are “tax-optimised employee benefits”?",
+    answer:
+      "We structure additional benefits and benefits in kind so that they are tax-efficient for both employer and employee — especially for GmbH managing directors. This creates net advantages for employers and employees without increasing payroll costs.",
+  },
+  {
+    question: "How do you support a restructuring?",
+    answer:
+      "We start with a careful analysis of the existing structure and your goals. On this basis we develop a tax-sound concept and agree it closely with you. For the implementation we work with your notaries and lawyers or, if you wish, recommend partners we have worked with for many years. We coordinate the entire process through to completion.",
+  },
+];
+
 /** Index opened by default — Figma shows the 2nd question expanded. */
 const DEFAULT_OPEN = 1;
 
@@ -48,17 +82,27 @@ const DEFAULT_OPEN = 1;
  * `number`: eyebrow number ("05" on the homepage); `null` hides it (sub-pages).
  * `items`: questions (default: the homepage FAQ; service pages pass their own).
  */
-export default function Faq({ number = "05", items = FAQ }: { number?: string | null; items?: FaqItem[] } = {}) {
+export default function Faq({ number = "05", items, locale = "de" }: { number?: string | null; items?: FaqItem[]; locale?: Locale } = {}) {
+  const en = locale === "en";
+  items ??= en ? FAQ_EN : FAQ;
   return (
     <section id="faq" aria-labelledby="faq-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
         <SectionHeading
           id="faq-title"
           number={number ?? undefined}
-          eyebrow="Fragen & Antworten"
+          eyebrow={en ? "Questions & answers" : "Fragen & Antworten"}
           title={
             <>
-              <span className="text-blue">Häufig</span> gestellte Fragen
+              {en ? (
+                <>
+                  <span className="text-blue">Frequently</span> asked questions
+                </>
+              ) : (
+                <>
+                  <span className="text-blue">Häufig</span> gestellte Fragen
+                </>
+              )}
             </>
           }
         />

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { buttonClassName, ButtonArrow } from "@/components/Button";
 import { allowMap, CONSENT_EVENT, mapAllowed } from "@/lib/consent";
+import { useLocale } from "@/lib/use-locale";
 
 // Kaiserdamm 31, 14057 Berlin (OpenStreetMap geocoding) — MapLibre order: [lng, lat]
 const POSITION: [number, number] = [13.2788755, 52.5100709];
@@ -47,6 +48,7 @@ function MapPin() {
  * notice, or the switch on the map's consent card (client's pick: variant 7), see `@/lib/consent`.
  */
 export default function ContactMap({ className = "" }: { className?: string }) {
+  const en = useLocale() === "en";
   const rootRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -116,13 +118,21 @@ export default function ContactMap({ className = "" }: { className?: string }) {
           attributionControl: { compact: true },
           // page scroll keeps working: zoom with Ctrl/⌘ + scroll, move with two fingers on touch
           cooperativeGestures: true,
-          locale: {
-            "CooperativeGesturesHandler.WindowsHelpText": "Strg + Scrollen zum Zoomen der Karte",
-            "CooperativeGesturesHandler.MacHelpText": "⌘ + Scrollen zum Zoomen der Karte",
-            "CooperativeGesturesHandler.MobileHelpText": "Karte mit zwei Fingern bewegen",
-            "NavigationControl.ZoomIn": "Vergrößern",
-            "NavigationControl.ZoomOut": "Verkleinern",
-          },
+          locale: en
+            ? {
+                "CooperativeGesturesHandler.WindowsHelpText": "Use Ctrl + scroll to zoom the map",
+                "CooperativeGesturesHandler.MacHelpText": "Use ⌘ + scroll to zoom the map",
+                "CooperativeGesturesHandler.MobileHelpText": "Use two fingers to move the map",
+                "NavigationControl.ZoomIn": "Zoom in",
+                "NavigationControl.ZoomOut": "Zoom out",
+              }
+            : {
+                "CooperativeGesturesHandler.WindowsHelpText": "Strg + Scrollen zum Zoomen der Karte",
+                "CooperativeGesturesHandler.MacHelpText": "⌘ + Scrollen zum Zoomen der Karte",
+                "CooperativeGesturesHandler.MobileHelpText": "Karte mit zwei Fingern bewegen",
+                "NavigationControl.ZoomIn": "Vergrößern",
+                "NavigationControl.ZoomOut": "Verkleinern",
+              },
         });
         map.addControl(new NavigationControl({ showCompass: false }), "top-left");
         new Marker({ element: pinHost, anchor: "bottom" }).setLngLat(POSITION).addTo(map);
@@ -148,7 +158,7 @@ export default function ContactMap({ className = "" }: { className?: string }) {
       cancelled = true;
       destroy?.();
     };
-  }, [pinHost]);
+  }, [pinHost, en]);
 
   const interactive = status === "loading" || status === "ready";
 
@@ -162,7 +172,7 @@ export default function ContactMap({ className = "" }: { className?: string }) {
       {/* Interactive map */}
       {interactive && (
         // wrapper: maplibre-gl.css forces `position: relative` on the map container itself
-        <div className="absolute inset-0 bg-light" role="region" aria-label="Karte: Kaiserdamm 31, 14057 Berlin">
+        <div className="absolute inset-0 bg-light" role="region" aria-label={en ? "Map: Kaiserdamm 31, 14057 Berlin" : "Karte: Kaiserdamm 31, 14057 Berlin"}>
           <div ref={mapRef} className="size-full" />
         </div>
       )}
@@ -199,8 +209,8 @@ export default function ContactMap({ className = "" }: { className?: string }) {
         rel="noopener noreferrer"
         className={`${buttonClassName("primary", "sm")} absolute bottom-5 left-5 z-[1001]`}
       >
-        Route planen
-        <span className="sr-only"> (Google Maps, öffnet in neuem Tab)</span>
+        {en ? "Plan route" : "Route planen"}
+        <span className="sr-only">{en ? " (Google Maps, opens in a new tab)" : " (Google Maps, öffnet in neuem Tab)"}</span>
         <ButtonArrow />
       </a>
     </div>
@@ -212,6 +222,7 @@ export default function ContactMap({ className = "" }: { className?: string }) {
  * "Externe Inhalte erlauben" switch. Flipping it slides the knob, then the card fades out and the live map loads.
  */
 function MapConsent({ allowed, onAllow }: { allowed: boolean; onAllow: () => void }) {
+  const en = useLocale() === "en";
   const [flipped, setFlipped] = useState(false);
   const on = flipped || allowed;
   // keep the overlay mounted for its fade-out after consent
@@ -241,7 +252,7 @@ function MapConsent({ allowed, onAllow }: { allowed: boolean; onAllow: () => voi
           <div className="flex items-center gap-3">
             <Image src="/images/ui/cookie.svg" alt="" width={30} height={30} className="shrink-0" />
             <label htmlFor="map-consent" className="flex-1 text-[15px] leading-[20px] font-extrabold">
-              Externe Inhalte erlauben
+              {en ? "Allow external content" : "Externe Inhalte erlauben"}
             </label>
             <button
               id="map-consent"
@@ -257,7 +268,7 @@ function MapConsent({ allowed, onAllow }: { allowed: boolean; onAllow: () => voi
             </button>
           </div>
           <p className="text-[13px] leading-[18px] text-dark/60">
-            Beim Laden der Karte wird Ihre IP-Adresse an OpenFreeMap übertragen.
+            {en ? "Loading the map sends your IP address to OpenFreeMap." : "Beim Laden der Karte wird Ihre IP-Adresse an OpenFreeMap übertragen."}
           </p>
         </div>
       </div>
