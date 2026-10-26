@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
@@ -10,6 +11,10 @@ import SocialRail from "@/components/SocialRail";
 import Specializations from "@/components/Specializations";
 import Team from "@/components/Team";
 import Ticker from "@/components/Ticker";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: { de: "/", en: "/en/" } },
+};
 
 export default function HomePage() {
   return (

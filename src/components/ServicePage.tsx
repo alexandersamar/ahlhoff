@@ -10,10 +10,12 @@ import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/Services";
 import ServicesCards from "@/components/ServicesCards";
-import { articleBySlug } from "@/lib/blog";
+import { articleBySlugFor } from "@/lib/blog-locale";
+import { BLOG_SLUGS, type Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
-import { ROUTES, SERVICES, SERVICE_BASE } from "@/lib/routes";
-import { SERVICE_EXTRAS, SERVICE_PAGES, type ServiceContent } from "@/lib/services-content";
+import { routesFor, serviceBaseFor, servicesFor } from "@/lib/routes";
+import type { ServiceContent } from "@/lib/services-content";
+import { serviceExtrasFor, servicePagesFor } from "@/lib/services-locale";
 import { CARD, HERO_BUTTON, HERO_BUTTON_OUTLINE } from "@/lib/styles";
 
 /** icon ring of the homepage Leistungen cards (64 → 80 from 1180) */
@@ -40,30 +42,37 @@ export function ServiceTitle({ title, accent }: { title: string; accent: string 
 /**
  * Service page (/leistungen/<slug>/), structure after the competitor review: who it is for / typical occasions, concrete scope, the service's own process, a longer FAQ (incl. fees), related articles, other services, contact form.
  */
-export default function ServicePage({ service }: { service: ServiceContent }) {
-  const extras = SERVICE_EXTRAS[service.slug];
-  const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
-  const related = extras.related.map(articleBySlug).filter((a) => a !== undefined);
+export default function ServicePage({ service, locale = "de" }: { service: ServiceContent; locale?: Locale }) {
+  const en = locale === "en";
+  const ROUTES = routesFor(locale);
+  const SERVICES = servicesFor(locale);
+  const SERVICE_BASE = serviceBaseFor(locale);
+  const extras = serviceExtrasFor(locale, service.slug);
+  const others = servicePagesFor(locale).filter((s) => s.slug !== service.slug);
+  // `related` holds German article slugs (both languages) → the English article of the same pair
+  const related = extras.related
+    .map((slug) => articleBySlugFor(locale, en ? (BLOG_SLUGS.find((p) => p[0] === slug)?.[1] ?? slug) : slug))
+    .filter((a) => a !== undefined);
 
   return (
-    <PageShell>
+    <PageShell locale={locale}>
       <PageHero
         crumbs={[
-          { label: "Startseite", href: ROUTES.home },
-          { label: "Leistungen", href: ROUTES.leistungen },
+          { label: en ? "Home" : "Startseite", href: ROUTES.home },
+          { label: en ? "Services" : "Leistungen", href: ROUTES.leistungen },
           { label: service.title, href: SERVICES.find((s) => s.label === service.title)?.href ?? ROUTES.leistungen },
         ]}
-        eyebrow="Leistung"
+        eyebrow={en ? "Service" : "Leistung"}
         title={<ServiceTitle title={service.title} accent={service.titleAccent} />}
         intro={service.description}
         image={service.image}
         actions={
           <>
             <Button href="#kontakt" className={HERO_BUTTON}>
-              Erstgespräch vereinbaren
+              {en ? "Book a consultation" : "Erstgespräch vereinbaren"}
             </Button>
             <Button href={ROUTES.leistungen} variant="outline" className={HERO_BUTTON_OUTLINE}>
-              Alle Leistungen
+              {en ? "All services" : "Alle Leistungen"}
             </Button>
           </>
         }
@@ -75,7 +84,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           <div className="flex flex-col gap-[30px]">
             <SectionHeading
               id="overview-title"
-              eyebrow="Für wen"
+              eyebrow={en ? "Who it’s for" : "Für wen"}
               align="lg-left"
               title={
                 <>
@@ -93,7 +102,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           </div>
           <div className="flex flex-col gap-5">
             <p className="text-label font-bold text-blue uppercase max-lg:text-center" data-reveal>
-              Typische Anlässe
+              {en ? "Typical occasions" : "Typische Anlässe"}
             </p>
             <ul className="flex flex-col gap-[10px]">
               {extras.occasions.map((o, i) => (
@@ -117,17 +126,17 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="scope-title"
-            eyebrow="Leistungsumfang"
+            eyebrow={en ? "Scope" : "Leistungsumfang"}
             title={
               <>
-                Was wir für Sie <span className="text-blue">übernehmen</span>
+                {en ? "What we" : "Was wir für Sie"} <span className="text-blue">{en ? "take care of" : "übernehmen"}</span>
               </>
             }
           />
           {/* phones: the slider of the other card rows (client) */}
           <ServicesCards
             id="scope-cards"
-            label="Leistungsbereich"
+            label={en ? "service area" : "Leistungsbereich"}
             gridClassName={extras.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}
             tiles={extras.scope.map((block, i) => ({
               key: block.title,
@@ -155,13 +164,13 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         </div>
       </section>
 
-      <Process number={null} steps={extras.steps} eyebrow="Ablauf" title={
+      <Process number={null} steps={extras.steps} eyebrow={en ? "Process" : "Ablauf"} title={
           <>
             {extras.stepsTitle[0]} <span className="text-blue">{extras.stepsTitle[1]}</span>
           </>
-        } intro={extras.stepsIntro} />
+        } intro={extras.stepsIntro} locale={locale} />
 
-      <Faq number={null} items={extras.faq} />
+      <Faq number={null} items={extras.faq} locale={locale} />
 
       {/* Related articles */}
       {related.length > 0 && (
@@ -169,31 +178,31 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           <div className="container-site flex flex-col gap-(--hg)">
             <SectionHeading
               id="related-title"
-              eyebrow="Fachartikel"
+              eyebrow={en ? "Articles" : "Fachartikel"}
               title={
                 <>
-                  Mehr zum Thema <span className="text-blue">im Blog</span>
+                  {en ? "More on this topic" : "Mehr zum Thema"} <span className="text-blue">{en ? "in our blog" : "im Blog"}</span>
                 </>
               }
             />
             {/* phones: the slider of the other card rows (client) */}
             <ServicesCards
               id="related-cards"
-              label="Artikel"
+              label={en ? "article" : "Artikel"}
               gridClassName="md:grid-cols-2 xl:grid-cols-3"
               tiles={related.map((r, i) => ({
                 key: r.slug,
                 photo: false,
                 delay: i * 100,
                 className: i === 2 ? "md:max-xl:hidden" : "",
-                node: <ArticleCard article={r} headingLevel="h3" />,
+                node: <ArticleCard article={r} headingLevel="h3" locale={locale} />,
               }))}
             />
           </div>
         </section>
       )}
 
-      <Contact number={null} />
+      <Contact number={null} locale={locale} />
 
       {/* Other services */}
       {/* last block (client: after the form): the form's own 120 bottom is the gap (phones 20 + 40 = 60), 120 to the footer */}
@@ -201,10 +210,10 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="more-title"
-            eyebrow="Weitere Leistungen"
+            eyebrow={en ? "More services" : "Weitere Leistungen"}
             title={
               <>
-                Das könnte Sie <span className="text-blue">auch interessieren</span>
+                {en ? "You might" : "Das könnte Sie"} <span className="text-blue">{en ? "also be interested in" : "auch interessieren"}</span>
               </>
             }
           />
@@ -220,6 +229,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                   service={{ kind: "service", title: s.title, text: [s.claim, ""], icon: s.icon }}
                   delay={(i % 3) * 100}
                   href={`${SERVICE_BASE}${s.slug}/`}
+                  locale={locale}
                 />
               ),
             }))}
