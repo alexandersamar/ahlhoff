@@ -19,7 +19,7 @@ const TOC = [
 /*
  * Based on the current site's privacy policy (ahlhoff.de/datenschutzerklaerung), rewritten for what THIS site does:
  * static hosting, no analytics, no tracking cookies; the consent choice is kept in the browser (localStorage);
- * fonts are self-hosted; the map (OpenFreeMap) loads only after consent; the form opens the visitor's e-mail program.
+ * fonts are self-hosted; the map (OpenFreeMap) and the help center iframe (fragdeinekanzlei.de) load only after consent; the form opens the visitor's e-mail program.
  * Hosting (incl. AV contract), Art. 21 and the data protection officer: verbatim from the old site; Speicherdauer, Rechtsgrundlagen,
  * Empfänger and Server-Log-Dateien: eRecht24 template wording; map provider data from openfreemap.org/privacy (checked 2026-10-21).
  * TODO: name the hosting provider once chosen (add a USA transfer section if it is a US provider); legal review by the client.
@@ -220,7 +220,7 @@ export default function DatenschutzPage() {
       <h3>Keine Tracking-Cookies, lokale Einstellungen</h3>
       <p>
         Diese Website setzt keine Analyse-, Marketing- oder Tracking-Cookies. Ihre Auswahl im Cookie-Hinweis („Alle akzeptieren“ / „Nur
-        notwendige“) sowie eine Freigabe der Karte werden ausschließlich lokal in Ihrem Browser gespeichert (Local Storage), damit wir Sie nicht
+        notwendige“) sowie eine Freigabe der Karte oder des Hilfecenters werden ausschließlich lokal in Ihrem Browser gespeichert (Local Storage), damit wir Sie nicht
         bei jedem Besuch erneut fragen. Diese Angaben werden nicht an uns oder Dritte übertragen. Sie können sie jederzeit über
         „Cookie-Einstellungen“ im Fußbereich zurücksetzen oder in Ihrem Browser löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.
       </p>
@@ -273,6 +273,19 @@ export default function DatenschutzPage() {
           https://openfreemap.org/privacy/
         </a>
         .
+      </p>
+      {/* TODO (client / lawyer): name the provider of fragdeinekanzlei.de (company, address) and, if they process data for us, an AVV */}
+      <h3>Hilfecenter (fragdeinekanzlei.de)</h3>
+      <p>
+        Auf der Seite „Hilfecenter“ binden wir das Hilfe-Center für Mandanten von fragdeinekanzlei.de ein. Die Inhalte werden erst geladen,
+        nachdem Sie dies im Cookie-Hinweis („Alle akzeptieren“) oder direkt auf der Seite erlaubt haben. Dabei wird Ihre IP-Adresse an die
+        Server des Anbieters übertragen; das Hilfe-Center wird mit der Plattform GitBook betrieben. Rechtsgrundlage ist Ihre Einwilligung
+        (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit über „Cookie-Einstellungen“ im Fußbereich widerrufen können.
+      </p>
+      <p>
+        Das Hilfe-Center enthält eine Suchfunktion mit KI-Assistent. Bitte geben Sie dort keine personenbezogenen Daten ein — etwa Namen,
+        Steuernummern, Kontodaten oder Angaben zu Ihrem konkreten Fall. Für die Verarbeitung im Hilfe-Center gelten zusätzlich die
+        Datenschutzbestimmungen des Anbieters.
       </p>
       <h3>Routenplanung und soziale Netzwerke</h3>
       <p>
