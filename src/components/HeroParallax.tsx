@@ -2,12 +2,12 @@
 
 import { useEffect } from "react";
 
-/** How much slower than the page the hero photo moves (client's pick: 20 %). */
-const SPEED = 0.2;
+/** How much slower than the page the hero photo moves (client's pick: 10 %). */
+const SPEED = 0.1;
 
 /**
  * Parallax of the first-screen photo (homepage, Über uns — client's pick): the framed office photo and the team cut-out
- * (`[data-parallax]` in Hero) move together, 20 % slower than the page. Desktop only (from lg, where the photo sits beside
+ * (`[data-parallax]` in Hero) move together, 10 % slower than the page. Desktop only (from lg, where the photo sits beside
  * the text); off with prefers-reduced-motion. Only while the hero is near the viewport.
  */
 export default function HeroParallax() {

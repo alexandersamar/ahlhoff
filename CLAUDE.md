@@ -188,7 +188,7 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
 - `/hilfecenter/` (client's brief, footer "Kanzlei" column under DATEV-Login): `PageHeader` + the fragdeinekanzlei.de iframe
   (`HelpCenterFrame`), consent-gated like the map (`helpAllowed` / `allowHelp`, same switch card). The provider only allows
   framing on https parents (CSP `frame-ancestors https:`), so on http://localhost the iframe stays blank — expected.
-- Hero parallax (client's pick, homepage + Über uns): `HeroParallax` moves the framed office photo and the team cut-out (`data-parallax`) together, 20 % slower than the page; desktop (lg+) only, off with reduced motion.
+- Hero parallax (client's pick, homepage + Über uns): `HeroParallax` moves the framed office photo and the team cut-out (`data-parallax`) together, 10 % slower than the page; desktop (lg+) only, off with reduced motion.
 - `ContactMap` — interactive vector map: MapLibre GL + OpenFreeMap style "liberty" (free, no API key), our Figma pin as a
   `Marker` element, "Route planen" → Google Maps directions. Lazy-loaded near the viewport; a light surface with our pin is the
   loading placeholder; if the map fails, the static Figma map (`images/contact/map.jpg`) is shown under the pin. MapLibre's worker is served from `public/vendor/` (copied by `scripts/copy-maplibre-worker.mjs`
