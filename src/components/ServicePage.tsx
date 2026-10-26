@@ -79,7 +79,9 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               align="lg-left"
               title={
                 <>
-                  {service.overviewTitle[0]} <span className="text-blue">{service.overviewTitle[1]}</span>
+                  {/* the blue part on its own line (client) */}
+                  {service.overviewTitle[0]} <br />
+                  <span className="text-blue">{service.overviewTitle[1]}</span>
                 </>
               }
             />
