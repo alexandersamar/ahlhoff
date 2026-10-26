@@ -135,7 +135,6 @@ export default function Process({
   eyebrow = "Kooperationsschritte",
   title,
   intro = "Einfach, transparent und strukturiert zum Ziel.",
-  weight = "semibold",
 }: {
   number?: string | null;
   actions?: boolean;
@@ -147,8 +146,6 @@ export default function Process({
   eyebrow?: string;
   title?: ReactNode;
   intro?: string;
-  /** Figma sets this title SemiBold on the homepage; service pages use Bold like their other headings */
-  weight?: "bold" | "semibold";
 } = {}) {
   return (
     <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
@@ -156,7 +153,6 @@ export default function Process({
         <SectionHeading
           id="zusammenarbeit-title"
           number={number ?? undefined}
-          weight={weight}
           eyebrow={eyebrow}
           title={
             title ?? (
