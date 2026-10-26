@@ -18,6 +18,7 @@ export const ROUTES = {
   datenschutz: "/datenschutz/",
   // page not built yet (client: link to it anyway — 404 until it exists)
   datevLogin: "/datev-login/",
+  hilfecenter: "/hilfecenter/",
 } as const;
 
 /** the service pages live under /leistungen/<slug>/ */
