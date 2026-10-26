@@ -110,26 +110,35 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
               </>
             }
           />
-          <div className={`grid gap-[10px] ${extras.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
-            {extras.scope.map((block, i) => (
-              <div key={block.title} className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className={RING}>
-                  <Image src={service.icon} alt="" width={34} height={34} />
-                </span>
-                <h3 className={CARD_TITLE}>{block.title}</h3>
-                <ul className="flex flex-col gap-2">
-                  {block.items.map((item) => (
-                    <li key={item} className="flex gap-[10px] leading-[26px] tracking-[-0.03em] text-dark/80">
-                      <span aria-hidden className="flex h-[26px] shrink-0 items-center">
-                        <span className="h-[1.5px] w-3 bg-red" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          {/* phones: the slider of the other card rows (client) */}
+          <ServicesCards
+            id="scope-cards"
+            label="Leistungsbereich"
+            gridClassName={extras.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}
+            tiles={extras.scope.map((block, i) => ({
+              key: block.title,
+              photo: false,
+              delay: i * 100,
+              node: (
+                <div className={`${CARD} flex h-full flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
+                  <span className={RING}>
+                    <Image src={service.icon} alt="" width={34} height={34} />
+                  </span>
+                  <h3 className={CARD_TITLE}>{block.title}</h3>
+                  <ul className="flex flex-col gap-2">
+                    {block.items.map((item) => (
+                      <li key={item} className="flex gap-[10px] leading-[26px] tracking-[-0.03em] text-dark/80">
+                        <span aria-hidden className="flex h-[26px] shrink-0 items-center">
+                          <span className="h-[1.5px] w-3 bg-red" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            }))}
+          />
         </div>
       </section>
 
