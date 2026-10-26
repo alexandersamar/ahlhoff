@@ -496,14 +496,11 @@ export const SERVICE_FAQ: Record<string, { question: string; answer: string }[]>
 
 /**
  * Version 2 of the service pages (competitor review, test copy /test/leistung-neu/ first): occasions, concrete scope,
- * facts table (deadlines etc.), contact quote, the service's own process, longer FAQ (incl. fees), related articles.
+ * the service's own process, longer FAQ (incl. fees), related articles.
  */
 export type ServiceExtras = {
   occasions: { title: string; text: string }[];
   scope: { title: string; items: string[] }[];
-  facts: { eyebrow: string; title: [string, string]; intro?: string; rows: [string, string][] };
-  /** placeholder until the firm names the contact person per service and approves the quote */
-  contactQuote: string;
   stepsTitle: ReactNode;
   stepsIntro: string;
   steps: { title: string; text: string }[];
@@ -563,19 +560,6 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
         ],
       },
     ],
-    facts: {
-      eyebrow: "Fristen",
-      title: ["Fristen", "im Überblick"],
-      intro: "Für Kapitalgesellschaften mit Geschäftsjahr = Kalenderjahr. Wir behalten alle Termine für Sie im Blick.",
-      rows: [
-        ["Aufstellung des Jahresabschlusses", "Große und mittelgroße Kapitalgesellschaften: 3 Monate nach dem Stichtag, kleine bis zu 6 Monate (§ 264 HGB)."],
-        ["Offenlegung im Unternehmensregister", "Spätestens 12 Monate nach dem Stichtag (§ 325 HGB) — bei Verspätung drohen Ordnungsgelder."],
-        ["Steuererklärungen und E-Bilanz", "Mit Steuerberater gilt eine verlängerte Abgabefrist; wir planen sie mit Ihnen und erinnern rechtzeitig an fehlende Unterlagen."],
-        ["Umsatzsteuer-Voranmeldung", "Monatlich oder vierteljährlich bis zum 10. des Folgemonats, mit Dauerfristverlängerung einen Monat später."],
-      ],
-    },
-    contactQuote:
-      "Ein guter Jahresabschluss beantwortet nicht nur die Fragen des Finanzamts, sondern auch Ihre eigenen. Deshalb besprechen wir jeden Abschluss persönlich mit Ihnen.",
     stepsTitle: "Vom Beleg zum Abschluss",
     stepsIntro: "Vom ersten Gespräch bis zur Abschlussbesprechung — klar geregelt.",
     steps: [

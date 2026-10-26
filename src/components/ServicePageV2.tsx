@@ -3,7 +3,6 @@ import Link from "next/link";
 import ArticleCard from "@/components/ArticleCard";
 import Button from "@/components/Button";
 import Contact from "@/components/Contact";
-import { ContactPersonQuote } from "@/components/ContactPerson";
 import Faq from "@/components/Faq";
 import PageHero from "@/components/PageHero";
 import PageShell from "@/components/PageShell";
@@ -26,8 +25,7 @@ const CARD_TEXT = "leading-[26px] tracking-[-0.03em] text-dark/60";
 const SECTION = "py-[calc(var(--vs)*60px)]";
 
 /**
- * Service page, version 2 (competitor review): who it is for / typical occasions, concrete scope, deadlines + contact person,
- * the service's own process, a longer FAQ (incl. fees), related articles, other services, contact form.
+ * Service page, version 2 (competitor review): who it is for / typical occasions, concrete scope, the service's own process, a longer FAQ (incl. fees), related articles, other services, contact form.
  * Test copy for the first service; rolled out to all services once approved.
  */
 export default function ServicePageV2({ service, extras }: { service: ServiceContent; extras: ServiceExtras }) {
@@ -130,38 +128,6 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
                 </ul>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Deadlines (facts table) + the contact person */}
-      <section aria-labelledby="facts-title" className={SECTION}>
-        <div className="container-site flex flex-col gap-(--hg)">
-          <SectionHeading
-            id="facts-title"
-            eyebrow={extras.facts.eyebrow}
-            title={
-              <>
-                {extras.facts.title[0]} <span className="text-blue">{extras.facts.title[1]}</span>
-              </>
-            }
-            intro={extras.facts.intro}
-          />
-          <div className="grid gap-[10px] lg:grid-cols-2">
-            <dl className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal>
-              {extras.facts.rows.map(([label, value], i) => (
-                <div key={label} className="flex flex-col gap-5">
-                  {i > 0 && <span aria-hidden className="h-px w-full bg-dark/10" />}
-                  <div className="flex flex-col gap-[10px]">
-                    <dt className={CARD_TITLE}>{label}</dt>
-                    <dd className={CARD_TEXT}>{value}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
-            <div className="flex flex-col [&>figure]:flex-1" data-reveal style={revealDelay(100)}>
-              <ContactPersonQuote quote={extras.contactQuote} />
-            </div>
           </div>
         </div>
       </section>
