@@ -120,7 +120,16 @@ Header: only the full-width bar has a background/blur (the 1420 content box has 
   transparent unless Figma gives them their own surface (hero, ticker, about, footer). `body` has `overflow-x: clip` so
   `data-reveal="left|right"` offsets never cause horizontal scroll.
 - Shared icons live in `public/images/ui/`.
-- Language switch (Header `locale` prop): German at `/`, English copy under `/en/`; the inactive language is a link.
+- Two languages (built 2026-10-26): German at `/`, English under `/en/` with English URLs (`/en/about/`, `/en/contact/`,
+  `/en/services/<en-slug>/`, `/en/blog/<en-slug>/`, `/en/blog/page/<n>/`, `/en/legal-notice/`, `/en/privacy/`, `/en/help-center/`).
+  `lib/i18n.ts`: `Locale`, DE ↔ EN slug pairs (`SERVICE_SLUGS`, `BLOG_SLUGS`) and `alternatePath` (the flag links to the same
+  page in the other language). Server components take a `locale` prop (default "de"); client components read it from the path
+  (`useLocale`, lib/use-locale.ts). Routes per language: `routesFor` / `servicesFor` / `articleFor` … in lib/routes.ts.
+  English content: `lib/services-content-en.ts`, `lib/blog-en.ts` (same order as German — pairs share the index), legal pages
+  in `content/en/` (courtesy translation, German binding). Pages with lots of copy have a shared body in `components/pages/`
+  (About, Contact, Article, NotFound). Every page sets `alternates` (canonical + hreflang); sitemap lists both languages.
+  The one root layout says lang="de"; an inline script switches <html lang> to "en" on /en/ pages. Blog categories stay German
+  in the data (filter keys), labels via `categoryLabel`. English copy: British spelling, written by us — to be reviewed by the client.
 - Page URLs live in `src/lib/routes.ts` (`ROUTES`, `SERVICES` — the 7 services in Leistungen-block order, `FIRM`). Header nav, the Leistungen submenu, the
   ticker and the footer link to separate pages (`/ueber-uns/`, `/leistungen/<slug>/`, …) — not to `#section` anchors;
   specializations have no pages (client): their "Beratung anfragen" buttons scroll to `#kontakt`. In-page anchors are only for CTAs (`#kontakt`) and Leistungen (`#leistungen`): there is no overview page (it duplicated the homepage) —
