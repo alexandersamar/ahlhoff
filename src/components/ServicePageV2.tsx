@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import ArticleCard from "@/components/ArticleCard";
 import Button from "@/components/Button";
 import Contact from "@/components/Contact";
@@ -9,6 +8,8 @@ import PageShell from "@/components/PageShell";
 import Process from "@/components/Process";
 import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
+import { ServiceCard } from "@/components/Services";
+import ServicesCards from "@/components/ServicesCards";
 import { articleBySlug } from "@/lib/blog";
 import { revealDelay } from "@/lib/reveal";
 import { ROUTES, SERVICES, SERVICE_BASE } from "@/lib/routes";
@@ -172,26 +173,21 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
               </>
             }
           />
-          <ul className="grid gap-[10px] sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((s, i) => (
-              <li key={s.slug} data-reveal style={revealDelay(i * 80)}>
-                <Link
+          {/* the homepage Leistungen cards (client) — same grid, phones the same slider */}
+          <ServicesCards
+            tiles={others.map((s, i) => ({
+              key: s.slug,
+              photo: false,
+              delay: (i % 3) * 100,
+              node: (
+                <ServiceCard
+                  service={{ kind: "service", title: s.title, text: [s.claim, ""], icon: s.icon }}
+                  delay={(i % 3) * 100}
                   href={`${SERVICE_BASE}${s.slug}/`}
-                  className={`${CARD} group flex h-full flex-col justify-between gap-5 p-[30px] transition-transform hover:-translate-y-1`}
-                >
-                  <span className="flex flex-col gap-5">
-                    <span className={RING}>
-                      <Image src={s.icon} alt="" width={34} height={34} />
-                    </span>
-                    <span className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(24px,round(calc(var(--ts)*30px),2px))] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue">
-                      {s.title}
-                    </span>
-                  </span>
-                  <span className={CARD_TEXT}>{s.claim}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                />
+              ),
+            }))}
+          />
         </div>
       </section>
 

@@ -6,7 +6,7 @@ import { RiseMobile } from "@/components/SlideMotion";
 import { revealDelay } from "@/lib/reveal";
 import { SERVICES } from "@/lib/routes";
 
-type Service = {
+export type Service = {
   kind: "service";
   title: string;
   /** two lines, broken like in Figma from md up */
@@ -82,7 +82,7 @@ const TILES: Tile[] = [
 /** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
 /* Below lg (660 step and phones) the card is identical everywhere: 40×30 padding, 20 gaps, 64 icon ring, 18/22 title;
    icon ring 64 up to 960, 80 from 1180. */
-function ServiceCard({ service, delay, href }: { service: Service; delay: number; href: string }) {
+export function ServiceCard({ service, delay, href }: { service: Service; delay: number; href: string }) {
   return (
     <article className="relative flex h-full flex-col items-center justify-center gap-5 bg-linear-to-b from-white to-white/60 px-[30px] py-10 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass xl:gap-6 xl:py-[60px] 2xl:gap-[30px]" data-reveal style={revealDelay(delay)}>
       <RiseMobile i={0} className="shrink-0">

@@ -128,8 +128,8 @@ const SERVICES = [
   },
   {
     "slug": "digitale-prozessoptimierung",
-    "best": 0,
-    "why": "Bildschirm mit Cloud-Schema — sofort als „digital“ lesbar",
+    "best": 3,
+    "why": "heller Arbeitsplatz, Dashboard auf dem Laptop — modern und digital, ohne Symbolgrafik",
     "title": "Digitale Prozessoptimierung",
     "photos": [
       {
@@ -146,13 +146,16 @@ const SERVICES = [
         "href": "https://www.magnific.com/free-photo/elegant-businesswoman-dressed-formally-surrounded-by-papers-documents_9616781.htm",
         "src": "https://img.magnific.com/free-photo/elegant-businesswoman-dressed-formally-surrounded-by-papers-documents_273609-4731.jpg?ga=GA1.1.667347231.1793006410&semt=ais_hybrid&w=740&q=80",
         "premium": false
-      }
+      },
+      {"href": "https://www.magnific.com/premium-photo/woman-analyzing-financial-data-laptop-office_429733649.htm", "src": "https://img.magnific.com/premium-photo/woman-analyzing-financial-data-laptop-office_971166-171903.jpg?semt=ais_hybrid&w=740&q=80", "premium": true, "new": true},
+      {"href": "https://www.magnific.com/free-photo/closeup-hands-business-meeting_21071227.htm", "src": "https://img.magnific.com/free-photo/closeup-hands-business-meeting_93675-132440.jpg?ga=GA1.1.1108794932.1793008993&semt=ais_hybrid&w=740&q=80", "premium": false, "new": true},
+      {"href": "https://www.magnific.com/free-photo/blonde-young-businesswoman-sitting-workplace-looking-digital-tablet-office_4029893.htm", "src": "https://img.magnific.com/free-photo/blonde-young-businesswoman-sitting-workplace-looking-digital-tablet-office_23-2148073235.jpg?ga=GA1.1.1108794932.1793008993&semt=ais_hybrid&w=740&q=80", "premium": false, "new": true}
     ]
   },
   {
     "slug": "betriebswirtschaftliche-beratung",
-    "best": 1,
-    "why": "Analysen und Diagramme auf dem Tisch — Kosten und Planung",
+    "best": 3,
+    "why": "Beratungsgespräch vor Diagrammen — Zahlen und Beratung in einem Bild",
     "title": "Betriebswirtschaftliche Beratung",
     "photos": [
       {
@@ -169,7 +172,10 @@ const SERVICES = [
         "href": "https://www.magnific.com/premium-photo/part-office-workspace-with-laptop_205272806.htm",
         "src": "https://img.magnific.com/premium-photo/part-office-workspace-with-laptop_236854-59442.jpg?ga=GA1.1.667347231.1793006410&semt=ais_hybrid&w=740&q=80",
         "premium": true
-      }
+      },
+      {"href": "https://www.magnific.com/premium-photo/business-professionals-meeting-discussing-data-screen_281163078.htm", "src": "https://img.magnific.com/premium-photo/business-professionals-meeting-discussing-data-screen_1294240-23187.jpg?ga=GA1.1.1108794932.1793008993&semt=ais_hybrid&w=740&q=80", "premium": true, "new": true},
+      {"href": "https://www.magnific.com/premium-photo/confident-business-coach-gives-presentation-flip-chart-young-woman-man-are-talking-discussing-business-project-schedules-office_39421329.htm", "src": "https://img.magnific.com/premium-photo/confident-business-coach-gives-presentation-flip-chart-young-woman-man-are-talking-discussing-business-project-schedules-office_168991-1840.jpg?ga=GA1.1.1108794932.1793008993&semt=ais_hybrid&w=740&q=80", "premium": true, "new": true},
+      {"href": "https://www.magnific.com/free-photo/business-research_5398843.htm", "src": "https://img.magnific.com/free-photo/business-research_1098-12824.jpg?ga=GA1.1.1108794932.1793008993&semt=ais_hybrid&w=740&q=80", "premium": false, "new": true}
     ]
   }
 ];
@@ -183,14 +189,14 @@ export default function FotosLeistungenPage() {
           <h2 className="text-[20px] leading-[26px] font-extrabold">
             {si + 1}. {s.title}
           </h2>
-          <ul className={`grid gap-[10px] md:grid-cols-3 ${s.photos.length > 3 ? "xl:grid-cols-4" : ""}`}>
+          <ul className={`grid gap-[10px] md:grid-cols-3 ${s.photos.length === 4 ? "xl:grid-cols-4" : ""}`}>
             {s.photos.map((p, i) => (
               <li key={p.href} className={`flex flex-col gap-[10px] ${i === s.best ? "outline-[3px] outline-offset-[6px] outline-red outline" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- remote preview on a test page */}
                 <img src={p.src} alt="" className="aspect-[3/2] w-full object-cover" />
                 {i === s.best && <span className="w-fit bg-red px-2 py-1 text-[13px] leading-[18px] font-bold text-white">Empfehlung: {s.why}</span>}
                 <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-[14px] leading-5 text-blue underline">
-                  {"current" in p ? "Aktuelles Foto (bereits auf der Seite, lizenziert)" : `${s.slug.slice(0, 3).toUpperCase()}-${i + 1} · ${p.premium ? "Premium" : "Free"} · auf Magnific öffnen / herunterladen`}
+                  {"current" in p ? "Aktuelles Foto (bereits auf der Seite, lizenziert)" : `${s.slug.slice(0, 3).toUpperCase()}-${i + 1}${"new" in p ? " (neu)" : ""} · ${p.premium ? "Premium" : "Free"} · auf Magnific öffnen / herunterladen`}
                 </a>
               </li>
             ))}
