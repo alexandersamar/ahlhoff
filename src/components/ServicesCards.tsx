@@ -3,6 +3,7 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import CarouselNav from "@/components/CarouselNav";
 import { revealDelay } from "@/lib/reveal";
+import { useLocale } from "@/lib/use-locale";
 import { SLIDE_MOTION_MOBILE, SLIDE_POS_MOBILE, slideState } from "@/components/SlideMotion";
 
 /** `className`: extra classes on the list item from md (e.g. `md:max-xl:hidden`) — phones always keep the slide */
@@ -18,7 +19,7 @@ export type ServiceTile = { key: string; photo: boolean; delay: number; node: Re
 export default function ServicesCards({
   tiles,
   id = "leistungen-cards",
-  label = "Leistung",
+  label,
   gridClassName = "md:grid-cols-2 lg:grid-cols-3",
 }: {
   tiles: ServiceTile[];
@@ -26,6 +27,7 @@ export default function ServicesCards({
   label?: string;
   gridClassName?: string;
 }) {
+  const navLabel = label ?? (useLocale() === "en" ? "service" : "Leistung");
   const serviceIdx = tiles.flatMap((t, i) => (t.photo ? [] : [i]));
   const count = serviceIdx.length;
   const [active, setActive] = useState(0);
@@ -79,7 +81,7 @@ export default function ServicesCards({
         count={count}
         active={active}
         onGo={go}
-        label={label}
+        label={navLabel}
         controlsId={id}
         className="-mt-5 md:hidden"
       />

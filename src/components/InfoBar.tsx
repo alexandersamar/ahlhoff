@@ -18,6 +18,13 @@ export const HERO_INFO: InfoItem[] = [
   { title: "Seit 1981", text: "Über 40 Jahre Erfahrung", icon: "/images/hero/icon-medal.svg" },
 ];
 
+export const HERO_INFO_EN: InfoItem[] = [
+  { title: "Based in Berlin", text: "Serving clients across Germany", icon: "/images/hero/icon-location.svg" },
+  { title: "Digital firm", text: "Documents online, streamlined processes", icon: "/images/hero/icon-upload.svg" },
+  { title: "Personal advice", text: "On equal footing", icon: "/images/hero/icon-consult.svg" },
+  { title: "Since 1981", text: "Over 40 years of experience", icon: "/images/hero/icon-medal.svg" },
+];
+
 function InfoIcon({ item }: { item: InfoItem }) {
   return <Image src={item.icon} alt="" width={30} height={30} className="shrink-0 lg:max-xl:size-6" />; // 24px on the 960 step
 }

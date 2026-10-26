@@ -38,10 +38,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// Sets lang="en" on the English pages (one root layout serves both languages; the server HTML says "de").
 // Marks JS as available before first paint, so [data-reveal] elements start hidden
 // only when the observer can actually reveal them. Smooth scrolling (data-smooth) switches on only after load, once the
 // browser has restored the scroll position of a reload — instantly instead of animating down from the top.
-const jsFlagScript = `(function(d){d.setAttribute("data-js","");addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
+const jsFlagScript = `(function(d){d.setAttribute("data-js","");if(/^\/en(\/|$)/.test(location.pathname))d.lang="en";addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

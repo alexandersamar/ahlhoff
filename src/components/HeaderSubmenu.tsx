@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { revealDelay } from "@/lib/reveal";
-import { SERVICES } from "@/lib/routes";
+import { servicesFor } from "@/lib/routes";
+import { useLocale } from "@/lib/use-locale";
 
 
 const CLOSE_DELAY = 150;
@@ -27,6 +28,7 @@ export const navLineTop = (scrolled: boolean) => (scrolled ? "top-[calc(100%+19p
 export default function HeaderSubmenu({ label, active = false, scrolled = false }: { label: string; active?: boolean; scrolled?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const SERVICES = servicesFor(useLocale());
   const current = (href: string) => pathname === href || `${pathname}/` === href;
   const id = useId();
   const rootRef = useRef<HTMLLIElement>(null);

@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import CornerFrame from "@/components/CornerFrame";
 import Button from "@/components/Button";
 import HeroParallax from "@/components/HeroParallax";
-import InfoBar, { HERO_INFO, type InfoItem } from "@/components/InfoBar";
+import InfoBar, { HERO_INFO, HERO_INFO_EN, type InfoItem } from "@/components/InfoBar";
+import type { Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
 
 /** Also the background of the sub-page heroes (PageHero). */
@@ -34,7 +35,7 @@ const PHOTOS = {
   home: {
     office: "/images/hero/office.jpg",
     team: "/images/hero/team.png",
-    alt: "Das Team der Dr. Ahlhoff GmbH",
+    alt: { de: "Das Team der Dr. Ahlhoff GmbH", en: "The team of Dr. Ahlhoff GmbH" },
     // Figma (updated): 680×484 at 20/100 in the 720×980 box; crop unchanged (image 1131×1404 at −259/−274)
     officeCrop: "top-[-56.66%] left-[-38.14%] h-[290.13%] w-[166.39%]",
     teamBox: "top-0 left-[5.556%] h-full w-[88.889%]",
@@ -45,7 +46,7 @@ const PHOTOS = {
     // Figma's full-size fills (3300×4096) at 2200 wide — the frame shows ~1110 CSS px, so 2× screens stay sharp
     office: "/images/ueber-uns/hero-office.jpg",
     team: "/images/ueber-uns/hero-team.webp",
-    alt: "Karsten Ahlhoff und Dr. Lars Hemling",
+    alt: { de: "Karsten Ahlhoff und Dr. Lars Hemling", en: "Karsten Ahlhoff and Dr. Lars Hemling" },
     officeCrop: "top-[-53.43%] left-[-37.382%] h-[284.504%] w-[163.176%]",
     teamBox: "inset-0 lg:top-[calc(var(--hp)*-0.027778)] lg:left-[calc(var(--hp)*-0.061111)] lg:w-[calc(var(--hp)*1.122222)]",
     teamCrop:
@@ -56,7 +57,7 @@ const PHOTOS = {
 type HeroPhotos = (typeof PHOTOS)["home"];
 
 /** Portrait composition: frame border + office photo + team cut-out. Box ratio 720×980 (Figma). */
-function Portrait({ photos }: { photos: HeroPhotos }) {
+function Portrait({ photos, locale }: { photos: HeroPhotos; locale: Locale }) {
   return (
     <div className="relative aspect-[720/980] w-full lg:aspect-auto lg:h-full" data-reveal="fade" data-reveal-mobile-only style={revealDelay(200)}>
       <CornerFrame className="absolute top-[8.163%] left-0 h-[54.082%] w-full lg:hidden" />
@@ -72,7 +73,7 @@ function Portrait({ photos }: { photos: HeroPhotos }) {
         <div className={`absolute ${photos.teamCrop}`} data-parallax>
           <Image
             src={photos.team}
-            alt={photos.alt}
+            alt={photos.alt[locale]}
             fill
             priority
             sizes="(min-width: 1024px) 1150px, 160vw"
@@ -129,7 +130,8 @@ export default function Hero({
   intro,
   actions,
   photos = "home",
-  info = HERO_INFO,
+  info,
+  locale = "de",
 }: {
   chip?: ReactNode;
   title?: ReactNode;
@@ -137,7 +139,9 @@ export default function Hero({
   actions?: ReactNode;
   photos?: keyof typeof PHOTOS;
   info?: InfoItem[];
+  locale?: Locale;
 } = {}) {
+  const en = locale === "en";
   return (
     <section className="relative overflow-hidden bg-light" aria-labelledby="hero-title">
       <Background />
@@ -157,7 +161,8 @@ export default function Hero({
                 {/* phones: two lines (no separator) so the chip keeps its content width instead of wrapping full-width */}
                 {chip ?? (
                   <span>
-                    Steuerberatungsgesellschaft<span className="max-sm:hidden"> · </span>
+                    {en ? "Tax consultancy" : "Steuerberatungsgesellschaft"}
+                    <span className="max-sm:hidden"> · </span>
                     <br className="sm:hidden" />
                     Berlin-Charlottenburg
                   </span>
@@ -170,15 +175,24 @@ export default function Hero({
                 style={revealDelay(100)}
               >
                 {title ?? (
-                  <>
-                    Proaktive Steuerberatung, <br />
-                    die <span className="text-blue">mitdenkt</span>
-                  </>
+                  en ? (
+                    <>
+                      Proactive tax advice <br />
+                      that <span className="text-blue">thinks ahead</span>
+                    </>
+                  ) : (
+                    <>
+                      Proaktive Steuerberatung, <br />
+                      die <span className="text-blue">mitdenkt</span>
+                    </>
+                  )
                 )}
               </h1>
               <p className="text-lead max-lg:text-center max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(200)}>
                 {intro ??
-                  "Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung und strategischen Entscheidungen - deutschlandweit."}
+                  (en
+                    ? "We support growth-oriented entrepreneurs with bookkeeping, annual financial statements, tax planning and strategic decisions — across Germany."
+                    : "Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung und strategischen Entscheidungen - deutschlandweit.")}
               </p>
             </div>
 
@@ -189,10 +203,10 @@ export default function Hero({
               {actions ?? (
                 <>
                 <Button href="#kontakt" className="max-lg:px-[30px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] md:max-lg:px-[24px] md:max-lg:text-[18px] md:max-lg:leading-[30px] lg:flex-1 lg:max-xl:px-[16px] xl:max-2xl:px-[24px] 2xl:min-w-[320px]">
-                  Erstgespräch vereinbaren
+                  {en ? "Book a consultation" : "Erstgespräch vereinbaren"}
                 </Button>
                 <Button href="#leistungen" variant="outline" className="max-lg:px-[29px] max-xl:text-[15px] max-xl:leading-[20px] max-md:text-[16px] md:max-lg:px-[23px] md:max-lg:text-[18px] md:max-lg:leading-[30px] lg:max-xl:px-[15px] xl:max-2xl:px-[23px] 2xl:min-w-[250px]">
-                  Unsere Leistungen
+                  {en ? "Our services" : "Unsere Leistungen"}
                 </Button>
                 </>
               )}
@@ -217,12 +231,12 @@ export default function Hero({
             {/* Portrait — absolute on desktop: --hp wide (720 scaled; 792 on the 960 step so the shoes drop below the section),
                 centred over the frame, heads 80 (scaled) above the text/frame top, running to the section bottom */}
             <div className="relative mx-auto mt-10 w-full md:mt-12 lg:absolute lg:top-[calc(190px-var(--hp)/9)] lg:right-[calc((var(--s)*720px-var(--hp))/2)] lg:bottom-0 lg:mt-0 lg:w-(--hp) lg:max-w-none 2xl:top-[130px]">
-              <Portrait photos={PHOTOS[photos]} />
+              <Portrait photos={PHOTOS[photos]} locale={locale} />
             </div>
           </div>
 
           {/* Info bar (below lg: 100px below the frame — portrait W×1.361W, frame bottom at 62.245% → overlap 51.389%·W − 100; % margins resolve against the width) — pinned 120px above the section bottom on desktop (Figma: top 894, 96px tall, section 1110) */}
-          <InfoBar items={info} className="-mt-[calc(51.389%-100px)] lg:row-start-2 lg:mt-[100px] 2xl:mt-[160px]" style={revealDelay(400)} />
+          <InfoBar items={info ?? (en ? HERO_INFO_EN : HERO_INFO)} className="-mt-[calc(51.389%-100px)] lg:row-start-2 lg:mt-[100px] 2xl:mt-[160px]" style={revealDelay(400)} />
         </div>
       </div>
     </section>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { revealDelay } from "@/lib/reveal";
+import { useLocale } from "@/lib/use-locale";
 
 /**
  * Prev / dots / next controls in the Spezialgebiete slider look, for a stateful slider (Leistungen cards on phones).
@@ -22,12 +23,13 @@ export default function CarouselNav({
   controlsId: string;
   className?: string;
 }) {
+  const en = useLocale() === "en";
   const arrow = (dir: "prev" | "next") => (
     <span className="flex" data-reveal="fade" style={revealDelay(200)}>
       <button
         type="button"
         onClick={() => (dir === "prev" ? onGo(active - 1, -1) : onGo(active + 1, 1))}
-        aria-label={dir === "prev" ? `Vorherige ${label}` : `Nächste ${label}`}
+        aria-label={en ? `${dir === "prev" ? "Previous" : "Next"} ${label}` : dir === "prev" ? `Vorherige ${label}` : `Nächste ${label}`}
         aria-controls={controlsId}
         className="flex h-[44px] w-[64px] items-center justify-center rounded-pill bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover"
       >

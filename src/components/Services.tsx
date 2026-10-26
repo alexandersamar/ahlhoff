@@ -4,7 +4,8 @@ import SectionHeading from "@/components/SectionHeading";
 import ServicesCards from "@/components/ServicesCards";
 import { RiseMobile } from "@/components/SlideMotion";
 import { revealDelay } from "@/lib/reveal";
-import { SERVICES } from "@/lib/routes";
+import type { Locale } from "@/lib/i18n";
+import { servicesFor } from "@/lib/routes";
 
 export type Service = {
   kind: "service";
@@ -79,10 +80,65 @@ const TILES: Tile[] = [
   },
 ];
 
+const TILES_EN: Tile[] = [
+  {
+    kind: "service",
+    title: "Annual Financial Statements and Bookkeeping",
+    text: ["Tax-optimised, using", "digital interfaces."],
+    icon: "/images/services/icon-jahresabschluss.svg",
+  },
+  {
+    kind: "service",
+    title: "Holding Structure Planning",
+    text: ["Build tax-efficient corporate structures", "and secure them for the long term."],
+    icon: "/images/services/icon-holding.svg",
+  },
+  {
+    kind: "photo",
+    src: "/images/services/meeting.jpg",
+    alt: "Consultation: a client and an adviser signing documents",
+  },
+  {
+    kind: "service",
+    title: "Tax Planning for Corporations",
+    text: ["Ongoing optimisation and", "strategic advice."],
+    icon: "/images/services/icon-steuergestaltung.svg",
+  },
+  {
+    kind: "service",
+    title: "Business Succession",
+    text: ["Minimise gift and inheritance tax", "in a targeted way."],
+    icon: "/images/services/icon-nachfolge.svg",
+  },
+  {
+    kind: "service",
+    title: "Tax Advice for Private Individuals",
+    text: ["For entrepreneurs, property owners and executives", "who want to make the most of existing tax law."],
+    icon: "/images/services/icon-privat.svg",
+  },
+  {
+    kind: "photo",
+    src: "/images/services/documents.jpg",
+    alt: "Two advisers reviewing documents together",
+  },
+  {
+    kind: "service",
+    title: "Digital Process Optimisation",
+    text: ["Advice on every aspect of digitalisation", "using modern AI technology."],
+    icon: "/images/services/icon-digital.svg",
+  },
+  {
+    kind: "service",
+    title: "Business Management Consulting",
+    text: ["Analysis and optimisation of cost structures, cost and performance accounting, profitability, cost and financial planning.", ""],
+    icon: "/images/services/icon-betriebswirtschaft.svg",
+  },
+];
+
 /** Figma stroke (1px INSIDE, blue 60%→20% to bottom) is the `stroke-gradient-blue` ::before overlay, so padding is the full Figma padding. */
 /* Below lg (660 step and phones) the card is identical everywhere: 40×30 padding, 20 gaps, 64 icon ring, 18/22 title;
    icon ring 64 up to 960, 80 from 1180. */
-export function ServiceCard({ service, delay, href }: { service: Service; delay: number; href: string }) {
+export function ServiceCard({ service, delay, href, locale = "de" }: { service: Service; delay: number; href: string; locale?: Locale }) {
   return (
     <article className="relative flex h-full flex-col items-center justify-center gap-5 bg-linear-to-b from-white to-white/60 px-[30px] py-10 text-center shadow-3 stroke-gradient-blue backdrop-blur-glass xl:gap-6 xl:py-[60px] 2xl:gap-[30px]" data-reveal style={revealDelay(delay)}>
       <RiseMobile i={0} className="shrink-0">
@@ -106,7 +162,7 @@ export function ServiceCard({ service, delay, href }: { service: Service; delay:
       </RiseMobile>
       <RiseMobile i={2}>
         <Button href={href} size="sm">
-          Mehr erfahren<span className="sr-only">: {service.title}</span>
+          {locale === "en" ? "Learn more" : "Mehr erfahren"}<span className="sr-only">: {service.title}</span>
         </Button>
       </RiseMobile>
     </article>
@@ -136,7 +192,10 @@ function PhotoTile({ photo }: { photo: Photo }) {
 }
 
 /** `number`: eyebrow number ("01" on the homepage); `null` hides it (sub-pages). */
-export default function Services({ number = "01" }: { number?: string | null } = {}) {
+export default function Services({ number = "01", locale = "de" }: { number?: string | null; locale?: Locale } = {}) {
+  const en = locale === "en";
+  const tiles = en ? TILES_EN : TILES;
+  const services = servicesFor(locale);
   return (
     // scroll-mt: arriving from another page (/#leistungen — nav, breadcrumbs, "Alle Leistungen") stops where AnchorScroll
     // stops on the homepage: 10px into the compact header (70px on phones, 80px from md)
@@ -153,17 +212,27 @@ export default function Services({ number = "01" }: { number?: string | null } =
         <SectionHeading
           id="leistungen-title"
           number={number ?? undefined}
-          eyebrow="Leistungen"
+          eyebrow={en ? "Services" : "Leistungen"}
           title={
-            <>
-              Wo wir wirklich <span className="text-blue">gut</span> sind
-            </>
+            en ? (
+              <>
+                Where we <span className="text-blue">excel</span>
+              </>
+            ) : (
+              <>
+                Wo wir wirklich <span className="text-blue">gut</span> sind
+              </>
+            )
           }
-          intro="Sieben Kernbereiche für Unternehmen - von der digitalen Buchführung bis zur steuerlichen Gestaltung sowie der betriebswirtschaftlichen Beratung."
+          intro={
+            en
+              ? "Seven core areas for businesses — from digital bookkeeping to tax planning and business management consulting."
+              : "Sieben Kernbereiche für Unternehmen - von der digitalen Buchführung bis zur steuerlichen Gestaltung sowie der betriebswirtschaftlichen Beratung."
+          }
         />
 
         <ServicesCards
-          tiles={TILES.map((tile, i) => ({
+          tiles={tiles.map((tile, i) => ({
             key: tile.kind === "service" ? tile.title : tile.src,
             photo: tile.kind === "photo",
             delay: (i % 3) * 100,
@@ -173,7 +242,8 @@ export default function Services({ number = "01" }: { number?: string | null } =
                   service={tile}
                   delay={(i % 3) * 100}
                   // "Mehr erfahren" opens the service's page (SERVICES is in the same order as the service tiles)
-                  href={SERVICES[TILES.filter((t) => t.kind === "service").indexOf(tile)].href}
+                  href={services[tiles.filter((t) => t.kind === "service").indexOf(tile)].href}
+                  locale={locale}
                 />
               ) : (
                 <PhotoTile photo={tile} />

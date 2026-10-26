@@ -6,19 +6,25 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { revealDelay } from "@/lib/reveal";
 import HeaderSubmenu, { navLineTop } from "@/components/HeaderSubmenu";
-import { ROUTES, SERVICE_BASE, SERVICES } from "@/lib/routes";
+import { alternatePath, type Locale } from "@/lib/i18n";
+import { routesFor, serviceBaseFor, servicesFor } from "@/lib/routes";
+import { useLocale } from "@/lib/use-locale";
 
 /** `match`: path prefix that makes the item active when its href isn't a page (Leistungen → the service pages) */
 type NavItem = { label: string; href: string; hasSubmenu?: boolean; match?: string };
 
-// Nav items are separate pages (most not built yet) — not in-page anchors. URLs live in @/lib/routes.
-const NAV: NavItem[] = [
-  { label: "Startseite", href: ROUTES.home },
-  { label: "Leistungen", href: ROUTES.leistungen, hasSubmenu: true, match: SERVICE_BASE },
-  { label: "Über uns", href: ROUTES.ueberUns },
-  { label: "Blog", href: ROUTES.blog },
-  { label: "Kontakt", href: ROUTES.kontakt },
-];
+// Nav items are separate pages — not in-page anchors. URLs live in @/lib/routes.
+function navFor(locale: Locale): NavItem[] {
+  const r = routesFor(locale);
+  const en = locale === "en";
+  return [
+    { label: en ? "Home" : "Startseite", href: r.home },
+    { label: en ? "Services" : "Leistungen", href: r.leistungen, hasSubmenu: true, match: serviceBaseFor(locale) },
+    { label: en ? "About us" : "Über uns", href: r.ueberUns },
+    { label: "Blog", href: r.blog },
+    { label: en ? "Contact" : "Kontakt", href: r.kontakt },
+  ];
+}
 
 const PHONE = { label: "(030) 306985-0", href: "tel:+49303069850" };
 
@@ -30,7 +36,7 @@ const ANIM = "transition-all duration-200 ease-[ease] motion-reduce:transition-n
 // Below 1024 (660 step and phones) the top state already has the scrolled height and logo: only the background changes.
 // Logo → home page. On the home page itself it reloads the page (fresh load at the top, no #hash, no visible scroll),
 // instead of Next's no-op client navigation to the same route.
-function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHome: boolean }) {
+function Logo({ compact, home, onHome, label }: { compact: boolean; home: string; onHome: boolean; label: string }) {
   return (
     <Link
       href={home}
@@ -44,7 +50,7 @@ function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHom
         else window.location.reload();
       }}
       className={`flex items-center ${ANIM} ${compact ? "gap-[12px]" : "gap-[12px] lg:gap-[15px]"}`}
-      aria-label="Dr. Ahlhoff GmbH – Startseite"
+      aria-label={label}
     >
       <span
         className={`relative grid shrink-0 place-items-center overflow-clip border-2 border-white bg-blue ${ANIM} ${
@@ -76,18 +82,18 @@ function Logo({ compact, home, onHome }: { compact: boolean; home: string; onHom
   );
 }
 
-type Locale = "de" | "en";
-
-// Each language is its own copy of the site: German at the root, English under /en/.
-const LOCALES: { code: Locale; label: string; href: string; flag: string }[] = [
-  { code: "de", label: "Deutsch", href: "/", flag: "/images/header/flag-de.svg" },
-  { code: "en", label: "English", href: "/en/", flag: "/images/header/flag-gb.svg" },
+// Each language is its own copy of the site: German at the root, English under /en/. The inactive flag links to the
+// same page in the other language (lib/i18n alternatePath), else that language's home.
+const LOCALES: { code: Locale; label: string; flag: string }[] = [
+  { code: "de", label: "Deutsch", flag: "/images/header/flag-de.svg" },
+  { code: "en", label: "English", flag: "/images/header/flag-gb.svg" },
 ];
 
 // Figma stroke is inside (96×40 total) → outline with negative offset instead of a border.
 // The active language is a plain marker; the other one is a link (hand cursor) to that language's copy.
 // Hover (Figma hovers 9403:9293 / 9403:9359): the inactive pill gets the same bottom→top fill, blue 30% → 1%.
 function LangSwitch({ current }: { current: Locale }) {
+  const other = alternatePath(usePathname() ?? "/");
   return (
     <div
       className="inline-flex items-center overflow-clip outline outline-dark/10 -outline-offset-1"
@@ -108,7 +114,7 @@ function LangSwitch({ current }: { current: Locale }) {
         ) : (
           <a
             key={l.code}
-            href={l.href}
+            href={other}
             hrefLang={l.code}
             lang={l.code}
             aria-label={l.label}
@@ -122,7 +128,10 @@ function LangSwitch({ current }: { current: Locale }) {
   );
 }
 
-export default function Header({ locale = "de" }: { locale?: Locale }) {
+export default function Header() {
+  const locale = useLocale();
+  const NAV = navFor(locale);
+  const SERVICES = servicesFor(locale);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [overDark, setOverDark] = useState(false);
@@ -157,13 +166,13 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
     };
   }, []);
   const pathname = usePathname();
-  const home = locale === "en" ? "/en/" : "/";
+  const home = routesFor(locale).home;
   // Active page state (Figma: "Startseite" = blue + underline). Only real pages can be active — the "#section"
   // anchors on the homepage never are. Startseite is active on the locale's home; other pages by path prefix.
   const isActive = (href: string) => {
     if (href.startsWith("#")) return false;
     const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
-    return href === "/" ? path === home : path.startsWith(href.endsWith("/") ? href : `${href}/`);
+    return href === "/" || href === home ? path === home : path.startsWith(href.endsWith("/") ? href : `${href}/`);
   };
 
   // Like the reference site: any scroll offset switches to the compact fixed header.
@@ -212,12 +221,12 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
           className={`relative flex w-full items-center justify-between ${ANIM} ${scrolled ? "h-[60px]" : "h-[60px] lg:h-[70px]"}`}
         >
           <div className="relative" data-reveal="down">
-            <Logo compact={scrolled} home={home} onHome={isActive("/")} />
+            <Logo compact={scrolled} home={home} onHome={isActive(home)} label={locale === "en" ? "Dr. Ahlhoff GmbH – Home" : "Dr. Ahlhoff GmbH – Startseite"} />
           </div>
 
           {/* will-change from [data-reveal] would make the nav a backdrop root and kill the submenu blur */}
           <nav
-            aria-label="Hauptnavigation"
+            aria-label={locale === "en" ? "Main navigation" : "Hauptnavigation"}
             className="relative hidden xl:block"
             data-reveal="down"
             style={{ ...revealDelay(100), willChange: "auto" }}
@@ -266,7 +275,7 @@ export default function Header({ locale = "de" }: { locale?: Locale }) {
               // 44px hit area around 24px lines: the -10px margins make the 30px gap visual (lang → lines)
               // and put the lines' right edge on the container edge
               className="group/burger relative grid size-11 place-items-center text-dark transition-colors hover:text-blue -mx-[10px] xl:hidden"
-              aria-label={open ? "Menü schließen" : "Menü öffnen"}
+              aria-label={locale === "en" ? (open ? "Close menu" : "Open menu") : open ? "Menü schließen" : "Menü öffnen"}
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((v) => !v)}

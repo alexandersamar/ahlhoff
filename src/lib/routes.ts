@@ -1,6 +1,8 @@
+import { SERVICE_SLUGS, type Locale } from "@/lib/i18n";
+
 /**
  * Site routes — the single place for page URLs (trailingSlash: true → every path ends with "/").
- * Most of these pages don't exist yet; links point to their future URLs.
+ * German at the root, English under /en/ with English URLs: use the `…For(locale)` helpers in locale-aware components.
  */
 
 export type PageLink = { label: string; href: string };
@@ -58,3 +60,46 @@ export const FIRM: PageLink[] = [
   { label: "Blog", href: ROUTES.blog },
   { label: "Kontakt", href: ROUTES.kontakt },
 ];
+
+/* ---------- English (/en/) ---------- */
+
+export const ROUTES_EN = {
+  home: "/en/",
+  leistungen: "/en/#leistungen",
+  ueberUns: "/en/about/",
+  team: "/en/about/#team",
+  blog: "/en/blog/",
+  kontakt: "/en/contact/",
+  impressum: "/en/legal-notice/",
+  datenschutz: "/en/privacy/",
+  datevLogin: "/en/datev-login/",
+  hilfecenter: "/en/help-center/",
+} as const;
+
+export const SERVICE_BASE_EN = "/en/services/";
+
+const SERVICE_TITLES_EN = [
+  "Annual Financial Statements and Bookkeeping",
+  "Holding Structure Planning",
+  "Tax Planning for Corporations",
+  "Business Succession",
+  "Tax Advice for Private Individuals",
+  "Digital Process Optimisation",
+  "Business Management Consulting",
+];
+
+export const SERVICES_EN: PageLink[] = SERVICE_SLUGS.map(([, en], i) => ({ label: SERVICE_TITLES_EN[i], href: `${SERVICE_BASE_EN}${en}/` }));
+
+export const FIRM_EN: PageLink[] = [
+  { label: "About us", href: ROUTES_EN.ueberUns },
+  { label: "Blog", href: ROUTES_EN.blog },
+  { label: "Contact", href: ROUTES_EN.kontakt },
+];
+
+export const routesFor = (locale: Locale) => (locale === "en" ? ROUTES_EN : ROUTES);
+export const servicesFor = (locale: Locale) => (locale === "en" ? SERVICES_EN : SERVICES);
+export const firmFor = (locale: Locale) => (locale === "en" ? FIRM_EN : FIRM);
+export const serviceBaseFor = (locale: Locale) => (locale === "en" ? SERVICE_BASE_EN : SERVICE_BASE);
+export const articleFor = (locale: Locale, slug: string) => `${routesFor(locale).blog}${slug}/`;
+export const blogPageFor = (locale: Locale, n: number) =>
+  n <= 1 ? routesFor(locale).blog : `${routesFor(locale).blog}${locale === "en" ? "page" : "seite"}/${n}/`;

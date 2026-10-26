@@ -1,22 +1,23 @@
 import Image from "next/image";
+import type { Locale } from "@/lib/i18n";
 
 const LINKS = [
   {
-    label: "Anrufen: (030) 306985-0",
+    label: { de: "Anrufen: (030) 306985-0", en: "Call: +49 30 306985-0" },
     text: "(030) 306985-0",
     href: "tel:+49303069850",
     icon: "/images/social/phone.svg",
     h: 20,
   },
   {
-    label: "E-Mail an email@ahlhoff.de",
+    label: { de: "E-Mail an email@ahlhoff.de", en: "E-mail email@ahlhoff.de" },
     text: "email@ahlhoff.de",
     href: "mailto:email@ahlhoff.de",
     icon: "/images/social/mail.svg",
     h: 20,
   },
   {
-    label: "Anfahrt: Kaiserdamm 31, 14057 Berlin",
+    label: { de: "Anfahrt: Kaiserdamm 31, 14057 Berlin", en: "Directions: Kaiserdamm 31, 14057 Berlin" },
     text: "Kaiserdamm 31, 14057 Berlin",
     href: "https://maps.google.com/?q=Kaiserdamm+31,+14057+Berlin",
     icon: "/images/social/location.svg",
@@ -31,10 +32,10 @@ const LINKS = [
  * no icon, left radius 50, flipped inner shadow) slides out flush against the rail's left edge, vertically centred on the icon. The pill lives inside
  * the link, so the pointer can move onto it without losing the hover.
  */
-export default function SocialRail() {
+export default function SocialRail({ locale = "de" }: { locale?: Locale }) {
   return (
     <nav
-      aria-label="Schnellkontakt"
+      aria-label={locale === "en" ? "Quick contact" : "Schnellkontakt"}
       // vertically centred in the window; narrower below lg (40×40 cells instead of 50×60)
       className="fixed top-1/2 right-0 z-40 -translate-y-1/2 w-10 border lg:w-[50px] bg-blue [border-image:linear-gradient(to_right,color-mix(in_srgb,var(--color-white)_20%,transparent),transparent)_1] backdrop-blur-glass"
     >
@@ -44,7 +45,7 @@ export default function SocialRail() {
             {i > 0 && <span aria-hidden className="h-px w-4 bg-white/20 lg:w-5" />}
             <a
               href={l.href}
-              aria-label={l.label}
+              aria-label={l.label[locale]}
               className="group relative grid h-10 w-full place-items-center lg:h-[60px]"
               {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
