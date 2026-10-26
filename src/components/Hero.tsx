@@ -177,8 +177,7 @@ export default function Hero({
                 {title ?? (
                   en ? (
                     <>
-                      Proactive tax advice <br />
-                      that <span className="text-blue">thinks ahead</span>
+                      Proactive tax advice that <span className="text-blue">thinks ahead</span>
                     </>
                   ) : (
                     <>

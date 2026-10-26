@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/seite/[page]
   return {
     title: `Blog – Seite ${page} – Dr. Ahlhoff GmbH Steuerberatung Berlin`,
     description: `Steuer-News, Praxistipps und Neuigkeiten aus der Kanzlei Dr. Ahlhoff GmbH in Berlin-Charlottenburg — Seite ${page}.`,
+    alternates: { canonical: `/blog/seite/${page}/`, languages: { de: `/blog/seite/${page}/`, en: `/en/blog/page/${page}/` } },
   };
 }
 

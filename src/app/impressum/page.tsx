@@ -11,6 +11,7 @@ import { CARD } from "@/lib/styles";
 export const metadata: Metadata = {
   title: "Impressum – Dr. Ahlhoff GmbH",
   description: "Impressum der Dr. Ahlhoff GmbH, Steuerberatungsgesellschaft Treuhandgesellschaft, Kaiserdamm 31, 14057 Berlin.",
+  alternates: { canonical: "/impressum/", languages: { de: "/impressum/", en: "/en/legal-notice/" } },
 };
 
 /*

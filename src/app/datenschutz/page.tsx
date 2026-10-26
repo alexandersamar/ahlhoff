@@ -6,6 +6,7 @@ import { ROUTES } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "Datenschutzerklärung – Dr. Ahlhoff GmbH",
   description: "Informationen zur Verarbeitung personenbezogener Daten auf der Website der Dr. Ahlhoff GmbH.",
+  alternates: { canonical: "/datenschutz/", languages: { de: "/datenschutz/", en: "/en/privacy/" } },
 };
 
 const TOC = [

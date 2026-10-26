@@ -6,6 +6,7 @@ import PageShell from "@/components/PageShell";
 export const metadata: Metadata = {
   title: "Hilfecenter – Dr. Ahlhoff GmbH Steuerberatung Berlin",
   description: "Antworten rund um DATEV, Belege, Lohn und E-Rechnung — das Hilfecenter für Mandanten der Dr. Ahlhoff GmbH.",
+  alternates: { canonical: "/hilfecenter/", languages: { de: "/hilfecenter/", en: "/en/help-center/" } },
 };
 
 /** Help center (client's brief): the fragdeinekanzlei.de iframe under a compact page header; linked from the footer. */
