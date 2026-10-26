@@ -14,6 +14,18 @@ import { SERVICE_FAQ, SERVICE_PAGES, type ServiceContent } from "@/lib/services-
 import { CARD, HERO_BUTTON, HERO_BUTTON_OUTLINE } from "@/lib/styles";
 
 
+/** Service H1: the title with its accent (the end of the title) in blue — a one-word title is all blue. */
+export function ServiceTitle({ title, accent }: { title: string; accent: string }) {
+  const lead = title.endsWith(accent) ? title.slice(0, -accent.length).trimEnd() : title;
+  if (lead === title) return title;
+  return (
+    <>
+      {lead && <>{lead} </>}
+      <span className="text-blue">{accent}</span>
+    </>
+  );
+}
+
 /** Single service page (/leistungen/<slug>/): hero + info bar, overview + benefits, scope, other services, process, FAQ, contact. */
 export default function ServicePage({ service }: { service: ServiceContent }) {
   const others = SERVICE_PAGES.filter((s) => s.slug !== service.slug);
@@ -27,7 +39,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           { label: service.title, href: SERVICES.find((s) => s.label === service.title)?.href ?? ROUTES.leistungen },
         ]}
         eyebrow="Leistung"
-        title={service.title}
+        title={<ServiceTitle title={service.title} accent={service.titleAccent} />}
         intro={service.description}
         image={service.image}
         actions={
@@ -56,7 +68,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                 </>
               }
             />
-            <Prose className="max-lg:text-center" data-reveal style={revealDelay(150)}>
+            <Prose data-reveal style={revealDelay(150)}>
               {service.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}

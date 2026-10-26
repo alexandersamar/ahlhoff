@@ -8,6 +8,8 @@ import type { ReactNode } from "react";
 export type ServiceContent = {
   slug: string;
   title: string;
+  /** the end of the title shown in blue in the H1 (homepage style: "… die <blue>mitdenkt</blue>") */
+  titleAccent: string;
   /** short claim, as on the homepage card */
   claim: string;
   /** meta description */
@@ -30,6 +32,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "erstellung-jahresabschluesse-finanzbuchfuehrungen",
     title: "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
+    titleAccent: "Jahresabschlüssen und Finanzbuchführungen",
     claim: "Steueroptimiert unter Verwendung digitaler Schnittstellen.",
     description:
       "Jahresabschluss und Finanzbuchführung — steueroptimiert, fristgerecht und digital über DATEV-Schnittstellen. Auf Wunsch inklusive Lohnbuchhaltung.",
@@ -87,6 +90,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "planung-holdingmodelle",
     title: "Planung von Holdingmodellen",
+    titleAccent: "Holdingmodellen",
     claim: "Steueroptimale Unternehmensstrukturen aufbauen und langfristig absichern.",
     description:
       "Holding-GmbH, Anteilstausch und Rechtsformwahl: Wir entwickeln Unternehmensstrukturen, die Gewinne steuerlich optimal vereinnahmen und Ihr Vermögen absichern.",
@@ -135,6 +139,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "steuergestaltung-kapitalgesellschaften",
     title: "Steuergestaltung für Kapitalgesellschaften",
+    titleAccent: "Kapitalgesellschaften",
     claim: "Laufende Optimierung und strategische Beratung für Kapitalgesellschaften.",
     description:
       "Betriebliche Steuererklärungen, Steuersparmodelle und Betriebsprüfungen: laufende steuerliche Optimierung für GmbH und Gesellschafter-Geschäftsführer.",
@@ -183,6 +188,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "unternehmensnachfolge",
     title: "Unternehmensnachfolge",
+    titleAccent: "Unternehmensnachfolge",
     claim: "Schenkungs- und Erbschaftsteuer gezielt minimieren.",
     description:
       "Unternehmensnachfolge mit Plan: Bewertung, Übertragung und erbschaft- und schenkungsteuerliche Gestaltung — damit Ihr Lebenswerk in guten Händen bleibt.",
@@ -231,6 +237,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "steuerberatung-privatpersonen",
     title: "Steuerberatung Privatpersonen",
+    titleAccent: "Privatpersonen",
     claim: "Für Unternehmer, Immobilienbesitzer und Führungskräfte, die bestehende Steuergesetze optimal ausschöpfen möchten.",
     description:
       "Einkommensteuer für Unternehmer, Immobilienbesitzer und Führungskräfte: Erklärung, Bescheidprüfung und Immobilienberatung — damit Sie bestehende Steuergesetze optimal ausschöpfen.",
@@ -279,6 +286,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "digitale-prozessoptimierung",
     title: "Digitale Prozessoptimierung",
+    titleAccent: "Prozessoptimierung",
     claim: "Beratung in allen Bereichen der Digitalisierung unter Anwendung moderner KI-Technologie.",
     description:
       "DATEV Unternehmen online, KI-gestützte Belegverarbeitung und digitale Beratung: Wir digitalisieren Ihre Buchhaltung — für schnellere Zahlen und weniger Papier.",
@@ -327,6 +335,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
   {
     slug: "betriebswirtschaftliche-beratung",
     title: "Betriebswirtschaftliche Beratung",
+    titleAccent: "Beratung",
     claim: "Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung, Rentabilitäts-, Kosten- und Finanzplanung.",
     description:
       "Analyse der Kostenstruktur, Kosten- und Leistungsrechnung sowie Rentabilitäts-, Kosten- und Finanzplanung — für fundierte unternehmerische Entscheidungen auf Basis Ihrer Zahlen.",

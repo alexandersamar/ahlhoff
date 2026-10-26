@@ -10,6 +10,7 @@ import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/Services";
 import ServicesCards from "@/components/ServicesCards";
+import { ServiceTitle } from "@/components/ServicePage";
 import { articleBySlug } from "@/lib/blog";
 import { revealDelay } from "@/lib/reveal";
 import { ROUTES, SERVICES, SERVICE_BASE } from "@/lib/routes";
@@ -42,7 +43,7 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
           { label: service.title, href: SERVICES.find((s) => s.label === service.title)?.href ?? ROUTES.leistungen },
         ]}
         eyebrow="Leistung"
-        title={service.title}
+        title={<ServiceTitle title={service.title} accent={service.titleAccent} />}
         intro={service.description}
         image={service.image}
         actions={
@@ -71,7 +72,7 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
                 </>
               }
             />
-            <Prose className="max-lg:text-center" data-reveal style={revealDelay(150)}>
+            <Prose data-reveal style={revealDelay(150)}>
               {service.intro.map((p) => (
                 <p key={p}>{p}</p>
               ))}
