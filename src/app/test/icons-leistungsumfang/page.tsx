@@ -7,10 +7,12 @@ import { CARD } from "@/lib/styles";
    each candidate (Magnific PNG previews, tinted blue). Delete when the icons are in. */
 export const metadata: Metadata = { title: "Test – Icons Leistungsumfang", robots: { index: false, follow: false } };
 
-const PICKS: { slug: string; block: string; icons: { href: string; src: string }[] }[] = [
+const PICKS: { slug: string; block: string; best: number; why: string; icons: { href: string; src: string }[] }[] = [
   {
     "slug": "erstellung-jahresabschluesse-finanzbuchfuehrungen",
     "block": "Laufende Finanzbuchführung",
+    "best": 0,
+    "why": "offenes Kassenbuch + Rechner — sofort als Buchführung lesbar, gleiche Linie wie unsere Icons",
     "icons": [
       {
         "href": "https://www.magnific.com/icon/calculator_4696483",
@@ -25,6 +27,8 @@ const PICKS: { slug: string; block: string; icons: { href: string; src: string }
   {
     "slug": "erstellung-jahresabschluesse-finanzbuchfuehrungen",
     "block": "Lohnbuchhaltung (auf Wunsch)",
+    "best": 0,
+    "why": "Abrechnung im Umschlag, dünne Linie; die Alternative ist deutlich fetter und passt nicht zum Set",
     "icons": [
       {
         "href": "https://www.magnific.com/icon/salary_2830566",
@@ -39,6 +43,8 @@ const PICKS: { slug: string; block: string; icons: { href: string; src: string }
   {
     "slug": "steuergestaltung-kapitalgesellschaften",
     "block": "Prüfung & Verfahren",
+    "best": 0,
+    "why": "Dokument mit Lupe und Haken — klar „geprüft“, ruhiger als die Checkliste",
     "icons": [
       {
         "href": "https://www.magnific.com/icon/audit_9065722",
@@ -53,6 +59,8 @@ const PICKS: { slug: string; block: string; icons: { href: string; src: string }
   {
     "slug": "digitale-prozessoptimierung",
     "block": "Digitale Zusammenarbeit",
+    "best": 0,
+    "why": "zwei Personen im Videocall + Chat — zeigt Zusammenarbeit, nicht nur einen Anruf",
     "icons": [
       {
         "href": "https://www.magnific.com/icon/video-call_4949315",
@@ -67,6 +75,8 @@ const PICKS: { slug: string; block: string; icons: { href: string; src: string }
   {
     "slug": "betriebswirtschaftliche-beratung",
     "block": "Planung",
+    "best": 1,
+    "why": "Planrolle mit Diagramm und Stift — „Planung“ ohne Währungszeichen, weniger überladen",
     "icons": [
       {
         "href": "https://www.magnific.com/icon/report_8581091",
@@ -99,7 +109,7 @@ export default function IconsTestPage() {
               <h2 className="text-[20px] leading-[26px] font-extrabold">{pick.block}</h2>
               <div className="grid gap-[10px] md:grid-cols-2">
                 {pick.icons.map((icon, i) => (
-                  <div key={icon.href} className="flex flex-col gap-[10px]">
+                  <div key={icon.href} className={`flex flex-col gap-[10px] ${i === pick.best ? "outline outline-[3px] outline-offset-[6px] outline-red" : ""}`}>
                     <div className={`${CARD} flex flex-col gap-5 p-[30px]`}>
                       <span className={RING}>
                         {/* eslint-disable-next-line @next/next/no-img-element -- remote preview on a test page */}
@@ -118,8 +128,9 @@ export default function IconsTestPage() {
                       </ul>
                     </div>
                     <a href={icon.href} target="_blank" rel="noopener noreferrer" className="text-[14px] leading-5 text-blue underline">
-                      {i === 0 ? "Empfehlung" : "Alternative"} · auf Magnific öffnen / herunterladen
+                      {i === pick.best ? "Empfehlung" : "Alternative"} · auf Magnific öffnen / herunterladen
                     </a>
+                    {i === pick.best && <span className="w-fit bg-red px-2 py-1 text-[13px] leading-[18px] font-bold text-white">Passt besser: {pick.why}</span>}
                   </div>
                 ))}
               </div>
