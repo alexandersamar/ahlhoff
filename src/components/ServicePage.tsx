@@ -91,7 +91,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
           <div className={`grid gap-[10px] ${service.scope.length === 3 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
             {service.scope.map((block, i) => (
               <div key={block.title} className={`${CARD} flex flex-col gap-5 p-[30px]`} data-reveal style={revealDelay(i * 100)}>
-                <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
+                <span className="grid size-16 shrink-0 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
                   <Image src={service.icon} alt="" width={34} height={34} />
                 </span>
                 <h3 className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{block.title}</h3>
@@ -132,16 +132,17 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                   href={`${SERVICE_BASE}${s.slug}/`}
                   className={`${CARD} group flex h-full flex-col justify-between gap-5 p-[30px] transition-transform hover:-translate-y-1`}
                 >
-                  {/* icon + title on top, the claim at the bottom of the card */}
+                  {/* icon + title on top, the claim at the bottom of the card; icon ring 64 → 80 from 1180 like the homepage cards */}
                   <span className="flex flex-col gap-5">
-                    <span className="grid size-16 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border">
+                    <span className="grid size-16 shrink-0 place-items-center rounded-full border border-blue/20 bg-linear-to-b from-blue/10 to-blue/0 bg-origin-border xl:size-20">
                       <Image src={s.icon} alt="" width={34} height={34} />
                     </span>
-                    <span className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
+                    {/* title / text as the homepage Leistungen cards (24/30 → 20/24 → 18/24, 16/26) */}
+                    <span className="text-[max(18px,round(calc(var(--ts)*24px),1px))] leading-[max(24px,round(calc(var(--ts)*30px),2px))] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue">
                       {s.title}
                     </span>
                   </span>
-                  <span className="text-[14px] leading-[22px] tracking-[-0.03em] text-dark/60">{s.claim}</span>
+                  <span className="leading-[26px] tracking-[-0.03em] text-dark/60">{s.claim}</span>
                 </Link>
               </li>
             ))}
