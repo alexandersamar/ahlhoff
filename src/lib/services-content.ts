@@ -180,6 +180,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtras> = {
       },
       {
         title: "Laufende Finanzbuchführung",
+        icon: "/images/services/icon-finanzbuchfuehrung.svg",
         items: [
           "Monatliche Buchführung digital über DATEV",
           "Anbindung von Bank, Kasse und Rechnungsprogramm per Schnittstelle",
