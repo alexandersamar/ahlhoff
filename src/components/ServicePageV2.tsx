@@ -161,8 +161,11 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
         </section>
       )}
 
+      <Contact number={null} />
+
       {/* Other services */}
-      <section aria-labelledby="more-title" className={SECTION}>
+      {/* last block (client: after the form): the form's own 120 bottom is the gap (phones 20 + 40 = 60), 120 to the footer */}
+      <section aria-labelledby="more-title" className="pb-[calc(var(--vs)*120px)] max-md:pt-10">
         <div className="container-site flex flex-col gap-(--hg)">
           <SectionHeading
             id="more-title"
@@ -190,8 +193,6 @@ export default function ServicePageV2({ service, extras }: { service: ServiceCon
           />
         </div>
       </section>
-
-      <Contact number={null} />
     </PageShell>
   );
 }
