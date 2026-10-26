@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CornerFrame from "@/components/CornerFrame";
 import { Background } from "@/components/Hero";
-import InfoBar, { HERO_INFO, type InfoItem } from "@/components/InfoBar";
+import InfoBar, { HERO_INFO, HERO_INFO_EN, type InfoItem } from "@/components/InfoBar";
+import type { Locale } from "@/lib/i18n";
 import type { PageLink } from "@/lib/routes";
 import { revealDelay } from "@/lib/reveal";
 
@@ -27,7 +28,8 @@ type PageHeroProps = {
  * smaller form: the same blurred office background, eyebrow, Barlow H1 (h2 scale), lead, buttons, a photo in the
  * corner frame and the blue info bar. Same top spacing as the homepage hero; centred below lg.
  */
-export default function PageHero({ crumbs, eyebrow, title, intro, actions, image, info = HERO_INFO }: PageHeroProps) {
+export default function PageHero({ crumbs, eyebrow, title, intro, actions, image, info, locale = "de" }: PageHeroProps & { locale?: Locale }) {
+  info ??= locale === "en" ? HERO_INFO_EN : HERO_INFO;
   return (
     <section aria-labelledby="page-title" className="relative overflow-hidden bg-light">
       <Background />

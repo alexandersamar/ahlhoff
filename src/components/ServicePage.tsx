@@ -62,6 +62,7 @@ export default function ServicePage({ service, locale = "de" }: { service: Servi
           { label: en ? "Services" : "Leistungen", href: ROUTES.leistungen },
           { label: service.title, href: SERVICES.find((s) => s.label === service.title)?.href ?? ROUTES.leistungen },
         ]}
+        locale={locale}
         eyebrow={en ? "Service" : "Leistung"}
         title={<ServiceTitle title={service.title} accent={service.titleAccent} />}
         intro={service.description}
