@@ -52,7 +52,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
               align="lg-left"
               title={
                 <>
-                  Kompetenz, die <span className="text-blue">weiter reicht</span>
+                  {service.overviewTitle[0]} <span className="text-blue">{service.overviewTitle[1]}</span>
                 </>
               }
             />

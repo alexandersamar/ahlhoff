@@ -10,6 +10,8 @@ export type ServiceContent = {
   claim: string;
   /** meta description */
   description: string;
+  /** H2 of the overview section: [lead, blue accent] — one per service */
+  overviewTitle: [string, string];
   icon: string;
   image: { src: string; alt: string };
   intro: string[];
@@ -28,25 +30,26 @@ export const SERVICE_PAGES: ServiceContent[] = [
     title: "Erstellung von Jahresabschlüssen und Finanzbuchführungen",
     claim: "Steueroptimiert unter Verwendung digitaler Schnittstellen.",
     description:
-      "Jahresabschluss, Finanzbuchführung und Lohnabrechnung aus einer Hand — fristgerecht, digital und mit aussagekräftigen Auswertungen für Ihre Entscheidungen.",
+      "Jahresabschluss und Finanzbuchführung — steueroptimiert, fristgerecht und digital über DATEV-Schnittstellen. Auf Wunsch inklusive Lohnbuchhaltung.",
+    overviewTitle: ["Zahlen, auf die Sie", "bauen können"],
     icon: "/images/services/icon-jahresabschluss.svg",
     image: SERVICE_PHOTO,
     intro: [
-      "Bei der Steuerberatung für Unternehmen steht nicht nur die Einhaltung der Deklarationspflichten im Fokus — diese beziehen sich in der Regel auf die Vergangenheit. Wir möchten zukunftsorientiert für Sie tätig werden.",
-      "Deshalb übernehmen wir die Aufgaben, für die Steuerberater qua Beruf prädestiniert sind, und halten Ihnen den Rücken frei: vom Jahresabschluss über die laufende Finanzbuchführung bis zur Lohn- und Gehaltsabrechnung.",
+      "Ein Jahresabschluss ist mehr als eine Pflicht: Er ist die Grundlage für Ihre Steuererklärungen, für Gespräche mit Banken und für Ihre nächsten Entscheidungen. Wir erstellen ihn steueroptimiert — Ansatz- und Bewertungswahlrechte nutzen wir gezielt zu Ihren Gunsten.",
+      "Die laufende Finanzbuchführung läuft digital über DATEV: Bankkonten, Kasse und Rechnungsprogramm sind per Schnittstelle angebunden, Ihre Zahlen stehen zeitnah zur Verfügung. Auf Wunsch übernehmen wir auch die Lohnbuchhaltung.",
     ],
     benefits: [
       {
+        title: "Steueroptimiert erstellt",
+        text: "Ansatz- und Bewertungswahlrechte nutzen wir gezielt — abgestimmt auf Ihre steuerliche Gesamtsituation.",
+      },
+      {
+        title: "Digital angebunden",
+        text: "Bank, Kasse und Rechnungsprogramm laufen per Schnittstelle in die Buchhaltung — weniger Papier, schnellere Zahlen.",
+      },
+      {
         title: "Abschlussbesprechung",
         text: "Nach Fertigstellung erläutern wir jeden Posten Ihres Jahresabschlusses und die wesentlichen Veränderungen zum Vorjahr.",
-      },
-      {
-        title: "Aussagekräftige Zahlen",
-        text: "Wir buchen Privatanteile, Bestandsveränderungen und Abschreibungen schon unterjährig — Ihre Auswertungen zeigen ein echtes Spiegelbild.",
-      },
-      {
-        title: "Entlastung bei der Lohnabrechnung",
-        text: "Pünktliche Abrechnungen, Meldungen an Finanzamt und Krankenkassen sowie die Korrespondenz mit Behörden übernehmen wir für Sie.",
       },
     ],
     scope: [
@@ -62,14 +65,14 @@ export const SERVICE_PAGES: ServiceContent[] = [
       {
         title: "Laufende Finanzbuchführung",
         items: [
-          "Monatliche Buchführung — klassisch oder digital über DATEV",
-          "Betriebswirtschaftliche Auswertung, auch als farbige Grafiken",
-          "Summen- und Saldenliste",
+          "Monatliche Buchführung digital über DATEV",
+          "Anbindung von Bank, Kasse und Rechnungsprogramm per Schnittstelle",
+          "Betriebswirtschaftliche Auswertung und Summen- und Saldenliste",
           "Controlling-Report und Branchenvergleich",
         ],
       },
       {
-        title: "Lohn- und Gehaltsabrechnung",
+        title: "Lohnbuchhaltung (auf Wunsch)",
         items: [
           "Monatliche Abrechnungen und Lohnjournal",
           "Meldungen an Finanzämter und Krankenkassen",
@@ -85,6 +88,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     claim: "Steueroptimale Unternehmensstrukturen aufbauen und langfristig absichern.",
     description:
       "Holding-GmbH, Anteilstausch und Rechtsformwahl: Wir entwickeln Unternehmensstrukturen, die Gewinne steuerlich optimal vereinnahmen und Ihr Vermögen absichern.",
+    overviewTitle: ["Die richtige Struktur", "für Ihr Vermögen"],
     icon: "/images/services/icon-holding.svg",
     image: SERVICE_PHOTO,
     intro: [
@@ -132,20 +136,21 @@ export const SERVICE_PAGES: ServiceContent[] = [
     claim: "Laufende Optimierung und strategische Beratung für Kapitalgesellschaften.",
     description:
       "Betriebliche Steuererklärungen, Steuersparmodelle und Betriebsprüfungen: laufende steuerliche Optimierung für GmbH und Gesellschafter-Geschäftsführer.",
+    overviewTitle: ["Steuerlast senken —", "mit System"],
     icon: "/images/services/icon-steuergestaltung.svg",
     image: SERVICE_PHOTO,
     intro: [
-      "Wir möchten zukunftsorientiert für Sie tätig werden: Auf Basis der Vergangenheitsdaten und vor dem Hintergrund der wirtschaftlichen Entwicklung entwickeln wir ein steuerliches Konzept, das auf Ihre GmbH zugeschnitten ist und Ihnen eine maximale Steuerentlastung bietet.",
+      "Wir möchten zukunftsorientiert für Sie tätig werden: Auf Basis der Vergangenheitsdaten und vor dem Hintergrund der wirtschaftlichen Entwicklung entwickeln wir ein steuerliches Konzept, das auf Ihre GmbH zugeschnitten ist und die Steuerbelastung von Gesellschaft und Gesellschaftern dauerhaft senkt.",
       "Dazu gehören die laufenden betrieblichen Steuererklärungen ebenso wie die Gestaltung von Geschäftsführervergütung, Mitarbeiter-Benefits und die Begleitung bei Betriebsprüfungen.",
     ],
     benefits: [
       {
-        title: "Steuersparpotenzial erkennen",
-        text: "Umfangreiche Checklisten und mehrere Steuerrechtsdatenbanken stellen sicher, dass aktuelle Rechtsprechung und Gesetzgebung genutzt werden.",
+        title: "Vergütung angemessen gestalten",
+        text: "Gehalt, Tantieme und Pensionszusagen für Gesellschafter-Geschäftsführer gestalten wir so, dass sie steuerlich anerkannt werden — ohne verdeckte Gewinnausschüttung.",
       },
       {
-        title: "Gesellschafter im Blick",
-        text: "Vergütung, Ausschüttung und Benefits für Gesellschafter-Geschäftsführer gestalten wir so, dass GmbH und Privatebene zusammenpassen.",
+        title: "Aktuelle Rechtslage genutzt",
+        text: "Neue Gesetze und Urteile prüfen wir laufend darauf, ob sie für Ihre GmbH Chancen oder Risiken bergen.",
       },
       {
         title: "Sicher durch Prüfungen",
@@ -179,11 +184,12 @@ export const SERVICE_PAGES: ServiceContent[] = [
     claim: "Schenkungs- und Erbschaftsteuer gezielt minimieren.",
     description:
       "Unternehmensnachfolge mit Plan: Bewertung, Übertragung und erbschaft- und schenkungsteuerliche Gestaltung — damit Ihr Lebenswerk in guten Händen bleibt.",
+    overviewTitle: ["Ihr Lebenswerk", "in guten Händen"],
     icon: "/images/services/icon-nachfolge.svg",
     image: SERVICE_PHOTO,
     intro: [
       "Eine Unternehmensnachfolge braucht Zeit und eine Struktur, die steuerlich wie familiär trägt. Wir begleiten Sie von der ersten Bestandsaufnahme bis zur Übertragung — innerhalb der Familie oder an externe Nachfolger.",
-      "Dabei verbinden wir die Unternehmensbewertung mit der erbschaft- und schenkungsteuerlichen Gestaltung und der passenden Gesellschaftsstruktur.",
+      "Dabei verbinden wir die Unternehmensbewertung mit der erbschaft- und schenkungsteuerlichen Gestaltung und der passenden Gesellschaftsstruktur — bis hin zur Gründung eines Familienpools, über den Vermögen gebündelt und steuergünstig übertragen wird.",
     ],
     benefits: [
       {
@@ -205,7 +211,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
         items: [
           "Erbschaft- und Schenkungsteuer",
           "Übertragung von Anteilen unter Nießbrauchsvorbehalt",
-          "Gestaltung von Gesellschaftsverträgen für Familiengesellschaften",
+          "Gestaltung von Gesellschaftsverträgen unterschiedlicher Rechtsformen",
           "Nutzung erbschaft- und schenkungsteuerlicher Begünstigungen",
         ],
       },
@@ -213,7 +219,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
         title: "Betriebswirtschaftliche Begleitung",
         items: [
           "Unternehmensbewertung",
-          "Finanzierungsberatung einschließlich Bankengespräche",
+          "Familienpool: Vermögen bündeln und steuergünstig übertragen",
           "Rentabilitäts- und Liquiditätsplanung",
           "Umstrukturierung vor der Übergabe",
         ],
@@ -225,12 +231,13 @@ export const SERVICE_PAGES: ServiceContent[] = [
     title: "Steuerberatung Privatpersonen",
     claim: "Für Unternehmer, Immobilienbesitzer und Führungskräfte, die bestehende Steuergesetze optimal ausschöpfen möchten.",
     description:
-      "Einkommensteuererklärung, Bescheidprüfung und persönliche Beratung: Wir kümmern uns um Ihre Steuern — zeitnah, fristgerecht und mit Blick auf alle Vergünstigungen.",
+      "Einkommensteuer für Unternehmer, Immobilienbesitzer und Führungskräfte: Erklärung, Bescheidprüfung und Immobilienberatung — damit Sie bestehende Steuergesetze optimal ausschöpfen.",
+    overviewTitle: ["Ihre Steuern,", "optimal ausgeschöpft"],
     icon: "/images/services/icon-privat.svg",
     image: SERVICE_PHOTO,
     intro: [
-      "Einmal jährlich muss die Einkommensteuererklärung beim Finanzamt eingereicht werden — selbst wenn Sie nur Renteneinkünfte beziehen. Wir erstellen Ihre Erklärung, übernehmen die Kommunikation mit dem Finanzamt und beraten Sie in allen damit zusammenhängenden Steuerfragen.",
-      "Gerade für Gesellschafter, Unternehmer und Führungskräfte lohnt sich der Blick auf das Zusammenspiel von Gehalt, Ausschüttungen, Kapitalvermögen und Immobilien.",
+      "Für Unternehmer, Immobilienbesitzer und Führungskräfte ist die Einkommensteuererklärung selten Routine: Gehalt, Ausschüttungen, Kapitalerträge und Mieteinnahmen greifen ineinander. Wir erstellen Ihre Erklärung, übernehmen die Kommunikation mit dem Finanzamt und schöpfen die bestehenden Steuergesetze für Sie aus.",
+      "Bei Immobilien begleiten wir Erwerb, Sanierung und Vermietung steuerlich — von erhöhten Abschreibungen bis zur Frage, wann ein gewerblicher Grundstückshandel droht.",
     ],
     benefits: [
       {
@@ -248,21 +255,21 @@ export const SERVICE_PAGES: ServiceContent[] = [
     ],
     scope: [
       {
-        title: "Steuererklärung",
+        title: "Steuererklärung & Bescheid",
         items: [
           "Einkommensteuererklärung inklusive aller Anlagen",
-          "Einkünfte aus Kapitalvermögen und Günstigerprüfung",
-          "Vermietung und Verpachtung, Instandhaltungsaufwendungen",
-          "Rückfragen des Finanzamts",
+          "Kapitalvermögen und Günstigerprüfung",
+          "Prüfung des Steuerbescheids, Einspruch bei Abweichungen",
+          "Anpassung der Vorauszahlungen",
         ],
       },
       {
-        title: "Nach der Abgabe",
+        title: "Immobilien",
         items: [
-          "Prüfung des Steuerbescheids",
-          "Einspruch bei Abweichungen",
-          "Anpassung der Vorauszahlungen",
-          "Beratung zu Immobilien und Vermögensübertragung",
+          "Erhöhte Abschreibungen (§§ 7h, 7i, 7b EStG)",
+          "Anschaffungs- vs. Herstellungskosten bei Sanierungen",
+          "Vermeidung eines gewerblichen Grundstückshandels",
+          "Vermietung und Verpachtung, Instandhaltungsaufwendungen",
         ],
       },
     ],
@@ -272,12 +279,13 @@ export const SERVICE_PAGES: ServiceContent[] = [
     title: "Digitale Prozessoptimierung",
     claim: "Beratung in allen Bereichen der Digitalisierung unter Anwendung moderner KI-Technologie.",
     description:
-      "DATEV Unternehmen online und digitale Beratung: Wir digitalisieren Ihre Belegerfassung und Buchhaltung — für schnellere Zahlen und weniger Papier.",
+      "DATEV Unternehmen online, KI-gestützte Belegverarbeitung und digitale Beratung: Wir digitalisieren Ihre Buchhaltung — für schnellere Zahlen und weniger Papier.",
+    overviewTitle: ["Weniger Papier,", "schnellere Zahlen"],
     icon: "/images/services/icon-digital.svg",
     image: SERVICE_PHOTO,
     intro: [
       "Digitalisierung ist unser Anspruch — und Ihre Chance. Mit DATEV Unternehmen online tauschen Sie Belege und Daten für Buchführung und Lohn über die DATEV-Cloud mit uns aus; wir erledigen die Buchhaltung und stellen Ihnen die Auswertungen bereit.",
-      "Belege reichen Sie digital ein, und Beratungen führen wir auf Wunsch per Videokonferenz — ausschließlich über Plattformen mit Ende-zu-Ende-Verschlüsselung.",
+      "Wo es sinnvoll ist, setzen wir KI-gestützte Werkzeuge ein — etwa für die automatische Belegerkennung und Buchungsvorschläge. Beratungen führen wir auf Wunsch per Videokonferenz, ausschließlich über Plattformen mit Ende-zu-Ende-Verschlüsselung.",
     ],
     benefits: [
       {
@@ -290,7 +298,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
       },
       {
         title: "Ortsunabhängig beraten",
-        text: "Videokonferenzen sparen Fahrtzeiten, beliebig viele Personen können teilnehmen, Bildschirme lassen sich teilen.",
+        text: "Beratung per Videokonferenz spart Fahrtzeiten — Unterlagen und Bildschirme teilen wir direkt im Gespräch.",
       },
     ],
     scope: [
@@ -300,7 +308,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
           "DATEV Unternehmen online",
           "Digitale Belegübermittlung an die Kanzlei",
           "Einführung digitaler Belegerfassung und Schnittstellen",
-          "Automatisierung wiederkehrender Buchungen",
+          "KI-gestützte Belegerkennung und Buchungsvorschläge",
         ],
       },
       {
@@ -320,6 +328,7 @@ export const SERVICE_PAGES: ServiceContent[] = [
     claim: "Analyse und Optimierung der Kostenstruktur, Kosten- und Leistungsrechnung, Rentabilitäts-, Kosten- und Finanzplanung.",
     description:
       "Analyse der Kostenstruktur, Kosten- und Leistungsrechnung sowie Rentabilitäts-, Kosten- und Finanzplanung — für fundierte unternehmerische Entscheidungen auf Basis Ihrer Zahlen.",
+    overviewTitle: ["Entscheidungen", "auf Basis von Zahlen"],
     icon: "/images/services/icon-betriebswirtschaft.svg",
     image: SERVICE_PHOTO,
     intro: [
