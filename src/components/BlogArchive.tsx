@@ -4,7 +4,16 @@ import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { ARTICLES_PER_PAGE, CATEGORIES, type Category } from "@/lib/blog";
 import { revealDelay } from "@/lib/reveal";
-import { blogPage } from "@/lib/routes";
+import { blogPageFor } from "@/lib/routes";
+import { useLocale } from "@/lib/use-locale";
+
+/** English filter labels (the categories stay German in the data) */
+const CATEGORY_EN: Record<Category, string> = {
+  Unternehmen: "Business",
+  Gestaltung: "Tax planning",
+  Privatpersonen: "Private individuals",
+  Digitalisierung: "Digitalisation",
+};
 
 type Item = { slug: string; category: Category; card: ReactNode; feature: ReactNode };
 
@@ -15,6 +24,8 @@ type Item = { slug: string; category: Category; card: ReactNode; feature: ReactN
  * Cards are rendered on the server and passed in.
  */
 export default function BlogArchive({ items, page }: { items: Item[]; page: number }) {
+  const locale = useLocale();
+  const en = locale === "en";
   const [active, setActive] = useState<Category | null>(null);
   const [filterPage, setFilterPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);
@@ -43,8 +54,8 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
           cards): a bar — "Thema:", square tags with a count
           badge, the number of shown articles on the right. Label and count stay centred on the FIRST row of tags
           (h-9 = one 36px tag) however many rows wrap; phones: label + count are the first row, the tags full width below. */}
-      <div role="group" aria-label="Nach Thema filtern" data-reveal className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:items-center`}>
-        <span className="flex h-9 items-center text-label font-bold text-dark/60 uppercase max-md:h-auto">Thema:</span>
+      <div role="group" aria-label={en ? "Filter by topic" : "Nach Thema filtern"} data-reveal className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-5 gap-y-4 border border-blue/20 bg-blue/5 px-[29px] py-[19px] backdrop-blur-glass max-md:items-center`}>
+        <span className="flex h-9 items-center text-label font-bold text-dark/60 uppercase max-md:h-auto">{en ? "Topic:" : "Thema:"}</span>
         <div className="flex flex-wrap gap-[6px] max-md:col-span-3 max-md:row-start-2">
           {filters.map((c) => {
             const on = c === active;
@@ -59,7 +70,7 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
                   on ? "border-blue bg-blue text-white hover:brightness-110" : "border-blue/20 bg-blue/5 text-blue hover:border-red-dark/40 hover:bg-red-dark/5 hover:text-red-dark"
                 }`}
               >
-                {c ?? "Alle Themen"}
+                {c ? (en ? CATEGORY_EN[c] : c) : en ? "All topics" : "Alle Themen"}
                 {/* count badge, 18 high; hover = the tag's red-dark; active: white 10 % → 20 % on hover */}
                 <span
                   className={`grid h-[18px] min-w-6 place-items-center px-[6px] text-[12px] leading-[18px] transition-colors ${
@@ -93,7 +104,7 @@ export default function BlogArchive({ items, page }: { items: Item[]; page: numb
           </ul>
         )}
       </div>
-      {pages > 1 && <Pagination pages={pages} current={current} href={active ? undefined : blogPage} onGo={goFiltered} />}
+      {pages > 1 && <Pagination pages={pages} current={current} href={active ? undefined : (n) => blogPageFor(locale, n)} onGo={goFiltered} />}
     </div>
   );
 }
@@ -112,6 +123,7 @@ function pageItems(pages: number, current: number): (number | "…")[] {
  * `href` → links (static pages), otherwise buttons calling `onGo`.
  */
 function Pagination({ pages, current, href, onGo }: { pages: number; current: number; href?: (n: number) => string; onGo: (n: number) => void }) {
+  const en = useLocale() === "en";
   const control = (n: number, className: string, content: ReactNode, label: string, isCurrent = false) =>
     href ? (
       <Link href={href(n)} aria-label={label} aria-current={isCurrent ? "page" : undefined} className={className}>
@@ -140,12 +152,12 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
         {icon}
       </span>
     ) : (
-      control(n, `${CIRCLE} text-blue hover:bg-red-dark/5 hover:text-red-dark`, icon, dir === "prev" ? "Vorherige Seite" : "Nächste Seite")
+      control(n, `${CIRCLE} text-blue hover:bg-red-dark/5 hover:text-red-dark`, icon, en ? (dir === "prev" ? "Previous page" : "Next page") : dir === "prev" ? "Vorherige Seite" : "Nächste Seite")
     );
   };
 
   return (
-    <nav aria-label="Seiten" className="flex justify-center">
+    <nav aria-label={en ? "Pages" : "Seiten"} className="flex justify-center">
       <div className="flex items-center gap-1 rounded-pill bg-white p-1 shadow-3" data-reveal>
         {step("prev")}
         <ul className="flex items-center gap-1">
@@ -162,7 +174,7 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
                     n === current ? "pointer-events-none bg-blue text-white shadow-button-inset" : "text-dark/60 hover:bg-red-dark/5 hover:text-red-dark"
                   }`,
                   String(n).padStart(2, "0"),
-                  `Seite ${n}`,
+                  `${en ? "Page" : "Seite"} ${n}`,
                   n === current,
                 )
               )}

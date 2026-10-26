@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Button from "@/components/Button";
-import { ROUTES } from "@/lib/routes";
+import type { Locale } from "@/lib/i18n";
+import { routesFor } from "@/lib/routes";
 
 /**
  * Closing call to action for pages without the full contact section (blog, articles, legal pages) — client's pick
@@ -12,12 +13,19 @@ import { ROUTES } from "@/lib/routes";
  */
 export default function CtaBanner({
   // client's pick (variant 2 of the proposed texts): the question the reader asks himself
-  title = "Wo steht Ihr Unternehmen steuerlich?",
-  text = "Wir sehen es uns gemeinsam an — im kostenlosen Erstgespräch, persönlich oder per\u00a0Video.",
+  title,
+  text,
+  locale = "de",
 }: {
   title?: string;
   text?: ReactNode;
+  locale?: Locale;
 }) {
+  const en = locale === "en";
+  title ??= en ? "Where does your business stand on tax?" : "Wo steht Ihr Unternehmen steuerlich?";
+  text ??= en
+    ? "Let’s look at it together — in a free initial consultation, in person or by\u00a0video."
+    : "Wir sehen es uns gemeinsam an — im kostenlosen Erstgespräch, persönlich oder per\u00a0Video.";
   return (
     <section aria-labelledby="cta-title" className="pt-[calc(var(--vs)*60px)] pb-[calc(var(--vs)*120px)]">
       <div className="container-site">
@@ -37,7 +45,7 @@ export default function CtaBanner({
             {/* dash inline, so it stays in front of the first line when the label wraps */}
             <p className="text-label font-bold text-white/60 uppercase">
               <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
-              Ihr persönlicher Ansprechpartner
+              {en ? "Your personal contact" : "Ihr persönlicher Ansprechpartner"}
             </p>
             <h2 id="cta-title" className="font-display text-h3-lg font-bold uppercase">
               {title}
@@ -48,8 +56,8 @@ export default function CtaBanner({
 
           <div className="flex shrink-0 flex-col gap-[10px]">
             {/* phones: like the homepage hero buttons (30 side padding, 20 below 375 where the box is only 260 wide, 16/20 text, 50 high), so the label stays on one line */}
-            <Button href={ROUTES.kontakt} className="max-md:px-[30px] max-md:text-[16px] max-md:leading-[20px] max-[374px]:px-[20px]!">
-              Erstgespräch vereinbaren
+            <Button href={routesFor(locale).kontakt} className="max-md:px-[30px] max-md:text-[16px] max-md:leading-[20px] max-[374px]:px-[20px]!">
+              {en ? "Book a consultation" : "Erstgespräch vereinbaren"}
             </Button>
             {/* Figma information › hovers, phone button on blue (9446:2249): white 1 % fill + white 20 % stroke + blur 30;
                 hover = client's pick (variant 5 of the former hover test page): stroke white 60 %, the icon rings */}

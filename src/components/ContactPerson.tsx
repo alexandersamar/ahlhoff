@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Button, { buttonClassName } from "@/components/Button";
-import { ROUTES } from "@/lib/routes";
+import type { Locale } from "@/lib/i18n";
+import { routesFor } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
 
 const PERSON = {
@@ -9,7 +10,8 @@ const PERSON = {
 };
 
 /** "Ihr persönlicher Ansprechpartner" — avatar card with two buttons (article sidebar). */
-export default function ContactPerson() {
+export default function ContactPerson({ locale = "de" }: { locale?: Locale } = {}) {
+  const en = locale === "en";
   return (
     <div className={`${CARD} flex flex-col gap-5 p-[30px] max-lg:items-center max-lg:text-center`}>
       <div className="flex items-center gap-4 max-lg:flex-col">
@@ -28,16 +30,16 @@ export default function ContactPerson() {
         {/* name / role as in the homepage quote card; no gap on the 1180 / 960 steps (client's pick) */}
         <span className="flex flex-col gap-1 lg:max-2xl:gap-0">
           <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>
-          <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
+          <span className="text-[13px] leading-[18px] text-dark/60">{en ? "Managing Director & Tax Adviser" : "Geschäftsführer & Steuerberater"}</span>
         </span>
       </div>
-      <p className="font-display text-h3 font-bold uppercase">Fragen zu diesem Thema?</p>
+      <p className="font-display text-h3 font-bold uppercase">{en ? "Questions on this topic?" : "Fragen zu diesem Thema?"}</p>
       {/* client's pick (K6 of the article elements test): two equal buttons — red "Erstgespräch vereinbaren", outline phone;
           full width in the sidebar, below lg as wide as the longer one (centred) */}
       <div className="flex w-full flex-col gap-[10px] max-lg:w-fit">
         {/* narrow sidebar (1180 step): the homepage hero's 960-step button size (15/20 text, 16 padding) keeps it on one line */}
-        <Button href={ROUTES.kontakt} size="sm" className="lg:max-2xl:px-[16px] lg:max-2xl:text-[15px]">
-          Erstgespräch vereinbaren
+        <Button href={routesFor(locale).kontakt} size="sm" className="lg:max-2xl:px-[16px] lg:max-2xl:text-[15px]">
+          {en ? "Book a consultation" : "Erstgespräch vereinbaren"}
         </Button>
         {/* phone icon as on the homepage outline phone button (Process): blue → red-dark cross-fade, rings on hover */}
         <a href="tel:+49303069850" className={`group/phone ${buttonClassName("outline", "sm")}`}>
@@ -57,9 +59,11 @@ export default function ContactPerson() {
  * surface (CARD), 30 padding, 30 between the left column and the text, quote → line → name 20 — with the round 100px
  * Figma "photo-circle" in place of the quote icon. Quote / name / role sizes = the homepage quote card; eyebrow = section eyebrow.
  */
-export function ContactPersonQuote({
-  quote = "Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos und unverbindlich.",
-}: { quote?: string } = {}) {
+export function ContactPersonQuote({ quote, locale = "de" }: { quote?: string; locale?: Locale } = {}) {
+  const en = locale === "en";
+  quote ??= en
+    ? "In the initial consultation we listen, assess your situation and tell you honestly where we see potential — free of charge and without obligation."
+    : "Im Erstgespräch hören wir zu, ordnen Ihre Situation ein und sagen Ihnen ehrlich, wo wir Potenzial sehen — kostenlos und unverbindlich.";
   return (
     <figure className={`${CARD} flex flex-col gap-[30px] p-[30px] max-sm:items-center max-sm:text-center sm:flex-row`}>
       {/* Figma "photo-circle" (9444:2243), 100×100 on every step (client's pick; Figma 140), 1px blue-light-new stroke INSIDE (drawn over the photo), photo cropped
@@ -76,16 +80,16 @@ export function ContactPersonQuote({
         <div className="flex flex-col gap-[10px]">
           <p className="text-label font-bold text-blue uppercase">
             <span aria-hidden className="mr-[10px] inline-block h-px w-5 bg-current align-middle" />
-            Ihr persönlicher Ansprechpartner
+            {en ? "Your personal contact" : "Ihr persönlicher Ansprechpartner"}
           </p>
           <blockquote className="text-[18px] leading-[28px] font-light text-dark italic xl:text-[20px] 2xl:text-[22px] 2xl:leading-[32px]">
-            <p>„{quote}“</p>
+            <p>{en ? `“${quote}”` : `„${quote}“`}</p>
           </blockquote>
         </div>
         <div aria-hidden className="h-px w-full bg-dark/10" />
         <figcaption className="flex flex-col gap-1">
           <span className="text-[18px] leading-[26px] font-bold 2xl:text-[20px]">{PERSON.name}</span>
-          <span className="text-[13px] leading-[18px] text-dark/60">Geschäftsführer &amp; Steuerberater</span>
+          <span className="text-[13px] leading-[18px] text-dark/60">{en ? "Managing Director & Tax Adviser" : "Geschäftsführer & Steuerberater"}</span>
         </figcaption>
       </div>
     </figure>

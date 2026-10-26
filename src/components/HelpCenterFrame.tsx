@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { allowHelp, CONSENT_EVENT, helpAllowed } from "@/lib/consent";
 import { CARD } from "@/lib/styles";
+import { useLocale } from "@/lib/use-locale";
 
 /** URL from the client's brief (fragdeinekanzlei.de help center, module flags as given) */
 const SRC =
@@ -14,6 +15,7 @@ const SRC =
  * akzeptieren" in the cookie notice or the switch card here ("Externe Inhalte erlauben", the map's variant).
  */
 export default function HelpCenterFrame() {
+  const en = useLocale() === "en";
   const [allowed, setAllowed] = useState(false);
   const [flipped, setFlipped] = useState(false);
 
@@ -28,7 +30,7 @@ export default function HelpCenterFrame() {
     return (
       <iframe
         src={SRC}
-        title="Hilfe-Center"
+        title={en ? "Help centre" : "Hilfe-Center"}
         loading="lazy"
         allowFullScreen
         className={`${CARD} block h-full min-h-[80vh] w-full border-0`}
@@ -48,7 +50,7 @@ export default function HelpCenterFrame() {
         <div className="flex items-center gap-3">
           <Image src="/images/ui/cookie.svg" alt="" width={30} height={30} className="shrink-0" />
           <label htmlFor="help-consent" className="flex-1 text-[15px] leading-[20px] font-extrabold">
-            Externe Inhalte erlauben
+            {en ? "Allow external content" : "Externe Inhalte erlauben"}
           </label>
           <button
             id="help-consent"
@@ -64,7 +66,9 @@ export default function HelpCenterFrame() {
           </button>
         </div>
         <p className="text-[13px] leading-[18px] text-dark/60">
-          Das Hilfe-Center wird von fragdeinekanzlei.de bereitgestellt. Beim Laden wird Ihre IP-Adresse an diesen Anbieter übertragen.
+          {en
+            ? "The help centre is provided by fragdeinekanzlei.de. Loading it sends your IP address to this provider."
+            : "Das Hilfe-Center wird von fragdeinekanzlei.de bereitgestellt. Beim Laden wird Ihre IP-Adresse an diesen Anbieter übertragen."}
         </p>
       </div>
     </div>

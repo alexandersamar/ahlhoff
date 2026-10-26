@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { MAPS_URL } from "@/components/ContactMap";
 import { revealDelay } from "@/lib/reveal";
+import type { Locale } from "@/lib/i18n";
 import { CARD } from "@/lib/styles";
 
 export type ContactItem = {
@@ -37,7 +38,14 @@ export const CONTACT_ITEMS: ContactItem[] = [
  * Row of contact details with blue icon circles (Kontakt page, under the title): stacked below lg, 3 in a row from lg.
  * `items` / `className` replace the default list and grid (used by the variant test page).
  */
-export default function ContactStrip({ items = CONTACT_ITEMS, className = "lg:grid-cols-3" }: { items?: ContactItem[]; className?: string } = {}) {
+const LABEL_EN: Record<string, string> = { Telefon: "Phone", "E-Mail": "E-mail", Adresse: "Address" };
+
+export default function ContactStrip({
+  items = CONTACT_ITEMS,
+  className = "lg:grid-cols-3",
+  locale = "de",
+}: { items?: ContactItem[]; className?: string; locale?: Locale } = {}) {
+  if (locale === "en") items = items.map((it) => ({ ...it, label: LABEL_EN[it.label] ?? it.label }));
   return (
     <ul className={`grid gap-[10px] ${className}`}>
       {items.map((item, i) => {

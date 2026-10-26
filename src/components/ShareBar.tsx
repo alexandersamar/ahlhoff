@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useLocale } from "@/lib/use-locale";
 
 // 52px circles = the homepage's social circles (team LinkedIn)
 const CIRCLE =
@@ -9,6 +10,7 @@ const CIRCLE =
 
 /** "Artikel teilen": LinkedIn, XING, Facebook, e-mail and copy link — plain share links, no third-party scripts. */
 export default function ShareBar({ title }: { title: string }) {
+  const en = useLocale() === "en";
   const [copied, setCopied] = useState(false);
 
   // the URL is read at click time (static export: no request URL on the server)
@@ -33,7 +35,7 @@ export default function ShareBar({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-4 bg-dark px-[30px] py-5 text-white sm:justify-between">
-      <p className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">Artikel teilen</p>
+      <p className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] 2xl:text-[20px] 2xl:leading-[26px]">{en ? "Share article" : "Artikel teilen"}</p>
       <div className="flex flex-wrap items-center gap-[10px]">
         {/* client's pick (L6), in front of the share circles: a quiet text link — link icon + underline, regular weight; hover blue-light-new (links on dark) */}
         <button
@@ -47,17 +49,17 @@ export default function ShareBar({ title }: { title: string }) {
             className="block size-5 shrink-0 bg-current"
             style={{ mask: `url(/images/ui/${copied ? "check-copied" : "link"}.svg) center / 100% 100% no-repeat` }}
           />
-          <span aria-live="polite">{copied ? "Link kopiert" : "Link kopieren"}</span>
+          <span aria-live="polite">{en ? (copied ? "Link copied" : "Copy link") : copied ? "Link kopiert" : "Link kopieren"}</span>
         </button>
         {NETWORKS.map((n) => (
-          <button key={n.label} type="button" onClick={open(n.url)} aria-label={`Auf ${n.label} teilen`} className={CIRCLE}>
+          <button key={n.label} type="button" onClick={open(n.url)} aria-label={en ? `Share on ${n.label}` : `Auf ${n.label} teilen`} className={CIRCLE}>
             <Image src={n.icon} alt="" width={20} height={20} className="size-5 brightness-0 invert" />
           </button>
         ))}
         <button
           type="button"
           onClick={() => (location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(location.href)}`)}
-          aria-label="Per E-Mail teilen"
+          aria-label={en ? "Share by e-mail" : "Per E-Mail teilen"}
           className={CIRCLE}
         >
           <Image src="/images/social/mail.svg" alt="" width={20} height={20} className="size-5" />

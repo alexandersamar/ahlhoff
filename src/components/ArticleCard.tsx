@@ -1,15 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonArrow } from "@/components/Button";
-import { formatDateShort, type Article } from "@/lib/blog";
-import { article as articleHref } from "@/lib/routes";
+import type { Article } from "@/lib/blog";
+import { categoryLabel, formatDateShortFor } from "@/lib/blog-locale";
+import type { Locale } from "@/lib/i18n";
+import { articleFor } from "@/lib/routes";
 import { CARD } from "@/lib/styles";
 
 /** Blog teaser: photo, category · date, title, excerpt, "Weiterlesen". The whole card is the link. */
-export default function ArticleCard({ article, headingLevel = "h2" }: { article: Article; headingLevel?: "h2" | "h3" }) {
+export default function ArticleCard({
+  article,
+  headingLevel = "h2",
+  locale = "de",
+}: {
+  article: Article;
+  headingLevel?: "h2" | "h3";
+  locale?: Locale;
+}) {
   const Heading = headingLevel;
   return (
-    <Link href={articleHref(article.slug)} className={`${CARD} group flex h-full flex-col`}>
+    <Link href={articleFor(locale, article.slug)} className={`${CARD} group flex h-full flex-col`}>
       {/* the team photos' entrance (curtain); the hover zoom sits on a wrapper — a transition on the <img> itself would
           override the curtain's slow settle */}
       <span className="relative block aspect-[16/10] overflow-hidden" data-reveal="curtain">
@@ -21,10 +31,10 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
       <span className="flex flex-1 flex-col justify-between gap-5 p-[30px] max-md:p-5">
         <span className="flex flex-col gap-[10px]">
           <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
-            {article.category}
+            {categoryLabel(locale, article.category)}
             <span aria-hidden className="h-px w-3 bg-current opacity-40" />
             <time dateTime={article.date} className="font-normal text-dark/60 normal-case tracking-normal">
-              {formatDateShort(article.date)}
+              {formatDateShortFor(locale, article.date)}
             </time>
           </span>
           <Heading className="text-[18px] leading-[24px] font-extrabold tracking-[-0.05em] transition-colors group-hover:text-blue 2xl:text-[20px] 2xl:leading-[26px]">
@@ -36,7 +46,7 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
         {/* client's pick (variant 7 of the card button test): a line as in the team cards, "Weiterlesen" left, the outline
             buttons' arrow right (blue → turns into a red-dark ↘ on card hover) */}
         <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
-          Weiterlesen
+          {locale === "en" ? "Read more" : "Weiterlesen"}
           <ButtonArrow variant="outline" />
         </span>
       </span>
@@ -45,9 +55,9 @@ export default function ArticleCard({ article, headingLevel = "h2" }: { article:
 }
 
 /** Featured (newest) article of the archive: photo and text side by side from lg. */
-export function ArticleFeature({ article }: { article: Article }) {
+export function ArticleFeature({ article, locale = "de" }: { article: Article; locale?: Locale }) {
   return (
-    <Link href={articleHref(article.slug)} className="group grid lg:grid-cols-2">
+    <Link href={articleFor(locale, article.slug)} className="group grid lg:grid-cols-2">
       {/* the team photos' cut corner (Team.tsx), mirrored to the top left: a 120 × 120 diagonal cut (90 on phones) shows a
           blue plate set 20 in from the photo edges (15 on phones) */}
       <span className="relative block aspect-[16/10] [--cut:90px] [--plate:15px] md:[--cut:120px] md:[--plate:20px] lg:aspect-auto lg:min-h-[calc(var(--s)*440px)]">
@@ -65,10 +75,10 @@ export function ArticleFeature({ article }: { article: Article }) {
       <span className={`${CARD} flex flex-col justify-between gap-5 p-[30px] md:p-10 2xl:p-[60px]`}>
         <span className="flex flex-col gap-5">
           <span className="flex flex-wrap items-center gap-x-[10px] text-label font-bold text-blue uppercase">
-            {article.category}
+            {categoryLabel(locale, article.category)}
             <span aria-hidden className="h-px w-3 bg-current opacity-40" />
             <time dateTime={article.date} className="font-normal tracking-normal text-dark/60 normal-case">
-              {formatDateShort(article.date)} · {article.readingTime} Min. Lesezeit
+              {formatDateShortFor(locale, article.date)} · {article.readingTime} {locale === "en" ? "min read" : "Min. Lesezeit"}
             </time>
           </span>
           <h2 className="font-display text-h3-lg font-bold uppercase transition-colors group-hover:text-blue">{article.title}</h2>
@@ -76,7 +86,7 @@ export function ArticleFeature({ article }: { article: Article }) {
         </span>
         {/* as in ArticleCard: line, text left, the outline buttons' arrow right — at the bottom of the card, the texts at the top */}
         <span className="flex items-center justify-between border-t border-dark/10 pt-5 font-bold text-blue transition-colors group-hover:text-red-dark">
-          Artikel lesen
+          {locale === "en" ? "Read article" : "Artikel lesen"}
           <ButtonArrow variant="outline" />
         </span>
       </span>

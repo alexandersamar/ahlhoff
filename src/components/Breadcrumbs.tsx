@@ -13,7 +13,7 @@ export default function Breadcrumbs({
   align?: "auto" | "center" | "left";
 }) {
   return (
-    <nav aria-label="Brotkrümelnavigation" className={className}>
+    <nav aria-label={items[0]?.href.startsWith("/en/") ? "Breadcrumb" : "Brotkrümelnavigation"} className={className}>
       <ol className={`flex flex-wrap items-center ${align === "left" ? "justify-start" : align === "center" ? "justify-center" : "justify-center lg:justify-start"} gap-x-[10px] gap-y-1 text-[14px] leading-5 text-dark/60`}>
         {items.map((item, i) => {
           const last = i === items.length - 1;

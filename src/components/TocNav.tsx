@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "@/lib/use-locale";
 
 export type TocItem = { id: string; label: string };
 
@@ -8,7 +9,9 @@ export type TocItem = { id: string; label: string };
  * "Inhaltsübersicht": links to the page's H2s; the section currently being read is highlighted (the last heading
  * above the upper third of the viewport). Clicks go through AnchorScroll's smooth header-aware scroll.
  */
-export default function TocNav({ items, title = "Inhaltsübersicht" }: { items: TocItem[]; title?: string }) {
+export default function TocNav({ items, title }: { items: TocItem[]; title?: string }) {
+  const locale = useLocale();
+  title ??= locale === "en" ? "Contents" : "Inhaltsübersicht";
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
