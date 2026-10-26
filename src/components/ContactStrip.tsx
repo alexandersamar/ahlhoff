@@ -1,8 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { MAPS_URL } from "@/components/ContactMap";
 import { revealDelay } from "@/lib/reveal";
-import { phoneLabel } from "@/lib/firm";
+import { MAPS_URL, phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { CARD } from "@/lib/styles";
 

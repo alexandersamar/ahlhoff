@@ -11,3 +11,6 @@ export const phoneLabel = (locale: "de" | "en") => (locale === "en" ? "+49 30 30
 
 export const SITE_URL = "https://www.ahlhoff.de";
 export const FIRM_NAME = "Dr. Ahlhoff GmbH Steuerberatungsgesellschaft Treuhandgesellschaft";
+
+/** Google Maps search for the office (contact details, map card). */
+export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Kaiserdamm+31,+14057+Berlin";

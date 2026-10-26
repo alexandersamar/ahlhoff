@@ -1,7 +1,7 @@
 import ContactForm from "@/components/ContactForm";
-import ContactMap, { MAPS_URL } from "@/components/ContactMap";
+import ContactMap from "@/components/ContactMap";
 import SectionHeading from "@/components/SectionHeading";
-import { phoneLabel } from "@/lib/firm";
+import { MAPS_URL, phoneLabel } from "@/lib/firm";
 import type { Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
 

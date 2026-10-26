@@ -7,13 +7,13 @@ import { createPortal } from "react-dom";
 import { buttonClassName, ButtonArrow } from "@/components/Button";
 import { allowMap, CONSENT_EVENT, mapAllowed } from "@/lib/consent";
 import { useLocale } from "@/lib/use-locale";
+import { MAPS_URL } from "@/lib/firm";
 
 // Kaiserdamm 31, 14057 Berlin (OpenStreetMap geocoding) — MapLibre order: [lng, lat]
 const POSITION: [number, number] = [13.2788755, 52.5100709];
 const ZOOM = 16;
 // OpenFreeMap: free vector tiles, no key, commercial use allowed. Other styles: positron, bright
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
-export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Kaiserdamm+31,+14057+Berlin";
 // Opens Google Maps with directions to the office from the visitor's current location
 const ROUTE_URL = "https://www.google.com/maps/dir/?api=1&destination=Kaiserdamm+31,+14057+Berlin";
 
