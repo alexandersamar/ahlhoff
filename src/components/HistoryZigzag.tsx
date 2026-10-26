@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Button from "@/components/Button";
 import type { Milestone } from "@/components/AboutHistory";
+import type { Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
 
 /* the About block's glass card + stroke (About.tsx) */
@@ -12,7 +13,7 @@ const GLASS =
  * a centre line with the homepage timeline's active dot on it; one column with no line below md. Card (K2): round photo 80 +
  * year, then title (the homepage timeline size: 28 → 32 → 40) → (10) text on the full width.
  */
-export default function HistoryZigzag({ items }: { items: Milestone[] }) {
+export default function HistoryZigzag({ items, locale = "de" }: { items: Milestone[]; locale?: Locale }) {
   return (
     // the line ends at the last card; the CTA sits centred 40 below it
     <div className="flex flex-col items-center gap-10">
@@ -50,7 +51,7 @@ export default function HistoryZigzag({ items }: { items: Milestone[] }) {
         ))}
       </ol>
       <div data-reveal>
-        <Button href="#kontakt">Erstgespräch vereinbaren</Button>
+        <Button href="#kontakt">{locale === "en" ? "Book a consultation" : "Erstgespräch vereinbaren"}</Button>
       </div>
     </div>
   );

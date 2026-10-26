@@ -4,6 +4,7 @@ import CornerFrame from "@/components/CornerFrame";
 import AboutHistory, { type Milestone } from "@/components/AboutHistory";
 import HistoryZigzag from "@/components/HistoryZigzag";
 import SectionHeading from "@/components/SectionHeading";
+import type { Locale } from "@/lib/i18n";
 import { revealDelay } from "@/lib/reveal";
 
 const FACTS = [
@@ -43,6 +44,44 @@ export const STATS = [
   { value: "40+", label: "Jahre Kanzleierfahrung" },
   { value: "500+", label: "Mandanten" },
   { value: "15", label: "qualifizierte Mitarbeiter" },
+];
+
+const FACTS_EN = [
+  { title: "Berlin-Charlottenburg", text: "Location" },
+  { title: "Across Germany", text: "Activity" },
+];
+
+export const MILESTONES_EN: Milestone[] = [
+  {
+    year: "1981",
+    label: "Founded in Berlin",
+    text: "Foundation of the tax consultancy, focusing on tax advice for medium-sized businesses in Berlin.",
+    image: "/images/about/history-1981.jpg",
+  },
+  {
+    year: "1996",
+    label: "International tax law",
+    text: "Expansion of our services to include international tax planning and cross-border tax advice.",
+    image: "/images/about/history-1996.jpg",
+  },
+  {
+    year: "2015",
+    label: "Digital transformation",
+    text: "Introduction of digital accounting processes and cloud-based solutions for efficient client service.",
+    image: "/images/about/history-2015.jpg",
+  },
+  {
+    year: "2023",
+    label: "Over 500 clients",
+    text: "Today we serve more than 500 clients across Germany — with a team of 15 tax experts and advisers.",
+    image: "/images/about/history-2026.jpg",
+  },
+];
+
+export const STATS_EN = [
+  { value: "40+", label: "years of experience" },
+  { value: "500+", label: "clients" },
+  { value: "15", label: "qualified staff" },
 ];
 
 /**
@@ -85,7 +124,7 @@ function Background() {
 }
 
 /** Photo composition: corner frame + office photo + partners cut-out. Box ratio 720×590 (Figma). */
-function Portrait() {
+function Portrait({ locale }: { locale: Locale }) {
   return (
     <div className="relative aspect-[720/590] w-full" data-reveal="fade">
       <CornerFrame className="absolute top-[3.39%] left-0 h-[76.271%] w-full" color="border-blue-light-new" />
@@ -100,7 +139,7 @@ function Portrait() {
         <div className="absolute top-[-25.32%] left-[-23.57%] h-[184.95%] w-[137.36%]">
           <Image
             src="/images/about/team.png"
-            alt="Karsten Ahlhoff und Dr. Lars Hemling"
+            alt={locale === "en" ? "Karsten Ahlhoff and Dr. Lars Hemling" : "Karsten Ahlhoff und Dr. Lars Hemling"}
             fill
             sizes="(min-width: 1024px) 900px, 130vw"
           />
@@ -115,7 +154,7 @@ function Portrait() {
  * the frame starts at the text's top, 20 below the column top); the partners cut-out runs from 20 above the frame to
  * 120 below it. Subgrid rows; fades in as one group (no double transparency).
  */
-function DesktopPortrait() {
+function DesktopPortrait({ locale }: { locale: Locale }) {
   return (
     <div
       className="hidden lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:grid lg:grid-rows-subgrid lg:self-stretch"
@@ -133,7 +172,7 @@ function DesktopPortrait() {
             (879×1091 at −151/−149) is anchored to the top, so a taller frame only shows more of it */}
         <div className="absolute top-[calc(var(--s)*-20px)] bottom-[calc(var(--s)*-120px)] left-[calc(var(--s)*40px)] w-[calc(var(--s)*640px)] overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
           <div className="absolute top-[calc(var(--s)*-149.39px)] left-[calc(var(--s)*-150.85px)] h-[calc(var(--s)*1091.21px)] w-[calc(var(--s)*879.1px)]">
-            <Image src="/images/about/team.png" alt="Karsten Ahlhoff und Dr. Lars Hemling" fill sizes="900px" />
+            <Image src="/images/about/team.png" alt={locale === "en" ? "Karsten Ahlhoff and Dr. Lars Hemling" : "Karsten Ahlhoff und Dr. Lars Hemling"} fill sizes="900px" />
           </div>
         </div>
       </div>
@@ -156,7 +195,15 @@ function SubTitle({ id, accent, rest, semibold }: { id: string; accent: string; 
  * no photo / text / facts intro (all of it is on that page already) — the block starts with the history under a regular
  * section heading, shown as the zigzag timeline (HistoryZigzag) instead of the slider.
  */
-export default function About({ number = "02", intro = true }: { number?: string | null; intro?: boolean } = {}) {
+export default function About({
+  number = "02",
+  intro = true,
+  locale = "de",
+}: { number?: string | null; intro?: boolean; locale?: Locale } = {}) {
+  const en = locale === "en";
+  const milestones = en ? MILESTONES_EN : MILESTONES;
+  const facts = en ? FACTS_EN : FACTS;
+  const stats = en ? STATS_EN : STATS;
   return (
     <section id="ueber-uns" className="relative overflow-hidden bg-dark" aria-labelledby="about-title" data-header-dark>
       <Background />
@@ -170,37 +217,42 @@ export default function About({ number = "02", intro = true }: { number?: string
         <div className="grid items-start gap-10 lg:grid-cols-[calc(var(--s)*720px)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 xl:gap-x-[60px] 2xl:gap-x-[100px]">
           {/* below lg: text first, photo under it */}
           <div className="order-2 mx-auto w-full max-w-[720px] lg:hidden">
-            <Portrait />
+            <Portrait locale={locale} />
           </div>
-          <DesktopPortrait />
+          <DesktopPortrait locale={locale} />
           {/* client's pick: heading → text 40 / 30 / 30 / 10 (1420 / 1180 / 960 / below), text → facts 40 / 30 / 30 / 40 */}
           <div className="flex flex-col gap-10 lg:col-start-2 lg:row-start-1 lg:gap-[30px] lg:pt-[calc(var(--s)*20px)] 2xl:gap-10">
             <div className="flex flex-col gap-[10px] lg:gap-[30px] 2xl:gap-10">
               <SectionHeading
                 id="about-title"
                 number={number ?? undefined}
-                eyebrow="Über uns"
+                eyebrow={en ? "About us" : "Über uns"}
                 tone="dark"
                 align="lg-left"
                 // v3.1: "Kontinuität trifft Neuanfang" deleted by the client → "Tradition trifft Zukunft" (from the text:
                 // traditionell zuverlässig + innovativ, zukunftsorientiert)
                 title={
-                  <>
-                    Tradition trifft <span className="text-blue-light-new">Zukunft</span>
-                  </>
+                  en ? (
+                    <>
+                      Tradition meets <span className="text-blue-light-new">future</span>
+                    </>
+                  ) : (
+                    <>
+                      Tradition trifft <span className="text-blue-light-new">Zukunft</span>
+                    </>
+                  )
                 }
               />
               <p className={`text-center text-lead font-light tracking-[-0.03em] text-white/80 max-xl:text-[16px] max-xl:leading-[24px] lg:text-left`} data-reveal style={revealDelay(200)}>
-                Seit über 40 Jahren beraten wir als mittelständische Steuerberatungsgesellschaft bundesweit Unternehmen und
-                Privatpersonen. Der Unternehmensgründer Dr. Hans-Jürgen Ahlhoff und die Berater Karsten Ahlhoff und Dr. Lars
-                Hemling stehen für traditionell zuverlässige und qualifizierte Steuerberatung. Unser Schwerpunkt ist die
-                innovative, zukunftsorientierte Steuerplanung und die Gewährleistung der Rechtssicherheit unserer Mandanten.
+                {en
+                  ? "For over 40 years, we have advised businesses and private individuals across Germany as a medium-sized tax consultancy. Our founder Dr. Hans-Jürgen Ahlhoff and our advisers Karsten Ahlhoff and Dr. Lars Hemling stand for reliable, highly qualified tax advice with a long tradition. Our focus is innovative, forward-looking tax planning and legal certainty for our clients."
+                  : "Seit über 40 Jahren beraten wir als mittelständische Steuerberatungsgesellschaft bundesweit Unternehmen und Privatpersonen. Der Unternehmensgründer Dr. Hans-Jürgen Ahlhoff und die Berater Karsten Ahlhoff und Dr. Lars Hemling stehen für traditionell zuverlässige und qualifizierte Steuerberatung. Unser Schwerpunkt ist die innovative, zukunftsorientierte Steuerplanung und die Gewährleistung der Rechtssicherheit unserer Mandanten."}
               </p>
             </div>
             {/* reveal on the blurred boxes themselves: a fading ancestor would be a "backdrop root" and the blur would
                 only switch on after the animation */}
             <ul className="flex flex-wrap gap-[10px] max-md:flex-col">
-              {FACTS.map((fact, i) => (
+              {facts.map((fact, i) => (
                 <li
                   key={fact.title}
                   className={`flex min-w-[200px] flex-1 flex-col gap-1 text-center lg:text-left px-[19px] py-[15px] md:max-lg:py-[19px] lg:min-w-[calc(var(--s)*200px)] xl:px-[29px] xl:py-[19px] ${CARD} ${FACT_STROKE}`}
@@ -219,15 +271,15 @@ export default function About({ number = "02", intro = true }: { number?: string
         {/* History timeline */}
         <div className="flex flex-col gap-(--hg)" aria-labelledby={intro ? "about-history-title" : "about-title"} role="group">
           {intro ? (
-            <SubTitle semibold id="about-history-title" accent="Über 40 Jahre" rest="Erfahrung in der Steuerberatung" />
+            <SubTitle semibold id="about-history-title" accent={en ? "Over 40 years" : "Über 40 Jahre"} rest={en ? "of experience in tax advice" : "Erfahrung in der Steuerberatung"} />
           ) : (
             <SectionHeading
               id="about-title"
-              eyebrow="Unsere Geschichte"
+              eyebrow={en ? "Our history" : "Unsere Geschichte"}
               tone="dark"
               title={
                 <>
-                  <span className="text-blue-light-new">Über 40 Jahre</span> Erfahrung
+                  <span className="text-blue-light-new">{en ? "Over 40 years" : "Über 40 Jahre"}</span> {en ? "of experience" : "Erfahrung"}
                 </>
               }
             />
@@ -235,20 +287,20 @@ export default function About({ number = "02", intro = true }: { number?: string
           {/* no reveal wrapper here — AboutHistory reveals its parts itself so the dots' / card's blur works at once */}
           <div>
             {intro ? (
-              <AboutHistory items={MILESTONES} />
+              <AboutHistory items={milestones} />
             ) : (
               <>
                 {/* Über uns: the zigzag from md; phones keep the homepage slider (client's pick — the stacked cards made the page too long) */}
                 <div className="flex flex-col items-center gap-10 md:hidden">
                   <div className="w-full">
-                    <AboutHistory items={MILESTONES} />
+                    <AboutHistory items={milestones} />
                   </div>
                   <div data-reveal>
-                    <Button href="#kontakt">Erstgespräch vereinbaren</Button>
+                    <Button href="#kontakt">{en ? "Book a consultation" : "Erstgespräch vereinbaren"}</Button>
                   </div>
                 </div>
                 <div className="max-md:hidden">
-                  <HistoryZigzag items={MILESTONES} />
+                  <HistoryZigzag items={milestones} locale={locale} />
                 </div>
               </>
             )}
@@ -257,9 +309,9 @@ export default function About({ number = "02", intro = true }: { number?: string
 
         {/* Numbers */}
         <div className="mt-[calc(var(--vs)*60px)] flex flex-col gap-(--hg)" aria-labelledby="about-numbers-title" role="group">
-          <SubTitle id="about-numbers-title" accent="Zahlen," rest="die für sich sprechen" />
+          <SubTitle id="about-numbers-title" accent={en ? "Figures" : "Zahlen,"} rest={en ? "that speak for themselves" : "die für sich sprechen"} />
           <ul className="grid grid-cols-1 gap-[10px] md:grid-cols-3">
-            {STATS.map((stat, i) => (
+            {stats.map((stat, i) => (
               <li
                 key={stat.label}
                 className={`flex flex-col gap-1 px-[19px] py-[15px] text-center shadow-3 xl:py-[19px] 2xl:px-[29px] ${CARD} ${STAT_STROKE}`}

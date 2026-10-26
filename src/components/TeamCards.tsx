@@ -4,6 +4,7 @@ import { useRef, useState, useSyncExternalStore, type CSSProperties, type ReactN
 import CarouselNav from "@/components/CarouselNav";
 import { revealDelay } from "@/lib/reveal";
 import { SLIDE_MOTION_BELOW_LG, SLIDE_POS_BELOW_LG, slideState } from "@/components/SlideMotion";
+import { useLocale } from "@/lib/use-locale";
 
 const LG = "(min-width: 1024px)";
 const XL = "(min-width: 1280px)";
@@ -21,6 +22,7 @@ const getPerView = () => (matchMedia(XL).matches ? 3 : matchMedia(LG).matches ? 
  * of travel and its parts rise in (RiseBelowLg in MemberCard). Controls below (CarouselNav) + swipe.
  */
 export default function TeamCards({ cards }: { cards: { key: string; node: ReactNode }[] }) {
+  const locale = useLocale();
   const perView = useSyncExternalStore(subscribe, getPerView, () => 1);
   const positions = cards.length - perView + 1;
   const [index, setIndex] = useState(0);
@@ -85,7 +87,7 @@ export default function TeamCards({ cards }: { cards: { key: string; node: React
         count={positions}
         active={active}
         onGo={go}
-        label="Teammitglied"
+        label={locale === "en" ? "team member" : "Teammitglied"}
         controlsId="team-cards"
         className="-mt-5 md:-mt-2.5 xl:hidden"
       />

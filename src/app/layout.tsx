@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 // Marks JS as available before first paint, so [data-reveal] elements start hidden
 // only when the observer can actually reveal them. Smooth scrolling (data-smooth) switches on only after load, once the
 // browser has restored the scroll position of a reload — instantly instead of animating down from the top.
-const jsFlagScript = `(function(d){d.setAttribute("data-js","");if(/^\/en(\/|$)/.test(location.pathname))d.lang="en";addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
+const jsFlagScript = `(function(d){d.setAttribute("data-js","");var p=location.pathname;if(p==="/en"||p.indexOf("/en/")===0)d.lang="en";addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

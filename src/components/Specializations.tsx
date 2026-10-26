@@ -4,6 +4,7 @@ import Image from "next/image";
 import Button from "@/components/Button";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { revealDelay } from "@/lib/reveal";
+import { useLocale } from "@/lib/use-locale";
 import { Rise, SLIDE_FADE, SLIDE_MOTION, SLIDE_POS, slideState, type SlideState } from "@/components/SlideMotion";
 
 type Specialization = {
@@ -22,7 +23,7 @@ type Specialization = {
  * Figma "services 2" slider (9403:6732); all seven slides from the "all specializations" frame (9403:6328).
  * "\n" marks a manual line break from Figma, applied only on the 1420 step (≥1500px) (see <Lines>).
  */
-const ITEMS: Specialization[] = [
+const ITEMS_DE: Specialization[] = [
   {
     title: "Einbringung von Einzelunternehmen in Kapitalgesellschaften",
     text: "Steueroptimierte Begleitung des Rechtsformwechsels vom Einzelunternehmen in eine GmbH — von der Strukturierung bis zur Umsetzung unter Nutzung der Buchwertfortführung.",
@@ -124,12 +125,121 @@ const ITEMS: Specialization[] = [
   },
 ];
 
+/** English copy (same order, slugs, photos and icons) */
+const ITEMS_EN: Specialization[] = [
+  {
+    title: "Transfer of a sole proprietorship into a corporation",
+    text: "Tax-optimised support for the change of legal form from a sole proprietorship to a GmbH — from structuring to implementation, continuing the book values.",
+    points: [
+      "Checking the requirements for a transfer at book value (§ 20 UmwStG)",
+      "Drafting contribution agreements and conversion documentation",
+      "Tax and commercial-law support\nfor the incorporation",
+      "Advice on lock-up periods and retention rules",
+    ],
+    icon: "/images/specializations/icon-einbringung.svg",
+    slug: "einbringung-einzelunternehmen-gmbh",
+    image: "/images/specializations/einbringung-gmbh.jpg",
+    imageAlt: "Adviser explaining something to a client on a laptop",
+  },
+  {
+    title: "Single-tier GmbH holding model",
+    text: "Setting up a holding structure to receive dividends and capital gains on favourable tax terms and to protect the company’s assets.",
+    points: [
+      "Design and formation of the holding GmbH",
+      "Using the participation exemption (§ 8b KStG)",
+      "Drafting profit transfer and control agreements",
+      "Preparing for a later succession or exit",
+    ],
+    icon: "/images/specializations/icon-holding.svg",
+    slug: "gmbh-holding-modell",
+    image: "/images/specializations/gmbh-holding.jpg",
+    imageAlt: "Managing directors in discussion at a round table",
+  },
+  {
+    title: "Restructuring a GmbH\ninto a single-tier holding model (share-for-share exchange)",
+    text: "Subsequent creation of a holding structure for an existing GmbH by way of a tax-neutral qualified share-for-share exchange.",
+    points: [
+      "Tax-neutral contribution of the shares (§ 21 UmwStG)",
+      "Checking the requirements of a qualified share-for-share exchange",
+      "Contract drafting and coordination with the tax office",
+      "Long-term succession and wealth planning",
+    ],
+    icon: "/images/specializations/icon-3.svg",
+    slug: "umstrukturierung-holding-anteilstausch",
+    image: "/images/specializations/umstrukturierung.jpg",
+    imageAlt: "Executives signing documents after a meeting",
+  },
+  {
+    title: "Tax-optimised employee benefits and fringe benefits\n(especially for GmbH managing directors)",
+    text: "Tax-optimised design of benefits in kind, additional benefits and employee benefits within payroll accounting.",
+    points: [
+      "Advice on benefit-in-kind limits and flat-rate taxation (§ 37b EStG)",
+      "Designing employee benefit programmes",
+      "Company events, gifts and non-cash benefits",
+      "Optimisation within ongoing payroll",
+    ],
+    icon: "/images/specializations/icon-4.svg",
+    slug: "mitarbeiter-benefits",
+    image: "/images/specializations/mitarbeiter-benefits.jpg",
+    imageAlt: "Managing director at his desk, his team in the background",
+  },
+  {
+    title: "Process optimisation in financial and payroll accounting",
+    text: "Digitalisation and efficiency gains through AI-driven accounting workflows — from capturing receipts to audit-proof archiving.",
+    points: [
+      "Introducing digital receipt capture and DATEV interfaces",
+      "Automating recurring bookings",
+      "Digital payroll processes and employee self-service",
+      "Individual process analysis and implementation support",
+    ],
+    icon: "/images/specializations/icon-5.svg",
+    slug: "prozessoptimierung-buchhaltung",
+    image: "/images/specializations/prozessoptimierung.jpg",
+    imageAlt: "Two employees working on accounting documents at a laptop",
+  },
+  {
+    title: "Reducing inheritance and gift tax by setting up a family pool",
+    text: "Business succession within family companies, coordinated from a tax and family-law perspective.",
+    points: [
+      "Drafting articles of association for different legal forms",
+      "Transfer of company shares (subject to a reserved usufruct)",
+      "Using inheritance and gift tax reliefs",
+      "Coordination with compulsory-share and matrimonial property issues",
+    ],
+    icon: "/images/specializations/icon-6.svg",
+    slug: "nachfolge-familien-kg",
+    image: "/images/specializations/nachfolge-familien-kg.jpg",
+    imageAlt: "Family discussing business succession with an adviser",
+  },
+  {
+    title: "Tax structuring of property acquisitions and refurbishments",
+    text: "Advice on acquiring, refurbishing and holding real estate with the aim of a tax-optimised structure.",
+    points: [
+      "Acquisition vs. production costs in refurbishments and purchases",
+      "Using increased depreciation\n(§ 7i, 7h, 7b EStG)",
+      "Advice on avoiding classification as a commercial property dealer",
+      "Structuring property acquisitions through companies",
+      "Extended trade tax reduction for letting property held in corporations",
+    ],
+    icon: "/images/specializations/icon-7.svg",
+    slug: "immobilien-erwerb-sanierung",
+    image: "/images/specializations/immobilien.jpg",
+    imageAlt: "Couple reviewing property plans with an adviser",
+  },
+];
+
+/** the slides in the page's language (client component: locale from the path) */
+function useItems() {
+  return useLocale() === "en" ? ITEMS_EN : ITEMS_DE;
+}
+
 /**
  * Photo with the bottom-left corner cut off (120px), revealing a blue plate behind it. From lg it is as tall as the
  * active slide. All slide photos stack inside the clipped frame; no sideways "page turn" — the outgoing photo fades
  * out, the incoming one rises in like the card's text lines (shared SlideMotion `Rise`) and settles from 110%.
  */
 function Visual({ active, prev, dir }: { active: number; prev: number | null; dir: 1 | -1 }) {
+  const items = useItems();
   return (
     <div
       className="relative h-[320px] w-full shrink-0 [--cut:120px] lg:h-auto lg:w-[calc(var(--s)*460px)] lg:self-stretch lg:[--cut:calc(var(--s)*120px)]"
@@ -142,7 +252,7 @@ function Visual({ active, prev, dir }: { active: number; prev: number | null; di
         data-reveal="curtain"
         style={{ "--dir": dir } as CSSProperties}
       >
-        {ITEMS.map((item, i) => {
+        {items.map((item, i) => {
           const state = slideState(i, active, prev);
           return (
             <div key={item.slug} data-state={state} aria-hidden={state !== "active"} className={`${SLIDE_MOTION} relative ${SLIDE_FADE[state]}`}>
@@ -175,12 +285,14 @@ function Lines({ text }: { text: string }) {
 }
 
 function Slide({ item, index, state }: { item: Specialization; index: number; state: SlideState }) {
+  const items = useItems();
+  const en = useLocale() === "en";
   const active = state === "active";
   return (
     <div
       role="group"
-      aria-roledescription="Folie"
-      aria-label={`${index + 1} von ${ITEMS.length}: ${item.title.replace("\n", " ")}`}
+      aria-roledescription={en ? "slide" : "Folie"}
+      aria-label={`${index + 1} ${en ? "of" : "von"} ${items.length}: ${item.title.replace("\n", " ")}`}
       aria-hidden={!active}
       inert={!active}
       data-state={state}
@@ -214,7 +326,7 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
         <Rise i={3}>
           {/* client's pick: no specialization pages — the button asks for advice (scrolls to the contact form) */}
           <Button href="#kontakt" size="sm">
-            Beratung anfragen
+            {en ? "Request advice" : "Beratung anfragen"}
             <span className="sr-only">: {item.title.replace("\n", " ")}</span>
           </Button>
         </Rise>
@@ -224,11 +336,12 @@ function Slide({ item, index, state }: { item: Specialization; index: number; st
 }
 
 function NavButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
+  const en = useLocale() === "en";
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label={dir === "prev" ? "Vorheriges Spezialgebiet" : "Nächstes Spezialgebiet"}
+      aria-label={en ? (dir === "prev" ? "Previous specialist area" : "Next specialist area") : dir === "prev" ? "Vorheriges Spezialgebiet" : "Nächstes Spezialgebiet"}
       aria-controls="spezialgebiete-slides"
       className="flex h-[44px] w-[64px] items-center justify-center rounded-pill bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover"
     >
@@ -242,6 +355,8 @@ function NavButton({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void
  * between the homepage's light sections (on the homepage the dark About block follows: 120).
  */
 export default function Specializations({ nextLight = false }: { nextLight?: boolean } = {}) {
+  const ITEMS = useItems();
+  const en = useLocale() === "en";
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [dir, setDir] = useState<1 | -1>(1);
@@ -289,11 +404,19 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
               >
                 {/* reveal on the text only, so the frame's top edge stays put */}
                 <span className="inline-block" data-reveal>
-                  <span className="text-blue">Spezialgebiete</span> &amp; Gestaltungsberatung
+                  {en ? (
+                    <>
+                      <span className="text-blue">Specialist areas</span> &amp; tax structuring
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-blue">Spezialgebiete</span> &amp; Gestaltungsberatung
+                    </>
+                  )}
                 </span>
               </h2>
               <p className="text-lead tracking-[-0.03em] text-dark/80 max-xl:text-[16px] max-xl:leading-[24px]" data-reveal style={revealDelay(100)}>
-                Spezielle Themenbereiche unserer innovativen Gestaltungsberatung.
+                {en ? "Selected topics from our innovative tax structuring practice." : "Spezielle Themenbereiche unserer innovativen Gestaltungsberatung."}
               </p>
             </div>
           </div>
@@ -301,8 +424,8 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
           <div
             className="mt-(--hg) flex flex-col gap-5 md:gap-[30px] xl:gap-10"
             role="region"
-            aria-roledescription="Karussell"
-            aria-label="Spezialgebiete"
+            aria-roledescription={en ? "carousel" : "Karussell"}
+            aria-label={en ? "Specialist areas" : "Spezialgebiete"}
             onTouchStart={(e) => {
               touchX.current = e.touches[0].clientX;
             }}
@@ -352,7 +475,7 @@ export default function Specializations({ nextLight = false }: { nextLight?: boo
                     key={item.title}
                     type="button"
                     onClick={() => go(i)}
-                    aria-label={`Spezialgebiet ${i + 1}: ${item.title.replace("\n", " ")}`}
+                    aria-label={`${en ? "Specialist area" : "Spezialgebiet"} ${i + 1}: ${item.title.replace("\n", " ")}`}
                     aria-current={i === active ? "true" : undefined}
                     aria-controls="spezialgebiete-slides"
                     className="group py-3"

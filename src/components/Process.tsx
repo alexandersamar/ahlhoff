@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
 import Button from "@/components/Button";
 import QuoteBox from "@/components/QuoteBox";
 import SectionHeading from "@/components/SectionHeading";
@@ -30,6 +31,14 @@ const STEPS: Step[] = [
   },
 ];
 
+const STEPS_EN: Step[] = [
+  { title: "Free initial consultation and review", text: "A no-obligation analysis of your current situation." },
+  { title: "We handle the communication with your previous tax adviser", text: "Taking over the mandate — no extra work for you." },
+  { title: "Smooth data transfer via DATEV", text: "Audit-proof switch of the data centre." },
+  { title: "Digital onboarding", text: "Powers of attorney, online access and digital receipt capture plus interfaces to PayPal etc. are set up." },
+  { title: "Seamless continuation", text: "No deadline is missed, ongoing bookkeeping without gaps." },
+];
+
 /** Number bubble + connector arrow that stretches to the height of the step card (`arrow={false}`: bubble only). */
 function StepMarker({ index, arrow = true }: { index: number; arrow?: boolean }) {
   return (
@@ -58,7 +67,7 @@ function StepMarker({ index, arrow = true }: { index: number; arrow?: boolean })
   );
 }
 
-function Steps({ actions, steps }: { actions: boolean; steps: Step[] }) {
+function Steps({ actions, steps, locale }: { actions: boolean; steps: Step[]; locale: Locale }) {
   return (
     // min-w-0: long German words (Mandatsübernahmeersuchen) hyphenate instead of widening the column past 320 (360 phones)
     <div className="flex min-w-0 flex-col gap-5 md:gap-[30px] xl:gap-10">
@@ -88,7 +97,7 @@ function Steps({ actions, steps }: { actions: boolean; steps: Step[] }) {
               side by side from the 660 step (stacked again on the narrow 960 / 1180 columns) */}
           <div className="flex md:flex-1" data-reveal style={revealDelay(400)}>
             <Button href="#kontakt" className="flex-1 text-center max-md:px-[30px] max-md:text-[16px] max-md:leading-[20px]">
-              Erstgespräch vereinbaren
+              {locale === "en" ? "Book a consultation" : "Erstgespräch vereinbaren"}
             </Button>
           </div>
           {/* reveal on the link itself (a will-change wrapper would hold back its backdrop blur until revealed); one transition list
@@ -131,10 +140,11 @@ export default function Process({
   photoAlt,
   photoClassName,
   withQuote = true,
-  steps = STEPS,
-  eyebrow = "Kooperationsschritte",
+  steps,
+  eyebrow,
   title,
-  intro = "Einfach, transparent und strukturiert zum Ziel.",
+  intro,
+  locale = "de",
 }: {
   number?: string | null;
   actions?: boolean;
@@ -146,7 +156,12 @@ export default function Process({
   eyebrow?: string;
   title?: ReactNode;
   intro?: string;
+  locale?: Locale;
 } = {}) {
+  const en = locale === "en";
+  steps ??= en ? STEPS_EN : STEPS;
+  eyebrow ??= en ? "How we work" : "Kooperationsschritte";
+  intro ??= en ? "Simple, transparent and structured." : "Einfach, transparent und strukturiert zum Ziel.";
   return (
     <section id="zusammenarbeit" aria-labelledby="zusammenarbeit-title" className="scroll-mt-header py-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
@@ -155,11 +170,16 @@ export default function Process({
           number={number ?? undefined}
           eyebrow={eyebrow}
           title={
-            title ?? (
+            title ??
+            (en ? (
+              <>
+                How we work <span className="text-blue">together</span>
+              </>
+            ) : (
               <>
                 So arbeiten wir <span className="text-blue">zusammen</span>
               </>
-            )
+            ))
           }
           intro={intro}
           introWeight="light"
@@ -167,8 +187,8 @@ export default function Process({
 
         {/* desktop steps (lg+): two columns, an evenly scaled copy of the 1420 layout (sizes × --s, see globals.css) */}
         <div className="grid gap-[60px] md:gap-20 lg:grid-cols-2 lg:gap-10 xl:gap-[60px]">
-          <Steps actions={actions} steps={steps} />
-          <QuoteBox photo={photo} alt={photoAlt} photoClassName={photoClassName} withQuote={withQuote} />
+          <Steps actions={actions} steps={steps} locale={locale} />
+          <QuoteBox photo={photo} alt={photoAlt} photoClassName={photoClassName} withQuote={withQuote} locale={locale} />
         </div>
       </div>
     </section>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Rise, SLIDE_MOTION, SLIDE_POS, slideState } from "@/components/SlideMotion";
 import { revealDelay } from "@/lib/reveal";
+import { useLocale } from "@/lib/use-locale";
 
 export type Milestone = {
   year: string;
@@ -23,13 +24,14 @@ function NavButton({
   onClick: () => void;
   controls: string;
 }) {
+  const en = useLocale() === "en";
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
       aria-controls={controls}
-      aria-label={direction === "prev" ? "Vorheriger Meilenstein" : "Nächster Meilenstein"}
+      aria-label={en ? (direction === "prev" ? "Previous milestone" : "Next milestone") : direction === "prev" ? "Vorheriger Meilenstein" : "Nächster Meilenstein"}
       className="grid h-11 w-16 cursor-pointer place-items-center rounded-pill bg-blue-light-new shadow-button-inset transition-[background-color,box-shadow,opacity] enabled:hover:bg-red-dark enabled:hover:shadow-button-inset-hover disabled:cursor-default disabled:opacity-40"
     >
       {/* arrow svg is 15.81×14.35 incl. stroke overflow, placed in a 14×14 slot as in Figma */}
@@ -52,6 +54,7 @@ function NavButton({
  * prev/next buttons step through the milestones.
  */
 export default function AboutHistory({ items }: { items: Milestone[] }) {
+  const en = useLocale() === "en";
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [dir, setDir] = useState<1 | -1>(1);
@@ -111,7 +114,7 @@ export default function AboutHistory({ items }: { items: Milestone[] }) {
       <div ref={scrollerRef} className="-mx-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:px-0">
         <div
           role="tablist"
-          aria-label="Meilensteine der Kanzleigeschichte"
+          aria-label={en ? "Milestones in the firm’s history" : "Meilensteine der Kanzleigeschichte"}
           onKeyDown={onKeyDown}
           className="relative flex min-w-[720px] gap-[10px] md:min-w-0"
         >

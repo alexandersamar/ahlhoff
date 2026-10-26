@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { revealDelay } from "@/lib/reveal";
+import type { Locale } from "@/lib/i18n";
 
 /**
  * Photo + quote card of the homepage "Kooperationsschritte" (Figma "box" 9403:6539): photo with the cut bottom-left
@@ -10,17 +11,13 @@ import { revealDelay } from "@/lib/reveal";
 export default function QuoteBox({
   photo = "/images/process/karsten-ahlhoff.jpg",
   alt = "Karsten Ahlhoff im Büro der Kanzlei",
-  quote = (
-    <>
-      Unsere Mission war von Anfang an klar: Mandanten nicht nur rechtlich zu beraten, sondern als
-      strategischer Partner an ihrer Seite zu stehen — persönlich, digital und zukunftsorientiert.
-    </>
-  ),
+  quote,
   name = "Karsten Ahlhoff",
   role = "Geschäftsführer & Steuerberater",
   photoClassName = "",
   withQuote = true,
   className = "",
+  locale = "de",
 }: {
   photo?: string;
   alt?: string;
@@ -32,7 +29,22 @@ export default function QuoteBox({
   /** false: the photo only, without the blue quote card (Kontakt page — the contact person card already quotes him) */
   withQuote?: boolean;
   className?: string;
+  /** English defaults (homepage content) when no own quote / role is passed */
+  locale?: Locale;
 } = {}) {
+  quote ??=
+    locale === "en" ? (
+      <>Our mission was clear from the start: not only to advise clients on legal matters, but to stand by their side as a strategic partner — personal, digital and forward-looking.</>
+    ) : (
+      <>
+        Unsere Mission war von Anfang an klar: Mandanten nicht nur rechtlich zu beraten, sondern als
+        strategischer Partner an ihrer Seite zu stehen — persönlich, digital und zukunftsorientiert.
+      </>
+    );
+  if (locale === "en") {
+    if (alt === "Karsten Ahlhoff im Büro der Kanzlei") alt = "Karsten Ahlhoff in the firm’s office";
+    if (role === "Geschäftsführer & Steuerberater") role = "Managing Director & Tax Adviser";
+  }
 
   return (
     <div className={`flex flex-col gap-[10px] ${className}`}>

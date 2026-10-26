@@ -3,6 +3,7 @@ import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import TeamCards from "@/components/TeamCards";
 import { RiseBelowLg } from "@/components/SlideMotion";
+import type { Locale } from "@/lib/i18n";
 
 type Member = {
   name: string;
@@ -43,17 +44,41 @@ const MEMBERS: Member[] = [
   },
 ];
 
+const MEMBERS_EN: Member[] = [
+  {
+    name: "Karsten Ahlhoff",
+    role: "Managing Director",
+    text: "Responsible for the firm’s strategic direction in digitalisation and the introduction of AI, as well as the independent and comprehensive tax support of businesses, in particular corporations.",
+    photo: "/images/team/karsten-ahlhoff.jpg",
+    linkedin: "https://www.linkedin.com/",
+  },
+  {
+    name: "Dr. Lars Hemling",
+    role: "Managing Director",
+    text: "His work focuses on forward-looking tax structuring advice in all areas — in particular advice on holding structures and the complex tax questions they raise.",
+    photo: "/images/team/lars-hemling.jpg",
+    linkedin: "https://www.linkedin.com/",
+  },
+  {
+    name: "Dr. Hans-Jürgen Ahlhoff",
+    role: "Founder",
+    text: "Continues to support the firm in an advisory role, ensuring the continuity of more than four decades of experience.",
+    photo: "/images/team/hans-juergen-ahlhoff.jpg",
+    linkedin: "https://www.linkedin.com/",
+  },
+];
+
 /**
  * LinkedIn button (Figma 52px circle, glyph 20px at 16/16). Standard `9403:7751`: fill blue + inner shadow 0/4;
  * hover `9403:7784`: fill red-dark + inner shadow flipped to 0/−4 (Figma › information › hovers).
  */
-function LinkedInButton({ member }: { member: Member }) {
+function LinkedInButton({ member, locale }: { member: Member; locale: Locale }) {
   return (
     <a
       href={member.linkedin}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${member.name} auf LinkedIn`}
+      aria-label={`${member.name} ${locale === "en" ? "on" : "auf"} LinkedIn`}
       className="grid size-[52px] shrink-0 place-items-center rounded-full bg-blue shadow-button-inset transition-[background-color,box-shadow] hover:bg-red-dark hover:shadow-button-inset-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
     >
       <Image src="/images/team/icon-linkedin-glyph.svg" alt="" width={20} height={20} />
@@ -61,7 +86,7 @@ function LinkedInButton({ member }: { member: Member }) {
   );
 }
 
-function MemberCard({ member }: { member: Member }) {
+function MemberCard({ member, locale }: { member: Member; locale: Locale }) {
   return (
     <article className="flex h-full flex-col shadow-3 backdrop-blur-glass">
       {/* Photo with the cut top-right corner revealing a blue accent plate (Figma 466.667×360) */}
@@ -71,7 +96,7 @@ function MemberCard({ member }: { member: Member }) {
         <div className="absolute inset-0 [clip-path:polygon(0_0,74.357%_0,100%_33.241%,100%_100%,0_100%)]" data-reveal="curtain">
           <Image
             src={member.photo}
-            alt={`Porträt von ${member.name}`}
+            alt={locale === "en" ? `Portrait of ${member.name}` : `Porträt von ${member.name}`}
             fill
             sizes="(min-width: 1024px) 467px, (min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -90,7 +115,7 @@ function MemberCard({ member }: { member: Member }) {
             <h3 className="text-[20px] leading-[22px] font-extrabold tracking-[-0.05em] 2xl:text-[24px] 2xl:leading-[26px]">{member.name}</h3>
             <p className="text-label leading-[22px] tracking-[-0.03em] text-dark/60">{member.role}</p>
           </div>
-          <LinkedInButton member={member} />
+          <LinkedInButton member={member} locale={locale} />
         </RiseBelowLg>
         <RiseBelowLg i={2} className="flex flex-col gap-5 lg:gap-[calc(var(--s)*20px)]">
           <div aria-hidden className="h-px w-full bg-dark/10" />
@@ -102,7 +127,8 @@ function MemberCard({ member }: { member: Member }) {
 }
 
 /** `number`: eyebrow number ("03" on the homepage); `null` hides it (sub-pages). */
-export default function Team({ number = "03" }: { number?: string | null } = {}) {
+export default function Team({ number = "03", locale = "de" }: { number?: string | null; locale?: Locale } = {}) {
+  const en = locale === "en";
   return (
     <section id="team" aria-labelledby="team-title" className="scroll-mt-header pt-[calc(var(--vs)*120px)] pb-[calc(var(--vs)*60px)]">
       <div className="container-site flex flex-col gap-(--hg)">
@@ -111,14 +137,20 @@ export default function Team({ number = "03" }: { number?: string | null } = {})
           number={number ?? undefined}
           eyebrow="Team"
           title={
-            <>
-              <span className="text-blue">Ihre</span> Ansprechpartner auf der Führungsebene
-            </>
+            en ? (
+              <>
+                <span className="text-blue">Your</span> contacts at management level
+              </>
+            ) : (
+              <>
+                <span className="text-blue">Ihre</span> Ansprechpartner auf der Führungsebene
+              </>
+            )
           }
         />
 
         {/* 1420 / 1180: a row of 3; below xl a slider (2 cards per view on 960, 1 on 660 and phones) */}
-        <TeamCards cards={MEMBERS.map((member) => ({ key: member.name, node: <MemberCard member={member} /> }))} />
+        <TeamCards cards={(en ? MEMBERS_EN : MEMBERS).map((member) => ({ key: member.name, node: <MemberCard member={member} locale={locale} /> }))} />
       </div>
     </section>
   );
