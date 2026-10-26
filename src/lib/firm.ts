@@ -4,3 +4,7 @@
  * Sa/So closed). The Google rating is no longer shown (client, v3.1: "Google Bewertung raus").
  */
 export const OFFICE_HOURS = "Mo–Do 08:00–16:30 · Fr 08:00–16:00";
+
+/** Canonical site URL (the current site redirects ahlhoff.de → www.ahlhoff.de) — metadataBase, sitemap, robots, JSON-LD. */
+export const SITE_URL = "https://www.ahlhoff.de";
+export const FIRM_NAME = "Dr. Ahlhoff GmbH Steuerberatungsgesellschaft Treuhandgesellschaft";

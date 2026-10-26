@@ -19,7 +19,10 @@ Design source: Figma `kZOl8ugQ4g5ENzvBmTlCsA` ("backup - ahlhoff.de (Copy)"), pa
 - **Static export**: `output: "export"` in `next.config.ts` → `npm run build` writes to `out/`
   - No server features: no Route Handlers, Server Actions, `cookies()`/`headers()`, ISR, middleware
   - `cacheComponents` / PPR are incompatible with export — do not re-enable
-  - `images.unoptimized: true` (default loader needs a server)
+  - Images: custom loader (`src/lib/image-loader.ts`) + `scripts/optimize-images.mjs` (predev / prebuild, sharp) → WebP variants in
+    `public/_img/<path>-<width>.webp` (git-ignored) for the widths in `image-widths.mjs`; new photos in public/images are picked up automatically
+  - SEO: `app/sitemap.ts`, `app/robots.ts` (force-static), `metadataBase` + shared Open Graph image `public/og.jpg` in the root layout,
+    schema.org `AccountingService` JSON-LD (`FirmJsonLd`); site URL in `lib/firm.ts` (`SITE_URL`)
 - Next 16 differs from older versions — check `node_modules/next/dist/docs/` before using an unfamiliar API
 
 ## Commands
