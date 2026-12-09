@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { BASE_PATH } from "@/lib/base-path";
 import { revealDelay } from "@/lib/reveal";
 import HeaderSubmenu, { navLineTop } from "@/components/HeaderSubmenu";
 import { phoneLabel } from "@/lib/firm";
@@ -47,7 +48,7 @@ function Logo({ compact, home, onHome, label }: { compact: boolean; home: string
         // Fresh load like opening the page: no visible scroll-up first — the browser just must not restore the
         // old scroll offset after the reload, so the new page starts at the top.
         window.history.scrollRestoration = "manual";
-        if (window.location.hash) window.location.assign(home);
+        if (window.location.hash) window.location.assign(BASE_PATH + home);
         else window.location.reload();
       }}
       className={`flex items-center ${ANIM} ${compact ? "gap-[12px]" : "gap-[12px] lg:gap-[15px]"}`}
@@ -115,7 +116,7 @@ function LangSwitch({ current }: { current: Locale }) {
         ) : (
           <a
             key={l.code}
-            href={other}
+            href={BASE_PATH + other}
             hrefLang={l.code}
             lang={l.code}
             aria-label={l.label}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
+import { asset } from "@/lib/base-path";
 import { ARTICLES_PER_PAGE, CATEGORIES, type Category } from "@/lib/blog";
 import { revealDelay } from "@/lib/reveal";
 import { blogPageFor } from "@/lib/routes";
@@ -144,7 +145,7 @@ function Pagination({ pages, current, href, onGo }: { pages: number; current: nu
       <span
         aria-hidden
         className="block h-[14.3536px] w-[15.8107px] bg-current"
-        style={{ mask: `url(/images/specializations/arrow-${dir}.svg) center / 100% 100% no-repeat` }}
+        style={{ mask: `url(${asset(`/images/specializations/arrow-${dir}.svg`)}) center / 100% 100% no-repeat` }}
       />
     );
     return n < 1 || n > pages ? (

@@ -4,6 +4,7 @@ import AnchorScroll from "@/components/AnchorScroll";
 import CookieNotice from "@/components/CookieNotice";
 import FirmJsonLd from "@/components/FirmJsonLd";
 import RevealObserver from "@/components/RevealObserver";
+import { BASE_PATH } from "@/lib/base-path";
 import { SITE_URL } from "@/lib/firm";
 import "./globals.css";
 
@@ -25,6 +26,8 @@ const barlowCondensed = Barlow_Condensed({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  // Preview builds (GitHub Pages, PREVIEW=1): keep every page out of search engines — the real site is ahlhoff.de
+  ...(process.env.PREVIEW ? { robots: { index: false, follow: false } } : {}),
   title: "Dr. Ahlhoff GmbH – Steuerberatungsgesellschaft in Berlin",
   description:
     "Proaktive Steuerberatung, die mitdenkt. Wir begleiten wachstumsorientierte Unternehmer bei Buchhaltung, Jahresabschluss, Steuergestaltung und strategischen Entscheidungen – deutschlandweit.",
@@ -42,7 +45,7 @@ export const metadata: Metadata = {
 // Marks JS as available before first paint, so [data-reveal] elements start hidden
 // only when the observer can actually reveal them. Smooth scrolling (data-smooth) switches on only after load, once the
 // browser has restored the scroll position of a reload — instantly instead of animating down from the top.
-const jsFlagScript = `(function(d){d.setAttribute("data-js","");var p=location.pathname;if(p==="/en"||p.indexOf("/en/")===0)d.lang="en";addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
+const jsFlagScript = `(function(d){d.setAttribute("data-js","");var p=location.pathname.slice(${JSON.stringify(BASE_PATH)}.length);if(p==="/en"||p.indexOf("/en/")===0)d.lang="en";addEventListener("load",function(){setTimeout(function(){d.setAttribute("data-smooth","")},300)})})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

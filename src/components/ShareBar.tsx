@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { asset } from "@/lib/base-path";
 import { useLocale } from "@/lib/use-locale";
 
 // 52px circles = the homepage's social circles (team LinkedIn)
@@ -47,7 +48,7 @@ export default function ShareBar({ title }: { title: string }) {
           <span
             aria-hidden
             className="block size-5 shrink-0 bg-current"
-            style={{ mask: `url(/images/ui/${copied ? "check-copied" : "link"}.svg) center / 100% 100% no-repeat` }}
+            style={{ mask: `url(${asset(`/images/ui/${copied ? "check-copied" : "link"}.svg`)}) center / 100% 100% no-repeat` }}
           />
           <span aria-live="polite">{en ? (copied ? "Link copied" : "Copy link") : copied ? "Link kopiert" : "Link kopieren"}</span>
         </button>

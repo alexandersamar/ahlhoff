@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { buttonClassName, ButtonArrow } from "@/components/Button";
+import { asset } from "@/lib/base-path";
 import { allowMap, CONSENT_EVENT, mapAllowed } from "@/lib/consent";
 import { useLocale } from "@/lib/use-locale";
 
@@ -26,7 +27,7 @@ function MapPin() {
       <span
         className="absolute top-0 -left-[5px] size-[60px]"
         style={{
-          maskImage: "url(/images/contact/pin-mask.svg)",
+          maskImage: `url(${asset("/images/contact/pin-mask.svg")})`,
           maskSize: "50px 60px",
           maskPosition: "5px 0",
           maskRepeat: "no-repeat",
@@ -107,7 +108,7 @@ export default function ContactMap({ className = "" }: { className?: string }) {
       try {
         const { Map, Marker, NavigationControl, setWorkerUrl } = await import("maplibre-gl"); // client only (WebGL)
         if (cancelled) return;
-        setWorkerUrl("/vendor/maplibre-gl-worker.mjs"); // copied by scripts/copy-maplibre-worker.mjs
+        setWorkerUrl(asset("/vendor/maplibre-gl-worker.mjs")); // copied by scripts/copy-maplibre-worker.mjs
         const map = new Map({
           container,
           style: STYLE_URL,

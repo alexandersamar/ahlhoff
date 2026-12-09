@@ -12,6 +12,7 @@ import Prose from "@/components/Prose";
 import SectionHeading from "@/components/SectionHeading";
 import ShareBar from "@/components/ShareBar";
 import TocNav from "@/components/TocNav";
+import { asset } from "@/lib/base-path";
 import type { Article, ArticleBlock } from "@/lib/blog";
 import { articlesFor, categoryLabel, formatDateFor } from "@/lib/blog-locale";
 import type { Locale } from "@/lib/i18n";
@@ -244,7 +245,7 @@ export default function ArticlePageContent({ article: a, locale = "de" }: { arti
               <span
                 aria-hidden
                 className="block h-[14.3536px] w-[15.8107px] shrink-0 bg-current transition-transform group-hover:-translate-x-1"
-                style={{ mask: "url(/images/specializations/arrow-prev.svg) center / 100% 100% no-repeat" }}
+                style={{ mask: `url(${asset("/images/specializations/arrow-prev.svg")}) center / 100% 100% no-repeat` }}
               />
               {en ? "Back to overview" : "Zurück zur Übersicht"}
             </Link>
